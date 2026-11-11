@@ -9,6 +9,9 @@ Sparkflows TGZ File
 Sparkflows Docker Image
 ------
 
+* Nov 11, 2026
+    * sparkflows/fire:py_3.5.2_3.3.53
+    * https://hub.docker.com/layers/sparkflows/fire/py_3.5.2_3.3.53/images/sha256-442e0170a65d3287d236a811e9d5557095a48a14ee173377ab7084d07761c4c5
 * Oct 15, 2026
     * sparkflows/fire:py_3.5.2_3.3.45
     * https://hub.docker.com/layers/sparkflows/fire/py_3.5.2_3.3.45/images/sha256-23043c98d626fffcf080d39e1eaee5fd82ff962da3afc64fc8652ca5d3f611d4

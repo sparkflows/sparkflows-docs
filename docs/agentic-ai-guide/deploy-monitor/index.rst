@@ -15,6 +15,13 @@ making it available to users and systems, and monitoring its behavior once it is
 
     ---
 
+    :doc:`/agentic-ai-guide/deploy-monitor/deployments/index`
+
+    Run an agent as a standalone service (Self-managed, Docker, Kubernetes or
+    Google Cloud Run) that other software calls with an API key.
+
+    ---
+
     :doc:`/agentic-ai-guide/deploy-monitor/evaluate-agents`
 
     Evaluating agents using run traces, execution analytics and a test set.
@@ -30,5 +37,6 @@ making it available to users and systems, and monitoring its behavior once it is
    :hidden:
 
    deploy-agents.rst
+   deployments/index
    evaluate-agents.rst
    monitor-govern.rst

@@ -14,6 +14,9 @@ The ways to run an agent
    * - Method
      - Use when
      - Covered in
+   * - **Agent Runtime Deployment**
+     - Other software calls the agent with an API key, without opening Fire
+     - :doc:`/agentic-ai-guide/deploy-monitor/deployments/index`
    * - **REST API**
      - Another system triggers the agent
      - :doc:`/agentic-ai-guide/tools-integrations/rest-apis`

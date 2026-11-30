@@ -1,0 +1,206 @@
+/*
+ * Mintlify-style overrides for the Shibuya theme.
+ * Mostly CSS-variable overrides; selectors only where Shibuya exposes no variable.
+ * Inter is already loaded by Shibuya (partials/webfonts.html).
+ */
+
+/* ---------- Tokens ---------- */
+:root,
+html.light {
+  /* Sparkflows blue (from the old custom2.css) mapped onto Shibuya's accent scale */
+  --accent-9: #0281b5;
+  --accent-10: #026690;
+  --accent-11: #006c98;
+  --accent-a3: rgba(2, 129, 181, 0.08);
+  --accent-a4: rgba(2, 129, 181, 0.12);
+
+  --sf-radius: 12px;
+  --sf-radius-sm: 8px;
+  --sf-border: rgba(15, 23, 42, 0.08);
+  --sf-border-strong: rgba(15, 23, 42, 0.14);
+  --sf-card-shadow-hover: 0 4px 16px rgba(15, 23, 42, 0.06);
+  --sf-heading: #0b1220;
+  --sf-text: #3f4654;
+
+  --sy-c-border: var(--sf-border);
+  --sy-c-divider: var(--sf-border);
+  --sy-c-heading: var(--sf-heading);
+  --sy-c-link: var(--accent-11);
+  --sy-c-link-hover: var(--accent-10);
+  --yue-c-heading: var(--sf-heading);
+  --yue-c-text: var(--sf-text);
+  --yue-c-link-1: var(--accent-11);
+  --yue-c-link-2: var(--accent-10);
+  --yue-c-link-border: rgba(2, 129, 181, 0.35);
+  --yue-c-th-border: var(--sf-border-strong);
+  --yue-c-td-border: var(--sf-border);
+}
+
+html.dark {
+  --accent-9: #1aa0d8;
+  --accent-10: #3cb2e3;
+  --accent-11: #6cc4ec;
+  --accent-a3: rgba(60, 178, 227, 0.12);
+  --accent-a4: rgba(60, 178, 227, 0.18);
+
+  --sf-border: rgba(255, 255, 255, 0.08);
+  --sf-border-strong: rgba(255, 255, 255, 0.14);
+  --sf-card-shadow-hover: 0 4px 20px rgba(0, 0, 0, 0.35);
+  --sf-heading: #f3f5f8;
+  --sf-text: #c3c9d4;
+
+  --sy-c-background: #0d1117;
+  --yue-c-link-border: rgba(108, 196, 236, 0.4);
+}
+
+/* ---------- Layout ---------- */
+.sy-container {
+  max-width: 96rem;
+}
+
+/* Wider reading column than Shibuya's default */
+.sy-main .max-w-6xl {
+  max-width: 54rem;
+}
+
+/* ---------- Typography ---------- */
+.yue {
+  font-size: 15.5px;
+  line-height: 1.75;
+}
+
+.yue h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.yue h2 {
+  font-size: 1.45rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.yue h3 {
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+/* Sidebar: Mintlify-style pill highlight for the current page */
+.globaltoc a {
+  border-radius: var(--sf-radius-sm);
+}
+
+.globaltoc a.current {
+  background: var(--accent-a3);
+  color: var(--accent-11);
+  font-weight: 600;
+}
+
+.globaltoc .caption {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  color: var(--sf-heading);
+}
+
+/* Lists: tighter rhythm than Shibuya's default */
+.yue li {
+  margin-top: 0.3em;
+  margin-bottom: 0.3em;
+}
+
+/* Section titles that link back to an in-page ".. contents::" should read as headings */
+.yue a.toc-backref {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* In-page ".. contents::" duplicates the right-hand "On this page" column wherever that column shows */
+@media (min-width: 1280px) {
+  .yue nav.contents.local {
+    display: none;
+  }
+}
+
+/* ---------- Code ---------- */
+.yue div[class*="highlight-"],
+.yue .highlight pre,
+.yue pre {
+  border-radius: var(--sf-radius);
+}
+
+.yue div[class*="highlight-"] {
+  border: 1px solid var(--sf-border);
+}
+
+/* ---------- Callouts / admonitions ---------- */
+.yue .admonition {
+  border-radius: var(--sf-radius);
+  border: 1px solid var(--sf-border);
+  border-left-width: 1px;
+  box-shadow: none;
+}
+
+.yue .admonition > .admonition-title {
+  border-radius: var(--sf-radius) var(--sf-radius) 0 0;
+}
+
+/* ---------- Images and tables ---------- */
+.yue img {
+  border-radius: var(--sf-radius-sm);
+}
+
+.yue table.docutils {
+  border-radius: var(--sf-radius-sm);
+  overflow: hidden;
+}
+
+/* ---------- Cards (sphinx-design) ---------- */
+.sd-card {
+  border: 1px solid var(--sf-border) !important;
+  border-radius: var(--sf-radius) !important;
+  background: var(--sy-c-background);
+  box-shadow: none !important;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.sd-card.sd-card-hover:hover,
+.sd-card:has(.sd-stretched-link):hover {
+  border-color: var(--accent-9) !important;
+  box-shadow: var(--sf-card-shadow-hover) !important;
+  transform: none;
+}
+
+.sd-card .sd-card-body {
+  padding: 1.1rem 1.25rem;
+}
+
+.sd-card .sd-card-title {
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: var(--sf-heading);
+  margin-bottom: 0.35rem;
+}
+
+.sd-card .sd-card-text,
+.sd-card .sd-card-body p {
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--sf-text);
+  margin: 0;
+}
+
+.sd-card .sd-card-title .sd-octicon {
+  color: var(--accent-9);
+  margin-right: 0.4rem;
+  vertical-align: -0.15em;
+}
+
+/* ---------- Legacy sphinx_panels output, until converted ---------- */
+.yue .panel,
+.yue .card {
+  border: 1px solid var(--sf-border);
+  border-radius: var(--sf-radius);
+}

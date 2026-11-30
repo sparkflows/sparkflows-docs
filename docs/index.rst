@@ -21,267 +21,168 @@ Sparkflows provides the following features:
 Sparkflows supports both Batch and Streaming Jobs.
 
 
-Installation & Configuration
---------------
+Explore the docs
+----------------
+
+.. grid:: 1 2 2 3
+   :gutter: 3
+
+   .. grid-item-card:: :octicon:`download` Installation
+      :link: installation/index
+      :link-type: doc
+
+      Install and configure Sparkflows on-premise, in the cloud or on a laptop.
+
+   .. grid-item-card:: :octicon:`dependabot` Agentic AI
+      :link: agentic-ai-guide/index
+      :link-type: doc
+
+      Build, orchestrate, govern and deploy enterprise AI agents.
+
+   .. grid-item-card:: :octicon:`book` User Guide
+      :link: user-guide/index
+      :link-type: doc
+
+      Connect data, build pipelines, ML models, reports and apps.
+
+   .. grid-item-card:: :octicon:`mortar-board` Tutorials
+      :link: tutorials/index
+      :link-type: doc
+
+      Step-by-step walkthroughs of common data and ML tasks.
+
+   .. grid-item-card:: :octicon:`gear` Operations
+      :link: operations/index
+      :link-type: doc
+
+      Run, maintain and back up a Sparkflows deployment.
+
+   .. grid-item-card:: :octicon:`code` REST API
+      :link: rest-api/index
+      :link-type: doc
+
+      Automate Sparkflows from other systems over HTTP.
+
+Run Sparkflows on your platform
+------------------------------
+
+.. grid:: 2 3 3 5
+   :gutter: 2
+
+   .. grid-item-card:: Databricks
+      :link: databricks/index
+      :link-type: doc
+      :text-align: center
+
+   .. grid-item-card:: AWS
+      :link: aws/index
+      :link-type: doc
+      :text-align: center
+
+   .. grid-item-card:: Azure
+      :link: azure/index
+      :link-type: doc
+      :text-align: center
+
+   .. grid-item-card:: GCP
+      :link: gcp/index
+      :link-type: doc
+      :text-align: center
+
+   .. grid-item-card:: Snowflake
+      :link: snowflake/index
+      :link-type: doc
+      :text-align: center
+
+   .. grid-item-card:: Kubernetes
+      :link: kubernetes/index
+      :link-type: doc
+      :text-align: center
+
+   .. grid-item-card:: Cloudera / Hadoop
+      :link: cloudera-hadoop/index
+      :link-type: doc
+      :text-align: center
+
+   .. grid-item-card:: HPE
+      :link: hpe/index
+      :link-type: doc
+      :text-align: center
+
+   .. grid-item-card:: Incorta
+      :link: incorta/index
+      :link-type: doc
+      :text-align: center
+
+   .. grid-item-card:: Spark Standalone
+      :link: spark-standalone/index
+      :link-type: doc
+      :text-align: center
 
 .. toctree::
+   :hidden:
    :maxdepth: 2
+   :caption: Get Started
 
    installation/index
-
-Operations
---------------
-
-.. toctree::
-   :maxdepth: 2
-
    operations/index
-
-Agentic AI Documentation
-------------------------
+   migration/index
 
 .. toctree::
+   :hidden:
    :maxdepth: 2
+   :caption: Agentic AI
 
    agentic-ai-guide/index
 
-User Guide
---------------
-
 .. toctree::
+   :hidden:
    :maxdepth: 2
+   :caption: Build with Sparkflows
 
    user-guide/index
-
-Tutorials
---------------
-
-.. toctree::
-   :maxdepth: 2
-
    tutorials/index
-
-Migration
---------------
-
-.. toctree::
-   :maxdepth: 2
-
-   migration/index
-
-Databricks Guide
---------------
-
-.. toctree::
-   :maxdepth: 2
-
-   databricks/index
-
-AWS Guide
---------------
-
-.. toctree::
-   :maxdepth: 2
-
-   aws/index
- 
-Azure Guide
---------------
-
-.. toctree::
-   :maxdepth: 2
-
-   azure/index
-
-GCP Guide
---------------
-
-.. toctree::
-   :maxdepth: 2
-
-   gcp/index
-
-HPE Guide
---------------
-
-.. toctree::
-   :maxdepth: 2
-
-   hpe/index
-
-Incorta Guide
-----------------
-
-.. toctree::
-   :maxdepth: 2
-
-   incorta/index
-
-Snowflake Guide
---------------
-
-.. toctree::
-   :maxdepth: 2
-
-   snowflake/index
-
-Spark Standalone Guide
---------------
-
-.. toctree::
-   :maxdepth: 2
-
-   spark-standalone/index
-
-Jupyter Guide
----------------
-
-.. toctree::
-   :maxdepth: 2
-
    jupyter-guide/index
-
-MLOps Guide
---------------
-
-.. toctree::
-   :maxdepth: 2
-
    mlops/index
-
-ModelDoc Guide
--------------------
-
-.. toctree::
-   :maxdepth: 2
-
-   model-doc/index
-
-What-if Analysis Guide
--------------------
-.. toctree::
-   :maxdepth: 2
-
    what-if/index
-
-Change Data Capture
-----------
-.. toctree::
-   :maxdepth: 2
-
    cdc/index
-
-Lineage
-----------
-.. toctree::
-   :maxdepth: 2
-
    lineage/index
 
-Cloudera/Hadoop Guide
---------------
-
 .. toctree::
+   :hidden:
    :maxdepth: 2
+   :caption: Platforms
 
+   databricks/index
+   aws/index
+   azure/index
+   gcp/index
+   hpe/index
+   incorta/index
+   snowflake/index
+   spark-standalone/index
    cloudera-hadoop/index
-
-Kubernetes Guide
---------------
-
-.. toctree::
-   :maxdepth: 2
-
    kubernetes/index
 
-Best Practices
---------------
-
 .. toctree::
+   :hidden:
    :maxdepth: 2
+   :caption: Guides
 
    best-practices/index
-
-
-Frequently Asked Questions
---------------------------
-
-.. toctree::
-   :maxdepth: 1
-
-   faq/index
-   
-Commands
---------------
-
-.. toctree::
-   :maxdepth: 2
-
-   commands/index
-   
-Performance Guide
----------------
-
-.. toctree::
-   :maxdepth: 2
-   
    performance/index
-
-Troubleshooting
----------------
-
-.. toctree::
-   :maxdepth: 2
-   
    troubleshooting/index
-    
-
-Developer Guide
----------------
+   how-to/index
+   faq/index
+   commands/index
 
 .. toctree::
+   :hidden:
    :maxdepth: 2
+   :caption: Reference
 
    developer-guide/index
+   rest-api/index
+   release-notes/index
+   third-party
 
-     
-REST API
-----------
-
-.. toctree::
-   :maxdepth: 2
-
-   rest-api/index 
-
-How To
-----------
-
-.. toctree::
-   :maxdepth: 2
-
-   how-to/index 
-
-   
-Release Notes
-----------
-
-.. toctree::
-   :maxdepth: 2
-
-   release-notes/index      
-
-
-Third Party Acknowledgements
-----------
-
-.. toctree::
-   :maxdepth: 2
-
-   third-party   
-   
-Indices and tables
-------------------
-
-* :ref:`genindex`
-* :ref:`modindex`
-* :ref:`search`

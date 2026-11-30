@@ -30,7 +30,14 @@
 
 #import sphinx_rtd_theme
 
-html_theme = "shibuya"  # was "sphinx_rtd_theme"; see RTD_THEME_OPTIONS below
+import os
+import sys
+
+# Local Sphinx theme (docs/_themes/sparkflows_docs); it is also a small extension
+# that builds the section tabs and per-tab sidebar.
+sys.path.insert(0, os.path.abspath('_themes'))
+
+html_theme = "sparkflows_docs"  # was "sphinx_rtd_theme"; see RTD_THEME_OPTIONS below
 
 #html_theme_path = [sphinx_rtd_theme.get_html_theme_path()]
 
@@ -40,7 +47,6 @@ html_theme = "shibuya"  # was "sphinx_rtd_theme"; see RTD_THEME_OPTIONS below
 extensions = ['sphinx.ext.autodoc',
     'sphinx.ext.doctest',
     'sphinx.ext.intersphinx',
-    'sphinx_copybutton',
     'sphinx.ext.todo',
     'sphinx.ext.coverage',
     'sphinx.ext.mathjax',
@@ -50,13 +56,15 @@ extensions = ['sphinx.ext.autodoc',
     'sphinx.ext.autosectionlabel',
     'sphinx_panels',   # deprecated; kept until all .. panels:: are converted to sphinx-design
     'sphinx_design',
+    'sparkflows_docs',
     ]
 
-# sphinx_panels ships Bootstrap 4, which clashes with Shibuya's layout.
-panels_add_bootstrap_css = False
+# sphinx_panels ships Bootstrap 4, which clashes with the theme's layout.
+# (sphinx_panels 0.4 spells this option "boostrap".)
+panels_add_boostrap_css = False
 
 # Add any paths that contain templates here, relative to this directory.
-templates_path = ['_templates']
+templates_path = []
 
 # The suffix(es) of source filenames.
 # You can specify multiple suffix as a list of string:
@@ -94,7 +102,7 @@ language = 'en'
 exclude_patterns = ['processors/*','_assets/processors/']
 
 # The name of the Pygments (syntax highlighting) style to use.
-# Shibuya picks light/dark Pygments styles itself.
+# The theme sets a dark Pygments style for code blocks in both colour modes.
 # pygments_style = 'github-dark'
 
 # If true, `todo` and `todoList` produce output, else they produce nothing.
@@ -117,24 +125,22 @@ RTD_THEME_OPTIONS = {'sticky_navigation': False, 'titles_only': True, 'collapse_
                      # sphinx_rtd_theme 3.x replaced display_version with these
                      'version_selector': False, 'language_selector': False}
 
-# Shibuya theme options: https://shibuya.lepture.com/customisation/
+# Theme options for docs/_themes/sparkflows_docs. Section tabs come from the
+# captioned toctrees in index.rst.
 html_theme_options = {
-    'accent_color': 'blue',          # fine-tuned to the Sparkflows blue in _static/mintlify.css
     'light_logo': '_static/logo.svg',        # navy wordmark, for light backgrounds
     'dark_logo': '_static/logo-light.svg',   # white wordmark, for dark backgrounds
-    'color_mode': 'auto',
-    'page_layout': 'default',
-    'toctree_titles_only': True,
-    'globaltoc_expand_depth': 0,
-    'nav_links': [
-        {'title': 'Documentation', 'url': 'index'},
-        {'title': 'Agentic AI', 'url': 'agentic-ai-guide/index'},
-        {'title': 'Processors', 'url': 'https://sparkflows-processors.readthedocs.io/en/latest/index.html', 'external': True},
-        {'title': 'Blog', 'url': 'https://www.sparkflows.io/blog', 'external': True},
-        {'title': 'Download', 'url': 'https://www.sparkflows.io/download', 'external': True},
-    ],
     'github_url': 'https://github.com/sparkflows/sparkflows-docs',
-    'show_ai_links': False,
+    'cta_label': 'Download',
+    'cta_url': 'https://www.sparkflows.io/download',
+    'nav_links': [
+        {'title': 'Processors', 'url': 'https://sparkflows-processors.readthedocs.io/en/latest/index.html'},
+        {'title': 'Blog', 'url': 'https://www.sparkflows.io/blog'},
+    ],
+    'social_links': [
+        {'title': 'Sparkflows website', 'url': 'https://www.sparkflows.io/', 'icon': 'globe'},
+    ],
+    'sidebar_maxdepth': 5,
 }
 
 html_static_path = ['_static']
@@ -152,7 +158,6 @@ html_js_files = []
 # css/custom.css styled the RTD theme and the custom navbar; it is not loaded with Shibuya.
 html_css_files = [
     'css/agentic-tutorials.css',
-    'mintlify.css',
 ]
 html_title = 'Sparkflows Docs'
 html_show_sphinx = False

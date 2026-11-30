@@ -119,10 +119,14 @@ Run Sparkflows on your platform
       :link-type: doc
       :text-align: center
 
+..
+   Each captioned toctree below is one tab in the top navigation; its entries
+   are the sidebar groups of that tab.
+
 .. toctree::
    :hidden:
    :maxdepth: 2
-   :caption: Get Started
+   :caption: Getting Started
 
    installation/index
    operations/index
@@ -138,15 +142,23 @@ Run Sparkflows on your platform
 .. toctree::
    :hidden:
    :maxdepth: 2
-   :caption: Build with Sparkflows
+   :caption: User Guide
 
    user-guide/index
-   tutorials/index
    jupyter-guide/index
    mlops/index
    what-if/index
    cdc/index
    lineage/index
+
+.. toctree::
+   :hidden:
+   :maxdepth: 2
+   :caption: Tutorials
+
+   tutorials/index
+   how-to/index
+   best-practices/index
 
 .. toctree::
    :hidden:
@@ -157,32 +169,23 @@ Run Sparkflows on your platform
    aws/index
    azure/index
    gcp/index
+   snowflake/index
+   kubernetes/index
+   cloudera-hadoop/index
    hpe/index
    incorta/index
-   snowflake/index
    spark-standalone/index
-   cloudera-hadoop/index
-   kubernetes/index
-
-.. toctree::
-   :hidden:
-   :maxdepth: 2
-   :caption: Guides
-
-   best-practices/index
-   performance/index
-   troubleshooting/index
-   how-to/index
-   faq/index
-   commands/index
 
 .. toctree::
    :hidden:
    :maxdepth: 2
    :caption: Reference
 
-   developer-guide/index
    rest-api/index
+   developer-guide/index
+   commands/index
+   performance/index
+   troubleshooting/index
+   faq/index
    release-notes/index
    third-party
-

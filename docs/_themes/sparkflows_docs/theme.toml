@@ -1,0 +1,16 @@
+[theme]
+inherit = "basic"
+stylesheets = ["sparkflows.css"]
+sidebars = []
+pygments_style = { default = "github-dark" }
+
+[options]
+light_logo = ""
+dark_logo = ""
+logo_url = ""
+github_url = ""
+cta_label = "Get started"
+cta_url = ""
+nav_links = ""
+social_links = ""
+sidebar_maxdepth = "5"

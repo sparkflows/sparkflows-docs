@@ -6,12 +6,12 @@
 
 /* ---------- Tokens ---------- */
 :root {
-  /* Accent: Sparkflows brand indigo #241B51 */
-  --sf-accent: #241b51;
-  --sf-accent-strong: #241b51;
-  --sf-accent-text: #241b51;
-  --sf-accent-soft: rgba(36, 27, 81, 0.07);
-  --sf-accent-border: rgba(36, 27, 81, 0.35);
+  /* Accent: a slightly lighter shade of the Sparkflows brand indigo #241B51 */
+  --sf-accent: #332673;
+  --sf-accent-strong: #332673;
+  --sf-accent-text: #332673;
+  --sf-accent-soft: rgba(51, 38, 115, 0.08);
+  --sf-accent-border: rgba(51, 38, 115, 0.35);
   --sf-on-accent: #ffffff;
 
   --sf-bg: #ffffff;
@@ -205,7 +205,7 @@ html[data-theme="dark"] .sf-logo-dark { display: block !important; }
   font-weight: 500;
   color: var(--sf-nav-link);
 }
-.sf-navlink:hover { color: var(--sf-text-strong); }
+.sf-navlink:hover { color: var(--sf-accent-text); }
 
 .sf-icon-btn {
   display: inline-flex;
@@ -268,7 +268,7 @@ html[data-theme="dark"] .sf-theme-toggle .sf-moon { display: block; }
   color: var(--sf-nav-link);
   white-space: nowrap;
 }
-.sf-tab:hover { color: var(--sf-text-strong); }
+.sf-tab:hover { color: var(--sf-accent-text); }
 .sf-tab.active { color: var(--sf-accent-text); font-weight: 600; }
 .sf-tab.active::after {
   content: "";
@@ -345,7 +345,7 @@ html[data-theme="dark"] .sf-theme-toggle .sf-moon { display: block; }
   color: var(--sf-nav-link);
   transition: background-color 0.1s ease, color 0.1s ease;
 }
-.sf-nav li > a:hover { background: var(--sf-hover); color: var(--sf-text-strong); }
+.sf-nav li > a:hover { background: var(--sf-hover); color: var(--sf-accent-text); }
 .sf-nav li > a.current {
   background: var(--sf-accent-soft);
   color: var(--sf-accent-text);
@@ -800,7 +800,7 @@ html:not([data-theme="dark"]) .sf-article div[class*="highlight-"] { border-colo
   border-left: 1px solid transparent;
   color: var(--sf-nav-link);
 }
-.sf-toc-nav a:hover { color: var(--sf-text-strong); }
+.sf-toc-nav a:hover { color: var(--sf-accent-text); }
 .sf-toc-nav a.active { color: var(--sf-accent-text); border-left-color: var(--sf-accent); font-weight: 500; }
 .sf-toc-nav ul ul ul a { margin-left: -13px; padding-left: 26px; }
 
@@ -1032,6 +1032,7 @@ body.sf-modal-open { overflow: hidden; }
     font-size: 14px;
   }
   .sf-sidebar-tabs a { padding: 6px 12px; border-radius: 10px; color: var(--sf-nav-link); font-weight: 500; }
+  .sf-sidebar-tabs a:hover { color: var(--sf-accent-text); }
   .sf-sidebar-tabs a.active { color: var(--sf-accent-text); background: var(--sf-accent-soft); font-weight: 600; }
 
   .sf-main, .sf-no-sidebar .sf-main { padding: 28px 20px 0; }

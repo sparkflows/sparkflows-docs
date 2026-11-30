@@ -6,12 +6,12 @@
 
 /* ---------- Tokens ---------- */
 :root {
-  /* Accent: the orange from the Sparkflows logo */
-  --sf-accent: #e8811a;
-  --sf-accent-strong: #c2620a;      /* text on light backgrounds */
-  --sf-accent-text: var(--sf-accent-strong);
-  --sf-accent-soft: rgba(232, 129, 26, 0.1);
-  --sf-accent-border: rgba(232, 129, 26, 0.45);
+  /* Accent: Sparkflows brand indigo #241B51 */
+  --sf-accent: #241b51;
+  --sf-accent-strong: #241b51;
+  --sf-accent-text: #241b51;
+  --sf-accent-soft: rgba(36, 27, 81, 0.07);
+  --sf-accent-border: rgba(36, 27, 81, 0.35);
   --sf-on-accent: #ffffff;
 
   --sf-bg: #ffffff;
@@ -25,7 +25,7 @@
   --sf-border-strong: rgba(17, 24, 39, 0.14);
   --sf-hover: rgba(17, 24, 39, 0.04);
   --sf-shadow: 0 10px 40px -10px rgba(17, 24, 39, 0.25);
-  --sf-glow: rgba(232, 129, 26, 0.13);
+  --sf-glow: rgba(72, 56, 160, 0.09);   /* brand hue, lighter so the glow reads */
 
   --sf-code-bg: #0f1117;
   --sf-code-head: #171a21;
@@ -55,12 +55,13 @@
 }
 
 html[data-theme="dark"] {
-  --sf-accent: #f0922f;
-  --sf-accent-strong: #f5a54a;
-  --sf-accent-text: #f7ad5a;
-  --sf-accent-soft: rgba(240, 146, 47, 0.12);
-  --sf-accent-border: rgba(240, 146, 47, 0.5);
-  --sf-on-accent: #1a1006;
+  /* #241B51 is too dark to see on a dark background; same hue, lightened */
+  --sf-accent: #8c80e3;
+  --sf-accent-strong: #a69cf0;
+  --sf-accent-text: #a69cf0;
+  --sf-accent-soft: rgba(140, 128, 227, 0.14);
+  --sf-accent-border: rgba(140, 128, 227, 0.5);
+  --sf-on-accent: #0b0d0e;
 
   --sf-bg: #0b0d0e;
   --sf-bg-elevated: #111416;
@@ -73,7 +74,7 @@ html[data-theme="dark"] {
   --sf-border-strong: rgba(255, 255, 255, 0.16);
   --sf-hover: rgba(255, 255, 255, 0.05);
   --sf-shadow: 0 16px 50px -12px rgba(0, 0, 0, 0.7);
-  --sf-glow: rgba(240, 146, 47, 0.1);
+  --sf-glow: rgba(110, 96, 220, 0.12);
 
   --sf-code-bg: #0f1214;
   --sf-code-head: #15191c;

@@ -147,7 +147,7 @@
   /* ---------- Tables: rounded wrapper that scrolls horizontally ---------- */
   function initTables() {
     document.querySelectorAll(".sf-article table.docutils").forEach(function (table) {
-      if (table.closest(".sf-table-wrap") || table.closest(".sphinx-bs")) return;
+      if (table.closest(".sf-table-wrap")) return;
       var wrap = document.createElement("div");
       wrap.className = "sf-table-wrap";
       table.parentNode.insertBefore(wrap, table);

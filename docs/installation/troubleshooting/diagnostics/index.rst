@@ -9,43 +9,26 @@ Diagnostics refers to the process of identifying the nature or cause of a proble
 #. Navigate to **Administration -> Diagnostics**.
 
 
-.. panels::
-    :container: container-lg pb-3
-    :column: text-center col-lg-6 col-md-6 col-sm-6 col-xs-12 p-2
+.. grid:: 1 2 2 2
+   :gutter: 3
 
-    :doc:`/installation/troubleshooting/diagnostics/overview`
+   .. grid-item-card:: :doc:`/installation/troubleshooting/diagnostics/overview`
 
-    ---
+   .. grid-item-card:: :doc:`/installation/troubleshooting/diagnostics/python`
 
-    :doc:`/installation/troubleshooting/diagnostics/python`
+   .. grid-item-card:: :doc:`/installation/troubleshooting/diagnostics/resources`
 
-    ---
+   .. grid-item-card:: :doc:`/installation/troubleshooting/diagnostics/connections`
 
-    :doc:`/installation/troubleshooting/diagnostics/resources`
+   .. grid-item-card:: :doc:`/installation/troubleshooting/diagnostics/modules`
 
-    ---
+   .. grid-item-card:: :doc:`/installation/troubleshooting/diagnostics/aws-s3`
 
-    :doc:`/installation/troubleshooting/diagnostics/connections`
+   .. grid-item-card:: :doc:`/installation/troubleshooting/diagnostics/azure`
 
-    ---
+   .. grid-item-card:: :doc:`/installation/troubleshooting/diagnostics/database`
 
-    :doc:`/installation/troubleshooting/diagnostics/modules`
-
-    ---
-
-    :doc:`/installation/troubleshooting/diagnostics/aws-s3`
-
-    ---
-
-    :doc:`/installation/troubleshooting/diagnostics/azure`
-
-    ---
-
-    :doc:`/installation/troubleshooting/diagnostics/database`
-
-    ---
-
-    :doc:`/installation/troubleshooting/diagnostics/mlops`
+   .. grid-item-card:: :doc:`/installation/troubleshooting/diagnostics/mlops`
 
 
 .. toctree::

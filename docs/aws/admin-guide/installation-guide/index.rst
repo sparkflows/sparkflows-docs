@@ -3,19 +3,16 @@ Installation Guide
 Sparkflows can be installed in any one of the following two ways:
 
 
-.. panels::
-    :container: container-lg pb-3
-    :column: text-center col-lg-6 col-md-6 col-sm-6 col-xs-12 p-2
+.. grid:: 1 2 2 2
+   :gutter: 3
 
-    :doc:`/aws/admin-guide/installation-guide/tgz-file`
+   .. grid-item-card:: :doc:`/aws/admin-guide/installation-guide/tgz-file`
 
-    Install Sparkflows using Sparkflows tgz file.
+      Install Sparkflows using Sparkflows tgz file.
 
-    ---
+   .. grid-item-card:: :doc:`/aws/admin-guide/installation-guide/docker-image`
 
-    :doc:`/aws/admin-guide/installation-guide/docker-image`
-
-    Install Sparkflows using Sparkflows Docker Image.
+      Install Sparkflows using Sparkflows Docker Image.
 
 
 

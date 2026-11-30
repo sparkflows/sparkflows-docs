@@ -10,19 +10,16 @@ Individual workflow can help to cater to a specific business implementation such
 With pipelines, multiple workflows can be scheduled to be executed sequentially.
 
 
-.. panels::
-    :container: container-lg pb-3
-    :column: text-center col-lg-6 col-md-6 col-sm-6 col-xs-12 p-2
+.. grid:: 1 2 2 2
+   :gutter: 3
 
-    :doc:`/tutorials/pipelines/sparkflows_pipelines/index`
+   .. grid-item-card:: :doc:`/tutorials/pipelines/sparkflows_pipelines/index`
 
-    Sparkflows Pipeline Tutorials
-    
-    ---
+      Sparkflows Pipeline Tutorials
 
-    :doc:`/tutorials/pipelines/airflow_pipelines/index`
+   .. grid-item-card:: :doc:`/tutorials/pipelines/airflow_pipelines/index`
 
-    Airflow Pipeline Tutorials
+      Airflow Pipeline Tutorials
 
    
 

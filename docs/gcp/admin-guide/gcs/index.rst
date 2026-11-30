@@ -11,19 +11,16 @@ Google Cloud Storage (GCS) can be configured and accessed using two primary meth
 
    Service accounts are typically used for automated processes, APIs, and background tasks that require authentication and authorization.
 
-.. panels::
-    :container: container-lg pb-3
-    :column: text-center col-lg-6 col-md-6 col-sm-6 col-xs-12 p-2
-    
-    :doc:`/gcp/admin-guide/gcs/service-account`
+.. grid:: 1 2 2 2
+   :gutter: 3
 
-    Service account setup
-    
-    ---
+   .. grid-item-card:: :doc:`/gcp/admin-guide/gcs/service-account`
 
-    :doc:`/gcp/admin-guide/gcs/gcs-configuration`
+      Service account setup
 
-    GCS Configuration In Sparkflows
+   .. grid-item-card:: :doc:`/gcp/admin-guide/gcs/gcs-configuration`
+
+      GCS Configuration In Sparkflows
      
 
 

@@ -8,24 +8,20 @@ The data for this project is split into 3 datasets. One dataset contains data re
 To more accurately represent how data analysis would be done in Sparkflows, different tasks have been split up into different workflows. This keeps the project more organized, allows for more expansion in the future, and will provide performance benefits during testing and execution. 
 
 
-.. panels::
-    :container: container-lg pb-3
+.. grid:: 1 2 2 2
+   :gutter: 3
 
-    :doc:`/tutorials/end-to-end/books-recommendations/data-cleaning`
+   .. grid-item-card:: :doc:`/tutorials/end-to-end/books-recommendations/data-cleaning`
 
-    This workflow does data cleaning on the Books Dataset.
+      This workflow does data cleaning on the Books Dataset.
 
-    ---
+   .. grid-item-card:: :doc:`/tutorials/end-to-end/books-recommendations/data-exploration`
 
-    :doc:`/tutorials/end-to-end/books-recommendations/data-exploration`
+      This workflow does data exploration on the Books Dataset.   
 
-    This workflow does data exploration on the Books Dataset.   
+   .. grid-item-card:: :doc:`/tutorials/end-to-end/books-recommendations/data-modelling`
 
-    ---
-
-    :doc:`/tutorials/end-to-end/books-recommendations/data-modelling`
-
-    This workflow builds ALS recommendations model on the Books Dataset.  
+      This workflow builds ALS recommendations model on the Books Dataset.  
    
    
 .. toctree::

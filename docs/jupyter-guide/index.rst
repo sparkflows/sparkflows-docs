@@ -8,37 +8,28 @@ Sparkflows integrates with Jupyter.
 - Users can write notebooks in Jupyter.
 - Users can also build Analytical Apps which integrate with Jupyter Notebooks.
 
-.. panels::
-    :container: container-lg pb-3
-    :column: text-center col-lg-6 col-md-6 col-sm-6 col-xs-12 p-2
-    
-    :doc:`/jupyter-guide/overview`
+.. grid:: 1 2 2 2
+   :gutter: 3
 
-    Overview of Jupyter integration with Sparkflows
+   .. grid-item-card:: :doc:`/jupyter-guide/overview`
 
-    ---
+      Overview of Jupyter integration with Sparkflows
 
-    :doc:`/jupyter-guide/jupyter-lab/index`
+   .. grid-item-card:: :doc:`/jupyter-guide/jupyter-lab/index`
 
-    JupyterLab installations and configurations 
+      JupyterLab installations and configurations 
 
-    ---
+   .. grid-item-card:: :doc:`/jupyter-guide/jupyter-hub/index`
 
-    :doc:`/jupyter-guide/jupyter-hub/index`
+      JupyterHub installation
 
-    JupyterHub installation
+   .. grid-item-card:: :doc:`/jupyter-guide/analytical-apps/index`
 
-    --- 
-    
-    :doc:`/jupyter-guide/analytical-apps/index`
+      Integrating Analytical Apps with Jupyter
 
-    Integrating Analytical Apps with Jupyter
+   .. grid-item-card:: :doc:`/jupyter-guide/analytics-app-end-to-end/index`
 
-    --- 
-    
-    :doc:`/jupyter-guide/analytics-app-end-to-end/index`
-
-    End-To-End Jupyter Notebook Analytical App Example
+      End-To-End Jupyter Notebook Analytical App Example
 
 
 

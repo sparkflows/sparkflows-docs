@@ -25,30 +25,24 @@ How can Sparkflows help with your NLP tasks?
 Sparkflows provides a variety of NLP capabilities with different open-source packages.
 
 
-.. panels::
-    :container: container-lg pb-3
+.. grid:: 1 2 2 2
+   :gutter: 3
 
-    :doc:`/user-guide/natural-language-processing/spark-ml`
+   .. grid-item-card:: :doc:`/user-guide/natural-language-processing/spark-ml`
 
-    Spark ML for NLP
+      Spark ML for NLP
 
-    ---
+   .. grid-item-card:: :doc:`/user-guide/natural-language-processing/hugging-face`
 
-    :doc:`/user-guide/natural-language-processing/hugging-face`
+      Hugging-face
 
-    Hugging-face
+   .. grid-item-card:: :doc:`/user-guide/natural-language-processing/open-nlp`
 
-    ---
+      Open NLP
 
-    :doc:`/user-guide/natural-language-processing/open-nlp`
+   .. grid-item-card:: :doc:`/user-guide/natural-language-processing/stanford-nlp`
 
-    Open NLP
-
-    ---
-
-    :doc:`/user-guide/natural-language-processing/stanford-nlp`
-    
-    Stanford NLP
+      Stanford NLP
 
 .. toctree::
    :hidden:

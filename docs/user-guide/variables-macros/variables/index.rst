@@ -26,48 +26,28 @@ When a variable is used in a node, below is the order of precedence:
   * Variables defined at the project level, then group level and lowest precedence is variables defined at the global level
 
 
-.. panels::
-    :container: container-lg pb-3
-    :column: text-center col-lg-6 col-md-6 col-sm-6 col-xs-12 p-2
+.. grid:: 1 2 2 2
+   :gutter: 3
 
+   .. grid-item-card:: :doc:`/user-guide/variables-macros/variables/workflow`
 
-    :doc:`/user-guide/variables-macros/variables/workflow`
+   .. grid-item-card:: :doc:`/user-guide/variables-macros/variables/node`
 
-    ---
+   .. grid-item-card:: :doc:`/user-guide/variables-macros/variables/pipeline`
 
-    :doc:`/user-guide/variables-macros/variables/node`
+   .. grid-item-card:: :doc:`/user-guide/variables-macros/variables/variables-in-wf-and-pipeline`
 
-    ---
+   .. grid-item-card:: :doc:`/user-guide/variables-macros/variables/spark-configuration`
 
-    :doc:`/user-guide/variables-macros/variables/pipeline`
+   .. grid-item-card:: :doc:`/user-guide/variables-macros/variables/application_connection`
 
-    ---
+   .. grid-item-card:: :doc:`/user-guide/variables-macros/variables/global_or_group-variable`
 
-    :doc:`/user-guide/variables-macros/variables/variables-in-wf-and-pipeline`
+   .. grid-item-card:: :doc:`/user-guide/variables-macros/variables/project-variable`
 
-    ---
+   .. grid-item-card:: :doc:`/user-guide/variables-macros/variables/import-variables`
 
-    :doc:`/user-guide/variables-macros/variables/spark-configuration`
-
-    ---
-
-    :doc:`/user-guide/variables-macros/variables/application_connection`
-
-    ---
-
-    :doc:`/user-guide/variables-macros/variables/global_or_group-variable`
-
-    ---
-
-    :doc:`/user-guide/variables-macros/variables/project-variable`
-
-    ---
-
-    :doc:`/user-guide/variables-macros/variables/import-variables`
-
-    ---
-
-    :doc:`/user-guide/variables-macros/variables/export-variables`
+   .. grid-item-card:: :doc:`/user-guide/variables-macros/variables/export-variables`
 
 
 

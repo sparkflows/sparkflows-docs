@@ -22,49 +22,36 @@ Sparkflows adds the following services:
 This document captures the steps for installing Sparkflows.
 
   
-.. panels::
-    :container: container-lg pb-3
-    :column: text-center col-lg-6 col-md-6 col-sm-6 col-xs-12 p-2
+.. grid:: 1 2 2 2
+   :gutter: 3
 
-    :doc:`/kubernetes/rancher`
+   .. grid-item-card:: :doc:`/kubernetes/rancher`
 
-    Installing Rancher Kubernetes Edition and Rancher.
+      Installing Rancher Kubernetes Edition and Rancher.
 
-    ---
+   .. grid-item-card:: :doc:`/kubernetes/fire-insights`
 
-    :doc:`/kubernetes/fire-insights`
+      Installing Fire Inisights on Kubernetes Cluster.
 
-    Installing Fire Inisights on Kubernetes Cluster.
+   .. grid-item-card:: :doc:`/kubernetes/minio`
 
-    ---
+      Installing minio on Kubernetes Cluster.
 
-    :doc:`/kubernetes/minio`
+   .. grid-item-card:: :doc:`/kubernetes/spark`
 
-    Installing minio on Kubernetes Cluster.
+      Installing Apache Spark on Kubernetes Cluster.
 
-    ---
+   .. grid-item-card:: :doc:`/kubernetes/hive`
 
-    :doc:`/kubernetes/spark`
+      Installing Hive.
 
-    Installing Apache Spark on Kubernetes Cluster.
+   .. grid-item-card:: :doc:`/kubernetes/jupyter`
 
-    ---
+      Installing Jupyter.
 
-    :doc:`/kubernetes/hive`
+   .. grid-item-card:: :doc:`/kubernetes/spark-job`
 
-    Installing Hive.
-
-    ---
-
-    :doc:`/kubernetes/jupyter`
-
-    Installing Jupyter.
-
-    ---
-
-    :doc:`/kubernetes/spark-job`
-
-    Submitting a Spark Job on a Kubernetes Cluster.
+      Submitting a Spark Job on a Kubernetes Cluster.
    
  
 .. toctree::

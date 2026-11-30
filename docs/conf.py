@@ -54,14 +54,10 @@ extensions = ['sphinx.ext.autodoc',
     'sphinx.ext.viewcode',
     'sphinx.ext.githubpages',
     'sphinx.ext.autosectionlabel',
-    'sphinx_panels',   # deprecated; kept until all .. panels:: are converted to sphinx-design
     'sphinx_design',
     'sparkflows_docs',
     ]
 
-# sphinx_panels ships Bootstrap 4, which clashes with the theme's layout.
-# (sphinx_panels 0.4 spells this option "boostrap".)
-panels_add_boostrap_css = False
 
 # Add any paths that contain templates here, relative to this directory.
 templates_path = []

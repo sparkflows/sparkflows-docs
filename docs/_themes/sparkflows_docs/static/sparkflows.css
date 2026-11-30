@@ -727,63 +727,21 @@ html:not([data-theme="dark"]) .sf-article div[class*="highlight-"] { border-colo
   line-height: 1.6;
 }
 .sf-article .sd-card .sd-stretched-link { text-decoration: none; }
-.sf-article .sd-text-center .sd-card-title { justify-content: center; }
-
-/* ---------- Cards: legacy sphinx_panels (Bootstrap CSS disabled) ---------- */
-.sf-article .sphinx-bs.container,
-.sf-article .sphinx-bs[class*="container-"] { margin: 8px 0 24px; padding: 0; max-width: none; }
-.sf-article .sphinx-bs .row {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
-  margin: 0;
-}
-.sf-article .sphinx-bs .row > [class*="col"] {
-  display: flex;
-  width: auto;
-  min-width: 0;
-  max-width: none !important;
-  flex: none !important;
-  padding: 0 !important;
-  text-align: left !important;
-}
-.sf-article .sphinx-bs .card {
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-  border: 1px solid var(--sf-border-strong);
-  border-radius: 16px;
-  background: var(--sf-bg-elevated);
-  box-shadow: none;
-  text-align: left;
-  transition: border-color 0.15s ease;
-  position: relative;
-}
-.sf-article .sphinx-bs .card:hover { border-color: var(--sf-accent); }
-.sf-article .sphinx-bs .card-header {
-  padding: 16px 20px 0;
-  border: 0;
-  background: none;
-  color: var(--sf-text-strong);
-  font-weight: 600;
-}
-.sf-article .sphinx-bs .card-header p { margin: 0; }
-.sf-article .sphinx-bs .card-body { padding: 16px 20px; color: var(--sf-text-muted); font-size: 14px; line-height: 1.6; }
-.sf-article .sphinx-bs .card-body > :last-child { margin-bottom: 0; }
-.sf-article .sphinx-bs .card-text { margin: 0 0 6px; }
-.sf-article .sphinx-bs .card-text:first-child a.reference,
-.sf-article .sphinx-bs .card-header a.reference {
-  color: var(--sf-text-strong);
-  font-size: 15px;
-  font-weight: 600;
+/* Cards whose title is a :doc: link (no :link: option): the title link covers the whole card */
+.sf-article .sd-card .sd-card-title a.reference {
+  color: inherit;
+  font-weight: inherit;
   text-decoration: none;
 }
-/* Whole card clickable when its first line is the link */
-.sf-article .sphinx-bs .card-body > .card-text:first-child a.reference::after { content: ""; position: absolute; inset: 0; border-radius: 16px; }
-.sf-article .sphinx-bs .card-footer { padding: 0 20px 16px; border: 0; background: none; font-size: 13px; }
-.sf-article .sphinx-bs .card img { border: 0; border-radius: 10px; }
+.sf-article .sd-card .sd-card-title a.reference::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+}
+.sf-article .sd-text-center .sd-card-title { justify-content: center; }
 
-/* ---------- Tabs / dropdowns (sphinx-design + sphinx_panels) ---------- */
+/* ---------- Tabs / dropdowns (sphinx-design) ---------- */
 .sf-article details.sd-dropdown, .sf-article details.dropdown {
   margin: 0 0 16px;
   border: 1px solid var(--sf-border-strong) !important;
@@ -1080,7 +1038,7 @@ body.sf-modal-open { overflow: hidden; }
 @media (max-width: 640px) {
   .sf-article h1 { font-size: 28px; }
   .sf-article > section > h1 + p { font-size: 17px; }
-  .sf-pager, .sf-article .sphinx-bs .row { grid-template-columns: minmax(0, 1fr); }
+  .sf-pager { grid-template-columns: minmax(0, 1fr); }
   .sf-pager-next { grid-column: 1; }
   .sf-search-dialog { margin-top: 12px; max-height: calc(100dvh - 24px); }
   .sf-search-foot { display: none; }

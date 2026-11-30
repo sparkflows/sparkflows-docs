@@ -3,41 +3,32 @@ Git Integration
 
 Sparkflows artifacts like projects, datasets, workflows, pipelines among others can be persisted to Git. The artifacts can be used for version control, promotion to higher environment. Sparkflows enables integration with both GitHub and GitLab.
 
-.. panels::
+.. grid:: 1 2 2 2
+   :gutter: 3
 
-    :doc:`/user-guide/git-integration/git-configuration`
+   .. grid-item-card:: :doc:`/user-guide/git-integration/git-configuration`
 
-    Sync your projects or workflows and pipelines to Git by configuring with Git.
+      Sync your projects or workflows and pipelines to Git by configuring with Git.
 
-    ---
-    
-    :doc:`/user-guide/git-integration/import-project`
+   .. grid-item-card:: :doc:`/user-guide/git-integration/import-project`
 
-    Import project from Git.
+      Import project from Git.
 
-    ---
-    
-    :doc:`/user-guide/git-integration/push-wf`
+   .. grid-item-card:: :doc:`/user-guide/git-integration/push-wf`
 
-    Commit and push the workflow to Git Repository.
+      Commit and push the workflow to Git Repository.
 
-    ---
+   .. grid-item-card:: :doc:`/user-guide/git-integration/push-pipeline`
 
-    :doc:`/user-guide/git-integration/push-pipeline`
+      Commit and push the pipelines to Git Repository.
 
-    Commit and push the pipelines to Git Repository.
+   .. grid-item-card:: :doc:`/user-guide/git-integration/push-application`
 
-    ---
+      Commit and push the applications to Git Repository.
 
-    :doc:`/user-guide/git-integration/push-application`
+   .. grid-item-card:: :doc:`/user-guide/git-integration/version-control`
 
-    Commit and push the applications to Git Repository.
-
-    ---
-
-    :doc:`/user-guide/git-integration/version-control`
-
-    Manage version control for your projects, including changes, history, and promotions across branches.
+      Manage version control for your projects, including changes, history, and promotions across branches.
     
 
 

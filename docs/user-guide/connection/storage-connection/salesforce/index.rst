@@ -15,19 +15,16 @@ Data Cloud (formerly Salesforce CDP) is aimed at enabling businesses to unify an
 
 Sparkflows supports connecting to both offerings from Salesforce, Data Cloud as well as Sales Cloud.
 
-.. panels::
-    :container: container-lg pb-3
-    :column: text-center col-lg-6 col-md-6 col-sm-6 col-xs-12 p-2
+.. grid:: 1 2 2 2
+   :gutter: 3
 
-    :doc:`/user-guide/connection/storage-connection/salesforce/salesforce-datacloud`
+   .. grid-item-card:: :doc:`/user-guide/connection/storage-connection/salesforce/salesforce-datacloud`
 
-    Setup Salesforce Connection for Data Cloud and Sales Cloud.
+      Setup Salesforce Connection for Data Cloud and Sales Cloud.
 
-    ---
+   .. grid-item-card:: :doc:`/user-guide/connection/storage-connection/salesforce/salesforce-connection`
 
-    :doc:`/user-guide/connection/storage-connection/salesforce/salesforce-connection`
-
-    Step by step guide to create Salesforce Connection.
+      Step by step guide to create Salesforce Connection.
 
 
 .. toctree::

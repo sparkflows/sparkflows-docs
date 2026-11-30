@@ -2,19 +2,16 @@ Chatbot
 ======
  
 
-.. panels::
-    :container: container-lg pb-3
-    :column: text-center col-lg-6 col-md-6 col-sm-6 col-xs-12 p-2
+.. grid:: 1 2 2 2
+   :gutter: 3
 
-    :doc:`/user-guide/chatbot/introduction`
+   .. grid-item-card:: :doc:`/user-guide/chatbot/introduction`
 
-    Introduction to Sparkflows Chatbot
+      Introduction to Sparkflows Chatbot
 
-    ---
+   .. grid-item-card:: :doc:`/user-guide/chatbot/chat-assistant-features`
 
-    :doc:`/user-guide/chatbot/chat-assistant-features`
-
-    Using Sparkflows Chat Assistant Features
+      Using Sparkflows Chat Assistant Features
 
     
 .. toctree::

@@ -5,55 +5,40 @@ Deploy Sparkflows on a laptop, virtual machine, cloud environment, On-Premises, 
 
 **Get Started** — Plan and deploy Sparkflows in your environment.
 
-.. panels::
-    :container: container-lg pb-3
-    :column: text-center col-lg-6 col-md-6 col-sm-6 col-xs-12 p-2
+.. grid:: 1 2 2 2
+   :gutter: 3
 
-    :doc:`/installation/deployment-overview/index`
+   .. grid-item-card:: :doc:`/installation/deployment-overview/index`
 
-    1. Choose your deployment — architecture and deployment options.
+      1. Choose your deployment — architecture and deployment options.
 
-    ---
+   .. grid-item-card:: :doc:`/installation/requirements-sizing/index`
 
-    :doc:`/installation/requirements-sizing/index`
+      2. Review requirements — hardware sizing and cloud infrastructure.
 
-    2. Review requirements — hardware sizing and cloud infrastructure.
+   .. grid-item-card:: :doc:`/installation/installation/index`
 
-    ---
+      3. Install Sparkflows — Linux, Windows, macOS, Docker, Kubernetes, and cloud.
 
-    :doc:`/installation/installation/index`
+   .. grid-item-card:: :doc:`/installation/configuration/index`
 
-    3. Install Sparkflows — Linux, Windows, macOS, Docker, Kubernetes, and cloud.
+      4. Configure your environment — database, HTTPS, PySpark, and settings.
 
-    ---
+   .. grid-item-card:: :doc:`/installation/security/index`
 
-    :doc:`/installation/configuration/index`
+      5. Secure Sparkflows — SSO, LDAP, users, roles, and credentials.
 
-    4. Configure your environment — database, HTTPS, PySpark, and settings.
+   .. grid-item-card:: :doc:`/installation/production/index`
 
-    ---
+      6. Prepare for production — load balancing and production setup.
 
-    :doc:`/installation/security/index`
+   .. grid-item-card:: :doc:`/installation/operations/index`
 
-    5. Secure Sparkflows — SSO, LDAP, users, roles, and credentials.
+      7. Operate Sparkflows — monitoring, alerts, service, and administration.
 
-    ---
+   .. grid-item-card:: :doc:`/installation/troubleshooting/index`
 
-    :doc:`/installation/production/index`
-
-    6. Prepare for production — load balancing and production setup.
-
-    ---
-
-    :doc:`/installation/operations/index`
-
-    7. Operate Sparkflows — monitoring, alerts, service, and administration.
-
-    ---
-
-    :doc:`/installation/troubleshooting/index`
-
-    8. Troubleshoot — diagnostics and common problems.
+      8. Troubleshoot — diagnostics and common problems.
 
 .. toctree::
    :hidden:

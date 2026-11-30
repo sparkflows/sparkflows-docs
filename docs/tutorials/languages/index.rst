@@ -1,36 +1,28 @@
 Code - SQL, Python, Scala
 ==========
 
-.. panels::
-    :container: container-lg pb-3
+.. grid:: 1 2 2 2
+   :gutter: 3
 
-    :doc:`/tutorials/languages/sql`
+   .. grid-item-card:: :doc:`/tutorials/languages/sql`
 
-    Provides a SQL processer in which SQL can be written.
+      Provides a SQL processer in which SQL can be written.
 
-    ---
+   .. grid-item-card:: :doc:`/tutorials/languages/scala`
 
-    :doc:`/tutorials/languages/scala`
+      Provides a Scala processer in which Scala code can be written.
 
-    Provides a Scala processer in which Scala code can be written.
+   .. grid-item-card:: :doc:`/tutorials/languages/python`
 
-    ---  
+      Provides a Pyspark processer in which Python code can be written.
 
-    :doc:`/tutorials/languages/python`
+   .. grid-item-card:: :doc:`/tutorials/languages/multi-input-pyspark`
 
-    Provides a Pyspark processer in which Python code can be written.
+      MultiInputPyspark processer in which Python code can be written and prcoesser takes the multiple inputs.
 
-    ---
+   .. grid-item-card:: :doc:`/tutorials/languages/jar-file-execution`
 
-    :doc:`/tutorials/languages/multi-input-pyspark`
-
-    MultiInputPyspark processer in which Python code can be written and prcoesser takes the multiple inputs.
-
-    ---
-
-    :doc:`/tutorials/languages/jar-file-execution`
-
-    Through CI or CD pipeline, the application jar file is built successfully and pushed.
+      Through CI or CD pipeline, the application jar file is built successfully and pushed.
 
 
 .. toctree::

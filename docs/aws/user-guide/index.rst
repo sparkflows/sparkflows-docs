@@ -2,49 +2,36 @@
 AWS User Guide
 =========
 
-.. panels::
-    :container: container-lg pb-3
-    :column: text-center col-lg-6 col-md-6 col-sm-6 col-xs-12 p-2
-    
-    :doc:`/aws/user-guide/copy-to-s3`
-    
-    Steps to copy a local directory or file to an S3 bucket.
-    
-    ---
-    
-    :doc:`/aws/user-guide/s3`
-    
-    Reading and writing to an S3 bucket using Sparkflows.
-    
-    ---
-    
-    :doc:`/aws/user-guide/hive`
-    
-    Hive integration with Sparkflows.
-    
-    ---
-    
-    :doc:`/aws/user-guide/redshift`
-    
-    Redshift integration with Sparkflows.
-    
-    ---
-    
-    :doc:`/aws/user-guide/sagemaker`
-    
-    SageMaker integration with Sparkflows.
-    
-    ---
-    
-    :doc:`/aws/user-guide/kinesis`
-    
-    Kinesis integration with Sparkflows.
-    
-    ---
-    
-    :doc:`/aws/user-guide/file-watcher`
-    
-    Processing incoming files using Sparkflows Rest APIS, AWS Lambda functions, and SQS.
+.. grid:: 1 2 2 2
+   :gutter: 3
+
+   .. grid-item-card:: :doc:`/aws/user-guide/copy-to-s3`
+
+      Steps to copy a local directory or file to an S3 bucket.
+
+   .. grid-item-card:: :doc:`/aws/user-guide/s3`
+
+      Reading and writing to an S3 bucket using Sparkflows.
+
+   .. grid-item-card:: :doc:`/aws/user-guide/hive`
+
+      Hive integration with Sparkflows.
+
+   .. grid-item-card:: :doc:`/aws/user-guide/redshift`
+
+      Redshift integration with Sparkflows.
+
+   .. grid-item-card:: :doc:`/aws/user-guide/sagemaker`
+
+      SageMaker integration with Sparkflows.
+
+   .. grid-item-card:: :doc:`/aws/user-guide/kinesis`
+
+      Kinesis integration with Sparkflows.
+
+   .. grid-item-card:: :doc:`/aws/user-guide/file-watcher`
+
+      Processing incoming files using Sparkflows Rest APIS, AWS Lambda functions, and SQS.
     
     
 .. toctree::

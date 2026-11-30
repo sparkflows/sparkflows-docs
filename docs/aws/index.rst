@@ -1,25 +1,20 @@
 
 AWS Guide
 =========
-.. panels::
-    :container: container-lg pb-3
-    :column: text-center col-lg-6 col-md-6 col-sm-6 col-xs-12 p-2
-    
-    :doc:`/aws/introduction`
-    
-    Introduction to the AWS Guide.
-    
-    ---
-    
-    :doc:`/aws/admin-guide/index`
+.. grid:: 1 2 2 2
+   :gutter: 3
 
-    AWS Admin Guide.
+   .. grid-item-card:: :doc:`/aws/introduction`
 
-    ---
-    
-    :doc:`/aws/user-guide/index`
-    
-    AWS User Guide.
+      Introduction to the AWS Guide.
+
+   .. grid-item-card:: :doc:`/aws/admin-guide/index`
+
+      AWS Admin Guide.
+
+   .. grid-item-card:: :doc:`/aws/user-guide/index`
+
+      AWS User Guide.
     
 
     

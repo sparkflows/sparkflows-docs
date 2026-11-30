@@ -1,37 +1,28 @@
 Workflow Wizard
 ===================
 
-.. panels::
-    :container: container-lg pb-3
-    :column: col-lg-6 col-md-6 col-xs-12 p-2
+.. grid:: 1 1 2 2
+   :gutter: 3
 
-    :doc:`overview`
-    
-    Overview of Workflow Wizard
-    
-    ---
-    
-    :doc:`1-data-cleaning`
-    
-    Data Cleaning
-    
-    ---
+   .. grid-item-card:: :doc:`overview`
 
-    :doc:`2-data-visualization`
-    
-    Data Visualization
-    
-    ---
+      Overview of Workflow Wizard
 
-    :doc:`3-data-profiling`
-    
-    Data Profiling    
+   .. grid-item-card:: :doc:`1-data-cleaning`
 
-    ---
+      Data Cleaning
 
-    :doc:`4-machine-learning`
-    
-    Machine Learning   
+   .. grid-item-card:: :doc:`2-data-visualization`
+
+      Data Visualization
+
+   .. grid-item-card:: :doc:`3-data-profiling`
+
+      Data Profiling    
+
+   .. grid-item-card:: :doc:`4-machine-learning`
+
+      Machine Learning   
     
 .. toctree::
    :hidden:

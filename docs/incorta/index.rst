@@ -1,19 +1,16 @@
 Incorta Guide
 ============
 
-.. panels::
-    :container: container-lg pb-3
-    :column: text-center col-lg-6 col-md-6 col-sm-6 col-xs-12 p-2
+.. grid:: 1 2 2 2
+   :gutter: 3
 
-    :doc:`/incorta/admin-guide/index`
+   .. grid-item-card:: :doc:`/incorta/admin-guide/index`
 
-    Incorta Admin Guide
+      Incorta Admin Guide
 
-    ---
+   .. grid-item-card:: :doc:`/incorta/user-guide/index`
 
-    :doc:`/incorta/user-guide/index`
-
-    Incorta User Guide
+      Incorta User Guide
 
     
 .. toctree::

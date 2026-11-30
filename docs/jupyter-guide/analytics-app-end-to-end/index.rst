@@ -1,19 +1,16 @@
 Analytics App End to End Example
 =================
 
-.. panels::
-    :container: container-lg pb-3
-    :column: text-center col-lg-6 col-md-6 col-sm-6 col-xs-12 p-2
-    
-    :doc:`/jupyter-guide/analytics-app-end-to-end/example-analytical-app`
+.. grid:: 1 2 2 2
+   :gutter: 3
 
-    Example Analytics app
+   .. grid-item-card:: :doc:`/jupyter-guide/analytics-app-end-to-end/example-analytical-app`
 
-    --- 
-    
-    :doc:`/jupyter-guide/analytics-app-end-to-end/example-analytical-app-2`
+      Example Analytics app
 
-    Example Analytics app featuring option selection and passing parameter to notebook
+   .. grid-item-card:: :doc:`/jupyter-guide/analytics-app-end-to-end/example-analytical-app-2`
+
+      Example Analytics app featuring option selection and passing parameter to notebook
 
 
 .. toctree::

@@ -20,19 +20,16 @@ Azure Data Lake Storage (ADLS) can be configured and accessed using two primary 
    without needing to manage credentials explicitly.
 
 
-.. panels::
-    :container: container-lg pb-3
-    :column: text-center col-lg-6 col-md-6 col-sm-6 col-xs-12 p-2
-    
-    :doc:`/azure/admin-guide/adls/service-principal`
+.. grid:: 1 2 2 2
+   :gutter: 3
 
-    Service Principal setup
-    
-    ---
+   .. grid-item-card:: :doc:`/azure/admin-guide/adls/service-principal`
 
-    :doc:`/azure/admin-guide/adls/adls-configuration`
+      Service Principal setup
 
-    ADLS Configuration In Sparkflows
+   .. grid-item-card:: :doc:`/azure/admin-guide/adls/adls-configuration`
+
+      ADLS Configuration In Sparkflows
      
 
 

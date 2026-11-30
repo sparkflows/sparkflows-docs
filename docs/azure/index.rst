@@ -1,19 +1,16 @@
 
 Azure Guide
 =========
-.. panels::
-    :container: container-lg pb-3
-    :column: text-center col-lg-6 col-md-6 col-sm-6 col-xs-12 p-2
-    
-    :doc:`/azure/introduction`
-    
-    Introduction to the Azure Guide.
-    
-    ---
-    
-    :doc:`/azure/admin-guide/index`
+.. grid:: 1 2 2 2
+   :gutter: 3
 
-    Azure Admin Guide.
+   .. grid-item-card:: :doc:`/azure/introduction`
+
+      Introduction to the Azure Guide.
+
+   .. grid-item-card:: :doc:`/azure/admin-guide/index`
+
+      Azure Admin Guide.
 
     
     

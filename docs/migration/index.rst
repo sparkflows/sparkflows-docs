@@ -23,13 +23,12 @@ Key Benefits
 
 **5. Freedom and Portability**: Helps organizations avoid vendor lock-in by moving to an open, Spark-based platform where workflows can be customized, extended, and maintained independently.
 
-.. panels::
-    :container: container-lg pb-3
-    :column: text-center col-lg-6 col-md-6 col-sm-6 col-xs-12 p-2
+.. grid:: 1 2 2 2
+   :gutter: 3
 
-    :doc:`/migration/migration-process`
+   .. grid-item-card:: :doc:`/migration/migration-process`
 
-    Step-by-Step Guide to Migrating Alteryx Workflows to Sparkflows
+      Step-by-Step Guide to Migrating Alteryx Workflows to Sparkflows
 
 
 .. toctree::

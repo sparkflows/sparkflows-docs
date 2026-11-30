@@ -3,19 +3,16 @@ Troubleshooting
 
 Diagnose Sparkflows issues using built-in diagnostics and the troubleshooting guides.
 
-.. panels::
-   :container: container-lg pb-3
-   :column: text-center col-lg-6 col-md-6 col-sm-6 col-xs-12 p-2
+.. grid:: 1 2 2 2
+   :gutter: 3
 
-   :doc:`/installation/troubleshooting/diagnostics/index`
+   .. grid-item-card:: :doc:`/installation/troubleshooting/diagnostics/index`
 
-   Built-in diagnostics for Python, resources, connections, cloud, and database.
+      Built-in diagnostics for Python, resources, connections, cloud, and database.
 
-   ---
+   .. grid-item-card:: :doc:`/installation/troubleshooting/common-issues`
 
-   :doc:`/installation/troubleshooting/common-issues`
-
-   Common installation, authentication, Python, Kubernetes, and cloud issues.
+      Common installation, authentication, Python, Kubernetes, and cloud issues.
 
 .. toctree::
    :hidden:

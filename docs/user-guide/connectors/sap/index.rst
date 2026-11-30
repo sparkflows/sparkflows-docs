@@ -9,19 +9,16 @@ Sparkflows provides multiple ways to connect with SAP Databases including connec
 
 
 
-.. panels::
-    :container: container-lg pb-3
-    :column: text-center col-lg-6 col-md-6 col-sm-6 col-xs-12 p-2
+.. grid:: 1 2 2 2
+   :gutter: 3
 
-    :doc:`/user-guide/connectors/sap/hana/index`
+   .. grid-item-card:: :doc:`/user-guide/connectors/sap/hana/index`
 
-    Setting up HANA through JDBC Driver and OData Processor
+      Setting up HANA through JDBC Driver and OData Processor
 
-    ---
+   .. grid-item-card:: :doc:`/user-guide/connectors/sap/ecc`
 
-    :doc:`/user-guide/connectors/sap/ecc`
-
-    Setting up connection to SAP ECC
+      Setting up connection to SAP ECC
 
 .. toctree::
     :hidden:

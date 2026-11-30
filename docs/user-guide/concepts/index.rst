@@ -3,37 +3,28 @@ Sparkflows Concepts
 
 Sparkflows has datasets, workflows, scheduler, connections, etc. This guide will explain how to use them.
 
-.. panels::
-    :container: container-lg pb-3
-    :column: col-lg-6 col-md-6 col-xs-12 p-2
+.. grid:: 1 1 2 2
+   :gutter: 3
 
-    :doc:`/user-guide/concepts/datasets/index`
+   .. grid-item-card:: :doc:`/user-guide/concepts/datasets/index`
 
-    Datasets contain the schema of the data files which allows Sparkflows to read and create a DataFrame out of it.
+      Datasets contain the schema of the data files which allows Sparkflows to read and create a DataFrame out of it.
 
-    ---
+   .. grid-item-card:: :doc:`/user-guide/concepts/workflows/index`
 
-    :doc:`/user-guide/concepts/workflows/index`
+      Workflows helps in processing the data, exploring it, building models, etc.
 
-    Workflows helps in processing the data, exploring it, building models, etc.
+   .. grid-item-card:: :doc:`/user-guide/concepts/visualizations/index`
 
-    ---
+      Visualization is the graphical representation of data i.e output data in tables, charts, maps and simple strings.
 
-    :doc:`/user-guide/concepts/visualizations/index`
+   .. grid-item-card:: :doc:`/user-guide/concepts/connections/index`
 
-    Visualization is the graphical representation of data i.e output data in tables, charts, maps and simple strings.
-    ---
+      Connections are used in the workflow for reading and writing data.
 
+   .. grid-item-card:: :doc:`/user-guide/concepts/pipelines/index`
 
-    :doc:`/user-guide/concepts/connections/index`
-
-    Connections are used in the workflow for reading and writing data.
-
-    ---
-
-    :doc:`/user-guide/concepts/pipelines/index`
-
-    Pipelines allow running workflows in a defined order.
+      Pipelines allow running workflows in a defined order.
 
 .. toctree::
    :hidden:

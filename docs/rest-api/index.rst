@@ -9,30 +9,24 @@ To authenticate and access Sparkflows REST APIs, you can use personal access tok
 
 A number of scripts for interacting with the REST API's can be found here : https://github.com/sparkflows/fire-tools/tree/main/rest-api-scripts
 
-.. panels::
-    :container: container-lg pb-3
-    :column: col-lg-12 p-2
+.. grid:: 1 1 1 1
+   :gutter: 3
 
-    :doc:`/rest-api/rest-api-authentication/index`
+   .. grid-item-card:: :doc:`/rest-api/rest-api-authentication/index`
 
-    Steps to authenticate and access REST APIs.
+      Steps to authenticate and access REST APIs.
 
-    ---
-    :doc:`/rest-api/rest-api-python/index`
+   .. grid-item-card:: :doc:`/rest-api/rest-api-python/index`
 
-    Accessing REST API Using Python.
+      Accessing REST API Using Python.
 
-    ---
+   .. grid-item-card:: :doc:`/rest-api/rest-api-java/index`
 
-    :doc:`/rest-api/rest-api-java/index`
+      Accessing REST API Using Java.
 
-    Accessing REST API Using Java.
+   .. grid-item-card:: :doc:`/rest-api/rest-api-curl/index`
 
-    ---
-
-    :doc:`/rest-api/rest-api-curl/index`
-
-    Accessing REST API Using curl.
+      Accessing REST API Using curl.
 
 
 .. toctree::

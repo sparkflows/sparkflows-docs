@@ -1,79 +1,56 @@
 Commands Cheatsheet
 ========
 
-.. panels::
- :container: container-lg pb-3
- :column: text-center col-lg-6 col-md-6 col-sm-6 col-xs-12 p-2
-    
- :doc:`/commands/spark`
-    
- Apache Spark Commands Cheatsheet
-    
- ---
-    
- :doc:`/commands/environment-variables`
-    
- Environment Variable Commands Cheatsheet
-    
- ---
-    
- :doc:`/commands/databricks`
-    
- Databricks Commands Cheatsheet
-    
- ---
-    
- :doc:`/commands/linux`
-    
- Linux Commands Cheatsheet
-    
- ---
-    
- :doc:`/commands/h2-db`
-    
- H2 Database Commands Cheatsheet
-    
- ---
-    
- :doc:`/commands/python`
-    
- Python Commands Cheatsheet
-    
- ---
-    
- :doc:`/commands/kerberos`
-    
- Kerberos Commands Cheatsheet
+.. grid:: 1 2 2 2
+   :gutter: 3
 
- ---
-    
- :doc:`/commands/aws`
-    
- AWS Commands Cheatsheet
+   .. grid-item-card:: :doc:`/commands/spark`
 
- ---
-    
- :doc:`/commands/postgres`
-    
- PostgreSQL Commands Cheatsheet
+      Apache Spark Commands Cheatsheet
 
- ---
-    
- :doc:`/commands/delta`
-    
- Delta Files Cheatsheet
+   .. grid-item-card:: :doc:`/commands/environment-variables`
 
- ---
-    
- :doc:`/commands/windows`
-    
- Windows Commands Cheatsheet
+      Environment Variable Commands Cheatsheet
 
- ---
-    
- :doc:`/commands/kubernetes/index`
-    
- Kubernetes Cheatsheet
+   .. grid-item-card:: :doc:`/commands/databricks`
+
+      Databricks Commands Cheatsheet
+
+   .. grid-item-card:: :doc:`/commands/linux`
+
+      Linux Commands Cheatsheet
+
+   .. grid-item-card:: :doc:`/commands/h2-db`
+
+      H2 Database Commands Cheatsheet
+
+   .. grid-item-card:: :doc:`/commands/python`
+
+      Python Commands Cheatsheet
+
+   .. grid-item-card:: :doc:`/commands/kerberos`
+
+      Kerberos Commands Cheatsheet
+
+   .. grid-item-card:: :doc:`/commands/aws`
+
+      AWS Commands Cheatsheet
+
+   .. grid-item-card:: :doc:`/commands/postgres`
+
+      PostgreSQL Commands Cheatsheet
+
+   .. grid-item-card:: :doc:`/commands/delta`
+
+      Delta Files Cheatsheet
+
+   .. grid-item-card:: :doc:`/commands/windows`
+
+      Windows Commands Cheatsheet
+
+   .. grid-item-card:: :doc:`/commands/kubernetes/index`
+
+      Kubernetes Cheatsheet
 
 .. toctree::
    :hidden:

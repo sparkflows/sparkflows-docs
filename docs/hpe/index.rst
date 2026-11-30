@@ -5,13 +5,12 @@ Sparkflows is seamlessly integrated with HPE platform. With Sparkflows you can p
 
 Sparkflows integrates with HPE Platform.
 
-.. panels::
-    :container: container-lg pb-3
-    :column: text-center col-lg-6 col-md-6 col-sm-6 col-xs-12 p-2
-    
-    :doc:`/hpe/admin-guide/index`
+.. grid:: 1 2 2 2
+   :gutter: 3
 
-    HPE Admin Guide
+   .. grid-item-card:: :doc:`/hpe/admin-guide/index`
+
+      HPE Admin Guide
 
 .. toctree::
    :hidden:

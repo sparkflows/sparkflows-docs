@@ -12,64 +12,48 @@ See the page below for details on MLOps:
 
 https://docs.sparkflows.io/en/latest/mlops/index.html
 
-.. panels::
-    :container: container-lg pb-3
+.. grid:: 1 2 2 2
+   :gutter: 3
 
-    :doc:`/user-guide/machine-learning/overview/index`
+   .. grid-item-card:: :doc:`/user-guide/machine-learning/overview/index`
 
-    Overview of Machine Learning.
+      Overview of Machine Learning.
 
-    ---
-    
-    :doc:`/user-guide/machine-learning/sparkml/index`
+   .. grid-item-card:: :doc:`/user-guide/machine-learning/sparkml/index`
 
-    Provides Apache Spark processors to enable supervised and unsupervised use cases.
+      Provides Apache Spark processors to enable supervised and unsupervised use cases.
 
-    ---
+   .. grid-item-card:: :doc:`/user-guide/machine-learning/h2o/index`
 
-    :doc:`/user-guide/machine-learning/h2o/index`
+      Provides H2O processors to enable AutoML, supervised and unsupervised use cases.
 
-    Provides H2O processors to enable AutoML, supervised and unsupervised use cases.
+   .. grid-item-card:: :doc:`/user-guide/machine-learning/feature-engg`
 
-    ---
+      Provides Feature Engineering processors for using in H2O and Apache Spark.
 
-    :doc:`/user-guide/machine-learning/feature-engg`
+   .. grid-item-card:: :doc:`/user-guide/machine-learning/sklearn/index`
 
-    Provides Feature Engineering processors for using in H2O and Apache Spark.
+      Provides Scikit learn processors to enable supervised and unsupervised use cases.
 
-    ---
+   .. grid-item-card:: :doc:`/user-guide/machine-learning/deep-learning/index`
 
-    :doc:`/user-guide/machine-learning/sklearn/index`
+      Provides deep learning processors to enable supervised and unsupervised use cases.
 
-    Provides Scikit learn processors to enable supervised and unsupervised use cases.
+   .. grid-item-card:: :doc:`/user-guide/machine-learning/feature-selection`
 
-    ---
-    :doc:`/user-guide/machine-learning/deep-learning/index`
+      Provides the capability for feature selection using statistical approach like Correlation as well as machine learning approach of Feature Importance.
 
-    Provides deep learning processors to enable supervised and unsupervised use cases.
-    ---
+   .. grid-item-card:: :doc:`/user-guide/machine-learning/model-persistence/index`
 
-    :doc:`/user-guide/machine-learning/feature-selection`
+      Provides the capability to persist models to disk or cloud storage and load them later for inference.
 
-    Provides the capability for feature selection using statistical approach like Correlation as well as machine learning approach of Feature Importance.
-    
-    ---
+   .. grid-item-card:: :doc:`/user-guide/machine-learning/sagemaker`
 
-    :doc:`/user-guide/machine-learning/model-persistence/index`
+      Provides deep integration with AWS Sagemaker.
 
-    Provides the capability to persist models to disk or cloud storage and load them later for inference.
+   .. grid-item-card:: :doc:`/user-guide/machine-learning/continuous-machine-learning/index`
 
-    ---
-
-    :doc:`/user-guide/machine-learning/sagemaker`
-
-    Provides deep integration with AWS Sagemaker.
-    
-    ---
-    
-    :doc:`/user-guide/machine-learning/continuous-machine-learning/index`
-    
-    Provides insights on implementation of continuous machine learning in Sparkflows.
+      Provides insights on implementation of continuous machine learning in Sparkflows.
 
 
 

@@ -1,125 +1,88 @@
 Data Preparation Basics
 ==========
 
-.. panels::
-    :container: container-lg pb-3
+.. grid:: 1 2 2 2
+   :gutter: 3
 
-    :doc:`/tutorials/data-engineering/column-filter`
+   .. grid-item-card:: :doc:`/tutorials/data-engineering/column-filter`
 
-    Filter the selected columns from the original dataset.
+      Filter the selected columns from the original dataset.
 
-    ---
+   .. grid-item-card:: :doc:`/tutorials/data-engineering/drop-columns`
 
-    :doc:`/tutorials/data-engineering/drop-columns`
+      Drop the selected columns.
 
-    Drop the selected columns.
+   .. grid-item-card:: :doc:`/tutorials/data-engineering/drop-rows-with-null`
 
-    ---
+      Drop Rows from the incoming Dataframe which have null values. 
 
-    :doc:`/tutorials/data-engineering/drop-rows-with-null`
+   .. grid-item-card:: :doc:`/tutorials/data-engineering/dedup-customers`
 
-    Drop Rows from the incoming Dataframe which have null values. 
+      Dedup records between two datasets.    
 
-    ---  
-  
-    :doc:`/tutorials/data-engineering/dedup-customers`
+   .. grid-item-card:: :doc:`/tutorials/data-engineering/handling-null-values`
 
-    Dedup records between two datasets.    
+      Handling Null Values.
 
-    ---
+   .. grid-item-card:: :doc:`/tutorials/data-engineering/remove-duplicate-rows`
 
-    :doc:`/tutorials/data-engineering/handling-null-values`
+      Removes duplicate rows from the original CSV file and prints the result.
 
-    Handling Null Values.
+   .. grid-item-card:: :doc:`/tutorials/data-engineering/remove-special-characters`
 
-    ---
+      Removes the special characters from columns of original dataset and prints result.
 
-    :doc:`/tutorials/data-engineering/remove-duplicate-rows`
+   .. grid-item-card:: :doc:`/tutorials/data-engineering/rename-columns`
 
-    Removes duplicate rows from the original CSV file and prints the result.
+      Renames columns from original dataset and prints result.
 
-    ---
-    :doc:`/tutorials/data-engineering/remove-special-characters`
+   .. grid-item-card:: :doc:`/tutorials/data-engineering/rest-csv-reader-and-parse`
 
-    Removes the special characters from columns of original dataset and prints result.
+      Reads in a dataset from URL then, parses dataset and prints result.
 
-    ---
+   .. grid-item-card:: :doc:`/tutorials/data-engineering/rest-read-and-parse-json`
 
-    :doc:`/tutorials/data-engineering/rename-columns`
+      Reads in a single record JSON from given URL then, parses dataset and prints result.
 
-    Renames columns from original dataset and prints result.
+   .. grid-item-card:: :doc:`/tutorials/data-engineering/date-time-field-extract`
 
-    ---
+      Creates a new DataFrame by extracting the “year”, “month”, “day of month”, “hour”,” minute”, “second”,: week of the year” from the Timestamp Column.
 
-    :doc:`/tutorials/data-engineering/rest-csv-reader-and-parse`
+   .. grid-item-card:: :doc:`/tutorials/data-engineering/concat-columns`
 
-    Reads in a dataset from URL then, parses dataset and prints result.
+      Concats columns in the input dataset with specified separator.
 
-    ---
+   .. grid-item-card:: :doc:`/tutorials/data-engineering/time-function`
 
-    :doc:`/tutorials/data-engineering/rest-read-and-parse-json`
+      Takes in the Timestamp Column and then applies various “TimeFunctions” to it to generate additional output columns.
 
-    Reads in a single record JSON from given URL then, parses dataset and prints result.
+   .. grid-item-card:: :doc:`/tutorials/data-engineering/split-by-expression`
 
-    ---
+      Split incoming dataframes.
 
-    :doc:`/tutorials/data-engineering/date-time-field-extract`
+   .. grid-item-card:: :doc:`/tutorials/data-engineering/string-functions-multiple`
 
-    Creates a new DataFrame by extracting the “year”, “month”, “day of month”, “hour”,” minute”, “second”,: week of the year” from the Timestamp Column.
+      Allows you to apply common string operations such as trim, upper, lower, lefttrim, righttrim, etc. to strings.
 
-    ---
+   .. grid-item-card:: :doc:`/tutorials/data-engineering/data-cleaning`
 
-    :doc:`/tutorials/data-engineering/concat-columns`
+      Cleans the input data.
 
-    Concats columns in the input dataset with specified separator.
+   .. grid-item-card:: :doc:`/tutorials/data-engineering/titanic-data-cleaning`
 
-    ---
+      Shows how to wrangle the Titanic Dataset with Sparkflows.
 
-    :doc:`/tutorials/data-engineering/time-function`
+   .. grid-item-card:: :doc:`/tutorials/data-engineering/data-validation`
 
-    Takes in the Timestamp Column and then applies various “TimeFunctions” to it to generate additional output columns.
+      Performs different kinds of data validation on input datasets like valid/invalid email, valid/invalid date, null/not null check, etc.
 
-    ---
+   .. grid-item-card:: :doc:`/tutorials/data-engineering/data-validation-multiple`
 
-    :doc:`/tutorials/data-engineering/split-by-expression`
+      Performs multiple validations on each incoming record.
 
-    Split incoming dataframes.
+   .. grid-item-card:: :doc:`/tutorials/data-engineering/data-wrangling`
 
-    ---
-
-    :doc:`/tutorials/data-engineering/string-functions-multiple`
-
-    Allows you to apply common string operations such as trim, upper, lower, lefttrim, righttrim, etc. to strings.
-
-    ---
-
-    :doc:`/tutorials/data-engineering/data-cleaning`
-
-    Cleans the input data.
-
-    ---
-
-    :doc:`/tutorials/data-engineering/titanic-data-cleaning`
-
-    Shows how to wrangle the Titanic Dataset with Sparkflows.
-
-    ---
-
-    :doc:`/tutorials/data-engineering/data-validation`
-
-    Performs different kinds of data validation on input datasets like valid/invalid email, valid/invalid date, null/not null check, etc.
-
-    ---
-
-    :doc:`/tutorials/data-engineering/data-validation-multiple`
-
-    Performs multiple validations on each incoming record.
-
-    ---
-
-    :doc:`/tutorials/data-engineering/data-wrangling`
-
-    Process of gathering, selecting, and transforming data to answer an analytical question.
+      Process of gathering, selecting, and transforming data to answer an analytical question.
      
      
 .. toctree::

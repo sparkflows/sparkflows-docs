@@ -1,29 +1,24 @@
 Machine Learning
 ==========
 
-.. panels::
-    :container: container-lg pb-3
+.. grid:: 1 2 2 2
+   :gutter: 3
 
-    :doc:`/tutorials/data-science/sparkml/index`
+   .. grid-item-card:: :doc:`/tutorials/data-science/sparkml/index`
 
-    Spark ML example workflows.
-    ---
+      Spark ML example workflows.
 
-    :doc:`/tutorials/data-science/h2o/index`
+   .. grid-item-card:: :doc:`/tutorials/data-science/h2o/index`
 
-    H2O ML example workflows.
-    
-    ---
-    
-    :doc:`/tutorials/data-science/sklearn/index`
+      H2O ML example workflows.
 
-    Sklearn example workflows.
+   .. grid-item-card:: :doc:`/tutorials/data-science/sklearn/index`
 
-    ---
+      Sklearn example workflows.
 
-    :doc:`/tutorials/data-science/custom-metrics`
+   .. grid-item-card:: :doc:`/tutorials/data-science/custom-metrics`
 
-    Custom Metrics node example.
+      Custom Metrics node example.
     
     
 .. toctree::

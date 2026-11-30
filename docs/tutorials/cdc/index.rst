@@ -3,19 +3,14 @@ CDC
 
 **CDC (Change Data Capture)** feature in Sparkflows facilitates to track changes in the source data.
 
-.. panels::
-    :container: container-lg pb-3
-    :column: text-center col-lg-6 col-md-6 col-sm-6 col-xs-12 p-2
+.. grid:: 1 2 2 2
+   :gutter: 3
 
-    :doc:`cdc-tutorials-bank-transactions`
+   .. grid-item-card:: :doc:`cdc-tutorials-bank-transactions`
 
-    ---
+   .. grid-item-card:: :doc:`cdc-tutorials-dt-emp`
 
-    :doc:`cdc-tutorials-dt-emp`
-
-    ---
-
-    :doc:`cdc-tutorials-id-emp`
+   .. grid-item-card:: :doc:`cdc-tutorials-id-emp`
 
 .. toctree::
    :hidden:

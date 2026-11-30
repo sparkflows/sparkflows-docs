@@ -7,36 +7,28 @@ Utilities set of processors provides capability in Sparkflows such as sending Em
 
 Sparkflows provides the capability to perform the most complex data preparation operation via drag and drop.
 
-.. panels::
-    :container: container-lg pb-3
+.. grid:: 1 2 2 2
+   :gutter: 3
 
-    :doc:`/user-guide/utilities/pgp-decryption`
+   .. grid-item-card:: :doc:`/user-guide/utilities/pgp-decryption`
 
-    Detailed steps for PGP Decryption.
+      Detailed steps for PGP Decryption.
 
-    ---
+   .. grid-item-card:: :doc:`/user-guide/utilities/email-notification`
 
-    :doc:`/user-guide/utilities/email-notification`
+      Detailed steps for sending Email Notification.
 
-    Detailed steps for sending Email Notification.
+   .. grid-item-card:: :doc:`/user-guide/utilities/execute_sf_sp_node`
 
-    ---
+      Detailed steps for SnowFlakeStoredProcedure Execution.
 
-    :doc:`/user-guide/utilities/execute_sf_sp_node`
+   .. grid-item-card:: :doc:`/user-guide/utilities/crud_operation`
 
-    Detailed steps for SnowFlakeStoredProcedure Execution.
+      Detailed steps for executing prepared statements for Snowflake.
 
-    ---
+   .. grid-item-card:: :doc:`/user-guide/utilities/rest-api-client`
 
-    :doc:`/user-guide/utilities/crud_operation`
-
-    Detailed steps for executing prepared statements for Snowflake.
-
-    ---
-
-    :doc:`/user-guide/utilities/rest-api-client`
-
-    Detailed steps for executing REST Services.
+      Detailed steps for executing REST Services.
 
 
 

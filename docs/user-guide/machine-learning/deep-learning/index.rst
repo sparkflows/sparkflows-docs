@@ -1,17 +1,15 @@
 Deep Learning
 ===============
-.. panels::
-    :container: container-lg pb-3
+.. grid:: 1 2 2 2
+   :gutter: 3
 
-    :doc:`/user-guide/machine-learning/deep-learning/build-deep-learning-workflows`
+   .. grid-item-card:: :doc:`/user-guide/machine-learning/deep-learning/build-deep-learning-workflows`
 
-    Building Deep Learning workflows
+      Building Deep Learning workflows
 
-    ---
+   .. grid-item-card:: :doc:`/user-guide/machine-learning/deep-learning/anomaly-detection`
 
-    :doc:`/user-guide/machine-learning/deep-learning/anomaly-detection`
-
-    Anomaly Detection using Keras
+      Anomaly Detection using Keras
 
 .. toctree::
    :hidden:

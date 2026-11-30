@@ -1,12 +1,12 @@
 Reloading Sample Projects
 ================================
 
-.. panels::
-    :container: container-lg pb-3
+.. grid:: 1 2 2 2
+   :gutter: 3
 
-    :doc:`/tutorials/reload-sample-projects/load-sample-projects`
+   .. grid-item-card:: :doc:`/tutorials/reload-sample-projects/load-sample-projects`
 
-    Steps for loading sample projects.
+      Steps for loading sample projects.
 
 
 

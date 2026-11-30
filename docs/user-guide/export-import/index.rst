@@ -12,59 +12,34 @@ This is useful when you need to move or copy things from one environment to anot
   * Export or Import the full zip file of the Project.
   
 
-.. panels::
-    :container: container-lg pb-3
-    :column: text-center col-lg-6 col-md-6 col-sm-6 col-xs-12 p-2
-    
-    :doc:`export-workflows`
+.. grid:: 1 2 2 2
+   :gutter: 3
 
-    ---
+   .. grid-item-card:: :doc:`export-workflows`
 
-    :doc:`import-workflows`
+   .. grid-item-card:: :doc:`import-workflows`
 
-    ---
+   .. grid-item-card:: :doc:`export-pipelines`
 
-    :doc:`export-pipelines`
+   .. grid-item-card:: :doc:`import-pipelines`
 
-    ---
+   .. grid-item-card:: :doc:`export-datasets`
 
-    :doc:`import-pipelines`
+   .. grid-item-card:: :doc:`import-datasets`
 
-    ---
+   .. grid-item-card:: :doc:`export-applications`
 
-    :doc:`export-datasets`
+   .. grid-item-card:: :doc:`import-applications`
 
-    ---
+   .. grid-item-card:: :doc:`export-reports`
 
-    :doc:`import-datasets`
+   .. grid-item-card:: :doc:`import-reports`
 
-    ---
+   .. grid-item-card:: :doc:`export-projects`
 
-    :doc:`export-applications`
+   .. grid-item-card:: :doc:`import-projects`
 
-    ---
-
-    :doc:`import-applications`
-
-    ---
-
-    :doc:`export-reports`
-
-    ---
-
-    :doc:`import-reports`
-
-    ---
-    
-    :doc:`export-projects`
-
-    --- 
-    
-    :doc:`import-projects`
-
-    --- 
-    
-    :doc:`export-import-rest-api`
+   .. grid-item-card:: :doc:`export-import-rest-api`
     
   
   

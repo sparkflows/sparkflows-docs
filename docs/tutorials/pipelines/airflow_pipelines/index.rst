@@ -1,59 +1,34 @@
 Airflow Pipelines
 ====
 
-.. panels::
-    :container: container-lg pb-3
-    :column: text-center col-lg-6 col-md-6 col-sm-6 col-xs-12 p-2
+.. grid:: 1 2 2 2
+   :gutter: 3
 
-    :doc:`/tutorials/pipelines/airflow_pipelines/afpl-add-wf-as-emr-step`
+   .. grid-item-card:: :doc:`/tutorials/pipelines/airflow_pipelines/afpl-add-wf-as-emr-step`
 
-    ---
+   .. grid-item-card:: :doc:`/tutorials/pipelines/airflow_pipelines/afpl-create-emr-cluster`
 
-    :doc:`/tutorials/pipelines/airflow_pipelines/afpl-create-emr-cluster`
+   .. grid-item-card:: :doc:`/tutorials/pipelines/airflow_pipelines/afpl-dynamic-emr-config`
 
-    ---
+   .. grid-item-card:: :doc:`/tutorials/pipelines/airflow_pipelines/file_check`
 
-    :doc:`/tutorials/pipelines/airflow_pipelines/afpl-dynamic-emr-config`
+   .. grid-item-card:: :doc:`/tutorials/pipelines/airflow_pipelines/snowflake-sp-execution`
 
-    ---
+   .. grid-item-card:: :doc:`/tutorials/pipelines/airflow_pipelines/sf_sp_execution_validation`
 
-    :doc:`/tutorials/pipelines/airflow_pipelines/file_check`
+   .. grid-item-card:: :doc:`/tutorials/pipelines/airflow_pipelines/dbpl-create-cluster`
 
-    ---
+   .. grid-item-card:: :doc:`/tutorials/pipelines/airflow_pipelines/dbpl-execnotebk`
 
-    :doc:`/tutorials/pipelines/airflow_pipelines/snowflake-sp-execution`
+   .. grid-item-card:: :doc:`/tutorials/pipelines/airflow_pipelines/dbpl-execute-job`
 
-    ---
+   .. grid-item-card:: :doc:`/tutorials/pipelines/airflow_pipelines/dbpl-exec-workflow`
 
-    :doc:`/tutorials/pipelines/airflow_pipelines/sf_sp_execution_validation`
+   .. grid-item-card:: :doc:`/tutorials/pipelines/airflow_pipelines/pipeline_publish_metrics`
 
-    ---
+   .. grid-item-card:: :doc:`/tutorials/pipelines/airflow_pipelines/emr_serverless_example`
 
-    :doc:`/tutorials/pipelines/airflow_pipelines/dbpl-create-cluster`
-
-    ---
-
-    :doc:`/tutorials/pipelines/airflow_pipelines/dbpl-execnotebk`
-
-    ---
-
-    :doc:`/tutorials/pipelines/airflow_pipelines/dbpl-execute-job`
-
-    ---
-
-    :doc:`/tutorials/pipelines/airflow_pipelines/dbpl-exec-workflow`
-
-    ---
-
-    :doc:`/tutorials/pipelines/airflow_pipelines/pipeline_publish_metrics`
-
-    ---
-
-    :doc:`/tutorials/pipelines/airflow_pipelines/emr_serverless_example`
-
-    ---
-
-    :doc:`/tutorials/pipelines/airflow_pipelines/run-python-or-jar-on-ec2-via-airflow-ssm`
+   .. grid-item-card:: :doc:`/tutorials/pipelines/airflow_pipelines/run-python-or-jar-on-ec2-via-airflow-ssm`
 
 
 .. toctree::

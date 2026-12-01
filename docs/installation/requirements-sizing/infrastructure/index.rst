@@ -9,31 +9,24 @@ This document outlines recommended setup for deploying Sparkflows on a cloud pro
 - Digital Ocean (DO)
 - International Business Machines Corporation (IBM)
 
-.. panels::
-   :container: container-lg pb-3
-   :column: text-center col-lg-6 col-md-6 col-sm-6 col-xs-12 p-2
+.. grid:: 1 2 2 2
+   :gutter: 3
 
-   :doc:`/installation/requirements-sizing/infrastructure/aws`
+   .. grid-item-card:: :doc:`/installation/requirements-sizing/infrastructure/aws`
 
-   Infrastructure deployment requirements to deploy Sparkflows on AWS
+      Infrastructure deployment requirements to deploy Sparkflows on AWS
 
-   ---
+   .. grid-item-card:: :doc:`/installation/requirements-sizing/infrastructure/azure`
 
-   :doc:`/installation/requirements-sizing/infrastructure/azure`
+      Infrastructure deployment requirements to deploy Sparkflows on Microsoft Azure
 
-   Infrastructure deployment requirements to deploy Sparkflows on Microsoft Azure
+   .. grid-item-card:: :doc:`/installation/requirements-sizing/infrastructure/gcp`
 
-   ---
+      Infrastructure deployment requirements to deploy Sparkflows on Google Cloud Platform
 
-   :doc:`/installation/requirements-sizing/infrastructure/gcp`
+   .. grid-item-card:: :doc:`/installation/requirements-sizing/infrastructure/digital-ocean`
 
-   Infrastructure deployment requirements to deploy Sparkflows on Google Cloud Platform
-
-   ---
-
-   :doc:`/installation/requirements-sizing/infrastructure/digital-ocean`
-
-   Infrastructure deployment requirements to deploy Sparkflows on Digital Ocean
+      Infrastructure deployment requirements to deploy Sparkflows on Digital Ocean
 
 .. toctree::
    :hidden:

@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sparkflows Docs: Old vs New Theme</title>
+<style>
+  @page { size: A4 landscape; margin: 11mm 13mm; }
+  :root {
+    --brand: #332673;
+    --brand-soft: #efedf7;
+    --ink: #111827;
+    --text: #374151;
+    --muted: #6b7280;
+    --line: #e5e7eb;
+    --old: #9a3412;
+    --old-soft: #fff4ed;
+    --new: #166534;
+    --new-soft: #effaf3;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    color: var(--text);
+    font-size: 10.5pt;
+    line-height: 1.45;
+  }
+  .page { page-break-after: always; break-after: page; position: relative; min-height: 186mm; }
+  .page:last-child { page-break-after: auto; break-after: auto; }
+  h1, h2, h3 { color: var(--ink); margin: 0; letter-spacing: -0.01em; }
+  .eyebrow { color: var(--brand); font-weight: 700; font-size: 9pt; text-transform: uppercase; letter-spacing: 0.06em; margin: 0 0 3mm; }
+  h2 { font-size: 19pt; margin-bottom: 2mm; }
+  .lead { color: var(--muted); font-size: 11pt; margin: 0 0 5mm; max-width: 235mm; }
+  .pageno { position: absolute; bottom: 0; right: 0; font-size: 8pt; color: var(--muted); }
+
+  /* Cover */
+  .cover { display: flex; flex-direction: column; justify-content: center; }
+  .cover .tag { align-self: flex-start; display: inline-block; background: var(--brand-soft); color: var(--brand); font-weight: 600; font-size: 9pt; padding: 1.2mm 3mm; border-radius: 99px; margin-bottom: 6mm; }
+  .cover h1 { font-size: 32pt; line-height: 1.1; margin-bottom: 4mm; }
+  .cover .sub { font-size: 13pt; color: var(--muted); max-width: 210mm; margin: 0 0 9mm; }
+  .cover .meta { display: grid; grid-template-columns: repeat(4, auto); gap: 3mm 12mm; justify-content: start; font-size: 9.5pt; }
+  .cover .meta b { display: block; color: var(--ink); font-size: 10pt; }
+  .cover .meta span { color: var(--muted); }
+  .cover .bar { position: absolute; left: 0; right: 0; bottom: 0; height: 2.2mm; background: linear-gradient(90deg, var(--brand), #8c80e3); border-radius: 2mm; }
+
+  /* Tables */
+  table { width: 100%; border-collapse: collapse; font-size: 9.3pt; }
+  th, td { text-align: left; vertical-align: top; padding: 2.1mm 3mm; border-bottom: 1px solid var(--line); }
+  th { background: #f8f9fb; color: var(--ink); font-weight: 600; }
+  td:first-child { font-weight: 600; color: var(--ink); width: 34mm; }
+  td.old { color: #57534e; }
+  td.new { color: var(--ink); }
+  .tbl { border: 1px solid var(--line); border-radius: 3mm; overflow: hidden; }
+
+  /* Comparisons */
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; }
+  .shot { margin: 0; }
+  .shot .label { display: inline-flex; align-items: center; gap: 2mm; font-weight: 700; font-size: 8.5pt; text-transform: uppercase; letter-spacing: 0.05em; padding: 0.8mm 2.6mm; border-radius: 99px; margin-bottom: 2mm; }
+  .shot.old .label { color: var(--old); background: var(--old-soft); }
+  .shot.new .label { color: var(--new); background: var(--new-soft); }
+  .shot img { display: block; width: 100%; border: 1px solid #d9dce3; border-radius: 2.5mm; }
+  .shot figcaption { font-size: 8.5pt; color: var(--muted); margin-top: 1.6mm; }
+
+  .notes { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; margin-top: 4mm; }
+  .notes ul { margin: 0; padding-left: 4.5mm; }
+  .notes li { margin: 0.8mm 0; }
+  .notes h3 { font-size: 10pt; margin-bottom: 1.5mm; }
+  .notes .old h3 { color: var(--old); }
+  .notes .new h3 { color: var(--new); }
+
+  .row4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5mm; align-items: start; }
+  .row4 .shot img { max-height: 118mm; width: auto; max-width: 100%; margin: 0 auto; }
+  .group { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; padding: 3mm; border-radius: 3mm; }
+  .group.old { background: var(--old-soft); }
+  .group.new { background: var(--new-soft); }
+  .group-title { grid-column: 1 / -1; font-weight: 700; font-size: 9pt; text-transform: uppercase; letter-spacing: 0.05em; }
+  .group.old .group-title { color: var(--old); }
+  .group.new .group-title { color: var(--new); }
+  .group img { display: block; width: 100%; border: 1px solid #d9dce3; border-radius: 2.5mm; }
+  .group .cap { font-size: 8.5pt; color: var(--muted); margin-top: 1.4mm; }
+
+  .zoom-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm 8mm; align-items: start; }
+  .zoom-pair .shot img { max-width: 100%; height: auto; border-color: #e3e5ea; }
+  .two-groups { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; }
+  .callout { border: 1px solid #d6d1ee; background: var(--brand-soft); border-radius: 3mm; padding: 3mm 4mm; font-size: 9.5pt; color: #2b2450; margin-top: 4mm; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 8mm; }
+  .cols ul { margin: 0; padding-left: 4.5mm; }
+  .cols li { margin: 1mm 0; }
+  .cols h3 { font-size: 11pt; margin: 0 0 2mm; }
+  code { font-family: SFMono-Regular, Menlo, monospace; font-size: 0.88em; background: #f3f4f6; padding: 0.2mm 1.2mm; border-radius: 1mm; }
+</style>
+</head>
+<body>
+
+<!-- 1. Cover -->
+<section class="page cover">
+  <span class="tag">Sparkflows Docs · Theme redesign</span>
+  <h1>Old theme vs new theme</h1>
+  <p class="sub">A side-by-side look at the Sparkflows documentation site before and after the redesign: layout, navigation, search, dark mode, content styling and mobile.</p>
+  <div class="meta">
+    <div><b>Old</b><span>sphinx_rtd_theme + custom CSS (master)</span></div>
+    <div><b>New</b><span>Custom <code>sparkflows_docs</code> theme</span></div>
+    <div><b>Branch</b><span>claude/ecstatic-engelbart-46a219</span></div>
+    <div><b>Captured</b><span>30 Nov 2026, local builds</span></div>
+  </div>
+  <div class="bar"></div>
+</section>
+
+<!-- 2. At a glance -->
+<section class="page">
+  <p class="eyebrow">Summary</p>
+  <h2>At a glance</h2>
+  <p class="lead">Both screenshots of each pair come from local builds of the same content: the old theme from <code>master</code>, the new theme from the redesign branch. Desktop shots are 1440×900, mobile shots 375 px wide.</p>
+  <div class="tbl">
+  <table>
+    <tr><th>Area</th><th>Old theme</th><th>New theme</th></tr>
+    <tr><td>Dark mode</td><td class="old">None. Always light, even when the OS is set to dark.</td><td class="new">Light and dark. Follows the OS by default; a toggle in the navbar overrides it and is remembered.</td></tr>
+    <tr><td>Search</td><td class="old">Search box in the header; pressing Enter loads a separate results page.</td><td class="new">⌘K / Ctrl K / “/” opens a search pop-up. Results appear as you type, grouped by page with matching sections, and can be picked with the arrow keys and Enter.</td></tr>
+    <tr><td>Navigation</td><td class="old">One long left sidebar listing every guide.</td><td class="new">Section tabs under the navbar (Getting Started, Agentic AI, User Guide, Tutorials, Platforms, Reference). The sidebar shows only the active section, with collapsible groups.</td></tr>
+    <tr><td>On this page</td><td class="old">Inline list at the top of the article (on pages that have one).</td><td class="new">Sticky right-hand column that highlights the section being read. The inline list still shows on narrow screens.</td></tr>
+    <tr><td>Landing pages</td><td class="old">Centred link boxes from <code>sphinx_panels</code> (deprecated extension).</td><td class="new">Cards with title, description and optional icon from <code>sphinx-design</code>; whole card is clickable. All 182 panel blocks converted.</td></tr>
+    <tr><td>Code blocks</td><td class="old">Dark block; no label.</td><td class="new">Dark block with a header showing the language (or caption) and a Copy button.</td></tr>
+    <tr><td>Callouts</td><td class="old">Tinted box per type (e.g. blue Note, green Tip) with an icon and a title row.</td><td class="new">Tinted box per type with an icon on the left and no title row, so the message starts on the first line; matching dark-mode colours.</td></tr>
+    <tr><td>Page footer</td><td class="old">Previous / Next links and copyright.</td><td class="new">Previous / Next cards, a “Was this page helpful?” row (UI only, no backend yet), copyright and policy links.</td></tr>
+    <tr><td>Mobile</td><td class="old">Full-screen menu from the hamburger; wide tables are cut off at the right edge.</td><td class="new">Slide-in drawer that also lists the section tabs; wide tables scroll inside their own box.</td></tr>
+    <tr><td>Look</td><td class="old">Serif headings, navy navbar, orange accents.</td><td class="new">Sans-serif throughout, translucent white navbar, brand indigo accent (#332673 light / #8c80e3 dark).</td></tr>
+  </table>
+  </div>
+  <span class="pageno">2</span>
+</section>
+
+<!-- 3. Layout & navigation -->
+<section class="page">
+  <p class="eyebrow">Layout and navigation</p>
+  <h2>Home page</h2>
+  <p class="lead">The new layout adds section tabs and a right-hand “On this page” column, and the sidebar only lists the active section instead of every guide.</p>
+  <div class="pair">
+    <figure class="shot old"><span class="label">Before</span><img src="img/old-home.jpg"><figcaption>One sidebar lists all ~30 guides; the page continues with a long list of section headings and links.</figcaption></figure>
+    <figure class="shot new"><span class="label">After</span><img src="img/new-home.jpg"><figcaption>Tabs group the guides into six sections; the sidebar shows the “Getting Started” section only.</figcaption></figure>
+  </div>
+  <div class="notes">
+    <div class="old"><h3>Old</h3><ul><li>Navy navbar with search box and Download button</li><li>Breadcrumbs and “Edit on GitHub” above each page</li></ul></div>
+    <div class="new"><h3>New</h3><ul><li>Navbar: wide search box with ⌘K hint, GitHub, theme toggle, Download</li><li>Section label above the title; first paragraph shown as a larger intro</li></ul></div>
+  </div>
+  <span class="pageno">3</span>
+</section>
+
+<!-- 4. Landing pages -->
+<section class="page">
+  <p class="eyebrow">Layout and navigation</p>
+  <h2>Section landing pages</h2>
+  <p class="lead">Landing pages that used <code>.. panels::</code> now use <code>sphinx-design</code> cards. Card titles still come from the linked page, so they stay in sync when a page is renamed.</p>
+  <div class="pair">
+    <figure class="shot old"><span class="label">Before</span><img src="img/old-agentic.jpg"><figcaption>Link-only boxes, centred text.</figcaption></figure>
+    <figure class="shot new"><span class="label">After</span><img src="img/new-agentic.jpg"><figcaption>Cards with icon, title and a one-line description; hovering highlights the border.</figcaption></figure>
+  </div>
+  <div class="callout">The home page gained an “Explore the docs” card grid and a “Run Sparkflows on your platform” grid; 169 other landing pages were converted automatically from panels to cards.</div>
+  <span class="pageno">4</span>
+</section>
+
+<!-- 5. Content pages -->
+<section class="page">
+  <p class="eyebrow">Content pages</p>
+  <h2>Article layout</h2>
+  <p class="lead">The “On this page” list moves from the top of the article into a sticky right-hand column that highlights the current section while scrolling. Tables get a rounded border and a quieter header.</p>
+  <div class="pair">
+    <figure class="shot old"><span class="label">Before</span><img src="img/old-docker.jpg"><figcaption>Inline “On this page” list pushes the content down.</figcaption></figure>
+    <figure class="shot new"><span class="label">After</span><img src="img/new-docker.jpg"><figcaption>Right column with section links; the content starts right after the intro.</figcaption></figure>
+  </div>
+  <span class="pageno">5</span>
+</section>
+
+<!-- 6. Search -->
+<section class="page">
+  <p class="eyebrow">Search</p>
+  <h2>Search experience</h2>
+  <p class="lead">Old search needs a page load to show results. New search opens in place with ⌘K (Ctrl K on Windows/Linux) or “/”, updates as you type, and can be used entirely from the keyboard. Both use Sphinx’s own search index, so no external service is needed.</p>
+  <div class="pair">
+    <figure class="shot old"><span class="label">Before</span><img src="img/old-search-results.jpg"><figcaption>Query “docker deploy”: Enter loads <code>search.html</code> with a list of pages and text excerpts.</figcaption></figure>
+    <figure class="shot new"><span class="label">After</span><img src="img/new-search.jpg"><figcaption>Same query in the pop-up: pages with their matching sections, breadcrumb path, arrow-key selection.</figcaption></figure>
+  </div>
+  <div class="notes">
+    <div class="old"><h3>Old strengths</h3><ul><li>Results page shows a text excerpt for each hit</li></ul></div>
+    <div class="new"><h3>New</h3><ul><li>No page load; results grouped by page, with section-level hits that link straight to the heading</li><li>The full Sphinx results page still works at <code>/search.html</code></li></ul></div>
+  </div>
+  <span class="pageno">6</span>
+</section>
+
+<!-- 7. Dark mode -->
+<section class="page">
+  <p class="eyebrow">Dark mode</p>
+  <h2>Light and dark themes</h2>
+  <p class="lead">Both screenshots were taken with the browser set to prefer dark mode. The old theme ignores the setting; the new theme switches automatically, and the sun/moon button in the navbar lets readers choose and remembers the choice.</p>
+  <div class="pair">
+    <figure class="shot old"><span class="label">Before · OS in dark mode</span><img src="img/old-dark.jpg"><figcaption>Stays light.</figcaption></figure>
+    <figure class="shot new"><span class="label">After · OS in dark mode</span><img src="img/new-dark-docker.jpg"><figcaption>Near-black background, lighter brand tint for selected items, readable grey for other links.</figcaption></figure>
+  </div>
+  <span class="pageno">7</span>
+</section>
+
+<!-- 8. Dark mode continued -->
+<section class="page">
+  <p class="eyebrow">Dark mode</p>
+  <h2>Dark mode across page types</h2>
+  <p class="lead">Cards, callouts, tables and code blocks all have dark variants. Code blocks stay dark in both modes.</p>
+  <div class="pair">
+    <figure class="shot new"><span class="label">After · landing page</span><img src="img/new-dark-agentic.jpg"></figure>
+    <figure class="shot new"><span class="label">After · callout and table</span><img src="img/new-dark-callout.jpg"></figure>
+  </div>
+  <span class="pageno">8</span>
+</section>
+
+<!-- 9. Code blocks -->
+<section class="page">
+  <p class="eyebrow">Content styling</p>
+  <h2>Code blocks</h2>
+  <p class="lead">Code blocks gain a header showing the language (or the block’s caption, when it has one) and a Copy button. Shell prompts and output lines are left out of the copied text.</p>
+  <div class="zoom-pair">
+    <figure class="shot old"><span class="label">Before</span><img src="img/old-code-zoom.png" style="width:76.8mm"><figcaption>No label, no copy button.</figcaption></figure>
+    <figure class="shot new"><span class="label">After</span><img src="img/new-code-zoom.png" style="width:123.8mm"><figcaption>“Bash” label and Copy button; JetBrains Mono for code.</figcaption></figure>
+  </div>
+  <span class="pageno">9</span>
+</section>
+
+<!-- 10. Callouts -->
+<section class="page">
+  <p class="eyebrow">Content styling</p>
+  <h2>Callouts</h2>
+  <p class="lead">Both themes tint callouts by type. The new style drops the title row and puts the icon on the left, so the message starts on the first line.</p>
+  <div class="zoom-pair">
+    <figure class="shot old"><span class="label">Before · Note</span><img src="img/old-note-zoom.png" style="width:76.8mm"></figure>
+    <figure class="shot new"><span class="label">After · Note</span><img src="img/new-note-zoom.png" style="width:123.8mm"></figure>
+    <figure class="shot old"><span class="label">Before · Tip</span><img src="img/old-tip-zoom.png" style="width:76.8mm"></figure>
+    <figure class="shot new"><span class="label">After · Tip</span><img src="img/new-tip-zoom.png" style="width:123.8mm"></figure>
+  </div>
+  <div class="callout">New palette: Note → sky, Tip / Hint / Important → emerald, Warning / Caution → amber, Danger / Error → red, anything else → neutral grey.</div>
+  <span class="pageno">10</span>
+</section>
+
+<!-- 10. Mobile -->
+<section class="page">
+  <p class="eyebrow">Mobile</p>
+  <h2>Phone layout (375 px)</h2>
+  <p class="lead">On narrow screens the new theme hides the right-hand column, keeps search and the theme toggle in the header, and opens navigation as a drawer that also lists the section tabs.</p>
+  <div class="row4">
+    <figure class="shot old"><span class="label">Before · page</span><img src="img/old-mobile.jpg"><figcaption>Table cut off at the right edge.</figcaption></figure>
+    <figure class="shot old"><span class="label">Before · menu</span><img src="img/old-mobile-menu.jpg"><figcaption>Full-screen menu of every guide.</figcaption></figure>
+    <figure class="shot new"><span class="label">After · page</span><img src="img/new-mobile.jpg"><figcaption>Search, GitHub and theme toggle in the header.</figcaption></figure>
+    <figure class="shot new"><span class="label">After · drawer</span><img src="img/new-mobile-drawer.jpg"><figcaption>Section tabs on top, then the active section.</figcaption></figure>
+  </div>
+  <span class="pageno">11</span>
+</section>
+
+<!-- 11. Under the hood -->
+<section class="page">
+  <p class="eyebrow">Under the hood</p>
+  <h2>What changed in the project</h2>
+  <p class="lead">The redesign is a self-contained Sphinx theme in the repository; it needs no build step and no hosted service.</p>
+  <div class="cols">
+    <div>
+      <h3>Theme and configuration</h3>
+      <ul>
+        <li><code>docs/_themes/sparkflows_docs/</code>: page template, one CSS file, one JS file, and a small Python extension that builds the section tabs and per-section sidebar.</li>
+        <li>Tabs come from the captioned toctrees in <code>docs/index.rst</code>; adding a guide to a toctree puts it in that tab.</li>
+        <li>Old RTD-only templates, scripts and CSS overrides are no longer loaded.</li>
+        <li>Fonts: Inter for text, JetBrains Mono for code.</li>
+      </ul>
+      <h3 style="margin-top:5mm">Content</h3>
+      <ul>
+        <li>182 <code>.. panels::</code> blocks in 169 files converted to <code>sphinx-design</code> grids and cards.</li>
+        <li><code>sphinx_panels</code> removed; <code>.. dropdown::</code> (11 files) now uses <code>sphinx-design</code>, which also removed five extension-conflict build warnings.</li>
+        <li><code>intersphinx_mapping</code> and <code>language</code> updated for current Sphinx.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Not carried over (yet)</h3>
+      <ul>
+        <li>Breadcrumb trail and “Edit on GitHub” button above each page.</li>
+        <li>Text excerpts in search results (the pop-up shows titles and section names).</li>
+      </ul>
+      <h3 style="margin-top:5mm">Known gaps</h3>
+      <ul>
+        <li>“Was this page helpful?” is UI only; votes are not recorded.</li>
+        <li>Search ranking is a client-side approximation over the Sphinx index, not a hosted search service.</li>
+        <li>Pages not included in any toctree (for example <code>agentic-ai-guide/old-files/</code>) show the Getting Started sidebar.</li>
+        <li>The logo is orange, while the new accent is indigo.</li>
+        <li>Many pages still repeat an inline “On this page” list in their source; it is hidden on wide screens only.</li>
+      </ul>
+    </div>
+  </div>
+  <span class="pageno">12</span>
+</section>
+
+</body>
+</html>

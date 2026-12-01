@@ -1,149 +1,100 @@
 
 AWS Admin Guide
 =========
-.. panels::
-    :container: container-lg pb-3
-    :column: text-center col-lg-6 col-md-6 col-sm-6 col-xs-12 p-2
-    
-    :doc:`/aws/admin-guide/planning`
+.. grid:: 1 2 2 2
+   :gutter: 3
 
-    Describes details to help you plan on deploying and using Sparkflows on AWS.
+   .. grid-item-card:: :doc:`/aws/admin-guide/planning`
 
-    ---
+      Describes details to help you plan on deploying and using Sparkflows on AWS.
 
-    :doc:`/aws/admin-guide/infrastructure-aws`
+   .. grid-item-card:: :doc:`/aws/admin-guide/infrastructure-aws`
 
-    Describes details of infrastructure pre-requisites needed to deploy Sparkflows on AWS.
+      Describes details of infrastructure pre-requisites needed to deploy Sparkflows on AWS.
 
-    ---
+   .. grid-item-card:: :doc:`/aws/admin-guide/aws-version-compatibility`
 
-    :doc:`/aws/admin-guide/aws-version-compatibility`
-    
-    Describe details about Version Compatibility details on AWS. 
+      Describe details about Version Compatibility details on AWS. 
 
-    ---
+   .. grid-item-card:: :doc:`/aws/admin-guide/aws-matrix-compatibility`
 
-    :doc:`/aws/admin-guide/aws-matrix-compatibility`
-    
-    Describe details about Matrix Compatibility details on AWS. 
+      Describe details about Matrix Compatibility details on AWS. 
 
-    ---
+   .. grid-item-card:: :doc:`/aws/admin-guide/aws-emr-spark-delta`
 
-    :doc:`/aws/admin-guide/aws-emr-spark-delta`
-    
-    Describe details about EMR, Spark and Delta Compatibility details on AWS. 
+      Describe details about EMR, Spark and Delta Compatibility details on AWS. 
 
+   .. grid-item-card:: :doc:`/aws/admin-guide/rds`
 
-    ---
+      Describe details about RDS setup and configurations. 
 
+   .. grid-item-card:: :doc:`/aws/admin-guide/installation-guide/index`
 
-    :doc:`/aws/admin-guide/rds`
-    
-    Describe details about RDS setup and configurations. 
+      Deploy Sparkflows on AWS.
 
-    ---
+   .. grid-item-card:: :doc:`/aws/admin-guide/access-and-reload`
 
-    :doc:`/aws/admin-guide/installation-guide/index`
+      Access Sparkflows, create users and reload sample projects.
 
-    Deploy Sparkflows on AWS.
+   .. grid-item-card:: :doc:`/aws/admin-guide/aws-s3-integration`
 
-    --- 
+      Describes details about AWS S3 integration steps.
 
-    :doc:`/aws/admin-guide/access-and-reload`
+   .. grid-item-card:: :doc:`/aws/admin-guide/load-balancer`
 
-    Access Sparkflows, create users and reload sample projects.
+      Describes details about configuring load balancer.
 
-    ---
+   .. grid-item-card:: :doc:`/aws/admin-guide/configuring-aws-certificate`
 
-    :doc:`/aws/admin-guide/aws-s3-integration`
+      Setting up Certificate on AWS. 
 
-    Describes details about AWS S3 integration steps.
+   .. grid-item-card:: :doc:`/aws/admin-guide/emr/index`
 
-    ---
+      Describes details about EMR integration.
 
-    :doc:`/aws/admin-guide/load-balancer`
+   .. grid-item-card:: :doc:`/aws/admin-guide/test`
 
-    Describes details about configuring load balancer.
+      Testing and Troublshooting Sparkflows AWS connectivity.
 
-    ---
+   .. grid-item-card:: :doc:`/aws/admin-guide/aws-sso/index`
 
-    :doc:`/aws/admin-guide/configuring-aws-certificate`
-    
-    Setting up Certificate on AWS. 
+      Sparkflows integration with SSO.
 
-    ---
+   .. grid-item-card:: :doc:`aws-iam-assume-role/index`
 
-    :doc:`/aws/admin-guide/emr/index`
-    
-    Describes details about EMR integration.
+      Configuring IAM roles.
 
-    ---
+   .. grid-item-card:: :doc:`ecs-fargate-sparkflows-deployment/index`
 
-    :doc:`/aws/admin-guide/test`
-    
-    Testing and Troublshooting Sparkflows AWS connectivity.
+      Spakflows deployment on ECS fargate.
 
-    ---
+   .. grid-item-card:: :doc:`/aws/admin-guide/mwaa/index`
 
-    :doc:`/aws/admin-guide/aws-sso/index`
-    
-    Sparkflows integration with SSO.
+      Spakflows Configuration with AWS MWAA.
 
-    ---
+   .. grid-item-card:: :doc:`/aws/admin-guide/emr_serverless/index`
 
-    :doc:`aws-iam-assume-role/index`
-    
-    Configuring IAM roles.
+      Spakflows Configuration with Amazon EMR Serverless.
 
-    ---
+   .. grid-item-card:: :doc:`/aws/admin-guide/cloudwatch`
 
-    :doc:`ecs-fargate-sparkflows-deployment/index`
-    
-    Spakflows deployment on ECS fargate.
+      Describe details about Viewing Logs using CloudWatch. 
 
-    ---
+   .. grid-item-card:: :doc:`/aws/admin-guide/customized-docker-image-with-ssl`
 
-    :doc:`/aws/admin-guide/mwaa/index`
-    
-    Spakflows Configuration with AWS MWAA.
+      Build customized docker image with SSL certificate.
 
-    ---
+   .. grid-item-card:: :doc:`/aws/admin-guide/glue-integration/index`
 
-    :doc:`/aws/admin-guide/emr_serverless/index`
-    
-    Spakflows Configuration with Amazon EMR Serverless.
+      AWS Glue Configurations and Job submission.
 
-    ---
+   .. grid-item-card:: :doc:`/aws/admin-guide/aws-cloudformation/index`
 
+      Using cloud formation templates to install fire on aws with H2 and MySQL DB.
 
-    :doc:`/aws/admin-guide/cloudwatch`
-    
-    Describe details about Viewing Logs using CloudWatch. 
+   .. grid-item-card:: :doc:`/aws/admin-guide/aws-eks/index`
 
-
-    ---
-
-    :doc:`/aws/admin-guide/customized-docker-image-with-ssl`
-    
-    Build customized docker image with SSL certificate.
-
-    ---
-    
-    :doc:`/aws/admin-guide/glue-integration/index`
-    
-    AWS Glue Configurations and Job submission.
-
-    ---
-
-    :doc:`/aws/admin-guide/aws-cloudformation/index`
-    
-    Using cloud formation templates to install fire on aws with H2 and MySQL DB.
-
-    ---
-
-    :doc:`/aws/admin-guide/aws-eks/index`
-
-    Using AWS Elastic Kubernetes Service (EKS) to install Sparkflows with H2 database.
+      Using AWS Elastic Kubernetes Service (EKS) to install Sparkflows with H2 database.
   
 
     

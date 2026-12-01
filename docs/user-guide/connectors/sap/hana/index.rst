@@ -4,19 +4,16 @@ HANA
 Sparkflows enables you to read from and write to SAP HANA through **HANA JDBC Driver** and **OData Processor**.
 
 
-.. panels::
-    :container: container-lg pb-3
-    :column: text-center col-lg-6 col-md-6 col-sm-6 col-xs-12 p-2
+.. grid:: 1 2 2 2
+   :gutter: 3
 
-    :doc:`/user-guide/connectors/sap/hana/hana-jdbc`
+   .. grid-item-card:: :doc:`/user-guide/connectors/sap/hana/hana-jdbc`
 
-    Setting up HANA through JDBC Driver
+      Setting up HANA through JDBC Driver
 
-    ---
+   .. grid-item-card:: :doc:`/user-guide/connectors/sap/hana/sap-odata`
 
-    :doc:`/user-guide/connectors/sap/hana/sap-odata`
-
-    Setting up HANA through OData Processor
+      Setting up HANA through OData Processor
 
 
 .. toctree::

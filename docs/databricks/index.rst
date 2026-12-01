@@ -1,19 +1,16 @@
 
 Databricks Guide
 =========
-.. panels::
-    :container: container-lg pb-3
-    :column: text-center col-lg-6 col-md-6 col-sm-6 col-xs-12 p-2
-    
-    :doc:`/databricks/admin-guide/index`
+.. grid:: 1 2 2 2
+   :gutter: 3
 
-    Databricks Admin Guide
+   .. grid-item-card:: :doc:`/databricks/admin-guide/index`
 
-    ---
-    
-    :doc:`/databricks/user-guide/index`
-    
-    Databricks User Guide
+      Databricks Admin Guide
+
+   .. grid-item-card:: :doc:`/databricks/user-guide/index`
+
+      Databricks User Guide
     
 
     

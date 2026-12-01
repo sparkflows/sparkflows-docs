@@ -1,30 +1,24 @@
 Overview
 ========
 
-.. panels::
-    :container: container-lg pb-3
+.. grid:: 1 2 2 2
+   :gutter: 3
 
-    :doc:`/user-guide/machine-learning/overview/basics`
+   .. grid-item-card:: :doc:`/user-guide/machine-learning/overview/basics`
 
-    Introduction to Machine Learning.
-    
-    ---
-    
-    :doc:`/user-guide/machine-learning/overview/regression`
- 
-    Introduction to Regression.
+      Introduction to Machine Learning.
 
-    ---
-    
-    :doc:`/user-guide/machine-learning/overview/classification`
-    
-    Introduction to Classification.
-    
-    ---
-    
-    :doc:`/user-guide/machine-learning/overview/clustering`
+   .. grid-item-card:: :doc:`/user-guide/machine-learning/overview/regression`
 
-    Introduction to Clustering.
+      Introduction to Regression.
+
+   .. grid-item-card:: :doc:`/user-guide/machine-learning/overview/classification`
+
+      Introduction to Classification.
+
+   .. grid-item-card:: :doc:`/user-guide/machine-learning/overview/clustering`
+
+      Introduction to Clustering.
     
 
      

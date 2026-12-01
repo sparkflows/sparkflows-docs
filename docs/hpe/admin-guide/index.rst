@@ -6,98 +6,68 @@ these frameworks and tools to help you build ML and analytical workflows using d
 
 This document explains in detail the steps involved in setting up Sparkflows on HPE UA and Configuring Livy in Sparkflows.
 
-.. panels::
-    :container: container-lg pb-3
-    :column: text-center col-lg-6 col-md-6 col-sm-6 col-xs-12 p-2
+.. grid:: 1 2 2 2
+   :gutter: 3
 
-    :doc:`/hpe/admin-guide/predeployment_checklist`
+   .. grid-item-card:: :doc:`/hpe/admin-guide/predeployment_checklist`
 
-    Describes pre-deployment checklist for the installation of Sparkflows on UA 1.5.
+      Describes pre-deployment checklist for the installation of Sparkflows on UA 1.5.
 
-    ---
+   .. grid-item-card:: :doc:`/hpe/admin-guide/hpe_ua`
 
-    :doc:`/hpe/admin-guide/hpe_ua`
+      Describes steps to help you plan on setting up HPE UA.
 
-    Describes steps to help you plan on setting up HPE UA.
+   .. grid-item-card:: :doc:`/hpe/admin-guide/keycloak_setup`
 
-    ---
+      Describes steps involved in setting up Keycloak on HPE UA.
 
-    :doc:`/hpe/admin-guide/keycloak_setup`
+   .. grid-item-card:: :doc:`/hpe/admin-guide/configure_postgres`
 
-    Describes steps involved in setting up Keycloak on HPE UA.
+      Describes steps involved in configuring Postgres and Hive Metastore on HPE UA.
 
-    ---
+   .. grid-item-card:: :doc:`/hpe/admin-guide/configure_mysql`
 
-    :doc:`/hpe/admin-guide/configure_postgres`
+      Describes steps involved in configuring MySql on HPE UA.
 
-    Describes steps involved in configuring Postgres and Hive Metastore on HPE UA.
+   .. grid-item-card:: :doc:`/hpe/admin-guide/sparkflows_setup`
 
-    ---
+      Describes steps involved in setting up Sparkflows on HPE UA.
 
-    :doc:`/hpe/admin-guide/configure_mysql`
+   .. grid-item-card:: :doc:`/hpe/admin-guide/livy_config`
 
-    Describes steps involved in configuring MySql on HPE UA.
+      Describes steps involved in Configuring Livy in Sparkflows.
 
-    ---
+   .. grid-item-card:: :doc:`/hpe/admin-guide/datafabric_volume`
 
-    :doc:`/hpe/admin-guide/sparkflows_setup`
+      Describes steps involved in setting up Sparkflows on HPE Data Fabric
 
-    Describes steps involved in setting up Sparkflows on HPE UA.
+   .. grid-item-card:: :doc:`/hpe/admin-guide/datafabric_objectstore`
 
-    ---
+      Describes steps involved in Configuring DataFabric access in Sparkflows.
 
-    :doc:`/hpe/admin-guide/livy_config`
+   .. grid-item-card:: :doc:`/hpe/admin-guide/kubeflow_integration`
 
-    Describes steps involved in Configuring Livy in Sparkflows.
+      Describes steps involved in integrating Kubeflow in Sparkflows.
 
-    ---
+   .. grid-item-card:: :doc:`/hpe/admin-guide/hive`
 
-    :doc:`/hpe/admin-guide/datafabric_volume`
+      Describes steps involved in Configuring Hive in Sparkflows.
 
-    Describes steps involved in setting up Sparkflows on HPE Data Fabric
+   .. grid-item-card:: :doc:`/hpe/admin-guide/debezium`
 
-    ---
+      Describes steps involved in Configuring Debezium.
 
-    :doc:`/hpe/admin-guide/datafabric_objectstore`
+   .. grid-item-card:: :doc:`/hpe/admin-guide/openlineage-integration`
 
-    Describes steps involved in Configuring DataFabric access in Sparkflows.
+      Describes steps involved in integrating OpenLineage in Sparkflows on UA.
 
-    ---
+   .. grid-item-card:: :doc:`/hpe/admin-guide/update_sparkflows`
 
-    :doc:`/hpe/admin-guide/kubeflow_integration`
+      Describes steps involved in updating Sparkflows on UA.
 
-    Describes steps involved in integrating Kubeflow in Sparkflows.
+   .. grid-item-card:: :doc:`/hpe/admin-guide/troubleshooting`
 
-    ---
-
-    :doc:`/hpe/admin-guide/hive`
-
-    Describes steps involved in Configuring Hive in Sparkflows.
-
-    ---
-
-    :doc:`/hpe/admin-guide/debezium`
-
-    Describes steps involved in Configuring Debezium.
-
-    ---
-
-    :doc:`/hpe/admin-guide/openlineage-integration`
-
-    Describes steps involved in integrating OpenLineage in Sparkflows on UA.
-
-    ---
-
-    :doc:`/hpe/admin-guide/update_sparkflows`
-
-    Describes steps involved in updating Sparkflows on UA.
-
-
-    ---
-
-    :doc:`/hpe/admin-guide/troubleshooting`
-
-    Describes Troubleshooting step on UA.
+      Describes Troubleshooting step on UA.
 
 
 .. toctree::

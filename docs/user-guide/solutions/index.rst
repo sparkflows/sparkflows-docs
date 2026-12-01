@@ -3,78 +3,56 @@ Solution Development
 
 In this user guide, we shall learn the steps for creating a Business Solution.
 
-.. panels::
-    :container: container-lg pb-3
+.. grid:: 1 2 2 2
+   :gutter: 3
 
-    :doc:`/user-guide/solutions/campaign_analytics_overview`
+   .. grid-item-card:: :doc:`/user-guide/solutions/campaign_analytics_overview`
 
-    Overview
+      Overview
 
-    ---
+   .. grid-item-card:: :doc:`/user-guide/solutions/campaign_data_ingestion`
 
-    :doc:`/user-guide/solutions/campaign_data_ingestion`
+      Data Ingestion
 
-    Data Ingestion
+   .. grid-item-card:: :doc:`/user-guide/solutions/campaign_analytics_data_profiling`
 
-    ---  
+      Data Profiling
 
-    :doc:`/user-guide/solutions/campaign_analytics_data_profiling`
+   .. grid-item-card:: :doc:`/user-guide/solutions/campaign_analytics_data_quality`
 
-    Data Profiling
+      Data Quality
 
-    ---
+   .. grid-item-card:: :doc:`/user-guide/solutions/campaign_analytics_data_preparation`
 
-    :doc:`/user-guide/solutions/campaign_analytics_data_quality`
+      Data Preparation
 
-    Data Quality
+   .. grid-item-card:: :doc:`/user-guide/solutions/campaign_analytics_exploratory_analysis`
 
-    ---
+      Exploratory Daya Analysis 
 
-    :doc:`/user-guide/solutions/campaign_analytics_data_preparation`
+   .. grid-item-card:: :doc:`/user-guide/solutions/campaign_analytics_feature_engineering`
 
-    Data Preparation
+      Feature Engineering
 
-    ---
+   .. grid-item-card:: :doc:`/user-guide/solutions/campaign_analytics_model_training`
 
-    :doc:`/user-guide/solutions/campaign_analytics_exploratory_analysis`
+      ML Model Training
 
-    Exploratory Daya Analysis 
+   .. grid-item-card:: :doc:`/user-guide/solutions/campaign_analytics_mlops`
 
-    ---
+      MLOps
 
-    :doc:`/user-guide/solutions/campaign_analytics_feature_engineering`
+   .. grid-item-card:: :doc:`/user-guide/solutions/campaign_analytics_predictive_insights`
 
-    Feature Engineering
+      Predictive Analytics
 
-    ---
+   .. grid-item-card:: :doc:`/user-guide/solutions/campaign_analytics_analytical_app`
 
-    :doc:`/user-guide/solutions/campaign_analytics_model_training`
+      Analytical Apps
 
-    ML Model Training
+   .. grid-item-card:: :doc:`/user-guide/solutions/campaign_analytics_business_values`
 
-    ---
-
-    :doc:`/user-guide/solutions/campaign_analytics_mlops`
-
-    MLOps
-
-    ---
-
-    :doc:`/user-guide/solutions/campaign_analytics_predictive_insights`
-
-    Predictive Analytics
-
-    ---
-
-    :doc:`/user-guide/solutions/campaign_analytics_analytical_app`
-
-    Analytical Apps
-
-    ---
-
-    :doc:`/user-guide/solutions/campaign_analytics_business_values`
-
-    Business Insights
+      Business Insights
 
 .. toctree::
    :hidden:

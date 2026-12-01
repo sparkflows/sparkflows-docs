@@ -1,48 +1,28 @@
 User Guide
 ========
 
-.. panels::
-    :container: container-lg pb-3
-    :column: text-center col-lg-6 col-md-6 col-sm-6 col-xs-12 p-2
-    
-    :doc:`/mlops/user-guide/introduction`
+.. grid:: 1 2 2 2
+   :gutter: 3
 
-    ---
-       
-    :doc:`/mlops/user-guide/model_management_dashboard`
+   .. grid-item-card:: :doc:`/mlops/user-guide/introduction`
 
-    ---
-       
-    :doc:`/mlops/user-guide/model_lifecycle_action`
+   .. grid-item-card:: :doc:`/mlops/user-guide/model_management_dashboard`
 
-    ---
-       
-    :doc:`/mlops/user-guide/model_deployment`
+   .. grid-item-card:: :doc:`/mlops/user-guide/model_lifecycle_action`
 
-  
-    ---
-       
-    :doc:`/mlops/user-guide/offline-model-serving`
-    
-    ---
-    
-    :doc:`/mlops/user-guide/online-model-serving`
+   .. grid-item-card:: :doc:`/mlops/user-guide/model_deployment`
 
-    ---
-    
-    :doc:`/mlops/user-guide/model-monitoring/index`
+   .. grid-item-card:: :doc:`/mlops/user-guide/offline-model-serving`
 
-    ---
-    
-    :doc:`/mlops/user-guide/model_observability_retraining`
+   .. grid-item-card:: :doc:`/mlops/user-guide/online-model-serving`
 
-    ---
+   .. grid-item-card:: :doc:`/mlops/user-guide/model-monitoring/index`
 
-    :doc:`/mlops/user-guide/modeldoc-guide`
+   .. grid-item-card:: :doc:`/mlops/user-guide/model_observability_retraining`
 
-    ---
+   .. grid-item-card:: :doc:`/mlops/user-guide/modeldoc-guide`
 
-    :doc:`/mlops/user-guide/offline-model-drift-detection`
+   .. grid-item-card:: :doc:`/mlops/user-guide/offline-model-drift-detection`
 
 
 .. toctree::

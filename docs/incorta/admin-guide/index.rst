@@ -4,37 +4,28 @@ Incorta Admin Guide
 This document provides detailed instructions for setting up Sparkflows on an Incorta machine and configuring the Incorta Chidori compute connection within Sparkflows.
 
 
-.. panels::
-    :container: container-lg pb-3
-    :column: text-center col-lg-6 col-md-6 col-sm-6 col-xs-12 p-2
+.. grid:: 1 2 2 2
+   :gutter: 3
 
-    :doc:`/incorta/admin-guide/incorta-overview`
+   .. grid-item-card:: :doc:`/incorta/admin-guide/incorta-overview`
 
-    Overview of Sparkflows Integration with Incorta
+      Overview of Sparkflows Integration with Incorta
 
-    ---
+   .. grid-item-card:: :doc:`/incorta/admin-guide/Infrastructure`
 
-    :doc:`/incorta/admin-guide/Infrastructure`
+      Describes details of infrastructure pre-requisites needed to deploy Sparkflows on Linux.
 
-    Describes details of infrastructure pre-requisites needed to deploy Sparkflows on Linux.
+   .. grid-item-card:: :doc:`/incorta/admin-guide/installation-guide/index`
 
-    ---
+      Deploy Sparkflows on Linux.
 
-    :doc:`/incorta/admin-guide/installation-guide/index`
+   .. grid-item-card:: :doc:`/incorta/admin-guide/chidori-connection`
 
-    Deploy Sparkflows on Linux.
+      Configure Chidori Connection
 
-    ---
+   .. grid-item-card:: :doc:`/incorta/admin-guide/storage-connection`
 
-    :doc:`/incorta/admin-guide/chidori-connection`
-
-    Configure Chidori Connection
-
-    ---
-
-    :doc:`/incorta/admin-guide/storage-connection`
-
-    Configure Incorta Table
+      Configure Incorta Table
 
 
 .. toctree::

@@ -3,19 +3,14 @@ AWS EKS Setup
 
 Sparkflows can be deployed using AWS Elastic Kubernetes Service (EKS). This document explains the steps required to configure the task, service, application load balancer and task groups to run Sparkflows on ECS Fargate.
 
-.. panels::
-    :container: container-lg pb-3
-    :column: text-center col-lg-6 col-md-6 col-sm-6 col-xs-12 p-2
-    
-    :doc:`/aws/admin-guide/aws-eks/prerequisites`
+.. grid:: 1 2 2 2
+   :gutter: 3
 
-    ---
+   .. grid-item-card:: :doc:`/aws/admin-guide/aws-eks/prerequisites`
 
-    :doc:`/aws/admin-guide/aws-eks/eks-setup`
+   .. grid-item-card:: :doc:`/aws/admin-guide/aws-eks/eks-setup`
 
-    ---
-
-    :doc:`/aws/admin-guide/aws-eks/deployment`
+   .. grid-item-card:: :doc:`/aws/admin-guide/aws-eks/deployment`
 
 
 .. toctree::

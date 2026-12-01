@@ -1,25 +1,20 @@
 AI Assistant Workflow Examples
 ==============================
 
-.. panels::
-    :container: container-lg pb-3
-    :column: text-center col-lg-6 col-md-6 col-sm-6 col-xs-12 p-2
+.. grid:: 1 2 2 2
+   :gutter: 3
 
-    :doc:`/user-guide/ai-assistant/copilot-workflow-examples/create-workflow-examples`
+   .. grid-item-card:: :doc:`/user-guide/ai-assistant/copilot-workflow-examples/create-workflow-examples`
 
-    How to create Workflows with Sparkflows AI Assistant
+      How to create Workflows with Sparkflows AI Assistant
 
-    ---
+   .. grid-item-card:: :doc:`/user-guide/ai-assistant/copilot-workflow-examples/update-workflow-examples`
 
-    :doc:`/user-guide/ai-assistant/copilot-workflow-examples/update-workflow-examples`
+      How to update Workflows with Sparkflows AI Assistant
 
-    How to update Workflows with Sparkflows AI Assistant
+   .. grid-item-card:: :doc:`/user-guide/ai-assistant/copilot-workflow-examples/add-nodes-examples`
 
-    ---
-
-    :doc:`/user-guide/ai-assistant/copilot-workflow-examples/add-nodes-examples`
-
-    How to add Nodes to Workflows with Sparkflows AI Assistant
+      How to add Nodes to Workflows with Sparkflows AI Assistant
 
 .. toctree::
    :hidden:

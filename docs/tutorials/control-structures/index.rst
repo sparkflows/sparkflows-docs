@@ -1,30 +1,24 @@
 Advanced Controls
 ==========
 
-.. panels::
-    :container: container-lg pb-3
+.. grid:: 1 2 2 2
+   :gutter: 3
 
-    :doc:`/tutorials/control-structures/case-when`
+   .. grid-item-card:: :doc:`/tutorials/control-structures/case-when`
 
-    Case When Statement
-    
-    ---
-    
-    :doc:`/tutorials/control-structures/count`
+      Case When Statement
 
-    Finds the count of the number of records in the dataframe
+   .. grid-item-card:: :doc:`/tutorials/control-structures/count`
 
-    ---
+      Finds the count of the number of records in the dataframe
 
-    :doc:`/tutorials/control-structures/decision`
+   .. grid-item-card:: :doc:`/tutorials/control-structures/decision`
 
-    Applies a decision
-     
-    ---
+      Applies a decision
 
-    :doc:`/tutorials/control-structures/loop`
+   .. grid-item-card:: :doc:`/tutorials/control-structures/loop`
 
-    Applies a loop
+      Applies a loop
     
          
 .. toctree::

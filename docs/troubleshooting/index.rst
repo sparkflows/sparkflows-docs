@@ -5,151 +5,104 @@ The first step to troubleshoot issues with Sparkflows is to identify what kinds 
 
 Below are steps for troubleshooting some of the common issues.
 
-.. panels::
-    :container: container-lg pb-3
-    :column: text-center col-lg-6 col-md-6 col-sm-6 col-xs-12 p-2
-    
-    :doc:`/troubleshooting/testing-environment`
-    
-    Steps to troubleshoot the testing environmnet
-    
-    ---
-    
-    :doc:`/troubleshooting/installation`
-    
-    Steps to troubleshoot installation
-    
-    ---
-    
-    :doc:`/troubleshooting/python`
-    
-    Steps to troubleshoot python
-    
-    ---
-    
-    :doc:`/troubleshooting/upgrade`
-    
-    Steps to troubleshoot upgrades
-    
-    ---
-    
-    :doc:`/troubleshooting/h2-db`
-    
-    Steps to troubleshoot h2-db
-    
-    ---
-    
-    :doc:`/troubleshooting/running-workflows`
-    
-    Steps to troubleshoot running workflows
-    
-    ---
-    
-    :doc:`/troubleshooting/logs`
-    
-    Steps to troubleshoot logs
-    
-    ---
-    
-    :doc:`/troubleshooting/ldap`
-    
-    Steps to troubleshoot ldap
-    
-    ---
-    
-    :doc:`/troubleshooting/databricks`
-    
-    Steps to troubleshoot databricks
-    
-    ---
-    
-    :doc:`/troubleshooting/aws`
-    
-    Steps to troubleshoot aws
-  
-    ---
-    
-    :doc:`/troubleshooting/livy`
-    
-    Steps to troubleshoot livy
-    
-    ---
-    
-    :doc:`/troubleshooting/github`
-    
-    Steps to troubleshoot GitHub  
-    
-    ---
-    
-    :doc:`/troubleshooting/pipelines`
-    
-    Steps to troubleshoot Pipelines
-    
-    ---
+.. grid:: 1 2 2 2
+   :gutter: 3
 
-    :doc:`/troubleshooting/airflow`
+   .. grid-item-card:: :doc:`/troubleshooting/testing-environment`
 
-    Steps to troubleshoot Airflow
+      Steps to troubleshoot the testing environmnet
 
-    ---
+   .. grid-item-card:: :doc:`/troubleshooting/installation`
 
-    :doc:`/troubleshooting/kubernetes`
+      Steps to troubleshoot installation
 
-    Steps to troubleshoot Kubernetes
+   .. grid-item-card:: :doc:`/troubleshooting/python`
 
-    ---
-   
-    :doc:`/troubleshooting/websockets`
-    
-    Steps to troubleshoot WebSockets
+      Steps to troubleshoot python
 
-    ---
-    
-    :doc:`/troubleshooting/https`
-    
-    Steps to troubleshoot HTTPS
+   .. grid-item-card:: :doc:`/troubleshooting/upgrade`
 
-    ---
-    
-    :doc:`/troubleshooting/networking`
-    
-    Steps to troubleshoot Networking
-    
-    ---
-    
-    :doc:`/troubleshooting/scheduler`
-    
-    Steps to troubleshoot Scheduler
+      Steps to troubleshoot upgrades
 
-    ---
-    
-    :doc:`/troubleshooting/sparkml`
-    
-    Steps to troubleshoot SparkML
+   .. grid-item-card:: :doc:`/troubleshooting/h2-db`
 
-    ---
-    
-    :doc:`/troubleshooting/mlops`
-    
-    Steps to troubleshoot MLOps
+      Steps to troubleshoot h2-db
 
-    ---
-    
-    :doc:`/troubleshooting/delta`
-    
-    Steps to troubleshoot Delta Files
+   .. grid-item-card:: :doc:`/troubleshooting/running-workflows`
 
-    ---
-    
-    :doc:`/troubleshooting/incorta`
-    
-    Steps to troubleshoot Incorta specific issues
+      Steps to troubleshoot running workflows
 
-    ---
-    
-    :doc:`/troubleshooting/bootstrap-script-python`
-    
-    Steps to troubleshoot bootstrap script issues
+   .. grid-item-card:: :doc:`/troubleshooting/logs`
+
+      Steps to troubleshoot logs
+
+   .. grid-item-card:: :doc:`/troubleshooting/ldap`
+
+      Steps to troubleshoot ldap
+
+   .. grid-item-card:: :doc:`/troubleshooting/databricks`
+
+      Steps to troubleshoot databricks
+
+   .. grid-item-card:: :doc:`/troubleshooting/aws`
+
+      Steps to troubleshoot aws
+
+   .. grid-item-card:: :doc:`/troubleshooting/livy`
+
+      Steps to troubleshoot livy
+
+   .. grid-item-card:: :doc:`/troubleshooting/github`
+
+      Steps to troubleshoot GitHub  
+
+   .. grid-item-card:: :doc:`/troubleshooting/pipelines`
+
+      Steps to troubleshoot Pipelines
+
+   .. grid-item-card:: :doc:`/troubleshooting/airflow`
+
+      Steps to troubleshoot Airflow
+
+   .. grid-item-card:: :doc:`/troubleshooting/kubernetes`
+
+      Steps to troubleshoot Kubernetes
+
+   .. grid-item-card:: :doc:`/troubleshooting/websockets`
+
+      Steps to troubleshoot WebSockets
+
+   .. grid-item-card:: :doc:`/troubleshooting/https`
+
+      Steps to troubleshoot HTTPS
+
+   .. grid-item-card:: :doc:`/troubleshooting/networking`
+
+      Steps to troubleshoot Networking
+
+   .. grid-item-card:: :doc:`/troubleshooting/scheduler`
+
+      Steps to troubleshoot Scheduler
+
+   .. grid-item-card:: :doc:`/troubleshooting/sparkml`
+
+      Steps to troubleshoot SparkML
+
+   .. grid-item-card:: :doc:`/troubleshooting/mlops`
+
+      Steps to troubleshoot MLOps
+
+   .. grid-item-card:: :doc:`/troubleshooting/delta`
+
+      Steps to troubleshoot Delta Files
+
+   .. grid-item-card:: :doc:`/troubleshooting/incorta`
+
+      Steps to troubleshoot Incorta specific issues
+
+   .. grid-item-card:: :doc:`/troubleshooting/bootstrap-script-python`
+
+      Steps to troubleshoot bootstrap script issues
 
 
 .. toctree::

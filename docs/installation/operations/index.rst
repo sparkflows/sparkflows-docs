@@ -3,25 +3,20 @@ Operations & Administration
 
 Operate Sparkflows day to day: run as a service, monitor health and metrics, and load sample projects.
 
-.. panels::
-   :container: container-lg pb-3
-   :column: text-center col-lg-6 col-md-6 col-sm-6 col-xs-12 p-2
+.. grid:: 1 2 2 2
+   :gutter: 3
 
-   :doc:`/installation/operations/running-as-service`
+   .. grid-item-card:: :doc:`/installation/operations/running-as-service`
 
-   Run Sparkflows as a system service.
+      Run Sparkflows as a system service.
 
-   ---
+   .. grid-item-card:: :doc:`/installation/operations/monitoring/index`
 
-   :doc:`/installation/operations/monitoring/index`
+      Health checks, job metrics, alerts, REST APIs, and data preview.
 
-   Health checks, job metrics, alerts, REST APIs, and data preview.
+   .. grid-item-card:: :doc:`/installation/operations/load-sample-projects`
 
-   ---
-
-   :doc:`/installation/operations/load-sample-projects`
-
-   Load sample projects after installation.
+      Load sample projects after installation.
 
 .. toctree::
    :hidden:

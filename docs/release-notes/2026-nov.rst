@@ -1,1 +1,174 @@
+Version 3.3.54 - November, 2026
+========================================
 
+New Features
+------------------------
+
+SAP
++++
+
+* **SAP Connections:** New SAP S/4HANA, SAP Business One, SAP SuccessFactors, and SAP ECC connections are now available for agents, App Actions, and workflows.
+
+* **Read SAP OData Node:** A new Read SAP OData node supports full and incremental data loads using delta tokens or change columns. It also supports resumable and parallel loads, test runs, and reconciliation.
+
+* **Read SAP Table Node:** A new Read SAP Table node provides SAP column descriptions, exact currency decimals, invalid date handling, and delete support.
+
+* **SAP Business One and SuccessFactors Nodes:** New Read SAP Business One and Read SAP SuccessFactors nodes are available for reading data from these SAP systems.
+
+* **SAP Browser:** The SAP browser in the node dialog displays the services, entity sets, and columns available in a connection, along with a catalogue of standard SAP business objects.
+
+* **SAP Event Triggers:** SAP events and IDocs can now trigger workflow executions through the Trigger node. Duplicate event deliveries are automatically dropped.
+
+* **SAP Connection Enhancements:** SAP connections now support request limits and custom CA certificates. Agents also require approval before performing write operations in SAP.
+
+Microsoft Dynamics 365 Business Central
++++++++++++++++++++++++++++++++++++++++
+
+* **Expanded Business Central Connector:** The Business Central connector now covers 166 resources, 537 operations, and 91 trigger events, organized into 10 business areas.
+
+* **Read Business Central Node:** A new Read Business Central node reads only new and changed records on each execution.
+
+* **Business Central Templates:** New templates are available for Order to Cash, Procure to Pay, General Ledger Entries, Sales Invoices, Purchase Invoices, Customers, and Vendors.
+
+* **Connection Validation:** The Business Central connection test now lists the companies available in the selected environment and validates the selected company.
+
+Change Data Capture
++++++++++++++++++++
+
+* **Apply Changes Node:** A new Apply Changes node merges change feeds into target tables, including deleted rows.
+
+* **Read Delta Sharing Node:** A new Read Delta Sharing node supports reading complete tables or only changes since the previous execution.
+
+* **NetSuite Incremental Reads:** Read NetSuite nodes now support reading changes using a key column, with the last processed position maintained in Sparkflows.
+
+* **Change Feed Management:** The Change Feed page displays the last execution and SAP delta subscriptions. It also supports test runs and repeating the previous delta load.
+
+* **Change Feed Templates:** New templates are available for SAP, Business Central, NetSuite, SharePoint, Delta Sharing, and databases, along with a guide to Change Data Capture.
+
+Machine Learning and MLflow
++++++++++++++++++++++++++++
+
+* **Grid Search:** Grid search is now available for Spark ML, H2O, and scikit-learn models, with results displayed in a leaderboard on the Models page.
+
+* **MLflow Grid Search Registration:** Registering a grid-searched model in MLflow now also logs its leaderboard, best parameters, and metrics.
+
+* **MLflow Model Aliases:** Registered MLflow models now support champion and challenger aliases. The Version column is populated, and model registration is compatible with MLflow 3.
+
+* **MLflow Authentication:** MLflow now supports SSO and OAuth authentication. Runs are also tagged with the Sparkflows user who registered the model.
+
+* **Drift-Based Retraining:** Model retraining can now be triggered automatically based on model drift.
+
+Agents and LLMs
+++++++++++++++++
+
+* **Anthropic Gateway Support:** Agents and Claude File Task can now use an Anthropic gateway with a custom Base URL.
+
+* **Email Notification as Agent Tool:** The Email Notification node can now be used as a tool by agents.
+
+* **Recent Agents:** The Agents page now includes a Recent section, making it easier to access recently used agents.
+
+* **Cross-Project Agent Executions:** Agent executions can now be listed across projects.
+
+* **GPT-6 Support:** GPT-6 models are now supported through OpenAI and Azure OpenAI connections.
+
+* **Reasoning Effort Control:** Setting Reasoning Effort to None disables thinking for self-hosted models such as Gemma, gpt-oss, and Qwen running on Ollama or vLLM.
+
+* **Local Embedding Server:** Knowledge retrieval can now use a local embedding server without requiring an API key.
+
+* **Self-Hosted Speech Services:** Speech To Text and Text Analysis nodes now use the URL configured in their respective connections, enabling integration with self-hosted speech servers.
+
+Workflows and Apps
+++++++++++++++++++
+
+* **New File Utility Nodes:** New file utility nodes are available for PySpark and Polars, including Read ZIP, Create ZIP, List Folder, File Operations, Save Binary Files, and Validate JSON Schema.
+
+* **Navigation Tab Widget:** A new Navigation Tab widget is available for applications.
+
+* **Banner Card:** A new banner card type has been added to applications.
+
+* **Flexible Query Result Views:** Query results in applications can now be displayed as tables, cards, or calendars.
+
+Enhancements
+-------------------
+
+AI Assistant
++++++++++++++
+
+* **Edit with AI:** Edit with AI can now update existing projects through the AI Assistant.
+
+Project Sharing
++++++++++++++++
+
+* **Redesigned Project Sharing:** Project sharing has been redesigned with a card-based view and editing options available through a popup.
+
+Connections
++++++++++++
+
+* **Polars Snowflake Authentication:** Polars Snowflake nodes now authenticate using the selected connection.
+
+* **Improved Connection Forms:** Connection forms now display an example in every field to help users provide the correct configuration.
+
+Workflow Execution
+++++++++++++++++++
+
+* **Trigger Configuration Updates:** Changing a Trigger's settings now restarts the trigger.
+
+* **Failed Run Record Delivery:** Records from failed runs are now delivered again, with up to three retry attempts.
+
+* **Workflow Start Failure Handling:** Workflows that cannot be started are now marked as failed instead of remaining in the running state.
+
+Notifications and Templates
++++++++++++++++++++++++++++
+
+* **Email Error Details:** The Email Notification node now displays the mail server's reason when an email cannot be sent.
+
+* **Template Previews:** Template previews now display the template name.
+
+Workflow Execution History
+++++++++++++++++++++++++++
+
+* **Faster Execution Export:** Exporting workflow executions is now faster.
+
+Fixes
+-------------------
+
+SAP
++++
+
+* **Read SAP OData:** The issue causing rows from the last saved position to be read again on subsequent executions has been fixed.
+
+* **SAP Token Refresh:** The issue with expired tokens in SAP S/4HANA and SAP SuccessFactors connections has been fixed. A new token is now obtained, and the request is retried when a token expires.
+
+Change Data Capture
++++++++++++++++++++
+
+* **CDC Full Table Merge:** Issues causing duplicate rows and incorrect column mapping when source and target columns are in different orders have been fixed.
+
+Data Ingestion and Database Operations
+++++++++++++++++++++++++++++++++++++++
+
+* **Auto Increment:** The issue with saving the last processed position has been fixed. The position is now saved after every execution, and executions with no new rows complete successfully.
+
+* **DB Incremental Ingestion:** The issue preventing DB Incremental Ingestion from running when Num Partitions is left empty has been fixed.
+
+* **JDBC Write Operations:** Issues with data writing in Upsert JDBC and Update JDBC have been fixed, including MySQL batch operations involving more than 1,000 rows.
+
+Agents
+++++++
+
+* **Agent Schedule Cleanup:** The issue causing schedules to remain after an agent is deleted has been fixed. Associated schedules are now automatically removed.
+
+Connections
++++++++++++
+
+* **Azure OpenAI Connection:** The issue causing the model version to be incorrectly populated in the API Version field has been fixed.
+
+Data Profiling
+++++++++++++++
+
+* **Sample Data Generation:** The issue causing sample data generation to fail for datasets containing 15 or more columns has been fixed.
+
+Dashboard
++++++++++
+
+* **Manager Dashboard:** Issues affecting the display of charts and the activity feed have been fixed.

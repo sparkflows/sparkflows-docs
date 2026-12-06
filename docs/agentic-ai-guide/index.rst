@@ -7,39 +7,56 @@ call your business systems, run your workflows, and pause for human review when 
 **New to agents?** Start with the :doc:`Quick Start </agentic-ai-guide/quick-start/index>` to build your
 first agent, or follow one of the :doc:`end-to-end examples </agentic-ai-guide/end-to-end-examples/index>`.
 
-.. panels::
-    :container: container-lg pb-3
-    :column: text-center col-lg-6 col-md-6 col-sm-6 col-xs-12 p-2
+.. grid:: 1 2 2 2
+   :gutter: 3
 
-    :doc:`/agentic-ai-guide/quick-start/index`
+   .. grid-item-card:: :octicon:`rocket` Quick Start
+      :link: /agentic-ai-guide/quick-start/index
+      :link-type: doc
 
-    ---
+      How agents work, and building your first agent in Sparkflows.
 
-    :doc:`/agentic-ai-guide/building-agents/index`
+   .. grid-item-card:: :octicon:`tools` Building Agents
+      :link: /agentic-ai-guide/building-agents/index
+      :link-type: doc
 
-    ---
+      Agent Studio, models and prompts, Knowledge/RAG, Skills and agent context.
 
-    :doc:`/agentic-ai-guide/tools-integrations/index`
+   .. grid-item-card:: :octicon:`plug` Tools and Integrations
+      :link: /agentic-ai-guide/tools-integrations/index
+      :link-type: doc
 
-    ---
+      Connector tools, App Actions, workflows as tools, MCP servers, REST API and custom code.
 
-    :doc:`/agentic-ai-guide/agent-orchestration/index`
+   .. grid-item-card:: :octicon:`workflow` Agent Orchestration
+      :link: /agentic-ai-guide/agent-orchestration/index
+      :link-type: doc
 
-    ---
+      Multi-agent flows on the canvas: connect agents, pass data and route runs.
 
-    :doc:`/agentic-ai-guide/safety-guardrails/index`
+   .. grid-item-card:: :octicon:`shield-check` Safety and Guardrails
+      :link: /agentic-ai-guide/safety-guardrails/index
+      :link-type: doc
 
-    ---
+      Restricted tools and connections, input checks and human approval.
 
-    :doc:`/agentic-ai-guide/triggers-automation/index`
+   .. grid-item-card:: :octicon:`zap` Triggers and Automation
+      :link: /agentic-ai-guide/triggers-automation/index
+      :link-type: doc
 
-    ---
+      Start runs on a schedule, from app events, file arrivals or external systems.
 
-    :doc:`/agentic-ai-guide/deploy-monitor/index`
+   .. grid-item-card:: :octicon:`graph` Deploy and Monitor
+      :link: /agentic-ai-guide/deploy-monitor/index
+      :link-type: doc
 
-    ---
+      Evaluate, deploy and monitor agents in production.
 
-    :doc:`/agentic-ai-guide/end-to-end-examples/index`
+   .. grid-item-card:: :octicon:`book` End-to-End Examples
+      :link: /agentic-ai-guide/end-to-end-examples/index
+      :link-type: doc
+
+      Complete agentic flows built step by step.
 
 .. toctree::
    :hidden:

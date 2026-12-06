@@ -2,36 +2,28 @@
 Data Exploration
 ==========
 
-.. panels::
-    :container: container-lg pb-3
+.. grid:: 1 2 2 2
+   :gutter: 3
 
-    :doc:`/tutorials/data-exploration/housing-data-exploration`
+   .. grid-item-card:: :doc:`/tutorials/data-exploration/housing-data-exploration`
 
-    Data Exploration of the Housing dataset.
+      Data Exploration of the Housing dataset.
 
-    ---
-    
-    :doc:`/tutorials/data-exploration/telco-churn-data-exploration`
+   .. grid-item-card:: :doc:`/tutorials/data-exploration/telco-churn-data-exploration`
 
-    Data Exploration of Telco Churn data.
+      Data Exploration of Telco Churn data.
 
-    ---
-    
-    :doc:`/tutorials/data-exploration/data-profiling`
+   .. grid-item-card:: :doc:`/tutorials/data-exploration/data-profiling`
 
-    Helpful in verifying the quality of data.
+      Helpful in verifying the quality of data.
 
-    ---
+   .. grid-item-card:: :doc:`/tutorials/data-exploration/distribution-graphs`
 
-    :doc:`/tutorials/data-exploration/distribution-graphs`
+      This workflow reads a CSV file then, plots graphs of distribution of data by Week, Month & Year.
 
-    This workflow reads a CSV file then, plots graphs of distribution of data by Week, Month & Year.
+   .. grid-item-card:: :doc:`/tutorials/data-exploration/profiling-correlation`
 
-    ---  
-
-    :doc:`/tutorials/data-exploration/profiling-correlation`
-
-    Data Profiling and Correlation.
+      Data Profiling and Correlation.
 
 
 .. toctree::

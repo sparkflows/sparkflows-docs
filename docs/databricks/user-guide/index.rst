@@ -2,72 +2,52 @@
 Databricks User Guide
 =========
 
-.. panels::
-    :container: container-lg pb-3
+.. grid:: 1 2 2 2
+   :gutter: 3
 
-    :doc:`/databricks/user-guide/databricks-clusters`
+   .. grid-item-card:: :doc:`/databricks/user-guide/databricks-clusters`
 
-    View Databricks Clusters status. Can also Start and Stop the Databricks clusters.
+      View Databricks Clusters status. Can also Start and Stop the Databricks clusters.
 
-    ---
+   .. grid-item-card:: :doc:`/databricks/user-guide/dbfs-browse`
 
-    :doc:`/databricks/user-guide/dbfs-browse`
+      Browse, Upload, Delete files and directories in DBFS.
 
-    Browse, Upload, Delete files and directories in DBFS.
+   .. grid-item-card:: :doc:`/databricks/user-guide/reading-csv-files`
 
-    ---
+      Read CSV Files.
 
-    :doc:`/databricks/user-guide/reading-csv-files`
+   .. grid-item-card:: :doc:`/databricks/user-guide/browsing-tables`
 
-    Read CSV Files.
-    
-    ---
+      Browse your Databricks Databases and Tables. 
 
-    :doc:`/databricks/user-guide/browsing-tables`
+   .. grid-item-card:: :doc:`/databricks/user-guide/ddl`
 
-    Browse your Databricks Databases and Tables. 
+      Run DDL commands on Databricks.
 
-    ---
+   .. grid-item-card:: :doc:`/databricks/user-guide/reading-tables`
 
-    :doc:`/databricks/user-guide/ddl`
+      Read from Databricks tables and print results.
 
-    Run DDL commands on Databricks.
+   .. grid-item-card:: :doc:`/databricks/user-guide/writing-tables`
 
-    ---
+      Read data and write to Databricks table.
 
-    :doc:`/databricks/user-guide/reading-tables`
+   .. grid-item-card:: :doc:`/databricks/user-guide/reading-s3`
 
-    Read from Databricks tables and print results.
+      Access S3 buckets from Databricks.
 
-    ---
+   .. grid-item-card:: :doc:`/databricks/user-guide/writing-s3`
 
-    :doc:`/databricks/user-guide/writing-tables`
+      Write data to S3 locations.
 
-    Read data and write to Databricks table.
+   .. grid-item-card:: :doc:`/databricks/user-guide/generate-pyspark-code`
 
-    ---
+      Generate PySpark Code.
 
-    :doc:`/databricks/user-guide/reading-s3`
+   .. grid-item-card:: :doc:`/databricks/user-guide/integrating-with-databricks-notebook`
 
-    Access S3 buckets from Databricks.
-
-    ---
-
-    :doc:`/databricks/user-guide/writing-s3`
-
-    Write data to S3 locations.
-    
-    ---
-
-    :doc:`/databricks/user-guide/generate-pyspark-code`
-    
-    Generate PySpark Code.
-
-    ---
-
-    :doc:`/databricks/user-guide/integrating-with-databricks-notebook`
-    
-    Steps for integration with Databricks Notebook.
+      Steps for integration with Databricks Notebook.
 
 
 

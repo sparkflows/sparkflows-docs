@@ -4,13 +4,12 @@ Spark Standalone Guide
 
 Sparkflows is seamlessly integrated with Apache Spark Standalone Clusters.
 
-.. panels::
-    :container: container-lg pb-3
-    :column: text-center col-lg-6 col-md-6 col-sm-6 col-xs-12 p-2
+.. grid:: 1 2 2 2
+   :gutter: 3
 
-    :doc:`/spark-standalone/running-spark-standalone`
+   .. grid-item-card:: :doc:`/spark-standalone/running-spark-standalone`
 
-    Running Spark Standalone
+      Running Spark Standalone
 
 
 .. toctree::

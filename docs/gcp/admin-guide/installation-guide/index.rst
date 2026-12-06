@@ -3,25 +3,20 @@ Installation Guide
 Sparkflows can be installed in either of the following ways:
 
 
-.. panels::
-    :container: container-lg pb-3
-    :column: text-center col-lg-6 col-md-6 col-sm-6 col-xs-12 p-2
+.. grid:: 1 2 2 2
+   :gutter: 3
 
-    :doc:`/gcp/admin-guide/installation-guide/tgz-file`
+   .. grid-item-card:: :doc:`/gcp/admin-guide/installation-guide/tgz-file`
 
-    Install Sparkflows using Sparkflows TGZ file.
+      Install Sparkflows using Sparkflows TGZ file.
 
-    ---
+   .. grid-item-card:: :doc:`/gcp/admin-guide/installation-guide/docker-image`
 
-    :doc:`/gcp/admin-guide/installation-guide/docker-image`
+      Install Sparkflows using Sparkflows Docker Image.
 
-    Install Sparkflows using Sparkflows Docker Image.
+   .. grid-item-card:: :doc:`/gcp/admin-guide/installation-guide/deployment-on-gke`
 
-    ---
-
-    :doc:`/gcp/admin-guide/installation-guide/deployment-on-gke`
-
-    Fire Deployment on GKE with MySQL Metadata DB
+      Fire Deployment on GKE with MySQL Metadata DB
 
 
 

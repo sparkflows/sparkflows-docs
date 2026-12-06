@@ -11,19 +11,16 @@ Key Highlights
 - **Modular Backend:** Uses components like FastAPI, LangChain, and ChromaDB.
 - **Reproducible Environment:** Compatible with `uv` for faster, lock-based dependency management.
 
-.. panels::
-    :container: container-lg pb-3
-    :column: text-center col-lg-6 col-md-6 col-sm-6 col-xs-12 p-2
+.. grid:: 1 2 2 2
+   :gutter: 3
 
-    :doc:`/user-guide/generative-ai/mcp/mcp-overview`
+   .. grid-item-card:: :doc:`/user-guide/generative-ai/mcp/mcp-overview`
 
-    MCP Overview
+      MCP Overview
 
-    ---
+   .. grid-item-card:: :doc:`/user-guide/generative-ai/mcp/mcp-installation`
 
-    :doc:`/user-guide/generative-ai/mcp/mcp-installation`
-
-    MCP Installation and Setup
+      MCP Installation and Setup
 
 .. toctree::
    :hidden:

@@ -1,138 +1,96 @@
 Read and Write Data
 ======================
 
-.. panels::
-    :container: container-lg pb-3
-        
-    :doc:`/tutorials/reading-writing/read-csv-file`
-    
-    Reading data from CSV file.
-    
-    ----
-    
-    :doc:`/tutorials/reading-writing/reading-json-file`
-    
-    Reading data from JSON file.
-    
-    ----
-    
-    :doc:`/tutorials/reading-writing/reading-parquet-file`
-    
-    Reading data from Parquet file.
-    
-    ----
-  
-    :doc:`/tutorials/reading-writing/reading-delta`
-    
-    Reading data from Delta Lake.
-    
-    ----
-    
-    :doc:`/tutorials/reading-writing/read-pdf-file`
-    
-    Reading data from PDF file and parses it's content into string.
-    
-    ----
-    
-    :doc:`/tutorials/reading-writing/reading-from-rdbms`
-    
-    Reading from JDBC sources like MySQL/Oracle/DB2/..
+.. grid:: 1 2 2 2
+   :gutter: 3
 
-    ----
-    
-    :doc:`/tutorials/reading-writing/elasticsearch`
-    
-    Read data from ElasticSearh, clean it and transform it as needed.
-    
-    ----
-    
-    :doc:`/tutorials/reading-writing/writing-csv`
-    
-    Reading data from CSV file and saving it to specified location.
-    
-    ----
-    
-    :doc:`/tutorials/reading-writing/writing-parquet`
-    
-    Reads data and write into Parquet file.
-    
-    ----
-     
-    :doc:`/tutorials/reading-writing/writing-delta`
-    
-    Reads data and write into Delta Lake.
-    
-    ----
-     
-    :doc:`/tutorials/reading-writing/merge-writing-delta`
-    
-    Reads data and write to Delta Lake using the merge option.
-    
-    ----
-   
-    :doc:`/tutorials/reading-writing/writing-json`
-    
-    Reads data and write to JSON file.
-    
-    ----
-    
-    :doc:`/tutorials/reading-writing/writing-hive`
-    
-    Reads data and saves it into HIVE.
-    
-    ----
-    
-    :doc:`/tutorials/reading-writing/mongodb`
-    
-    Reads and write from MongoDB.
-    
-    ----
-    
-    :doc:`/tutorials/reading-writing/processing-multiple-files`
-    
-    Reads in multiple CSV files available in specific directory.
-    
-    ----
-    
-    :doc:`/tutorials/reading-writing/dataset-reading-csv`
-    
-    Creating dataset of type CSV.
-    
-    ----
-    
-    :doc:`/tutorials/reading-writing/dataset-reading-avro`
+   .. grid-item-card:: :doc:`/tutorials/reading-writing/read-csv-file`
 
-    Creating dataset of type AVRO.
-    
-    ----
+      Reading data from CSV file.
 
-    :doc:`/tutorials/reading-writing/dataset-reading-json`
+   .. grid-item-card:: :doc:`/tutorials/reading-writing/reading-json-file`
 
-    Creating dataset of type JSON.
-    
-    ----
-    
-    :doc:`/tutorials/reading-writing/dataset-reading-parquet`
-    
-    Creating dataset of type Parquet.
-    
-    ----
-    
-    :doc:`/tutorials/reading-writing/dataset-reading-mysql`
-    
-    Creating dataset from MYSQL table.
+      Reading data from JSON file.
 
-    ----
-    
-    :doc:`/tutorials/reading-writing/readjdbc-large-dataset`
-    
-    Reading and Writing large dataset using ReadJDBC.
+   .. grid-item-card:: :doc:`/tutorials/reading-writing/reading-parquet-file`
 
-    ----
-    
-    :doc:`/tutorials/reading-writing/delta-merge`
-    
-    Merging source data with target Delta table using update, delete, and insert rules.
+      Reading data from Parquet file.
+
+   .. grid-item-card:: :doc:`/tutorials/reading-writing/reading-delta`
+
+      Reading data from Delta Lake.
+
+   .. grid-item-card:: :doc:`/tutorials/reading-writing/read-pdf-file`
+
+      Reading data from PDF file and parses it's content into string.
+
+   .. grid-item-card:: :doc:`/tutorials/reading-writing/reading-from-rdbms`
+
+      Reading from JDBC sources like MySQL/Oracle/DB2/..
+
+   .. grid-item-card:: :doc:`/tutorials/reading-writing/elasticsearch`
+
+      Read data from ElasticSearh, clean it and transform it as needed.
+
+   .. grid-item-card:: :doc:`/tutorials/reading-writing/writing-csv`
+
+      Reading data from CSV file and saving it to specified location.
+
+   .. grid-item-card:: :doc:`/tutorials/reading-writing/writing-parquet`
+
+      Reads data and write into Parquet file.
+
+   .. grid-item-card:: :doc:`/tutorials/reading-writing/writing-delta`
+
+      Reads data and write into Delta Lake.
+
+   .. grid-item-card:: :doc:`/tutorials/reading-writing/merge-writing-delta`
+
+      Reads data and write to Delta Lake using the merge option.
+
+   .. grid-item-card:: :doc:`/tutorials/reading-writing/writing-json`
+
+      Reads data and write to JSON file.
+
+   .. grid-item-card:: :doc:`/tutorials/reading-writing/writing-hive`
+
+      Reads data and saves it into HIVE.
+
+   .. grid-item-card:: :doc:`/tutorials/reading-writing/mongodb`
+
+      Reads and write from MongoDB.
+
+   .. grid-item-card:: :doc:`/tutorials/reading-writing/processing-multiple-files`
+
+      Reads in multiple CSV files available in specific directory.
+
+   .. grid-item-card:: :doc:`/tutorials/reading-writing/dataset-reading-csv`
+
+      Creating dataset of type CSV.
+
+   .. grid-item-card:: :doc:`/tutorials/reading-writing/dataset-reading-avro`
+
+      Creating dataset of type AVRO.
+
+   .. grid-item-card:: :doc:`/tutorials/reading-writing/dataset-reading-json`
+
+      Creating dataset of type JSON.
+
+   .. grid-item-card:: :doc:`/tutorials/reading-writing/dataset-reading-parquet`
+
+      Creating dataset of type Parquet.
+
+   .. grid-item-card:: :doc:`/tutorials/reading-writing/dataset-reading-mysql`
+
+      Creating dataset from MYSQL table.
+
+   .. grid-item-card:: :doc:`/tutorials/reading-writing/readjdbc-large-dataset`
+
+      Reading and Writing large dataset using ReadJDBC.
+
+   .. grid-item-card:: :doc:`/tutorials/reading-writing/delta-merge`
+
+      Merging source data with target Delta table using update, delete, and insert rules.
     
 .. toctree::
    :hidden:

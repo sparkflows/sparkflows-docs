@@ -1,18 +1,16 @@
 Reading Writing Files
 ====================
 
-.. panels::
-    :container: container-lg pb-3
+.. grid:: 1 2 2 2
+   :gutter: 3
 
-    :doc:`/user-guide/reading-writing/structured-files/index`
+   .. grid-item-card:: :doc:`/user-guide/reading-writing/structured-files/index`
 
-    Provides a number of Processors for reading and writing structured data from files. 
+      Provides a number of Processors for reading and writing structured data from files. 
 
-    ---
+   .. grid-item-card:: :doc:`/user-guide/reading-writing/unstructured-files/index`
 
-    :doc:`/user-guide/reading-writing/unstructured-files/index`
-
-    Provides a number of Processors for reading and writing unstructured data from files.
+      Provides a number of Processors for reading and writing unstructured data from files.
 
     
 

@@ -1,11 +1,10 @@
 OCR
 ===
 
-.. panels::
-    :container: container-lg pb-3
-    :column: col-lg-12 p-2
+.. grid:: 1 1 1 1
+   :gutter: 3
 
-    :doc:`/tutorials/ocr/ocr-tesseract`
+   .. grid-item-card:: :doc:`/tutorials/ocr/ocr-tesseract`
 
 .. toctree::
    :hidden:

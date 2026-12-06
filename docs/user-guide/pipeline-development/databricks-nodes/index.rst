@@ -6,27 +6,18 @@ Various nodes can be added to a Pipeline. Some of them are listed below:
 
 Below is a list of databricks nodes available when **Airflow** is enabled:
 
-.. panels::
-    :container: container-lg pb-3
-    :column: text-center col-lg-6 col-md-6 col-sm-6 col-xs-12 p-2
+.. grid:: 1 2 2 2
+   :gutter: 3
 
-    :doc:`create-databricks-cluster`
+   .. grid-item-card:: :doc:`create-databricks-cluster`
 
-    ---
+   .. grid-item-card:: :doc:`run-databricks-notebook`
 
-    :doc:`run-databricks-notebook`
+   .. grid-item-card:: :doc:`databricks-runnow`
 
-    ---
+   .. grid-item-card:: :doc:`databricks-workflow`
 
-    :doc:`databricks-runnow`
-
-    ---
-
-    :doc:`databricks-workflow`
-
-    ---
-
-    :doc:`databricks-terminate-cluster`
+   .. grid-item-card:: :doc:`databricks-terminate-cluster`
 
 .. toctree::
    :hidden:

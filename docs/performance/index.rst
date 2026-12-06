@@ -6,36 +6,28 @@ Performance is the cornerstone of any Big Data Processing. Fire is extremely opt
 
 There are certain things which need to be taken into account for any Spark job. Fire makes it extremely easy to apply them to a workflow.
 
-.. panels::
-    :container: container-lg pb-3
+.. grid:: 1 2 2 2
+   :gutter: 3
 
-    :doc:`/performance/caching-level`
+   .. grid-item-card:: :doc:`/performance/caching-level`
 
-    Setting the right caching level of the dataset outputs of the nodes is very important for performance in Apache Spark.
+      Setting the right caching level of the dataset outputs of the nodes is very important for performance in Apache Spark.
 
-    ---
+   .. grid-item-card:: :doc:`/performance/runtime-resources`
 
-    :doc:`/performance/runtime-resources`
+      When running Apache Spark jobs, we can define the number of executors, executor memory and number of vCores per executor.
 
-    When running Apache Spark jobs, we can define the number of executors, executor memory and number of vCores per executor.
+   .. grid-item-card:: :doc:`/performance/repartition`
 
-    ---  
+      Repartioning splits the datasets into the specified number of partitions.
 
-    :doc:`/performance/repartition`
+   .. grid-item-card:: :doc:`/performance/debug-mode`
 
-    Repartioning splits the datasets into the specified number of partitions.
+      Run the workflow in Debug mode which helps to know which Processor is exactly taking more time.
 
-    ---
+   .. grid-item-card:: :doc:`/performance/joins`
 
-    :doc:`/performance/debug-mode`
-
-    Run the workflow in Debug mode which helps to know which Processor is exactly taking more time.
-
-    ---
-
-    :doc:`/performance/joins`
-
-    Joins generally tend to be expensive operations. So it is important to tune them for performance.
+      Joins generally tend to be expensive operations. So it is important to tune them for performance.
 
 .. toctree::
    :hidden:

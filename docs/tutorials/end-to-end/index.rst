@@ -1,18 +1,16 @@
 End to End Tutorials
 ========
 
-.. panels::
-    :container: container-lg pb-3
+.. grid:: 1 2 2 2
+   :gutter: 3
 
-    :doc:`/tutorials/end-to-end/books-recommendations/index`
+   .. grid-item-card:: :doc:`/tutorials/end-to-end/books-recommendations/index`
 
-    An end to end Books Recommendations Tutorial.
+      An end to end Books Recommendations Tutorial.
 
-    ---
-    
-    :doc:`/tutorials/end-to-end/price-elasticity/index`
+   .. grid-item-card:: :doc:`/tutorials/end-to-end/price-elasticity/index`
 
-    Finds the price elasticity of all SKUs.
+      Finds the price elasticity of all SKUs.
     
 
 

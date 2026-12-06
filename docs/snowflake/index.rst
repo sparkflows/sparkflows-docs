@@ -16,31 +16,24 @@ Sparkflows uses the Snowflake Spark connector for reading from and writing to Sn
 
 For more details, read `Snowflake Documentation. <https://docs.snowflake.com/en/user-guide/spark-connector.html>`_
 
-.. panels::
-    :container: container-lg pb-3
-    :column: text-center col-lg-6 col-md-6 col-sm-6 col-xs-12 p-2
-    
-    :doc:`/snowflake/creating-snowflake-connection`
-    
-    Create a Snowflake connection
-    
-    ---
-    
-    :doc:`/snowflake/reading-snowflake`
-    
-    Read data from Snowflake
-    
-    ---
-    
-    :doc:`/snowflake/writing-snowflake`
-    
-    Write data to Snowflake
-    
-    ---
-    
-    :doc:`/snowflake/browse-snowflake-tables`
-    
-    Browse Snowflake tables
+.. grid:: 1 2 2 2
+   :gutter: 3
+
+   .. grid-item-card:: :doc:`/snowflake/creating-snowflake-connection`
+
+      Create a Snowflake connection
+
+   .. grid-item-card:: :doc:`/snowflake/reading-snowflake`
+
+      Read data from Snowflake
+
+   .. grid-item-card:: :doc:`/snowflake/writing-snowflake`
+
+      Write data to Snowflake
+
+   .. grid-item-card:: :doc:`/snowflake/browse-snowflake-tables`
+
+      Browse Snowflake tables
 
 .. toctree::
    :hidden:

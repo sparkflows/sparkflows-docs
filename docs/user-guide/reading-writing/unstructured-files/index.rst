@@ -2,26 +2,18 @@ Unstructured Files
 ==================
 Sparkflows provides a number of Processors or Nodes for reading and writing unstructured data from files.
 
-.. panels::
-    :container: container-lg pb-3
+.. grid:: 1 2 2 2
+   :gutter: 3
 
-    :doc:`/user-guide/reading-writing/unstructured-files/binary`
+   .. grid-item-card:: :doc:`/user-guide/reading-writing/unstructured-files/binary`
 
-    ---
+   .. grid-item-card:: :doc:`/user-guide/reading-writing/unstructured-files/pdf`
 
-    :doc:`/user-guide/reading-writing/unstructured-files/pdf`
+   .. grid-item-card:: :doc:`/user-guide/reading-writing/unstructured-files/pdf-image-ocr`
 
-    ---
+   .. grid-item-card:: :doc:`/user-guide/reading-writing/unstructured-files/text`
 
-    :doc:`/user-guide/reading-writing/unstructured-files/pdf-image-ocr`
-
-    ---
-
-    :doc:`/user-guide/reading-writing/unstructured-files/text`
-
-    ---
-
-    :doc:`/user-guide/reading-writing/unstructured-files/whole-text`
+   .. grid-item-card:: :doc:`/user-guide/reading-writing/unstructured-files/whole-text`
 
 
 

@@ -1,19 +1,16 @@
 Kubernetes
 ==========
 
-.. panels::
-    :container: container-lg pb-3
-    :column: text-center col-lg-6 col-md-6 col-sm-6 col-xs-12 p-2
+.. grid:: 1 2 2 2
+   :gutter: 3
 
-    :doc:`/commands/kubernetes/kubernetes-commands`
+   .. grid-item-card:: :doc:`/commands/kubernetes/kubernetes-commands`
 
-    Kubernetes commands Cheatsheet
+      Kubernetes commands Cheatsheet
 
-    ---
+   .. grid-item-card:: :doc:`/commands/kubernetes/kubernetes-caching`
 
-    :doc:`/commands/kubernetes/kubernetes-caching`
-
-    Pre-pulling Images in Kubernetes.
+      Pre-pulling Images in Kubernetes.
 
 
 .. toctree::

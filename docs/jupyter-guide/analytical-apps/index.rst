@@ -7,45 +7,32 @@ In order to output text, tables, charts from Jupyter Notebook to Analytical App 
 
 The Jupyter Notebook can be wrapped in a Docker Container and executed by Sparkflows on a Kubernetes Cluster.
 
-.. panels::
-    :container: container-lg pb-3
-    :column: text-center col-lg-6 col-md-6 col-sm-6 col-xs-12 p-2
-    
-    :doc:`/jupyter-guide/analytical-apps/pre-requisites`
+.. grid:: 1 2 2 2
+   :gutter: 3
 
-    Pre-requisites requirements
+   .. grid-item-card:: :doc:`/jupyter-guide/analytical-apps/pre-requisites`
 
-    ---
+      Pre-requisites requirements
 
-    :doc:`/jupyter-guide/analytical-apps/create-notebook`
+   .. grid-item-card:: :doc:`/jupyter-guide/analytical-apps/create-notebook`
 
-    Steps for creating Jupyter Notebook 
+      Steps for creating Jupyter Notebook 
 
-    ---
+   .. grid-item-card:: :doc:`/jupyter-guide/analytical-apps/output-to-analytical-app`
 
-    :doc:`/jupyter-guide/analytical-apps/output-to-analytical-app`
+      Steps to output results to Analytical App
 
-    Steps to output results to Analytical App
+   .. grid-item-card:: :doc:`/jupyter-guide/analytical-apps/create-docker-image`
 
-    ---
+      Steps for creating Docker image
 
-    :doc:`/jupyter-guide/analytical-apps/create-docker-image`
+   .. grid-item-card:: :doc:`/jupyter-guide/analytical-apps/creating-jupyter-notebook-connection`
 
-    Steps for creating Docker image
+      Steps for creating Jupyter Notebook connection
 
-    ---
+   .. grid-item-card:: :doc:`/jupyter-guide/analytical-apps/creating-analytical-app`
 
-
-    :doc:`/jupyter-guide/analytical-apps/creating-jupyter-notebook-connection`
-
-    Steps for creating Jupyter Notebook connection
-
-    ---
-
-
-    :doc:`/jupyter-guide/analytical-apps/creating-analytical-app`
-
-    Steps for creating Analytical App
+      Steps for creating Analytical App
     
 
 .. toctree::

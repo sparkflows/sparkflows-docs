@@ -5,37 +5,28 @@ Agent Orchestration covers using the canvas to build a multi-agent orchestration
 It explains how to add and connect agents, pass data between them, control which path a run takes,
 and prepare data between steps.
 
-.. panels::
-    :container: container-lg pb-3
-    :column: col-lg-6 col-md-6 col-xs-12 p-2
+.. grid:: 1 1 2 2
+   :gutter: 3
 
-    :doc:`/agentic-ai-guide/agent-orchestration/orchestration-overview`
+   .. grid-item-card:: :doc:`/agentic-ai-guide/agent-orchestration/orchestration-overview`
 
-    Building multi-agent orchestration using the canvas.
+      Building multi-agent orchestration using the canvas.
 
-    ---
+   .. grid-item-card:: :doc:`/agentic-ai-guide/agent-orchestration/agent-node`
 
-    :doc:`/agentic-ai-guide/agent-orchestration/agent-node`
+      Adding a model-powered step to a flow and giving it one clear job.
 
-    Adding a model-powered step to a flow and giving it one clear job.
+   .. grid-item-card:: :doc:`/agentic-ai-guide/agent-orchestration/passing-data`
 
-    ---
+      Passing data between steps and using earlier values in a step's settings.
 
-    :doc:`/agentic-ai-guide/agent-orchestration/passing-data`
+   .. grid-item-card:: :doc:`/agentic-ai-guide/agent-orchestration/control-flow`
 
-    Passing data between steps and using earlier values in a step's settings.
+      Controlling where a run goes using Condition, Router and Guardrails nodes.
 
-    ---
+   .. grid-item-card:: :doc:`/agentic-ai-guide/agent-orchestration/data-transformation`
 
-    :doc:`/agentic-ai-guide/agent-orchestration/control-flow`
-
-    Controlling where a run goes using Condition, Router and Guardrails nodes.
-
-    ---
-
-    :doc:`/agentic-ai-guide/agent-orchestration/data-transformation`
-
-    Transformations performed on data using data transformation nodes.
+      Transformations performed on data using data transformation nodes.
 
 .. toctree::
    :hidden:

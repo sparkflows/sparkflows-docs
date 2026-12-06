@@ -4,19 +4,16 @@ Data Proc Configurations
 Sparkflows can be configured to use Data Proc Connection and submit the job on it:
 
 
-.. panels::
-    :container: container-lg pb-3
-    :column: text-center col-lg-6 col-md-6 col-sm-6 col-xs-12 p-2
+.. grid:: 1 2 2 2
+   :gutter: 3
 
-    :doc:`/gcp/admin-guide/dataproc/config`
+   .. grid-item-card:: :doc:`/gcp/admin-guide/dataproc/config`
 
-    Configure GCP Configuration.
+      Configure GCP Configuration.
 
-    ---
+   .. grid-item-card:: :doc:`/gcp/admin-guide/dataproc/connection`
 
-    :doc:`/gcp/admin-guide/dataproc/connection`
-
-    Data Proc Connection Setup.
+      Data Proc Connection Setup.
     
 
 .. toctree::

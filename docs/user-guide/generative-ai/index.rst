@@ -4,67 +4,48 @@ Generative AI
 Sparkflows empowers users to leverage the remarkable Generative AI capabilities by offering numerous processors based on Hugging Face Library. It allows users to host their models and infrastructure either in-house (on-premises or on the cloud within a Virtual Private Cloud) or access licensed models such as GPT-4 through APIs. This versatility ensures that customers can seamlessly harness the power of Generative-AI in a manner that best suits their specific needs and preferences.
 
 
-.. panels::
-    :container: container-lg pb-3
-    :column: text-center col-lg-6 col-md-6 col-sm-6 col-xs-12 p-2
+.. grid:: 1 2 2 2
+   :gutter: 3
 
-    :doc:`/user-guide/generative-ai/gen-ai-overview`
+   .. grid-item-card:: :doc:`/user-guide/generative-ai/gen-ai-overview`
 
-    Generative AI Overview
+      Generative AI Overview
 
-    ---
+   .. grid-item-card:: :doc:`/user-guide/generative-ai/gen-ai-processors`
 
-    :doc:`/user-guide/generative-ai/gen-ai-processors`
+      Generative AI Processors
 
-    Generative AI Processors
+   .. grid-item-card:: :doc:`/user-guide/generative-ai/text-analysis`
 
-    ---
+      Text Analysis
 
-    :doc:`/user-guide/generative-ai/text-analysis`
+   .. grid-item-card:: :doc:`/user-guide/generative-ai/rag`
 
-    Text Analysis
+      Retrieval-Augmented Generation (RAG)
 
-    ---
+   .. grid-item-card:: :doc:`/user-guide/generative-ai/multi-llm-query`
 
-    :doc:`/user-guide/generative-ai/rag`
+      Multi LLM Query
 
-    Retrieval-Augmented Generation (RAG)
+   .. grid-item-card:: :doc:`/user-guide/generative-ai/document-to-text`
 
-    ---
+      Document To Text
 
-    :doc:`/user-guide/generative-ai/multi-llm-query`
+   .. grid-item-card:: :doc:`/user-guide/generative-ai/gen-ai-implementations`
 
-    Multi LLM Query
+      Generative AI Sample Apps
 
-    ---
+   .. grid-item-card:: :doc:`/user-guide/generative-ai/gen-ai-nlq`
 
-    :doc:`/user-guide/generative-ai/document-to-text`
+      NLQ Processor and App
 
-    Document To Text
+   .. grid-item-card:: :doc:`/user-guide/generative-ai/vector-db/index`
 
-    ---
+      Vector Databases
 
-    :doc:`/user-guide/generative-ai/gen-ai-implementations`
+   .. grid-item-card:: :doc:`/user-guide/generative-ai/mcp/index`
 
-    Generative AI Sample Apps
-
-    ---
-
-    :doc:`/user-guide/generative-ai/gen-ai-nlq`
-
-    NLQ Processor and App
-
-    ---
-
-    :doc:`/user-guide/generative-ai/vector-db/index`
-
-    Vector Databases
-    
-    ---
-
-    :doc:`/user-guide/generative-ai/mcp/index`
-
-    Model Context Protocol (MCP)
+      Model Context Protocol (MCP)
 
 .. toctree::
    :hidden:

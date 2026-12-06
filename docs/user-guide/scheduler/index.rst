@@ -1,23 +1,16 @@
 Scheduler
 ==============
 
-.. panels::
-    :container: container-lg pb-3
-    :column: text-center col-lg-6 col-md-6 col-sm-6 col-xs-12 p-2
+.. grid:: 1 2 2 2
+   :gutter: 3
 
-    :doc:`scheduling-workflows`
+   .. grid-item-card:: :doc:`scheduling-workflows`
 
-    ---
+   .. grid-item-card:: :doc:`alerts`
 
-    :doc:`alerts`
+   .. grid-item-card:: :doc:`triggering-workflows-by-event`
 
-    ---
-
-    :doc:`triggering-workflows-by-event`
-
-    ---
-
-    :doc:`scheduling-pipeline`
+   .. grid-item-card:: :doc:`scheduling-pipeline`
 
     
 

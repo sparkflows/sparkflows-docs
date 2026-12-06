@@ -1,15 +1,12 @@
 Model Monitoring
 ====
 
-.. panels::
-    :container: container-lg pb-3
-    :column: text-center col-lg-6 col-md-6 col-sm-6 col-xs-12 p-2
+.. grid:: 1 2 2 2
+   :gutter: 3
 
-    :doc:`/mlops/user-guide/model-monitoring/model_monitoring`
+   .. grid-item-card:: :doc:`/mlops/user-guide/model-monitoring/model_monitoring`
 
-    ---
-
-    :doc:`/mlops/user-guide/model-monitoring/node-ml-data-metrics`
+   .. grid-item-card:: :doc:`/mlops/user-guide/model-monitoring/node-ml-data-metrics`
 
 
 

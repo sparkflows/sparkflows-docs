@@ -38,13 +38,13 @@ Full setup steps are in the create guide below.
 Create an AI Assistant
 ----------------------
 
-.. panels::
-    :container: container-lg pb-3
+.. grid:: 1 2 2 2
+   :gutter: 3
 
-    :doc:`/user-guide/ai-assistant/copilot`
+   .. grid-item-card:: :doc:`/user-guide/ai-assistant/copilot`
 
-    Create and manage an AI Assistant under Administration. Choose a Gen AI
-    connection and, optionally, MCP connections.
+      Create and manage an AI Assistant under Administration. Choose a Gen AI
+      connection and, optionally, MCP connections.
 
 Where to use it
 ---------------
@@ -52,34 +52,28 @@ Where to use it
 After an AI Assistant exists, open it from the designer or project screens
 that match your task.
 
-.. panels::
-    :container: container-lg pb-3
+.. grid:: 1 2 2 2
+   :gutter: 3
 
-    :doc:`/user-guide/ai-assistant/copilot-wf`
+   .. grid-item-card:: :doc:`/user-guide/ai-assistant/copilot-wf`
 
-    Generate and preview workflows in the Workflow Designer. Includes sample
-    prompts, activities, and history.
+      Generate and preview workflows in the Workflow Designer. Includes sample
+      prompts, activities, and history.
 
-    ---
+   .. grid-item-card:: :doc:`/user-guide/ai-assistant/copilot-pipeline`
 
-    :doc:`/user-guide/ai-assistant/copilot-pipeline`
+      Generate and preview pipelines in the Pipeline Designer. Same assistant
+      features as workflows, for pipeline JSON and canvas.
 
-    Generate and preview pipelines in the Pipeline Designer. Same assistant
-    features as workflows, for pipeline JSON and canvas.
+   .. grid-item-card:: :doc:`/user-guide/ai-assistant/copilot-nodes`
 
-    ---
+      Write or refine node-level Natural Language Queries (NLQ) from a node
+      dialog.
 
-    :doc:`/user-guide/ai-assistant/copilot-nodes`
+   .. grid-item-card:: :doc:`/user-guide/ai-assistant/copilot-project`
 
-    Write or refine node-level Natural Language Queries (NLQ) from a node
-    dialog.
-
-    ---
-
-    :doc:`/user-guide/ai-assistant/copilot-project`
-
-    Create a project from a natural-language description, including datasets
-    and workflows.
+      Create a project from a natural-language description, including datasets
+      and workflows.
 
 MCP (optional)
 --------------
@@ -87,13 +81,13 @@ MCP (optional)
 Connect Model Context Protocol (MCP) tools so AI Assistant can inspect data
 and return structured tool responses while generating nodes.
 
-.. panels::
-    :container: container-lg pb-3
+.. grid:: 1 2 2 2
+   :gutter: 3
 
-    :doc:`/user-guide/ai-assistant/mcp-copilot`
+   .. grid-item-card:: :doc:`/user-guide/ai-assistant/mcp-copilot`
 
-    Create an MCP connection, attach it to an AI Assistant, and run sample
-    queries from the designer.
+      Create an MCP connection, attach it to an AI Assistant, and run sample
+      queries from the designer.
 
 Feedback and reports
 --------------------
@@ -101,32 +95,30 @@ Feedback and reports
 Capture quality signal on assistant responses and route report emails to
 admins.
 
-.. panels::
-    :container: container-lg pb-3
+.. grid:: 1 2 2 2
+   :gutter: 3
 
-    :doc:`/user-guide/ai-assistant/copilot-features`
+   .. grid-item-card:: :doc:`/user-guide/ai-assistant/copilot-features`
 
-    Submit feedback, report issues, review them in Administration, and
-    configure report email recipients.
+      Submit feedback, report issues, review them in Administration, and
+      configure report email recipients.
 
 Prompt examples
 ---------------
 
 Use these galleries for ready-made prompts you can copy and adapt.
 
-.. panels::
-    :container: container-lg pb-3
+.. grid:: 1 2 2 2
+   :gutter: 3
 
-    :doc:`/user-guide/ai-assistant/copilot-workflow-examples/index`
+   .. grid-item-card:: :doc:`/user-guide/ai-assistant/copilot-workflow-examples/index`
 
-    Create workflows, update existing ones, and add nodes with example
-    prompts.
+      Create workflows, update existing ones, and add nodes with example
+      prompts.
 
-    ---
+   .. grid-item-card:: :doc:`/user-guide/ai-assistant/copilot-pipeline-examples/index`
 
-    :doc:`/user-guide/ai-assistant/copilot-pipeline-examples/index`
-
-    Create and update pipelines with example prompts.
+      Create and update pipelines with example prompts.
 
 
 .. toctree::

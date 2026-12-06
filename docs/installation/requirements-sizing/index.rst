@@ -3,19 +3,16 @@ System Requirements & Sizing
 
 Review hardware sizing and cloud infrastructure requirements before you install Sparkflows.
 
-.. panels::
-   :container: container-lg pb-3
-   :column: text-center col-lg-6 col-md-6 col-sm-6 col-xs-12 p-2
+.. grid:: 1 2 2 2
+   :gutter: 3
 
-   :doc:`/installation/requirements-sizing/sizing`
+   .. grid-item-card:: :doc:`/installation/requirements-sizing/sizing`
 
-   Machine sizing guidelines by user count and workload.
+      Machine sizing guidelines by user count and workload.
 
-   ---
+   .. grid-item-card:: :doc:`/installation/requirements-sizing/infrastructure/index`
 
-   :doc:`/installation/requirements-sizing/infrastructure/index`
-
-   Infrastructure deployment requirements for AWS, Azure, GCP, and Digital Ocean.
+      Infrastructure deployment requirements for AWS, Azure, GCP, and Digital Ocean.
 
 .. toctree::
    :hidden:

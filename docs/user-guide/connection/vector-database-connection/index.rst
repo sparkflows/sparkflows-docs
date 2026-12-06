@@ -14,14 +14,12 @@ The Vector DB should ideally support the following:
 Sparkflows integrates seamlessly with vector databases like Pinecone, FAISS, Weaviate, and Milvus through their APIs and SDKs.
 
 
-.. panels::
-    :container: container-lg pb-3
-    :column: text-center col-lg-4 col-md-4 col-sm-4 col-xs-12 p-2
+.. grid:: 1 3 3 3
+   :gutter: 3
 
+   .. grid-item-card:: :doc:`/user-guide/connection/vector-database-connection/pinecone-connection`
 
-    :doc:`/user-guide/connection/vector-database-connection/pinecone-connection`
-
-    Learn to create connection.
+      Learn to create connection.
 
 .. toctree::
    :hidden:

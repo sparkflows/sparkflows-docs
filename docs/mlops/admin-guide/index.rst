@@ -3,19 +3,14 @@ Admin Guide
 
 Explore different options available in Sparkflows MLOps to deploy models.
 
-.. panels::
-    :container: container-lg pb-3
-    :column: text-center col-lg-6 col-md-6 col-sm-6 col-xs-12 p-2
-    
-    :doc:`/mlops/admin-guide/offline-model-serving`
-    
-     ---
-    
-    :doc:`/mlops/admin-guide/online-model-serving`
+.. grid:: 1 2 2 2
+   :gutter: 3
 
-     ---
-    
-    :doc:`/mlops/admin-guide/influx-db/index`
+   .. grid-item-card:: :doc:`/mlops/admin-guide/offline-model-serving`
+
+   .. grid-item-card:: :doc:`/mlops/admin-guide/online-model-serving`
+
+   .. grid-item-card:: :doc:`/mlops/admin-guide/influx-db/index`
 
 
 

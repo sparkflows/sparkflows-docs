@@ -1,31 +1,24 @@
 MLOps Guide
 ======
 
-.. panels::
-    :container: container-lg pb-3
-    :column: text-center col-lg-6 col-md-6 col-sm-6 col-xs-12 p-2
-    
-    :doc:`/mlops/introduction`
-    
-    Introduction to MLOps.
-    
-    ---
-    
-    :doc:`/mlops/admin-guide/index`
+.. grid:: 1 2 2 2
+   :gutter: 3
 
-    MLOps Admin Guide.
+   .. grid-item-card:: :doc:`/mlops/introduction`
 
-    ---
+      Introduction to MLOps.
 
-    :doc:`/mlops/user-guide/index`
+   .. grid-item-card:: :doc:`/mlops/admin-guide/index`
 
-    MLOps User Guide.
+      MLOps Admin Guide.
 
-    ---
+   .. grid-item-card:: :doc:`/mlops/user-guide/index`
 
-    :doc:`/mlops/end-to-end-examples/index`
+      MLOps User Guide.
 
-    MLOps Examples.
+   .. grid-item-card:: :doc:`/mlops/end-to-end-examples/index`
+
+      MLOps Examples.
 
 
 

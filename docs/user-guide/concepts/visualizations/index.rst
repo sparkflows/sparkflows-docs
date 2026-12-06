@@ -2,19 +2,14 @@
 Reports and Dashboards
 ====
 
-.. panels::
-    :container: container-lg pb-3
-    :column: text-center col-lg-6 col-md-6 col-sm-6 col-xs-12 p-2
+.. grid:: 1 2 2 2
+   :gutter: 3
 
-    :doc:`visualization-processors`
-    
-    ---
+   .. grid-item-card:: :doc:`visualization-processors`
 
-    :doc:`/user-guide/data-visualization-reports/index`
+   .. grid-item-card:: :doc:`/user-guide/data-visualization-reports/index`
 
-    ---
-
-    :doc:`/user-guide/data-visualization-dashboards/index`
+   .. grid-item-card:: :doc:`/user-guide/data-visualization-dashboards/index`
 
    
 

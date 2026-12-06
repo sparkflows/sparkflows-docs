@@ -2,58 +2,34 @@
 FAQ
 ===
 
-.. panels::
-    :container: container-lg pb-3
-    
-    :doc:`/faq/installation`
-    
-    ---
-    
-    :doc:`/faq/data-sources`
+.. grid:: 1 2 2 2
+   :gutter: 3
 
-    ---
-    
-    :doc:`/faq/scheduling-workflows`
+   .. grid-item-card:: :doc:`/faq/installation`
 
-    ---
+   .. grid-item-card:: :doc:`/faq/data-sources`
 
-    :doc:`/faq/workflow-export-import`
+   .. grid-item-card:: :doc:`/faq/scheduling-workflows`
 
-    ---
+   .. grid-item-card:: :doc:`/faq/workflow-export-import`
 
-    :doc:`/faq/submit-jobs`
+   .. grid-item-card:: :doc:`/faq/submit-jobs`
 
-    ---
- 
-    :doc:`/faq/distributions-supported`
+   .. grid-item-card:: :doc:`/faq/distributions-supported`
 
-    ---
-    
-    :doc:`/faq/multi-user`
+   .. grid-item-card:: :doc:`/faq/multi-user`
 
-    ---
+   .. grid-item-card:: :doc:`/faq/workflow-execution`
 
-    :doc:`/faq/workflow-execution`
+   .. grid-item-card:: :doc:`/faq/hadoop-installation-prerequisites`
 
-    ---
+   .. grid-item-card:: :doc:`/faq/custom-nodes`
 
-    :doc:`/faq/hadoop-installation-prerequisites`
-    
-    ---
+   .. grid-item-card:: :doc:`/faq/logs`
 
-    :doc:`/faq/custom-nodes`
+   .. grid-item-card:: :doc:`/faq/test-api`
 
-    ---
-
-    :doc:`/faq/logs`
-    
-    ---
-
-    :doc:`/faq/test-api` 
-
-    ---
-
-    :doc:`/faq/python-packages`
+   .. grid-item-card:: :doc:`/faq/python-packages`
     
 .. toctree::
    :maxdepth: 2

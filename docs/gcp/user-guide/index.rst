@@ -1,31 +1,24 @@
 GCP User Guide
 =========
 
-.. panels::
-    :container: container-lg pb-3
-    :column: text-center col-lg-6 col-md-6 col-sm-6 col-xs-12 p-2
+.. grid:: 1 2 2 2
+   :gutter: 3
 
-    :doc:`/gcp/user-guide/reading-bigquery`
+   .. grid-item-card:: :doc:`/gcp/user-guide/reading-bigquery`
 
-    Reading from BigQuery.
-    
-    ---
+      Reading from BigQuery.
 
-    :doc:`/gcp/user-guide/writing-bigquery`
+   .. grid-item-card:: :doc:`/gcp/user-guide/writing-bigquery`
 
-    Writing to BigQuery.
+      Writing to BigQuery.
 
-    ---
+   .. grid-item-card:: :doc:`/gcp/user-guide/reading-gcs`
 
-    :doc:`/gcp/user-guide/reading-gcs`
+      Reading from GCS.
 
-    Reading from GCS.
+   .. grid-item-card:: :doc:`/gcp/user-guide/writing-gcs`
 
-    ---
-
-    :doc:`/gcp/user-guide/writing-gcs`
-
-    Writing to GCS.
+      Writing to GCS.
 
 .. toctree::
    :hidden:

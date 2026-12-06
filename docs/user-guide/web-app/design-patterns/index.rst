@@ -1,54 +1,40 @@
 Design Patterns
 =========
 
-.. panels::
-    :container: container-lg pb-3
+.. grid:: 1 2 2 2
+   :gutter: 3
 
-    :doc:`/user-guide/web-app/design-patterns/browse-download-file`
+   .. grid-item-card:: :doc:`/user-guide/web-app/design-patterns/browse-download-file`
 
-    Include browse and download file feature in analytical app.
+      Include browse and download file feature in analytical app.
 
-    ---
+   .. grid-item-card:: :doc:`/user-guide/web-app/design-patterns/yaml-file-integration`
 
-    :doc:`/user-guide/web-app/design-patterns/yaml-file-integration`
+      Enable YAML file integration in analytical app.
 
-    Enable YAML file integration in analytical app.
+   .. grid-item-card:: :doc:`/user-guide/web-app/design-patterns/map-table-columns`
 
-    ---
+      Map table columns in analytical apps by selecting databricks db, tables and running query.
 
-    :doc:`/user-guide/web-app/design-patterns/map-table-columns`
+   .. grid-item-card:: :doc:`/user-guide/web-app/design-patterns/cascading-dropdowns`
 
-    Map table columns in analytical apps by selecting databricks db, tables and running query.
+      Create cascading dropdowns in analytical app.
 
-    ---
+   .. grid-item-card:: :doc:`/user-guide/web-app/design-patterns/multiple-file-upload`
 
-    :doc:`/user-guide/web-app/design-patterns/cascading-dropdowns`
+      Create analytical apps with option to Upload multiple files.
 
-    Create cascading dropdowns in analytical app.
+   .. grid-item-card:: :doc:`/user-guide/web-app/design-patterns/advanceLogic`
 
-    ---
+      Create analytical app with advanced parameters design.
 
-    :doc:`/user-guide/web-app/design-patterns/multiple-file-upload`
+   .. grid-item-card:: :doc:`/user-guide/web-app/design-patterns/Tab navigation and validation`
 
-    Create analytical apps with option to Upload multiple files.
+      Create analytical apps with multiple tabs.
 
-    ---
+   .. grid-item-card:: :doc:`/user-guide/web-app/design-patterns/analytics-app-extension`
 
-    :doc:`/user-guide/web-app/design-patterns/advanceLogic`
-
-    Create analytical app with advanced parameters design.
-
-    ---
-
-    :doc:`/user-guide/web-app/design-patterns/Tab navigation and validation`
-
-    Create analytical apps with multiple tabs.
-
-    ---
-
-    :doc:`/user-guide/web-app/design-patterns/analytics-app-extension`
-
-    Nested workflow execution by setting workflow or notebook option in run stage.
+      Nested workflow execution by setting workflow or notebook option in run stage.
    
 
     

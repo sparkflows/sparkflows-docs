@@ -1,42 +1,32 @@
 H2O
 ===
 
-.. panels::
-    :container: container-lg pb-3
+.. grid:: 1 2 2 2
+   :gutter: 3
 
-    :doc:`/user-guide/machine-learning/h2o/building-h20-workflows`
-    
-    Building H2O workflows
-    
-    ---
+   .. grid-item-card:: :doc:`/user-guide/machine-learning/h2o/building-h20-workflows`
 
-    :doc:`/user-guide/machine-learning/h2o/clustering`
+      Building H2O workflows
 
-    Clustering using H2O
-    
-    ---
+   .. grid-item-card:: :doc:`/user-guide/machine-learning/h2o/clustering`
 
-    :doc:`/user-guide/machine-learning/h2o/regression-classification/index`
+      Clustering using H2O
 
-    Regression & Classification using H2O
-    
-    ---
+   .. grid-item-card:: :doc:`/user-guide/machine-learning/h2o/regression-classification/index`
 
-    :doc:`/user-guide/machine-learning/h2o/anomaly-detection`
+      Regression & Classification using H2O
 
-    Anomaly Detection using H2O
-   
-    ---
+   .. grid-item-card:: :doc:`/user-guide/machine-learning/h2o/anomaly-detection`
 
-    :doc:`/user-guide/machine-learning/h2o/PCA`
+      Anomaly Detection using H2O
 
-    Principal Component Analysis (PCA) using H2O
-    
-    ---
+   .. grid-item-card:: :doc:`/user-guide/machine-learning/h2o/PCA`
 
-    :doc:`/user-guide/machine-learning/h2o/shapley`
+      Principal Component Analysis (PCA) using H2O
 
-    Shapley values for Tree based Regression and Binomial classification problems
+   .. grid-item-card:: :doc:`/user-guide/machine-learning/h2o/shapley`
+
+      Shapley values for Tree based Regression and Binomial classification problems
     
 .. toctree::
    :hidden:

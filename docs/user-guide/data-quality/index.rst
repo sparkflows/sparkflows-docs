@@ -10,19 +10,16 @@ Sparkflows offers a large number of automated Data Quality Assessment and Cleans
     :width: 70%
 
 
-.. panels::
-    :container: container-lg pb-3
-    :column: text-center col-lg-6 col-md-6 col-sm-6 col-xs-12 p-2
+.. grid:: 1 2 2 2
+   :gutter: 3
 
-    :doc:`/user-guide/data-quality/automated-data-quality`
+   .. grid-item-card:: :doc:`/user-guide/data-quality/automated-data-quality`
 
-    Automated Data Quality
+      Automated Data Quality
 
-    ---
+   .. grid-item-card:: :doc:`/user-guide/data-quality/standard-data-quality-processors`
 
-    :doc:`/user-guide/data-quality/standard-data-quality-processors`
-
-    Data Quality Processors
+      Data Quality Processors
 
     
 

@@ -1,19 +1,16 @@
 JupyterHub
 ==========
 
-.. panels::
-    :container: container-lg pb-3
-    :column: text-center col-lg-6 col-md-6 col-sm-6 col-xs-12 p-2
-    
-    :doc:`/jupyter-guide/jupyter-hub/installation`
+.. grid:: 1 2 2 2
+   :gutter: 3
 
-    Steps for installing JupyterHub
+   .. grid-item-card:: :doc:`/jupyter-guide/jupyter-hub/installation`
 
-    ---
+      Steps for installing JupyterHub
 
-    :doc:`/jupyter-guide/jupyter-hub/configuring-fire-insights`
+   .. grid-item-card:: :doc:`/jupyter-guide/jupyter-hub/configuring-fire-insights`
 
-    Steps for Configuring JupyterHub in Sparkflows
+      Steps for Configuring JupyterHub in Sparkflows
 
 
 .. toctree::

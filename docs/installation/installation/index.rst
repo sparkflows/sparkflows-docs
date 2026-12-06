@@ -34,67 +34,48 @@ Before installing Sparkflows, choose the deployment model that best fits your en
      - Kubernetes
 
 
-.. panels::
-   :container: container-lg pb-3
-   :column: text-center col-lg-6 col-md-6 col-sm-6 col-xs-12 p-2
+.. grid:: 1 2 2 2
+   :gutter: 3
 
-   :doc:`/installation/installation/linux-installation/index`
+   .. grid-item-card:: :doc:`/installation/installation/linux-installation/index`
 
-   Sparkflows Installation on Linux
+      Sparkflows Installation on Linux
 
-   ---
+   .. grid-item-card:: :doc:`/installation/installation/docker-linux-install`
 
-   :doc:`/installation/installation/docker-linux-install`
+      Running Sparkflows Docker Image on Linux
 
-   Running Sparkflows Docker Image on Linux
+   .. grid-item-card:: :doc:`/installation/installation/macos-install/index`
 
-   ---
+      Sparkflows Installation on MacOS
 
-   :doc:`/installation/installation/macos-install/index`
+   .. grid-item-card:: :doc:`/installation/installation/windows-tgz/index`
 
-   Sparkflows Installation on MacOS
+      Sparkflows Installation on Windows
 
-   ---
+   .. grid-item-card:: :doc:`/installation/installation/windows-laptop-desktop-installer`
 
-   :doc:`/installation/installation/windows-tgz/index`
+      Sparkflows Installer for Windows Laptop and Desktops
 
-   Sparkflows Installation on Windows
+   .. grid-item-card:: :doc:`/installation/installation/docker-windows-install`
 
-   ---
+      Running Sparkflows Docker Image on Windows 10
 
-   :doc:`/installation/installation/windows-laptop-desktop-installer`
+   .. grid-item-card:: :doc:`/installation/installation/kubernetes-install`
 
-   Sparkflows Installer for Windows Laptop and Desktops
+      Sparkflows Installation on Kubernetes
 
-   ---
+   .. grid-item-card:: :doc:`/installation/installation/aws`
 
-   :doc:`/installation/installation/docker-windows-install`
+      Deploy Sparkflows on AWS
 
-   Running Sparkflows Docker Image on Windows 10
+   .. grid-item-card:: :doc:`/installation/installation/azure`
 
-   ---
+      Deploy Sparkflows on Azure
 
-   :doc:`/installation/installation/kubernetes-install`
+   .. grid-item-card:: :doc:`/installation/installation/gcp`
 
-   Sparkflows Installation on Kubernetes
-
-   ---
-
-   :doc:`/installation/installation/aws`
-
-   Deploy Sparkflows on AWS
-
-   ---
-
-   :doc:`/installation/installation/azure`
-
-   Deploy Sparkflows on Azure
-
-   ---
-
-   :doc:`/installation/installation/gcp`
-
-   Deploy Sparkflows on GCP
+      Deploy Sparkflows on GCP
 
 
 .. toctree::

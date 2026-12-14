@@ -7,7 +7,6 @@ Once the training workflow completes, the model is saved into the **Sparkflows m
 * As Python Scorer in Standalone Docker Image
 * As Registered Models in MLflow
 * As MLflow Scoring Container on Sagemaker in Batch Mode
-* As MLflow Scoring Container on AzureML in Batch Mode
 
 The detailed explanations of the above approaches for offline model serving are given below:
 
@@ -28,7 +27,7 @@ As Python Scorer in Standalone Docker Image
 
 As Registered Models in MLflow
 ------------
-  * The model residing natively in the Sparkflows model registry can be logged and registered in MLflow by clicking the **Register** button in the **Actions** menu. 
+  * The model residing natively in the Sparkflows model registry can be logged and registered in MLflow by clicking the **Register** icon (the circled *R*) in the **Actions** column. An admin must first connect MLflow; see :doc:`/mlops/admin-guide/mlflow`. 
   * Once the model is registered in MLflow, python script can be used to score batches of rows, as shown below.
 
     .. figure:: ../../_assets/mlops/mlops_mlflow_score.png
@@ -38,8 +37,3 @@ As Registered Models in MLflow
 As MLflow Scoring Container on Sagemaker in Batch Mode
 -------------
   * Please contact us to deploy the model in Sagemaker. The model can be deployed to Sagemaker by click of a button from Sparkflows.
-
-
-As MLflow Scoring Container on AzureML in Batch Mode
---------------
-  * Please contact us to deploy the model in AzureML. The model can be deployed to AzureML by click of a button from Sparkflows.

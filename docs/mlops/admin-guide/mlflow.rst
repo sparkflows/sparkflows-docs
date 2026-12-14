@@ -179,6 +179,18 @@ Step 3: Register a model
 
 The model then shows in MLflow under **Models**, named ``<project name>-<workflow name>``, and its run shows under **Experiments** in the experiment of the same name.
 
+Each registered model is a run in that experiment. In the run list of the experiment:
+
+* **User** is the Sparkflows user who clicked Register. (Older releases recorded the operating-system account of the Sparkflows Python engine instead, such as ``sparkflows``.)
+* **Version** and the ``version`` tag are the version of the model in Sparkflows (the **Version** column on **Models > ML Models**).
+* The ``champion`` tag is ``true`` for the model selected as champion on **Models > ML Models**.
+
+.. figure:: ../../_assets/mlops/mlflow/mlflow-runs-user.png
+   :alt: Runs registered from Sparkflows, with the Sparkflows user in the User column
+   :width: 100%
+
+   Runs registered from Sparkflows. The experiment is named ``<project name>-<workflow name>``, and the User column shows who registered each model.
+
 After registering, the Register icon is replaced by the **Log Model** icon (a clock). It logs the model again to the same MLflow run, without creating a new version. Each new training run of the workflow creates a new model row, and registering it adds a new version.
 
 If the hover text of the Register icon says *"Persist the model to disk to register"*, the model has no saved path (save the model in the training workflow), or ``mlops.mlflow.trackingURL`` is empty.

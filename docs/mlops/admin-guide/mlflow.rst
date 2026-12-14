@@ -179,6 +179,8 @@ Step 3: Register a model
 
 The model then shows in MLflow under **Models**, named ``<project name>-<workflow name>``, and its run shows under **Experiments** in the experiment of the same name.
 
+After registering, the Register icon is replaced by the **Log Model** icon (a clock). It logs the model again to the same MLflow run, without creating a new version. Each new training run of the workflow creates a new model row, and registering it adds a new version.
+
 If the hover text of the Register icon says *"Persist the model to disk to register"*, the model has no saved path (save the model in the training workflow), or ``mlops.mlflow.trackingURL`` is empty.
 
 

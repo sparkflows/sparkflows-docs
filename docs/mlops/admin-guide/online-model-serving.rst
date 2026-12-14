@@ -105,52 +105,29 @@ As REST End Point in Standalone Docker Image
 
 As Registered Models in MLflow
 ------------
-  * One would need an MLflow server installed and running. The steps to install the same can be found in the official documentation of MLflow here - `MLflow Quickstart Guide <https://mlflow.org/docs/latest/quickstart.html>`_
-  * Ensure that the port 5000 onwards on the MLflow machine is free to be exposed as end point to deploy models
-  * Ensure the port 8086 (or the port where the MLOps server is started) is open on the machine.
-  * Prerequisites on the MLflow instance
-       * JDK 1.8
-       * Python 3.7
-       * Sparkling water: pip install h2o-pysparkling-3.2==3.36.1.2.post
-       * PySpark: pip install pyspark==3.2.1
-       * MLflow: pip install mlflow==1.30.1
-       * boto3: pip install boto3==1.28.50
-       * Flask: pip install Flask==2.2.4
-       * Click: pip install click==8.1.3
-       * Tornado: pip install tornado==6.2
-       * Pylint: pip install pylint==2.5.3
-       * NumPy: pip install numpy==1.21.6
+Sparkflows can register models in an MLflow Model Registry and serve registered models as REST endpoints.
 
-  * Once the MLflow server is up and running, the following configurations needs to be added in the **Administrative tab** in the section **Configuration** and sub-section **MLflow** :
-   
-       * MLflow server URL (tracking URL).
-       * MLflow login username, if any.
-       * MLflow login password, if any.
-       * MLflow deploy mode: In production, it should be set to `fire_mlops_server`wherein Sparkflows and MLflow run on seperate machines. The other options are `local` when Sparkflows and MLflow are hosted on same machine, and `remote` if Sparkflows and MLflow server have ssh access to each other and hosted on different machines.
-       * Fire MLOps Host and Port: When the MLflow is hosted on remote server, the host and port of Sparkflows MLOps server needs to be configured here.
+For the complete setup (running MLflow, the ``mlops.mlflow.*`` settings, authentication, and troubleshooting), see :doc:`/mlops/admin-guide/mlflow`. For MLflow itself, see the official `MLflow documentation <https://mlflow.org/docs/latest/index.html>`_.
 
-         .. figure:: ../../_assets/mlops/mlops_mlflow_local.png
-            :alt: Load balancers
-            :width: 60%
+How the registered model is served depends on ``mlops.mlflow.deploy.mode`` (**Administration > All Configurations > MLOps**):
 
-  * If the MLflow server is local to the Sparkflows instance, the above configurations are sufficient. But, if the MLflow server is running remotely, say on AWS or on cloud, then additional configuration listed below would need to be configured.
-   
-      * The Sparkflows machine would need SSH access to the MLflow server.
-      * The path of SSH key of the MLflow server needs to be available to Sparkflows which can reside on disk , secure storage on a key vault to be pulled from.
+* ``local``: the model is served on the Sparkflows machine. No extra setup.
+* ``remote``: Sparkflows serves the model on the MLflow machine over SSH.
 
-        .. figure:: ../../_assets/mlops/mlops_mlflow_remote.png
-           :alt: Load balancers
-           :width: 60%
+  * The Sparkflows machine needs SSH access to the MLflow machine.
+  * Set ``mlops.mlflow.dns.or.ip`` to the SSH address of the MLflow machine (``user@host``) and ``mlops.mlflow.pem.file.path`` to the SSH private key.
 
-  * When the MLflow server is run a remote machine, below setup needs to be taken care of:
+    .. figure:: ../../_assets/mlops/mlops_mlflow_remote.png
+       :alt: Remote deploy mode settings
+       :width: 60%
 
-       * Start the Fire MLOps server alongside the MLflow server
-       * Ensure the port 8086 (or the port where the MLOps server is started) is open on the machine.
-       * Ensure the Sparkflows machine can talk to the configured port of the Fire MLOps server
-       * Ensure that the ports where the models will be served are open to be accessed via REST API 
-       * Ensure the credentials for the MLflow model registry store is configured in Sparkflows. Eg: If `s3` is used as the MLflow regsitry store, its exposed to the Fire MLOps server.
+* ``fire_mlops_server``: a Fire MLOps server runs next to MLflow and serves the models. Use this in production when Sparkflows and MLflow are on separate machines.
 
-         .. figure:: ../../_assets/mlops/mlops-mlflow-remote-server.png
-            :alt: Load balancers
-            :width: 60%
+  * Start the Fire MLOps server on the MLflow machine.
+  * Set ``mlops.fireMLOpsHostPort`` to its URL (``http://<host>:<port>``), and make sure the Sparkflows machine can reach that port. Whenever this setting has a value, deploy requests go to that server.
+  * Open the ports the models are served on (``mlops.port`` onwards) so they can be called as REST APIs.
+  * Give the Fire MLOps server access to the MLflow artifact store. For example, if the artifacts are in ``s3``, set the S3 credentials.
 
+    .. figure:: ../../_assets/mlops/mlops-mlflow-remote-server.png
+       :alt: Fire MLOps server settings
+       :width: 60%

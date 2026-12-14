@@ -19,7 +19,10 @@ Pre-requisites
 #. oauth.client.jwkSetUri
 
 
-.. note::  Make sure to update ``OIDC callback URL`` as ``https://<sparkflows-host>/login/oauth``.
+.. note::
+   Sparkflows receives the SSO login on the path of ``oauth.client.redirectUri``. Use ``https://<sparkflows-host>/login/oauth``, and register exactly the same URL as the OIDC callback (redirect) URL in your OAuth provider.
+
+   Keep ``/authorization-code/callback`` for the OAuth configurations in **Administration > OAuth**, which use that path as their callback.
 
 
 Configuring OAuth in Sparkflows
@@ -40,7 +43,7 @@ Below is an example of configuring OAuth in Fire with Okta:
   oauth.client.clientAuthenticationScheme: form
   oauth.client.scope: openid profile offline_access
   oauth.resource.userInfoUri: https://xyz.okta.com/oauth2/default/v1/userinfo
-  oauth.client.redirectUri: https://Sparkflows_url/authorization-code/callback
+  oauth.client.redirectUri: https://Sparkflows_url/login/oauth
   oauth.client.issuerUri: https://dev-69877250.okta.com/oauth2/default
   oauth.client.jwkSetUri: https://dev-69877250.okta.com/oauth2/default/v1/keys
 
@@ -90,7 +93,7 @@ When using Keycloak as the OAuth provider, you need to fetch the below propertie
 - **oauth.client.redirectUri**  
   Set this in Keycloak under **Clients → your-client → Settings → Valid Redirect URIs**.  
   Example:  
-  ``https://<sparkflows-host>/authorization-code/callback``
+  ``https://<sparkflows-host>/login/oauth``
 
 - **oauth.client.issuerUri**  
   URL format:  
@@ -103,7 +106,8 @@ When using Keycloak as the OAuth provider, you need to fetch the below propertie
 .. note::  
    - Replace ``<keycloak-host>`` with your Keycloak server hostname (e.g., ``https://localhost:8443``).  
    - Replace ``<realm-name>`` with the Keycloak realm where your client is configured.  
-   - Ensure **Standard Flow Enabled** is turned on in Keycloak client settings. 
+   - Ensure **Client authentication** and **Standard flow** are turned on in the Keycloak client settings.
+   - Keycloak returns a refresh token at login. Sparkflows uses it to renew the access token, for example for MLflow with **OAuth SSO**. It stops working when the Keycloak session ends (*SSO Session Idle*, 30 minutes by default) unless ``offline_access`` is in ``oauth.client.scope``. See :doc:`/mlops/admin-guide/mlflow` for the Keycloak session and token lifetimes.
 
 Once the Keycloak realm is configured, click on Endpoints to view the realm details and retrieve the required properties listed above.
 

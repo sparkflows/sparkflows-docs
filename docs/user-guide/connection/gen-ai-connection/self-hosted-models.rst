@@ -1,5 +1,5 @@
-OpenAI and Anthropic Compatible Connections
-===========================================
+Self-Hosted Models
+==================
 
 Sparkflows agents and GenAI nodes can use a model that runs on your own server, such as a model served by Ollama, vLLM, LM Studio or LiteLLM. To connect to it, you create an **OpenAI-compatible** or an **Anthropic-compatible** connection that points to your server:
 

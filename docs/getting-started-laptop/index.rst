@@ -3,7 +3,7 @@ Getting Started on Your Laptop
 
 New to Sparkflows? Start here. In about an hour you install Sparkflows on your
 own Mac, open the sample agents and apps that come with it, and build your
-first agent and your first app.
+first agent, first from a form and then as a workflow of nodes.
 
 You need a Mac with **8 GB of RAM or more** (16 GB is better), about **10 GB of
 free disk space**, and an internet connection for the download.
@@ -36,9 +36,9 @@ free disk space**, and an internet connection for the download.
 
     ---
 
-    :doc:`/getting-started-laptop/build-first-app`
+    :doc:`/getting-started-laptop/build-first-agent-workflow`
 
-    5. Build a simple app of your own.
+    5. Build an agent as a workflow of nodes and run it.
 
 .. toctree::
    :hidden:
@@ -47,4 +47,4 @@ free disk space**, and an internet connection for the download.
    load-sample-agents
    build-first-agent
    load-sample-apps
-   build-first-app
+   build-first-agent-workflow

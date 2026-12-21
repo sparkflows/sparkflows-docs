@@ -59,7 +59,7 @@ Use the app
    This sample's workflow runs on the PySpark engine, which a Mac installed
    with the DMG installer does not have, so on a Mac its **Execute** does not
    finish. You can still open and explore it. On a Mac, use apps whose
-   workflows run on the Spark engine, like the one you build next. To run
+   workflows run on the Spark engine. To run
    every sample, install Sparkflows with
    :doc:`Docker </installation/installation/docker-linux-install>`.
 
@@ -69,8 +69,8 @@ Find the apps later
 Open the sample's project from **Projects**. To learn more about using apps,
 see :doc:`/user-guide/web-app/running-analytics-app`.
 
-Next: your first app
---------------------
+Next: your first agent workflow
+-------------------------------
 
-:doc:`/getting-started-laptop/build-first-app`: build a simple app of your
-own.
+:doc:`/getting-started-laptop/build-first-agent-workflow`: build an agent as a
+workflow of nodes and run it.

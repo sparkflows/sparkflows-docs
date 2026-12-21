@@ -21,8 +21,8 @@ Sparkflows provides the following features:
 Sparkflows supports both Batch and Streaming Jobs.
 
 
-Getting Started on Laptop
--------------------------
+Getting Started on Your Computer
+--------------------------------
 
 .. toctree::
    :maxdepth: 2

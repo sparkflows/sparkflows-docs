@@ -2,7 +2,7 @@ Step 1: Installation and Setup
 ==============================
 
 This page takes you from the Sparkflows website to Sparkflows running on your
-laptop, with you signed in. The Sparkflows installer checks your laptop,
+computer, with you signed in. The Sparkflows installer checks your computer,
 downloads Sparkflows, and starts it for you.
 
 .. contents:: On this page
@@ -64,7 +64,7 @@ Get the installer
       :alt: The three Mac install options, with Download DMG installer under Option 1
       :width: 90%
 
-Then follow the section for your laptop.
+Then follow the section for your computer.
 
 Install on Windows
 ------------------
@@ -118,7 +118,7 @@ Install on Windows
    On Windows, the PySpark engine is not available. Agents and Polars
    workflows work. Workflows and apps that run on the PySpark engine do not,
    and neither do a few machine-learning features (AutoML, Prophet, ARIMA,
-   scikit-learn, Keras/TensorFlow). For the full product on a laptop, use
+   scikit-learn, Keras/TensorFlow). For the full product on your computer, use
    :doc:`Docker </installation/installation/docker-windows-install>`.
 
 For more about the Windows installer, see
@@ -164,7 +164,7 @@ Install on a Mac
 
    On a Mac, the PySpark engine is not available. Agents, and workflows and
    apps that run on the Spark or Polars engine, work. Workflows and apps that
-   run on the PySpark engine do not. For the full product on a laptop, use
+   run on the PySpark engine do not. For the full product on your computer, use
    :doc:`Docker </installation/installation/docker-linux-install>`.
 
 Options 2 and 3 on the Mac download page install the same product from the
@@ -182,7 +182,7 @@ What the installer does
    * - Step
      - What it does
    * - **Prerequisites**
-     - Checks Java and Python on your laptop.
+     - Checks Java and Python on your computer.
    * - **Download**
      - Downloads Sparkflows (about 2.7 GB). This is the slow step: it can take
        from a few minutes to an hour, depending on your connection. You can
@@ -209,10 +209,17 @@ Sign in
 
 Sparkflows opens at ``http://localhost:8080`` in your web browser.
 
-#. On a new install, Sparkflows asks you to **Create your administrator
-   account**. Keep the username ``admin``, type a password with at least 8
-   characters, including a number, an uppercase letter and a special
-   character, and create the account. Keep the password somewhere safe.
+#. On a new install, Sparkflows opens on **Welcome to Sparkflows**. Click
+   **Set Up Sparkflows**.
+
+   .. figure:: ../_assets/getting-started-laptop/07a-first-time-setup.png
+      :alt: The Welcome to Sparkflows first-time setup page with the Set Up Sparkflows button
+      :width: 90%
+
+#. Create your administrator account. Keep the username ``admin``, type a
+   password with at least 8 characters, including a number, an uppercase
+   letter and a special character, and create the account. Keep the password
+   somewhere safe.
 
 #. Sign in with that username and password.
 
@@ -220,16 +227,9 @@ Sparkflows opens at ``http://localhost:8080`` in your web browser.
       :alt: The Sparkflows Sign in page with Username and Password fields
       :width: 90%
 
-   If Sparkflows was installed on this laptop before, it keeps the database
-   it finds, so your earlier projects, users and connections are still there.
-   Sign in with your earlier username and password.
-
-#. Sparkflows opens on your workspace. The compass icon in the top bar opens
-   the **Getting started** guide, which the next pages use.
-
-   .. figure:: ../_assets/getting-started-laptop/10-guide-menu.png
-      :alt: The top bar of Sparkflows with the Getting started menu open, showing Start a new guide
-      :width: 100%
+If Sparkflows was installed on this computer before, it keeps the database it
+finds, so your earlier projects, users and connections are still there. It
+opens on the Sign in page: sign in with your earlier username and password.
 
 Next: sample agents
 -------------------

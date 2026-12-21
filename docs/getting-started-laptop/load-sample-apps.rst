@@ -8,7 +8,7 @@ this page you load a ready-made app and use it.
 The sample is **Loan-Origination-Agent**. Its app, **Loan Origination -
 Underwrite**, takes a loan applicant's ID and returns an AI decision:
 APPROVE, CONDITIONAL or DECLINE. Its workflow runs on the Polars engine and
-uses your ``LLM-Connection``, so it runs on a laptop.
+uses your ``LLM-Connection``, so it runs on your computer.
 
 .. contents:: On this page
    :local:
@@ -64,9 +64,15 @@ Use the app
    with *No such file or directory* after the LLM step.
 
 Apps whose workflows run on the PySpark engine, such as **QA-Agentic-Apps**,
-open on a laptop but do not finish when you run them. To run every sample,
+open on your computer but do not finish when you run them. To run every sample,
 install Sparkflows with
 :doc:`Docker </installation/installation/docker-windows-install>`.
 
 To learn more about using apps, see
 :doc:`/user-guide/web-app/running-analytics-app`.
+
+Next: your first app
+--------------------
+
+:doc:`/getting-started-laptop/build-first-app`: build an app that runs your
+agent workflow.

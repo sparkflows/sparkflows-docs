@@ -1,11 +1,11 @@
-Getting Started on Laptop
-=========================
+Getting Started on Your Computer
+================================
 
 New to Sparkflows? Start here. You install Sparkflows on your own Windows
-laptop or Mac, try the sample agents and apps that come with it, and build
-your first agent.
+computer or Mac, try the sample agents and apps that come with it, and build
+your first agent and app.
 
-You need a laptop with **8 GB of RAM or more** (16 GB is better), about
+You need a computer with **8 GB of RAM or more** (16 GB is better), about
 **10 GB of free disk space**, and an internet connection for the download.
 
 .. panels::
@@ -34,6 +34,12 @@ You need a laptop with **8 GB of RAM or more** (16 GB is better), about
 
     4. Load a ready-made app and use it.
 
+    ---
+
+    :doc:`/getting-started-laptop/build-first-app`
+
+    5. Build an app that runs your agent workflow.
+
 .. toctree::
    :hidden:
 
@@ -41,3 +47,4 @@ You need a laptop with **8 GB of RAM or more** (16 GB is better), about
    load-sample-agents
    build-first-agent
    load-sample-apps
+   build-first-app

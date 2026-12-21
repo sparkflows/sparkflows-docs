@@ -84,7 +84,13 @@ takes the request, an **Agent** node answers it with your LLM, and an
 later.
 
 #. On the project's **Agents** page, click **Create Agents**, then **Agent
-   Orchestration**. The agent editor opens with the nodes on the left.
+   Orchestration**.
+
+   .. figure:: ../_assets/getting-started-laptop/49-create-agents.png
+      :alt: The Create Agents window with Agent Studio, Agent Orchestration and Agent From Template
+      :width: 60%
+
+   The agent editor opens with the nodes on the left.
 
    .. figure:: ../_assets/getting-started-laptop/50-agent-editor.png
       :alt: The empty agent editor with Input, Agent, Output and other nodes under Commonly used
@@ -167,7 +173,7 @@ later.
    decision appears under **Result**.
 
    .. figure:: ../_assets/getting-started-laptop/57-agent-flow-result.png
-      :alt: The run marked COMPLETED with three of three nodes done and the decision APPROVED under Result
+      :alt: The run marked COMPLETED with the decision APPROVED under Result
       :width: 90%
 
    **Execution Timeline** shows each node's step, **Developer Result** what

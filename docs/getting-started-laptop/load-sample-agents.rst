@@ -21,6 +21,10 @@ API key is enough for everything in this guide.
 #. In Sparkflows, go to **Administration** → **Global/Group Connections**.
    Click **Add Connection**, then **Add Connection For All**.
 
+   .. figure:: ../_assets/getting-started-laptop/19-add-connection.png
+      :alt: The Global/Group Connections page with the Add Connection menu open, showing Add Connection For All and Add Connection For Group
+      :width: 90%
+
 #. Click the **LLM** tab, then **Google Gemini**.
 
    .. figure:: ../_assets/getting-started-laptop/20-connection-llm-types.png
@@ -59,6 +63,10 @@ project of its own.
 
 #. Click the compass icon in the top bar, then **Start a new guide**.
 
+   .. figure:: ../_assets/getting-started-laptop/10-guide-menu.png
+      :alt: The top bar of Sparkflows with the Getting started menu open, showing Start a new guide
+      :width: 100%
+
 #. Under **Which industry do you work in?**, click **Just learning**. It has
    short samples that teach the basics. You can pick your own industry
    instead.
@@ -81,7 +89,7 @@ project of its own.
       :width: 90%
 
 #. The guide lists the agent samples that are most likely to work on your
-   laptop. On the first one, click **Load sample and start**.
+   computer. On the first one, click **Load sample and start**.
 
    .. figure:: ../_assets/getting-started-laptop/14-guide-agent-samples.png
       :alt: Recommended agent samples for Just learning, each with a Load sample and start button

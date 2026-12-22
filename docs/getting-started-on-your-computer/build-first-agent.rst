@@ -1,10 +1,11 @@
-Step 3: Build Your First Agent
+Step 4: Build Your First Agent
 ==============================
 
 On this page you build an agent that checks expenses against a simple company
 expense policy. First you build it from a form and chat with it. Then you
 build it as an **agent workflow** of nodes, which an app can run later. You
-need the ``LLM-Connection`` from :doc:`/getting-started-laptop/load-sample-agents`.
+need the ``LLM-Connection`` from
+:doc:`/getting-started-on-your-computer/connect-free-llm`.
 
 .. contents:: On this page
    :local:
@@ -185,5 +186,5 @@ Both agents are listed on the project's **Agents** page. To learn more, see
 Next: sample apps
 -----------------
 
-:doc:`/getting-started-laptop/load-sample-apps`: load a ready-made app and use
+:doc:`/getting-started-on-your-computer/load-sample-apps`: load a ready-made app and use
 it.

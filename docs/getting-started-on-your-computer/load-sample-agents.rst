@@ -1,59 +1,13 @@
-Step 2: Load Sample Agents
+Step 3: Load Sample Agents
 ==========================
 
-Sparkflows comes with ready-made agents. On this page you connect Sparkflows
-to an LLM, load a sample agent, and run it.
+Sparkflows comes with ready-made agents. On this page you load a sample agent
+and run it. It uses the ``LLM-Connection`` from
+:doc:`/getting-started-on-your-computer/connect-free-llm`.
 
 .. contents:: On this page
    :local:
    :depth: 1
-
-Connect an LLM
---------------
-
-An agent needs an LLM to think with. Sparkflows reaches the LLM through a
-**connection**. If you don't have an LLM account yet, a free **Google Gemini**
-API key is enough for everything in this guide.
-
-#. Get a free API key from `Google AI Studio <https://aistudio.google.com/apikey>`_:
-   sign in with a Google account, click **Create API key**, and copy the key.
-
-#. In Sparkflows, go to **Administration** → **Global/Group Connections**.
-   Click **Add Connection**, then **Add Connection For All**.
-
-   .. figure:: ../_assets/getting-started-laptop/19-add-connection.png
-      :alt: The Global/Group Connections page with the Add Connection menu open, showing Add Connection For All and Add Connection For Group
-      :width: 90%
-
-#. Click the **LLM** tab, then **Google Gemini**.
-
-   .. figure:: ../_assets/getting-started-laptop/20-connection-llm-types.png
-      :alt: The Add Connection window on the LLM tab, showing Amazon Bedrock, Anthropic, Azure OpenAI, Google Gemini and OpenAI
-      :width: 90%
-
-#. Fill in the form:
-
-   * **Credential Store**: keep **Do Not Use Credential Store**.
-   * **Connection Name**: ``LLM-Connection``. The sample agents and apps
-     look for a connection with this name.
-   * **Host URL**: leave it empty.
-   * **Authentication**: keep **API key (Gemini API)**.
-   * **Google Api Key**: paste your key.
-   * **Gemini Chat Model**: click the refresh button next to it, then pick a
-     model, for example ``gemini-2.5-flash``.
-
-   .. figure:: ../_assets/getting-started-laptop/21-connection-gemini-form.png
-      :alt: The Google Gemini connection form with Credential Store, Connection Name, Description, Host URL, Authentication and Google Api Key
-      :width: 90%
-
-#. On the **Advanced Settings** tab, set **Max Tokens** to ``8192`` so that
-   longer answers are not cut off. Click **Next**.
-
-#. Click **Test Connection**. When it says **Successfully Connected**, click
-   **Save**.
-
-To use OpenAI, Anthropic, Azure OpenAI or Amazon Bedrock instead, see
-:doc:`/agentic-ai-guide/quick-start/model-connections`.
 
 Load a sample agent
 -------------------
@@ -141,4 +95,4 @@ Each sample lives in its own project, named after the sample. Open it from
 Next: your first agent
 ----------------------
 
-:doc:`/getting-started-laptop/build-first-agent`: build an agent of your own.
+:doc:`/getting-started-on-your-computer/build-first-agent`: build an agent of your own.

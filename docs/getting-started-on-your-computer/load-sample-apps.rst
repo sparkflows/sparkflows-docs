@@ -1,4 +1,4 @@
-Step 4: Load Sample Apps
+Step 5: Load Sample Apps
 ========================
 
 An **app** is a set of pages for business users: they fill in a form, the app
@@ -60,7 +60,7 @@ Use the app
 .. note::
 
    On Windows, the app needs the ``C:\tmp`` folder from
-   :doc:`/getting-started-laptop/install-setup`. Without it, the run stops
+   :doc:`/getting-started-on-your-computer/install-setup`. Without it, the run stops
    with *No such file or directory* after the LLM step.
 
 Apps whose workflows run on the PySpark engine, such as **QA-Agentic-Apps**,
@@ -74,5 +74,5 @@ To learn more about using apps, see
 Next: your first app
 --------------------
 
-:doc:`/getting-started-laptop/build-first-app`: build an app that runs your
+:doc:`/getting-started-on-your-computer/build-first-app`: build an app that runs your
 agent workflow.

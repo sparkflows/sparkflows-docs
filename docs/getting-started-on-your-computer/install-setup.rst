@@ -111,7 +111,8 @@ Install on Windows
 
 #. Create an empty folder named ``tmp`` at the top of your ``C:`` drive, so
    that you have ``C:\tmp``. Some Polars workflows, such as the sample app in
-   step 4, write temporary files there.
+   :doc:`/getting-started-on-your-computer/load-sample-apps`, write temporary
+   files there.
 
 .. note::
 
@@ -231,10 +232,10 @@ If Sparkflows was installed on this computer before, it keeps the database it
 finds, so your earlier projects, users and connections are still there. It
 opens on the Sign in page: sign in with your earlier username and password.
 
-Next: sample agents
--------------------
+Next: connect a free LLM
+------------------------
 
-:doc:`/getting-started-laptop/load-sample-agents`: connect an LLM and try a
-ready-made agent.
+:doc:`/getting-started-on-your-computer/connect-free-llm`: get a free Google
+Gemini API key and connect Sparkflows to it.
 
 If something goes wrong, see :doc:`/installation/troubleshooting/index`.

@@ -17,7 +17,7 @@ Install Sparkflows on your own Windows computer or Mac, try the sample agents an
    :class-container: sf-step-cards
 
    .. grid-item-card:: Step 1: Installation and Setup
-      :link: getting-started-laptop/install-setup
+      :link: getting-started-on-your-computer/install-setup
       :link-type: doc
       :img-top: _assets/get-started/step-1-install.svg
       :img-alt: Illustration of the Sparkflows installer and sign-in screen
@@ -25,7 +25,7 @@ Install Sparkflows on your own Windows computer or Mac, try the sample agents an
       Download Sparkflows, install it and sign in.
 
    .. grid-item-card:: Step 2: Load Sample Agents
-      :link: getting-started-laptop/load-sample-agents
+      :link: getting-started-on-your-computer/load-sample-agents
       :link-type: doc
       :img-top: _assets/get-started/step-2-sample-agents.svg
       :img-alt: Illustration of a sample agent answering in a chat
@@ -33,7 +33,7 @@ Install Sparkflows on your own Windows computer or Mac, try the sample agents an
       Connect an LLM, then load a ready-made agent and run it.
 
    .. grid-item-card:: Step 3: Build Your First Agent
-      :link: getting-started-laptop/build-first-agent
+      :link: getting-started-on-your-computer/build-first-agent
       :link-type: doc
       :img-top: _assets/get-started/step-3-build-agent.svg
       :img-alt: Illustration of an agent workflow with input, agent and output nodes
@@ -41,7 +41,7 @@ Install Sparkflows on your own Windows computer or Mac, try the sample agents an
       Build an agent of your own, first from a form and then as a workflow.
 
    .. grid-item-card:: Step 4: Load Sample Apps
-      :link: getting-started-laptop/load-sample-apps
+      :link: getting-started-on-your-computer/load-sample-apps
       :link-type: doc
       :img-top: _assets/get-started/step-4-sample-apps.svg
       :img-alt: Illustration of a gallery of sample apps
@@ -49,7 +49,7 @@ Install Sparkflows on your own Windows computer or Mac, try the sample agents an
       Load a ready-made app and use it.
 
    .. grid-item-card:: Step 5: Build Your First App
-      :link: getting-started-laptop/build-first-app
+      :link: getting-started-on-your-computer/build-first-app
       :link-type: doc
       :img-top: _assets/get-started/step-5-build-app.svg
       :img-alt: Illustration of an app connected to an agent workflow

@@ -6,8 +6,8 @@ computer or Mac, connect it to a free LLM, try the sample agents and apps that
 come with it, and build your first agent and app.
 
 You need a computer with **8 GB of RAM or more** (16 GB is better), about
-**10 GB of free disk space**, an internet connection, and a Google account for
-the free LLM.
+**10 GB of free disk space**, an internet connection, and a free account for
+the LLM, such as a Google account.
 
 .. panels::
     :container: container-lg pb-3
@@ -21,7 +21,8 @@ the free LLM.
 
     :doc:`/getting-started-on-your-computer/connect-free-llm`
 
-    2. Get a free Google Gemini API key and connect Sparkflows to it.
+    2. Connect Sparkflows to a free LLM: Google Gemini, or an open model from
+    OpenRouter, Groq or Ollama.
 
     ---
 

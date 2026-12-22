@@ -24,5 +24,6 @@ Enable GenerativeAI Connections in Sparkflows:
    databricks-llm.rst
    palm-api.rst
    bedrock.rst
+   open-model-connections.rst
    self-hosted-models.rst
 

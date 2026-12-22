@@ -235,7 +235,7 @@ opens on the Sign in page: sign in with your earlier username and password.
 Next: connect a free LLM
 ------------------------
 
-:doc:`/getting-started-on-your-computer/connect-free-llm`: get a free Google
-Gemini API key and connect Sparkflows to it.
+:doc:`/getting-started-on-your-computer/connect-free-llm`: connect Sparkflows
+to Google Gemini or to an open model, for free.
 
 If something goes wrong, see :doc:`/installation/troubleshooting/index`.

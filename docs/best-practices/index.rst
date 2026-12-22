@@ -3,26 +3,18 @@ Best Practices
 
 This document captures some of the best practices that we must follow to help ensure efficiency, consistency and reliability.
 
-.. panels::
-    :container: container-lg pb-3
+.. grid:: 1 2 2 2
+   :gutter: 3
 
-    :doc:`/best-practices/sparkflows-installation`
+   .. grid-item-card:: :doc:`/best-practices/sparkflows-installation`
 
-    ---
+   .. grid-item-card:: :doc:`/best-practices/airflow`
 
-    :doc:`/best-practices/airflow`
+   .. grid-item-card:: :doc:`/best-practices/workflows`
 
-    ---
+   .. grid-item-card:: :doc:`/best-practices/multi-tenancy`
 
-    :doc:`/best-practices/workflows`
-
-    ---
-
-    :doc:`/best-practices/multi-tenancy`
-
-    ---
-
-    :doc:`/best-practices/mwaa`
+   .. grid-item-card:: :doc:`/best-practices/mwaa`
 
 
 .. toctree::

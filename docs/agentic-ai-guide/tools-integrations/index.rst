@@ -6,61 +6,44 @@ It explains Sparkflows and connector tools, App Actions, workflows as tools, MCP
 the REST API, files and documents, and custom code.
 Use tools when the agent should decide what to call, and fixed steps when an action must always happen.
 
-.. panels::
-    :container: container-lg pb-3
-    :column: col-lg-6 col-md-6 col-xs-12 p-2
+.. grid:: 1 1 2 2
+   :gutter: 3
 
-    :doc:`/agentic-ai-guide/tools-integrations/tools-connectors`
+   .. grid-item-card:: :doc:`/agentic-ai-guide/tools-integrations/tools-connectors`
 
-    How tools work: where they come from, adding a connector, and choosing the operations an agent needs.
+      How tools work: where they come from, adding a connector, and choosing the operations an agent needs.
 
-    ---
+   .. grid-item-card:: :doc:`/agentic-ai-guide/tools-integrations/sparkflows-tools`
 
-    :doc:`/agentic-ai-guide/tools-integrations/sparkflows-tools`
+      The 37 tools that ship with the platform, from Read CSV to REST API Client.
 
-    The 37 tools that ship with the platform, from Read CSV to REST API Client.
+   .. grid-item-card:: :doc:`/agentic-ai-guide/tools-integrations/connector-tools/index`
 
-    ---
+      Tools for 22 business apps and databases, including Slack, GitHub, Notion, Stripe and Email: connection and every tool.
 
-    :doc:`/agentic-ai-guide/tools-integrations/connector-tools/index`
+   .. grid-item-card:: :doc:`/agentic-ai-guide/tools-integrations/app-actions`
 
-    Tools for 22 business apps and databases, including Slack, GitHub, Notion, Stripe and Email: connection and every tool.
+      Adding fixed steps that read from or write to your business apps every time a flow runs.
 
-    ---
+   .. grid-item-card:: :doc:`/agentic-ai-guide/tools-integrations/workflows-as-tools`
 
-    :doc:`/agentic-ai-guide/tools-integrations/app-actions`
+      Adding a saved workflow to an agent as a tool it can call.
 
-    Adding fixed steps that read from or write to your business apps every time a flow runs.
+   .. grid-item-card:: :doc:`/agentic-ai-guide/tools-integrations/mcp-servers`
 
-    ---
+      Connecting an MCP server and its tools to Sparkflows agents.
 
-    :doc:`/agentic-ai-guide/tools-integrations/workflows-as-tools`
+   .. grid-item-card:: :doc:`/agentic-ai-guide/tools-integrations/rest-apis`
 
-    Adding a saved workflow to an agent as a tool it can call.
+      Running and monitoring agents from your own systems over the REST API.
 
-    ---
+   .. grid-item-card:: :doc:`/agentic-ai-guide/tools-integrations/files-documents`
 
-    :doc:`/agentic-ai-guide/tools-integrations/mcp-servers`
+      Reading and writing files such as CSV, Excel, JSON, PDFs and images.
 
-    Connecting an MCP server and its tools to Sparkflows agents.
+   .. grid-item-card:: :doc:`/agentic-ai-guide/tools-integrations/code-node`
 
-    ---
-
-    :doc:`/agentic-ai-guide/tools-integrations/rest-apis`
-
-    Running and monitoring agents from your own systems over the REST API.
-
-    ---
-
-    :doc:`/agentic-ai-guide/tools-integrations/files-documents`
-
-    Reading and writing files such as CSV, Excel, JSON, PDFs and images.
-
-    ---
-
-    :doc:`/agentic-ai-guide/tools-integrations/code-node`
-
-    Running your own logic in Python or JavaScript as a step in a flow.
+      Running your own logic in Python or JavaScript as a step in a flow.
 
 .. toctree::
    :hidden:

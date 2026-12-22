@@ -1,19 +1,14 @@
 Change Data Capture Guide
 ================
 
-.. panels::
-    :container: container-lg pb-3
-    :column: text-center col-lg-6 col-md-6 col-sm-6 col-xs-12 p-2
+.. grid:: 1 2 2 2
+   :gutter: 3
 
-    :doc:`/cdc/cdc`
+   .. grid-item-card:: :doc:`/cdc/cdc`
 
-    ---
+   .. grid-item-card:: :doc:`/cdc/cdc-with-autoincrement`
 
-    :doc:`/cdc/cdc-with-autoincrement`
-
-    ---
-
-    :doc:`/cdc/cdc-casestudy`
+   .. grid-item-card:: :doc:`/cdc/cdc-casestudy`
 
 
 .. toctree::

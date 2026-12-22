@@ -6,15 +6,12 @@ Various nodes can be added to a Pipeline. Some of them are listed below:
 
 Below is a list of snowflake nodes available when **Airflow** is enabled:
 
-.. panels::
-    :container: container-lg pb-3
-    :column: text-center col-lg-6 col-md-6 col-sm-6 col-xs-12 p-2
+.. grid:: 1 2 2 2
+   :gutter: 3
 
-    :doc:`snowflake-run-sql`
+   .. grid-item-card:: :doc:`snowflake-run-sql`
 
-    ---
-
-    :doc:`snowflake-sensor`
+   .. grid-item-card:: :doc:`snowflake-sensor`
 
 .. toctree::
    :hidden:

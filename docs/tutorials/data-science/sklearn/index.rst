@@ -3,22 +3,20 @@
 Sklearn
 ==========
 
-.. panels::
-    :container: container-lg pb-3
+.. grid:: 1 2 2 2
+   :gutter: 3
 
-    :doc:`/tutorials/data-science/sklearn/wine-quality`
+   .. grid-item-card:: :doc:`/tutorials/data-science/sklearn/wine-quality`
 
-    WineQuality with custom code in pyspark node.
-    ----
-    
-    :doc:`/tutorials/data-science/sklearn/diabetesclassification-sklearn`
+      WineQuality with custom code in pyspark node.
 
-    Diabetes classification with randomforest.
-    ----
-    
-    :doc:`/tutorials/data-science/sklearn/houseprice-ridge-regression`
+   .. grid-item-card:: :doc:`/tutorials/data-science/sklearn/diabetesclassification-sklearn`
 
-    HousePrice with ridge regression.
+      Diabetes classification with randomforest.
+
+   .. grid-item-card:: :doc:`/tutorials/data-science/sklearn/houseprice-ridge-regression`
+
+      HousePrice with ridge regression.
     
     
 .. toctree::

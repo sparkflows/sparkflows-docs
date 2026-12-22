@@ -23,19 +23,16 @@ Use Cases
 For a step-by-step guide on setting up a vector database, check out the following database tutorials:
 
 
-.. panels::
-    :container: container-lg pb-3
-    :column: text-center col-lg-6 col-md-6 col-sm-6 col-xs-12 p-2
+.. grid:: 1 2 2 2
+   :gutter: 3
 
-    :doc:`/user-guide/generative-ai/vector-db/pinecone`
+   .. grid-item-card:: :doc:`/user-guide/generative-ai/vector-db/pinecone`
 
-    Pinecone Tutorial
+      Pinecone Tutorial
 
-    ---
+   .. grid-item-card:: :doc:`/user-guide/generative-ai/vector-db/milvus`
 
-    :doc:`/user-guide/generative-ai/vector-db/milvus`
-
-    Milvus Tutorial
+      Milvus Tutorial
 
 
     

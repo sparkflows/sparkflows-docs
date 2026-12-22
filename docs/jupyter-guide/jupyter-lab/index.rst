@@ -1,19 +1,16 @@
 JupyterLab
 =============
 
-.. panels::
-    :container: container-lg pb-3
-    :column: text-center col-lg-6 col-md-6 col-sm-6 col-xs-12 p-2
-    
-    :doc:`/jupyter-guide/jupyter-lab/installation`
+.. grid:: 1 2 2 2
+   :gutter: 3
 
-    JupyterLab installations and configurations
+   .. grid-item-card:: :doc:`/jupyter-guide/jupyter-lab/installation`
 
-    ---
+      JupyterLab installations and configurations
 
-    :doc:`/jupyter-guide/jupyter-lab/configuring-fire-insights`
+   .. grid-item-card:: :doc:`/jupyter-guide/jupyter-lab/configuring-fire-insights`
 
-    Configuring Sparkflows
+      Configuring Sparkflows
 
 
 .. toctree::

@@ -3,19 +3,16 @@ Shopify
 
 A complete guide to authenticate with Shopify and configure the Shopify connection in Sparkflows.
 
-.. panels::
-    :container: container-lg pb-3
-    :column: text-center col-lg-6 col-md-6 col-sm-6 col-xs-12 p-2
+.. grid:: 1 2 2 2
+   :gutter: 3
 
-    :doc:`/user-guide/connection/storage-connection/shopify/shopify-token`
+   .. grid-item-card:: :doc:`/user-guide/connection/storage-connection/shopify/shopify-token`
 
-    Steps to create the Shopify Admin API access token
+      Steps to create the Shopify Admin API access token
 
-    ---
+   .. grid-item-card:: :doc:`/user-guide/connection/storage-connection/shopify/shopify-connection`
 
-    :doc:`/user-guide/connection/storage-connection/shopify/shopify-connection`
-
-    Steps to create a Shopify Connection in Sparkflows
+      Steps to create a Shopify Connection in Sparkflows
 
  
 .. toctree::

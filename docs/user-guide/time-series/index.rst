@@ -9,24 +9,20 @@ Sparkflows provides rich set of features for Time Series Analysis. Using the fea
 * Create engineered features (like different time interval lags) to capture the time component and then build tree models on it. This can handle univariate as well as multivariate time series use cases.
 * Use the traditional approaches like prophet, arima, sarimax, and var techniques. This can also handle univariate as well as multivariate time series use cases.
 
-.. panels::
-    :container: container-lg pb-3
+.. grid:: 1 2 2 2
+   :gutter: 3
 
-    :doc:`/user-guide/time-series/time_series_feature_engineering`
+   .. grid-item-card:: :doc:`/user-guide/time-series/time_series_feature_engineering`
 
-    Provides a number of Processors for Feature Engineering of Time Series Data.
+      Provides a number of Processors for Feature Engineering of Time Series Data.
 
-    ---
+   .. grid-item-card:: :doc:`/user-guide/time-series/time_series_visualizations`
 
-    :doc:`/user-guide/time-series/time_series_visualizations`
+      Provides a number of Processors for Visualization of Time Series Data.
 
-    Provides a number of Processors for Visualization of Time Series Data.
+   .. grid-item-card:: :doc:`/user-guide/time-series/time_series_modeling`
 
-    ---
-
-    :doc:`/user-guide/time-series/time_series_modeling`
-
-    Provides a number of Processors for Time Series Modeling.
+      Provides a number of Processors for Time Series Modeling.
 
 
 .. toctree::

@@ -7,18 +7,16 @@ Data Profiling, refers to the process of examining and analyzing a dataset in or
    :alt: Dataset
    :width: 75%
 
-.. panels::
-    :container: container-lg pb-2
+.. grid:: 1 2 2 2
+   :gutter: 3
 
-    :doc:`/user-guide/data-profile/data-profiling`
+   .. grid-item-card:: :doc:`/user-guide/data-profile/data-profiling`
 
-    Data Profiling Processors
+      Data Profiling Processors
 
-    ---
+   .. grid-item-card:: :doc:`/user-guide/data-profile/automated-data-profiling`
 
-    :doc:`/user-guide/data-profile/automated-data-profiling`
-
-    Automated Dataset Profiling
+      Automated Dataset Profiling
 
 
 

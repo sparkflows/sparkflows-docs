@@ -3,31 +3,24 @@ Security & Access
 
 Secure Sparkflows with authentication, users and groups, credential stores, and Kerberos.
 
-.. panels::
-   :container: container-lg pb-3
-   :column: text-center col-lg-6 col-md-6 col-sm-6 col-xs-12 p-2
+.. grid:: 1 2 2 2
+   :gutter: 3
 
-   :doc:`/installation/security/authentication/index`
+   .. grid-item-card:: :doc:`/installation/security/authentication/index`
 
-   Database authentication, LDAP, OAuth, and SSO / SAML.
+      Database authentication, LDAP, OAuth, and SSO / SAML.
 
-   ---
+   .. grid-item-card:: :doc:`/installation/security/user-groups/index`
 
-   :doc:`/installation/security/user-groups/index`
+      Users, groups, roles, permissions, and administration.
 
-   Users, groups, roles, permissions, and administration.
+   .. grid-item-card:: :doc:`/installation/security/credential-store/index`
 
-   ---
+      Azure Key Vault, AWS, and local credential stores.
 
-   :doc:`/installation/security/credential-store/index`
+   .. grid-item-card:: :doc:`/installation/security/configuring-kerberos`
 
-   Azure Key Vault, AWS, and local credential stores.
-
-   ---
-
-   :doc:`/installation/security/configuring-kerberos`
-
-   Configure Kerberos for Sparkflows.
+      Configure Kerberos for Sparkflows.
 
 .. toctree::
    :hidden:

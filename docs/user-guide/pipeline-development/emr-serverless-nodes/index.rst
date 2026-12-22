@@ -7,35 +7,22 @@ Various nodes can be added to a Pipeline. Some of them are listed here.
 
 Below is a list of EMR Serverless nodes available when **Airflow** is enabled:
 
-.. panels::
-    :container: container-lg pb-3
-    :column: text-center col-lg-6 col-md-6 col-sm-6 col-xs-12 p-2
+.. grid:: 1 2 2 2
+   :gutter: 3
 
-    :doc:`create-emr-serverless-app-node`
+   .. grid-item-card:: :doc:`create-emr-serverless-app-node`
 
-    ---
+   .. grid-item-card:: :doc:`app-sensor-node`
 
-    :doc:`app-sensor-node`
+   .. grid-item-card:: :doc:`emr-serverless-workflow-node`
 
-    ---
+   .. grid-item-card:: :doc:`start-emr-serverless-job-node`
 
-    :doc:`emr-serverless-workflow-node`
+   .. grid-item-card:: :doc:`job-sensor-node`
 
-    ---
+   .. grid-item-card:: :doc:`stop-emr-serverless-app-node`
 
-    :doc:`start-emr-serverless-job-node`
-
-    ---
-
-    :doc:`job-sensor-node`
-
-    ---
-
-    :doc:`stop-emr-serverless-app-node`
-
-    ---
-
-    :doc:`delete-emr-serverless-app-node`
+   .. grid-item-card:: :doc:`delete-emr-serverless-app-node`
 
 
 

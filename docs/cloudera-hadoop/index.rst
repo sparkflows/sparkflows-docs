@@ -4,19 +4,16 @@ Cloudera Guide
 
 Sparkflows is seamlessly integrated with Cloudera Hadoop Clusters.
 
-.. panels::
-    :container: container-lg pb-3
-    :column: text-center col-lg-6 col-md-6 col-sm-6 col-xs-12 p-2
+.. grid:: 1 2 2 2
+   :gutter: 3
 
-    :doc:`/cloudera-hadoop/connecting-spark-cluster`
+   .. grid-item-card:: :doc:`/cloudera-hadoop/connecting-spark-cluster`
 
-    Connecting to Cloudera Cluster
+      Connecting to Cloudera Cluster
 
-    ---
+   .. grid-item-card:: :doc:`/cloudera-hadoop/yarn-configuration`
 
-    :doc:`/cloudera-hadoop/yarn-configuration`
-
-    YARN Configuration
+      YARN Configuration
     
 
 

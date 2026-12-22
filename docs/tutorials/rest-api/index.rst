@@ -1,13 +1,12 @@
 REST API
 ==========
 
-.. panels::
-    :container: container-lg pb-3
-    :column: col-lg-12 p-2
+.. grid:: 1 1 1 1
+   :gutter: 3
 
-    :doc:`/tutorials/rest-api/infer-cluster-config`
+   .. grid-item-card:: :doc:`/tutorials/rest-api/infer-cluster-config`
 
-    Python program for inferring the Apache Spark Cluster Configurations using the REST API.
+      Python program for inferring the Apache Spark Cluster Configurations using the REST API.
 
 .. toctree::
    :hidden:

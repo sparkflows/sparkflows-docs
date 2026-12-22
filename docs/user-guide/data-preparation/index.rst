@@ -7,96 +7,68 @@ Data preparation is the process of cleaning, transforming, and organizing a data
 
 Sparkflows provides the capability to perform the most complex data preparation operation via drag and drop.
 
-.. panels::
-    :container: container-lg pb-3
+.. grid:: 1 2 2 2
+   :gutter: 3
 
-    :doc:`/user-guide/data-preparation/aggregate`
+   .. grid-item-card:: :doc:`/user-guide/data-preparation/aggregate`
 
-    Provides processors that show aggregates for combinations of values in the selected columns.
+      Provides processors that show aggregates for combinations of values in the selected columns.
 
-    ---
+   .. grid-item-card:: :doc:`/user-guide/data-preparation/data-cleaning`
 
-    :doc:`/user-guide/data-preparation/data-cleaning`
+      Provides powerful capabilities for data cleanup.
 
-    Provides powerful capabilities for data cleanup.
+   .. grid-item-card:: :doc:`/user-guide/data-preparation/join-union`
 
-    ---
+      Provides processors for performing Joins and Unions.
 
-    :doc:`/user-guide/data-preparation/join-union`
+   .. grid-item-card:: :doc:`/user-guide/data-preparation/filter`
 
-    Provides processors for performing Joins and Unions.
+      Provides processors for filtering columns and rows.
 
-    ---
+   .. grid-item-card:: :doc:`/user-guide/data-preparation/impute`
 
-    :doc:`/user-guide/data-preparation/filter`
+      Provides processors for Imputing data.
 
-    Provides processors for filtering columns and rows.
+   .. grid-item-card:: :doc:`/user-guide/data-preparation/string`
 
-    ---
+      Provide processors for performing String functions on a row or text.
 
-    :doc:`/user-guide/data-preparation/impute`
+   .. grid-item-card:: :doc:`/user-guide/data-preparation/datetime`
 
-    Provides processors for Imputing data.
+      Provides processors for performing DateTime Formatting, Conversion and Year, Date, Time Split.
 
-    ---
+   .. grid-item-card:: :doc:`/user-guide/data-preparation/parse`
 
-    :doc:`/user-guide/data-preparation/string`
+      Provides processors that parse the values of the selected columns.
 
-    Provide processors for performing String functions on a row or text.
+   .. grid-item-card:: :doc:`/user-guide/data-preparation/split`
 
-    ---
+      Provides processors that split incoming datasets into multiple outgoing datasets.
 
-    :doc:`/user-guide/data-preparation/datetime`
+   .. grid-item-card:: :doc:`/user-guide/data-preparation/addcolumn`
 
-    Provides processors for performing DateTime Formatting, Conversion and Year, Date, Time Split.
+      Provides processors that add columns to incoming datasets.
 
-    ---
+   .. grid-item-card:: :doc:`/user-guide/data-preparation/castdatatype`
 
-    :doc:`/user-guide/data-preparation/parse`
+      Provides an array of processors for Casting Data Type of input columns.
 
-    Provides processors that parse the values of the selected columns.
+   .. grid-item-card:: :doc:`/user-guide/data-preparation/math`
 
-    ---
+      Provides processors for Mathematical computation.
 
-    :doc:`/user-guide/data-preparation/split`
+   .. grid-item-card:: :doc:`/user-guide/data-preparation/others`
 
-    Provides processors that split incoming datasets into multiple outgoing datasets.
+      Provides an array of additional processors for Data Preparation.
 
-    ---
+   .. grid-item-card:: :doc:`/user-guide/data-preparation/data-validation`
 
-    :doc:`/user-guide/data-preparation/addcolumn`
+      Provides processors for Data Validation.
 
-    Provides processors that add columns to incoming datasets.
+   .. grid-item-card:: :doc:`/user-guide/data-preparation/transforms`
 
-    ---
-
-    :doc:`/user-guide/data-preparation/castdatatype`
-
-    Provides an array of processors for Casting Data Type of input columns.
-
-    ---
-
-    :doc:`/user-guide/data-preparation/math`
-
-    Provides processors for Mathematical computation.
-
-    ---
-
-    :doc:`/user-guide/data-preparation/others`
-
-    Provides an array of additional processors for Data Preparation.
-
-    ---
-
-    :doc:`/user-guide/data-preparation/data-validation`
-
-    Provides processors for Data Validation.
-
-    ---
-
-    :doc:`/user-guide/data-preparation/transforms`
-
-    Provides an array of processors for Data Transforms.
+      Provides an array of processors for Data Transforms.
 
 
 .. toctree::

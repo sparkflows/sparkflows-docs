@@ -29,51 +29,30 @@ In the above:
 
 There are various categories of REST API's available:
 
-.. panels::
-    :container: container-lg pb-3
-    :column: text-center col-lg-6 col-md-6 col-sm-6 col-xs-12 p-2
+.. grid:: 1 2 2 2
+   :gutter: 3
 
-    :doc:`/rest-api/rest-api-curl/processors`
+   .. grid-item-card:: :doc:`/rest-api/rest-api-curl/processors`
 
-    ---
+   .. grid-item-card:: :doc:`/rest-api/rest-api-curl/dataset`
 
-    :doc:`/rest-api/rest-api-curl/dataset`
+   .. grid-item-card:: :doc:`/rest-api/rest-api-curl/workflow`
 
-    ---
+   .. grid-item-card:: :doc:`/rest-api/rest-api-curl/workflow-execution`
 
-    :doc:`/rest-api/rest-api-curl/workflow`
+   .. grid-item-card:: :doc:`/rest-api/rest-api-curl/dashboard`
 
-    ---
+   .. grid-item-card:: :doc:`/rest-api/rest-api-curl/hdfs`
 
-    :doc:`/rest-api/rest-api-curl/workflow-execution`
+   .. grid-item-card:: :doc:`/rest-api/rest-api-curl/hive`
 
-    ---
+   .. grid-item-card:: :doc:`/rest-api/rest-api-curl/scheduler`
 
-    :doc:`/rest-api/rest-api-curl/dashboard`
+   .. grid-item-card:: :doc:`/rest-api/rest-api-curl/users`
 
-    ---
+   .. grid-item-card:: :doc:`/rest-api/rest-api-curl/groups`
 
-    :doc:`/rest-api/rest-api-curl/hdfs`
-
-    ---
-
-    :doc:`/rest-api/rest-api-curl/hive`
-
-    ---
-
-    :doc:`/rest-api/rest-api-curl/scheduler`
-    
-     ---
-
-    :doc:`/rest-api/rest-api-curl/users`
-    
-     ---
-
-    :doc:`/rest-api/rest-api-curl/groups`
-    
-    ---
-
-    :doc:`/rest-api/rest-api-curl/import-workflow`
+   .. grid-item-card:: :doc:`/rest-api/rest-api-curl/import-workflow`
 
 .. toctree::
    :hidden:

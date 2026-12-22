@@ -2,73 +2,52 @@
 Databricks Admin Guide
 =========
 
-.. panels::
-    :container: container-lg pb-3
-    :column: text-center col-lg-6 col-md-6 col-sm-6 col-xs-12 p-2
+.. grid:: 1 2 2 2
+   :gutter: 3
 
-    :doc:`/databricks/admin-guide/databricks-prerequisites`
+   .. grid-item-card:: :doc:`/databricks/admin-guide/databricks-prerequisites`
 
-    Prerequisites for databricks integration.
+      Prerequisites for databricks integration.
 
-    ---
+   .. grid-item-card:: :doc:`/databricks/admin-guide/databricks-matrix-compatibility`
 
-    :doc:`/databricks/admin-guide/databricks-matrix-compatibility`
+      Databricks Compatibility Matrix.
 
-    Databricks Compatibility Matrix.
+   .. grid-item-card:: :doc:`/databricks/admin-guide/databricks-library`
 
-    ---
+      Fire Download files for databricks.
 
-    :doc:`/databricks/admin-guide/databricks-library`
+   .. grid-item-card:: :doc:`/databricks/admin-guide/databricks-installation`
 
-    Fire Download files for databricks.
+      Steps to integrate Sparkflows with databricks.
 
-    ---
-    
-    :doc:`/databricks/admin-guide/databricks-installation`
+   .. grid-item-card:: :doc:`/databricks/admin-guide/databricks-python-installation`
 
-    Steps to integrate Sparkflows with databricks.
+      Steps to submit a python job to a databricks cluster using Sparkflows.
 
-    ---
-    
-    :doc:`/databricks/admin-guide/databricks-python-installation`
+   .. grid-item-card:: :doc:`/databricks/admin-guide/databricks-connections`
 
-    Steps to submit a python job to a databricks cluster using Sparkflows.
+      Configuring your databricks connection.
 
-    ---
-    
-    :doc:`/databricks/admin-guide/databricks-connections`
+   .. grid-item-card:: :doc:`/databricks/admin-guide/databricks-workspace-connection`
 
-    Configuring your databricks connection.
+      Configuring your databricks Workspace connection.
 
-    ---
+   .. grid-item-card:: :doc:`/databricks/admin-guide/databricks-h2o`
 
-    :doc:`/databricks/admin-guide/databricks-workspace-connection`
+      Running an h2o job on databricks.
 
-    Configuring your databricks Workspace connection.
+   .. grid-item-card:: :doc:`/databricks/admin-guide/azure_integration`
 
-    ---
-    
-    :doc:`/databricks/admin-guide/databricks-h2o`
+      Further azure datalake connectivity information.
 
-    Running an h2o job on databricks.
+   .. grid-item-card:: :doc:`/databricks/admin-guide/troubleshooting`
 
-    ---
-    
-    :doc:`/databricks/admin-guide/azure_integration`
+      Troubleshooting your databricks connection.
 
-    Further azure datalake connectivity information.
+   .. grid-item-card:: :doc:`/databricks/admin-guide/databricks-execute-workflow-json`
 
-    ---
-
-    :doc:`/databricks/admin-guide/troubleshooting`
-
-    Troubleshooting your databricks connection.
-
-    ---
-
-    :doc:`/databricks/admin-guide/databricks-execute-workflow-json`
-
-    Executing a workflow on a databricks cluster without fire isights installed.
+      Executing a workflow on a databricks cluster without fire isights installed.
     
 
     

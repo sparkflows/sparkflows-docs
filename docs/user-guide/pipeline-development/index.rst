@@ -8,83 +8,46 @@ Sparkflows can execute the pipelines with or without Apache Airflow.
 
 With Apache Airflow, Sparkflows supports many different kinds of nodes/tasks in the Pipeline.
 
-.. panels::
-    :container: container-lg pb-3
-    :column: text-center col-lg-6 col-md-6 col-sm-6 col-xs-12 p-2
+.. grid:: 1 2 2 2
+   :gutter: 3
 
-    :doc:`pipeline-overview`
+   .. grid-item-card:: :doc:`pipeline-overview`
 
-    ---
+   .. grid-item-card:: :doc:`configure-pipeline`
 
-    :doc:`configure-pipeline`
+   .. grid-item-card:: :doc:`create-pipeline`
 
-    ---
+   .. grid-item-card:: :doc:`convert-emr-pipelines-to databricks`
 
-    :doc:`create-pipeline`
+   .. grid-item-card:: :doc:`/user-guide/pipeline-development/nodes/index`
 
-    --- 
+   .. grid-item-card:: :doc:`/user-guide/pipeline-development/emr-serverless-nodes/index`
 
-    :doc:`convert-emr-pipelines-to databricks`
+   .. grid-item-card:: :doc:`/user-guide/pipeline-development/databricks-nodes/index`
 
-    ---
+   .. grid-item-card:: :doc:`/user-guide/pipeline-development/snowflake-nodes/index`
 
-    :doc:`/user-guide/pipeline-development/nodes/index`
+   .. grid-item-card:: :doc:`execute-pipeline`
 
-    ---
+   .. grid-item-card:: :doc:`retry-pipeline`
 
-    :doc:`/user-guide/pipeline-development/emr-serverless-nodes/index`
+   .. grid-item-card:: :doc:`schedule-pipeline`
 
-    ---
+   .. grid-item-card:: :doc:`import-export-pipeline`
 
-    :doc:`/user-guide/pipeline-development/databricks-nodes/index`
+   .. grid-item-card:: :doc:`pipeline-history`
 
-    ---
+   .. grid-item-card:: :doc:`pipeline-troubleshoot`
 
-    :doc:`/user-guide/pipeline-development/snowflake-nodes/index`
+   .. grid-item-card:: :doc:`execute-workflow`
 
-    ---
+   .. grid-item-card:: :doc:`configure-yaml-and-variables`
 
-    :doc:`execute-pipeline`
+   .. grid-item-card:: :doc:`macros`
 
-    ---
+   .. grid-item-card:: :doc:`invoke_azure_functions`
 
-    :doc:`retry-pipeline`
-
-    ---
-
-    :doc:`schedule-pipeline`
-
-    ---
-
-    :doc:`import-export-pipeline`
-
-    --- 
-
-    :doc:`pipeline-history`
-
-    --- 
-
-    :doc:`pipeline-troubleshoot`
-
-    ---
-
-    :doc:`execute-workflow`
-
-    ---
-
-    :doc:`configure-yaml-and-variables`
-
-    ---
-
-    :doc:`macros`
-
-    ---
-
-    :doc:`invoke_azure_functions`
-
-    ---
-
-    :doc:`ec2-instance-node`
+   .. grid-item-card:: :doc:`ec2-instance-node`
 
 
 .. toctree::

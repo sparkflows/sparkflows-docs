@@ -1,13 +1,12 @@
 GCP Tutorials
 =========
 
-.. panels::
-    :container: container-lg pb-3
-    :column: text-center col-lg-6 col-md-6 col-sm-6 col-xs-12 p-2
+.. grid:: 1 2 2 2
+   :gutter: 3
 
-    :doc:`/gcp/tutorials/gcs-complex-transformation`
+   .. grid-item-card:: :doc:`/gcp/tutorials/gcs-complex-transformation`
 
-    Performing Complex Data Transformation from GCS.
+      Performing Complex Data Transformation from GCS.
     
 
 .. toctree::

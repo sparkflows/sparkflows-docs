@@ -1,19 +1,14 @@
 H2 Database
 ==============
 
-.. panels::
-    :container: container-lg pb-3
-    :column: text-center col-lg-6 col-md-6 col-sm-6 col-xs-12 p-2
+.. grid:: 1 2 2 2
+   :gutter: 3
 
-    :doc:`/operations/h2-database/h2db`
-    
-    ---
+   .. grid-item-card:: :doc:`/operations/h2-database/h2db`
 
-    :doc:`/operations/h2-database/migrating-h2-db-to-mysql`
+   .. grid-item-card:: :doc:`/operations/h2-database/migrating-h2-db-to-mysql`
 
-    ---
-
-    :doc:`/operations/h2-database/migrating-h2-db-from-oneversion-to-another`
+   .. grid-item-card:: :doc:`/operations/h2-database/migrating-h2-db-from-oneversion-to-another`
 
 .. toctree::
    :hidden:

@@ -30,7 +30,14 @@
 
 #import sphinx_rtd_theme
 
-html_theme = "sphinx_rtd_theme"
+import os
+import sys
+
+# Local Sphinx theme (docs/_themes/sparkflows_docs); it is also a small extension
+# that builds the section tabs and per-tab sidebar.
+sys.path.insert(0, os.path.abspath('_themes'))
+
+html_theme = "sparkflows_docs"  # was "sphinx_rtd_theme"; see RTD_THEME_OPTIONS below
 
 #html_theme_path = [sphinx_rtd_theme.get_html_theme_path()]
 
@@ -40,7 +47,6 @@ html_theme = "sphinx_rtd_theme"
 extensions = ['sphinx.ext.autodoc',
     'sphinx.ext.doctest',
     'sphinx.ext.intersphinx',
-    'sphinx_copybutton',
     'sphinx.ext.todo',
     'sphinx.ext.coverage',
     'sphinx.ext.mathjax',
@@ -48,11 +54,13 @@ extensions = ['sphinx.ext.autodoc',
     'sphinx.ext.viewcode',
     'sphinx.ext.githubpages',
     'sphinx.ext.autosectionlabel',
-    'sphinx_panels'
+    'sphinx_design',
+    'sparkflows_docs',
     ]
 
+
 # Add any paths that contain templates here, relative to this directory.
-templates_path = ['_templates']
+templates_path = []
 
 # The suffix(es) of source filenames.
 # You can specify multiple suffix as a list of string:
@@ -65,7 +73,7 @@ master_doc = 'index'
 
 # General information about the project.
 project = 'Sparkflows'
-copyright = '2021, Sparkflows Inc.'
+copyright = '2026, Sparkflows, Inc.'
 author = 'Sparkflows'
 
 # The version info for the project you're documenting, acts as replacement for
@@ -82,7 +90,7 @@ release = '3.0'
 #
 # This is also used if you do content translation via gettext catalogs.
 # Usually you set "language" from the command line for these cases.
-language = None
+language = 'en'
 
 # List of patterns, relative to source directory, that match files and
 # directories to ignore when looking for source files.
@@ -90,7 +98,8 @@ language = None
 exclude_patterns = ['processors/*','_assets/processors/']
 
 # The name of the Pygments (syntax highlighting) style to use.
-pygments_style = 'github-dark'
+# The theme sets a dark Pygments style for code blocks in both colour modes.
+# pygments_style = 'github-dark'
 
 # If true, `todo` and `todoList` produce output, else they produce nothing.
 todo_include_todos = True
@@ -107,13 +116,29 @@ todo_include_todos = True
 # further.  For a list of options available for each theme, see the
 # documentation.
 # https://sphinx-rtd-theme.readthedocs.io/en/stable/configuring.html#confval-sticky_navigation
-html_theme_options = {'sticky_navigation': False, 'titles_only': True, 'collapse_navigation': False, 'display_version': False, 'navigation_depth': 5,
-                      # sphinx_rtd_theme 3.x replaced display_version with these
-                      'version_selector': False, 'language_selector': False}
+# Options for the previous theme (sphinx_rtd_theme), kept for switching back.
+RTD_THEME_OPTIONS = {'sticky_navigation': False, 'titles_only': True, 'collapse_navigation': False, 'display_version': False, 'navigation_depth': 5,
+                     # sphinx_rtd_theme 3.x replaced display_version with these
+                     'version_selector': False, 'language_selector': False}
 
-# Add any paths that contain custom static files (such as style sheets) here,
-# relative to this directory. They are copied after the builtin static files,
-# so a file named "default.css" will overwrite the builtin "default.css".
+# Theme options for docs/_themes/sparkflows_docs. Section tabs come from the
+# captioned toctrees in index.rst.
+html_theme_options = {
+    'light_logo': '_static/logo.svg',        # navy wordmark, for light backgrounds
+    'dark_logo': '_static/logo-light.svg',   # white wordmark, for dark backgrounds
+    'github_url': 'https://github.com/sparkflows/sparkflows-docs',
+    'cta_label': 'Download',
+    'cta_url': 'https://www.sparkflows.io/download',
+    'nav_links': [
+        {'title': 'Processors', 'url': 'https://sparkflows-processors.readthedocs.io/en/latest/index.html'},
+        {'title': 'Blog', 'url': 'https://www.sparkflows.io/blog'},
+    ],
+    'social_links': [
+        {'title': 'Sparkflows website', 'url': 'https://www.sparkflows.io/', 'icon': 'globe'},
+    ],
+    'sidebar_maxdepth': 5,
+}
+
 html_static_path = ['_static']
 html_context = {
     # 'css_files': ['_static/custom.css'],
@@ -122,31 +147,21 @@ html_context = {
     'github_repo': 'sparkflows-docs',
     'github_version': 'master/docs/', 
 }
-html_js_files = [
-    'js/theme.js',
-    'js/anchor-fix.js',
+# js/theme.js (RTD navigation) and js/anchor-fix.js (offset for the custom RTD navbar)
+# are RTD-specific; Shibuya handles the sticky header and scroll offsets itself.
+html_js_files = []
+
+# css/custom.css styled the RTD theme and the custom navbar; it is not loaded with Shibuya.
+html_css_files = [
+    'css/agentic-tutorials.css',
 ]
-
-def setup(app):
-    app.add_css_file('css/custom.css')
-    app.add_css_file('css/agentic-tutorials.css')
-
-html_logo = 'logo.svg';
+html_title = 'Sparkflows Docs'
 html_show_sphinx = False
 # Custom sidebar templates, must be a dictionary that maps document names
 # to template names.
 #
 # This is required for the alabaster theme
 # refs: http://alabaster.readthedocs.io/en/latest/installation.html#sidebars
-html_sidebars = {
-    '**': [
-        'about.html',
-        'navigation.html',
-        'relations.html',  # needs 'show_related': True theme option to display
-        'searchbox.html',
-        'donate.html',
-    ]
-}
 
 
 # -- Options for HTMLHelp output ------------------------------------------
@@ -232,7 +247,7 @@ epub_exclude_files = ['search.html']
 
 
 # Example configuration for intersphinx: refer to the Python standard library.
-intersphinx_mapping = {'https://docs.python.org/': None}
+intersphinx_mapping = {'python': ('https://docs.python.org/3', None)}
 
 # List of builder formats to exclude from the build
 exclude_builders = ['epub', 'latex']

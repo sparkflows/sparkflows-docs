@@ -1,11 +1,63 @@
-Getting Started with Sparkflows
-===============================
+Get Started with Sparkflows
+===========================
 
 Sparkflows makes it incredibly fast and easy to do Self-Serve Data Preparation and Advanced Analytics. With the power of Sparkflows at your hands, seamlessly find value from your data and scale to Petabytes of data.
 
 Install on the cloud, on-premise or even on your laptop. Sparkflows seamlessly integrates with the most complex of Enterprise Environments.
 
 This documentation provides how-to guidance and reference information for data analysts, data scientists, and data engineers working on the Sparkflows Product. Teams can easily collaborate with each other.
+
+Get started on your computer
+----------------------------
+
+Install Sparkflows on your own Windows computer or Mac, try the sample agents and apps that come with it, and build your first agent and app.
+
+.. grid:: 1 2 2 3
+   :gutter: 3
+   :class-container: sf-step-cards
+
+   .. grid-item-card:: Step 1: Installation and Setup
+      :link: getting-started-laptop/install-setup
+      :link-type: doc
+      :img-top: _assets/get-started/step-1-install.svg
+      :img-alt: Illustration of the Sparkflows installer and sign-in screen
+
+      Download Sparkflows, install it and sign in.
+
+   .. grid-item-card:: Step 2: Load Sample Agents
+      :link: getting-started-laptop/load-sample-agents
+      :link-type: doc
+      :img-top: _assets/get-started/step-2-sample-agents.svg
+      :img-alt: Illustration of a sample agent answering in a chat
+
+      Connect an LLM, then load a ready-made agent and run it.
+
+   .. grid-item-card:: Step 3: Build Your First Agent
+      :link: getting-started-laptop/build-first-agent
+      :link-type: doc
+      :img-top: _assets/get-started/step-3-build-agent.svg
+      :img-alt: Illustration of an agent workflow with input, agent and output nodes
+
+      Build an agent of your own, first from a form and then as a workflow.
+
+   .. grid-item-card:: Step 4: Load Sample Apps
+      :link: getting-started-laptop/load-sample-apps
+      :link-type: doc
+      :img-top: _assets/get-started/step-4-sample-apps.svg
+      :img-alt: Illustration of a gallery of sample apps
+
+      Load a ready-made app and use it.
+
+   .. grid-item-card:: Step 5: Build Your First App
+      :link: getting-started-laptop/build-first-app
+      :link-type: doc
+      :img-top: _assets/get-started/step-5-build-app.svg
+      :img-alt: Illustration of an app connected to an agent workflow
+
+      Build an app that runs your agent workflow.
+
+What Sparkflows does
+--------------------
 
 Sparkflows provides the following features:
 
@@ -21,275 +73,178 @@ Sparkflows provides the following features:
 Sparkflows supports both Batch and Streaming Jobs.
 
 
-Getting Started on Your Computer
---------------------------------
+Explore the docs
+----------------
+
+.. grid:: 1 2 2 3
+   :gutter: 3
+
+   .. grid-item-card:: :octicon:`download` Installation
+      :link: installation/index
+      :link-type: doc
+
+      Install and configure Sparkflows on-premise, in the cloud or on a laptop.
+
+   .. grid-item-card:: :octicon:`dependabot` Agentic AI
+      :link: agentic-ai-guide/index
+      :link-type: doc
+
+      Build, orchestrate, govern and deploy enterprise AI agents.
+
+   .. grid-item-card:: :octicon:`book` User Guide
+      :link: user-guide/index
+      :link-type: doc
+
+      Connect data, build pipelines, ML models, reports and apps.
+
+   .. grid-item-card:: :octicon:`mortar-board` Tutorials
+      :link: tutorials/index
+      :link-type: doc
+
+      Step-by-step walkthroughs of common data and ML tasks.
+
+   .. grid-item-card:: :octicon:`gear` Operations
+      :link: operations/index
+      :link-type: doc
+
+      Run, maintain and back up a Sparkflows deployment.
+
+   .. grid-item-card:: :octicon:`code` REST API
+      :link: rest-api/index
+      :link-type: doc
+
+      Automate Sparkflows from other systems over HTTP.
+
+Run Sparkflows on your platform
+------------------------------
+
+.. grid:: 2 3 3 5
+   :gutter: 2
+
+   .. grid-item-card:: Databricks
+      :link: databricks/index
+      :link-type: doc
+      :text-align: center
+
+   .. grid-item-card:: AWS
+      :link: aws/index
+      :link-type: doc
+      :text-align: center
+
+   .. grid-item-card:: Azure
+      :link: azure/index
+      :link-type: doc
+      :text-align: center
+
+   .. grid-item-card:: GCP
+      :link: gcp/index
+      :link-type: doc
+      :text-align: center
+
+   .. grid-item-card:: Snowflake
+      :link: snowflake/index
+      :link-type: doc
+      :text-align: center
+
+   .. grid-item-card:: Kubernetes
+      :link: kubernetes/index
+      :link-type: doc
+      :text-align: center
+
+   .. grid-item-card:: Cloudera / Hadoop
+      :link: cloudera-hadoop/index
+      :link-type: doc
+      :text-align: center
+
+   .. grid-item-card:: HPE
+      :link: hpe/index
+      :link-type: doc
+      :text-align: center
+
+   .. grid-item-card:: Incorta
+      :link: incorta/index
+      :link-type: doc
+      :text-align: center
+
+   .. grid-item-card:: Spark Standalone
+      :link: spark-standalone/index
+      :link-type: doc
+      :text-align: center
+
+..
+   Each captioned toctree below is one tab in the top navigation; its entries
+   are the sidebar groups of that tab.
 
 .. toctree::
+   :hidden:
    :maxdepth: 2
+   :caption: Get Started
 
    getting-started-on-your-computer/index
 
-Installation & Configuration
---------------
-
 .. toctree::
+   :hidden:
    :maxdepth: 2
+   :caption: Deploy
 
    installation/index
-
-Operations
---------------
-
-.. toctree::
-   :maxdepth: 2
-
+   aws/index
+   azure/index
+   gcp/index
    operations/index
 
-Agentic AI Documentation
-------------------------
-
 .. toctree::
+   :hidden:
    :maxdepth: 2
+   :caption: Agentic AI
 
    agentic-ai-guide/index
 
-User Guide
---------------
-
 .. toctree::
+   :hidden:
    :maxdepth: 2
+   :caption: User Guide
 
    user-guide/index
-
-Tutorials
---------------
-
-.. toctree::
-   :maxdepth: 2
-
-   tutorials/index
-
-Migration
---------------
-
-.. toctree::
-   :maxdepth: 2
-
+   jupyter-guide/index
+   mlops/index
+   what-if/index
+   cdc/index
+   lineage/index
    migration/index
 
-Databricks Guide
---------------
-
 .. toctree::
+   :hidden:
    :maxdepth: 2
+   :caption: Tutorials
 
-   databricks/index
-
-AWS Guide
---------------
-
-.. toctree::
-   :maxdepth: 2
-
-   aws/index
- 
-Azure Guide
---------------
-
-.. toctree::
-   :maxdepth: 2
-
-   azure/index
-
-GCP Guide
---------------
-
-.. toctree::
-   :maxdepth: 2
-
-   gcp/index
-
-HPE Guide
---------------
-
-.. toctree::
-   :maxdepth: 2
-
-   hpe/index
-
-Incorta Guide
-----------------
-
-.. toctree::
-   :maxdepth: 2
-
-   incorta/index
-
-Snowflake Guide
---------------
-
-.. toctree::
-   :maxdepth: 2
-
-   snowflake/index
-
-Spark Standalone Guide
---------------
-
-.. toctree::
-   :maxdepth: 2
-
-   spark-standalone/index
-
-Jupyter Guide
----------------
-
-.. toctree::
-   :maxdepth: 2
-
-   jupyter-guide/index
-
-MLOps Guide
---------------
-
-.. toctree::
-   :maxdepth: 2
-
-   mlops/index
-
-ModelDoc Guide
--------------------
-
-.. toctree::
-   :maxdepth: 2
-
-   model-doc/index
-
-What-if Analysis Guide
--------------------
-.. toctree::
-   :maxdepth: 2
-
-   what-if/index
-
-Change Data Capture
-----------
-.. toctree::
-   :maxdepth: 2
-
-   cdc/index
-
-Lineage
-----------
-.. toctree::
-   :maxdepth: 2
-
-   lineage/index
-
-Cloudera/Hadoop Guide
---------------
-
-.. toctree::
-   :maxdepth: 2
-
-   cloudera-hadoop/index
-
-Kubernetes Guide
---------------
-
-.. toctree::
-   :maxdepth: 2
-
-   kubernetes/index
-
-Best Practices
---------------
-
-.. toctree::
-   :maxdepth: 2
-
+   tutorials/index
+   how-to/index
    best-practices/index
 
-
-Frequently Asked Questions
---------------------------
-
 .. toctree::
-   :maxdepth: 1
-
-   faq/index
-   
-Commands
---------------
-
-.. toctree::
+   :hidden:
    :maxdepth: 2
+   :caption: Platforms
 
-   commands/index
-   
-Performance Guide
----------------
-
-.. toctree::
-   :maxdepth: 2
-   
-   performance/index
-
-Troubleshooting
----------------
+   databricks/index
+   snowflake/index
+   kubernetes/index
+   cloudera-hadoop/index
+   hpe/index
+   incorta/index
+   spark-standalone/index
 
 .. toctree::
+   :hidden:
    :maxdepth: 2
-   
-   troubleshooting/index
-    
+   :caption: Reference
 
-Developer Guide
----------------
-
-.. toctree::
-   :maxdepth: 2
-
+   rest-api/index
    developer-guide/index
-
-     
-REST API
-----------
-
-.. toctree::
-   :maxdepth: 2
-
-   rest-api/index 
-
-How To
-----------
-
-.. toctree::
-   :maxdepth: 2
-
-   how-to/index 
-
-   
-Release Notes
-----------
-
-.. toctree::
-   :maxdepth: 2
-
-   release-notes/index      
-
-
-Third Party Acknowledgements
-----------
-
-.. toctree::
-   :maxdepth: 2
-
-   third-party   
-   
-Indices and tables
-------------------
-
-* :ref:`genindex`
-* :ref:`modindex`
-* :ref:`search`
+   commands/index
+   performance/index
+   troubleshooting/index
+   faq/index
+   release-notes/index
+   third-party

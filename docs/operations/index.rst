@@ -1,79 +1,44 @@
 Operations
 =========
 
-.. panels::
-    :container: container-lg pb-3
-    :column: text-center col-lg-6 col-md-6 col-sm-6 col-xs-12 p-2
+.. grid:: 1 2 2 2
+   :gutter: 3
 
-    :doc:`/operations/operating`
-    
-    ---
+   .. grid-item-card:: :doc:`/operations/operating`
 
-    :doc:`/operations/logs/index`
-    
-    ---
-    
-    :doc:`/operations/continuous-integration/index`
-    
-    ---
-    
-    :doc:`/operations/regular-maintenance-tasks`
-    
-    ---
+   .. grid-item-card:: :doc:`/operations/logs/index`
 
-    :doc:`/operations/h2-database/index`
-    
-    ---
-        
-    :doc:`/operations/password-db-reset`
-    
-    ---
+   .. grid-item-card:: :doc:`/operations/continuous-integration/index`
 
-    :doc:`/operations/change-password`
+   .. grid-item-card:: :doc:`/operations/regular-maintenance-tasks`
 
-    ---
+   .. grid-item-card:: :doc:`/operations/h2-database/index`
 
-    :doc:`/operations/backup_db`
-    
-    ---
-    
-    :doc:`/operations/installing-mysql`
-    
-    ---
-        
-    :doc:`/operations/installing-jdbc-drivers`
-    
-    ---
+   .. grid-item-card:: :doc:`/operations/password-db-reset`
 
-    :doc:`/operations/clean-up-db`
-    
-    ---
-       
-    :doc:`/operations/performance/index`
-    
-    ---
+   .. grid-item-card:: :doc:`/operations/change-password`
 
-    :doc:`/operations/fire-notebook`
+   .. grid-item-card:: :doc:`/operations/backup_db`
 
-    ---
-    
-    :doc:`/operations/installing-tesseract`
-    
-    ---
-    
-    :doc:`/operations/opennlp`
-    
-    ---
-    
-    :doc:`/operations/scalability`
-    
-    ---
-    
-    :doc:`/operations/run_workflow_with_dependent_jars`
+   .. grid-item-card:: :doc:`/operations/installing-mysql`
 
-    ---
-    
-    :doc:`/operations/packaging/index`
+   .. grid-item-card:: :doc:`/operations/installing-jdbc-drivers`
+
+   .. grid-item-card:: :doc:`/operations/clean-up-db`
+
+   .. grid-item-card:: :doc:`/operations/performance/index`
+
+   .. grid-item-card:: :doc:`/operations/fire-notebook`
+
+   .. grid-item-card:: :doc:`/operations/installing-tesseract`
+
+   .. grid-item-card:: :doc:`/operations/opennlp`
+
+   .. grid-item-card:: :doc:`/operations/scalability`
+
+   .. grid-item-card:: :doc:`/operations/run_workflow_with_dependent_jars`
+
+   .. grid-item-card:: :doc:`/operations/packaging/index`
 
     
     

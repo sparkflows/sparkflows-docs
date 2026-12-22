@@ -4,31 +4,24 @@ Quick Start Guide
 A quick start guide into how agents work and creating your first agent in Sparkflows.
 
 
-.. panels::
-    :container: container-lg pb-3
-    :column: col-lg-6 col-md-6 col-xs-12 p-2
+.. grid:: 1 1 2 2
+   :gutter: 3
 
-    :doc:`/agentic-ai-guide/quick-start/agents-function`
+   .. grid-item-card:: :doc:`/agentic-ai-guide/quick-start/agents-function`
 
-    How Agents work.
+      How Agents work.
 
-    ---
+   .. grid-item-card:: :doc:`/agentic-ai-guide/quick-start/model-connections`
 
-    :doc:`/agentic-ai-guide/quick-start/model-connections`
+      Creating a model connection.
 
-    Creating a model connection.
+   .. grid-item-card:: :doc:`/agentic-ai-guide/quick-start/first-agent`
 
-    ---
+      Creating your first agent.
 
-    :doc:`/agentic-ai-guide/quick-start/first-agent`
+   .. grid-item-card:: :doc:`/agentic-ai-guide/quick-start/agent-chatbot`
 
-    Creating your first agent.
-
-    ---
-
-    :doc:`/agentic-ai-guide/quick-start/agent-chatbot`
-
-    Convert your agent into a chatbot.
+      Convert your agent into a chatbot.
 
 .. toctree::
    :hidden:

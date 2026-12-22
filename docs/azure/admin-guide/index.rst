@@ -1,75 +1,52 @@
 Azure Admin Guide
 =========
 
-.. panels::
-    :container: container-lg pb-3
-    :column: text-center col-lg-6 col-md-6 col-sm-6 col-xs-12 p-2
-    
-    :doc:`/azure/admin-guide/overview`
+.. grid:: 1 2 2 2
+   :gutter: 3
 
-    Describes details to help you plan on deploying and using Sparkflows on Azure.
+   .. grid-item-card:: :doc:`/azure/admin-guide/overview`
 
-    ---
+      Describes details to help you plan on deploying and using Sparkflows on Azure.
 
-    :doc:`/azure/admin-guide/Infrastructure-azure`
+   .. grid-item-card:: :doc:`/azure/admin-guide/Infrastructure-azure`
 
-    Describes details of infrastructure pre-requisites needed to deploy Sparkflows on Azure.
+      Describes details of infrastructure pre-requisites needed to deploy Sparkflows on Azure.
 
-    ---
+   .. grid-item-card:: :doc:`/azure/admin-guide/installation-guide/index`
 
-    :doc:`/azure/admin-guide/installation-guide/index`
+      Deploy Sparkflows on Azure.
 
-    Deploy Sparkflows on Azure.
+   .. grid-item-card:: :doc:`/azure/admin-guide/application_gateway`
 
-    ---
+      Configure Application gateway on Azure.
 
-    :doc:`/azure/admin-guide/application_gateway`
+   .. grid-item-card:: :doc:`/azure/admin-guide/access-and-reload`
 
-    Configure Application gateway on Azure.
+      Access Sparkflows, create users and reload sample projects.
 
-    ---
+   .. grid-item-card:: :doc:`/azure/admin-guide/adls/index`
 
-    :doc:`/azure/admin-guide/access-and-reload`
+      Setup service Principal for ADLS.
 
-    Access Sparkflows, create users and reload sample projects.
+   .. grid-item-card:: :doc:`/azure/admin-guide/azure-databricks-via-jdbc`
 
-    ---
+      Setup OAuth for Azure Databricks.
 
-    :doc:`/azure/admin-guide/adls/index`
+   .. grid-item-card:: :doc:`/azure/admin-guide/azure-databricks-via-jdbc-aad`
 
-    Setup service Principal for ADLS.
+      Setup OAuth for Azure Databricks.
 
-    ---
+   .. grid-item-card:: :doc:`/azure/admin-guide/synapse/index`
 
-    :doc:`/azure/admin-guide/azure-databricks-via-jdbc`
+      Setup Azure Synapse in Sparkflows.
 
-    Setup OAuth for Azure Databricks.
+   .. grid-item-card:: :doc:`/azure/admin-guide/azure-databricks`
 
-   ---
+      Databricks Job submission.
 
-    :doc:`/azure/admin-guide/azure-databricks-via-jdbc-aad`
+   .. grid-item-card:: :doc:`/azure/admin-guide/mount-adls`
 
-    Setup OAuth for Azure Databricks.
-
-    ---
-
-    ---
-
-    :doc:`/azure/admin-guide/synapse/index`
-
-    Setup Azure Synapse in Sparkflows.
-
-    ---
-
-    :doc:`/azure/admin-guide/azure-databricks`
-
-    Databricks Job submission.
-
-    ---
-
-    :doc:`/azure/admin-guide/mount-adls`
-
-    Mount ADLS on DBFS.
+      Mount ADLS on DBFS.
     
 
 .. toctree::

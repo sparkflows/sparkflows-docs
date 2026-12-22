@@ -7,48 +7,36 @@ With Analytical Apps, the Business users get a powerful interface to interact wi
 
 In the Sparkflows Analytical Apps Designer, the front end is built with drag and drop. The front end can also have Javascript code for advanced interactions. The backend can be the workflows or code written in Notebooks.
 
-.. panels::
-    :container: container-lg pb-3
+.. grid:: 1 2 2 2
+   :gutter: 3
 
-    :doc:`/user-guide/web-app/creating-anlaytics-app`
+   .. grid-item-card:: :doc:`/user-guide/web-app/creating-anlaytics-app`
 
-    Create analytical apps under project to run workflow/notebook with different parameters. 
+      Create analytical apps under project to run workflow/notebook with different parameters. 
 
-    ---
+   .. grid-item-card:: :doc:`/user-guide/web-app/adding-stages/index`
 
-    :doc:`/user-guide/web-app/adding-stages/index`
+      Add Stages to each analytical app. There are three stage type Upload, Parameters and Run.
 
-    Add Stages to each analytical app. There are three stage type Upload, Parameters and Run.
+   .. grid-item-card:: :doc:`/user-guide/web-app/export-import-analytics-app`
 
-    ---
-   
-    :doc:`/user-guide/web-app/export-import-analytics-app`
+      Export or Import analytical app.
 
-    Export or Import analytical app.
+   .. grid-item-card:: :doc:`/user-guide/web-app/running-analytics-app`
 
-    ---
+      Run analytical apps and view the results with specified parameters.
 
-    :doc:`/user-guide/web-app/running-analytics-app`
+   .. grid-item-card:: :doc:`/user-guide/web-app/reference`
 
-    Run analytical apps and view the results with specified parameters.
-    
-    ---
+      Describes informations about different parameters used in analytical app.
 
-    :doc:`/user-guide/web-app/reference`
+   .. grid-item-card:: :doc:`/user-guide/web-app/design-patterns/index`
 
-    Describes informations about different parameters used in analytical app.
+      Create different designs of analytical apps.
 
-    ---
+   .. grid-item-card:: :doc:`/user-guide/web-app/configs-support`
 
-    :doc:`/user-guide/web-app/design-patterns/index`
-
-    Create different designs of analytical apps.
-
-    ---
-
-    :doc:`/user-guide/web-app/configs-support`
-
-    Support for configs in analytical app.
+      Support for configs in analytical app.
 
 
 

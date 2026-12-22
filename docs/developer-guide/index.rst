@@ -1,43 +1,32 @@
 
 Developers Guide
 ===============
-.. panels::
-   :container: container-lg pb-3
-   :column: text-center col-lg-6 col-md-6 col-sm-6 col-xs-12 p-2
-   
-   :doc:`/developer-guide/custom-node-development`
-   
-   Custom Node Development tutorial
-   
-   ---
-   
-   :doc:`/developer-guide/custom-node-development-in-browser`
-   
-   Custom Node Development in browser tutorial
-   
-   ---
-   
-   :doc:`/developer-guide/custom-node-tutorial`
-   
-   Building and Running Custom Nodes
-   
-   ---
-   
-   :doc:`/developer-guide/custom-node-tutorial-json`
-   
-   Custom Node  Example
-   
-   ---
-   
-   :doc:`/developer-guide/pipeline-node`
-   
-   Pipeline Node Example
-   
-   ---
-   
-   :doc:`/developer-guide/pyspark-code-generation`
-   
-   Pyspark Code Generation
+.. grid:: 1 2 2 2
+   :gutter: 3
+
+   .. grid-item-card:: :doc:`/developer-guide/custom-node-development`
+
+      Custom Node Development tutorial
+
+   .. grid-item-card:: :doc:`/developer-guide/custom-node-development-in-browser`
+
+      Custom Node Development in browser tutorial
+
+   .. grid-item-card:: :doc:`/developer-guide/custom-node-tutorial`
+
+      Building and Running Custom Nodes
+
+   .. grid-item-card:: :doc:`/developer-guide/custom-node-tutorial-json`
+
+      Custom Node  Example
+
+   .. grid-item-card:: :doc:`/developer-guide/pipeline-node`
+
+      Pipeline Node Example
+
+   .. grid-item-card:: :doc:`/developer-guide/pyspark-code-generation`
+
+      Pyspark Code Generation
    
 .. toctree::
    :hidden:

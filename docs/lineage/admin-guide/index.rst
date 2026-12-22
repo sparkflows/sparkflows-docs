@@ -1,19 +1,16 @@
 Lineage Admin Guide
 =========
 
-.. panels::
-    :container: container-lg pb-3
-    :column: text-center col-lg-6 col-md-6 col-sm-6 col-xs-12 p-2
+.. grid:: 1 2 2 2
+   :gutter: 3
 
-    :doc:`/lineage/admin-guide/marquez_installation`
+   .. grid-item-card:: :doc:`/lineage/admin-guide/marquez_installation`
 
-    Marquez Installation.
+      Marquez Installation.
 
-    ---
+   .. grid-item-card:: :doc:`/lineage/admin-guide/lineage_configuration`
 
-    :doc:`/lineage/admin-guide/lineage_configuration`
-
-    Lineage Configuration.
+      Lineage Configuration.
     
 
 

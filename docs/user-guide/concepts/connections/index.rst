@@ -10,15 +10,12 @@ Compute Connections are used to connect with compute clusters. These include Dat
 
 Storage Connections are used in the workflows for reading and writing data.
 
-.. panels::
-    :container: container-lg pb-3
-    :column: text-center col-lg-6 col-md-6 col-sm-6 col-xs-12 p-2
-    
-    :doc:`compute-connection/index`
+.. grid:: 1 2 2 2
+   :gutter: 3
 
-    ---
+   .. grid-item-card:: :doc:`compute-connection/index`
 
-    :doc:`storage-connection`
+   .. grid-item-card:: :doc:`storage-connection`
 
 
 

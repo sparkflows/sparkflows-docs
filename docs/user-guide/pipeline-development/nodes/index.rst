@@ -17,71 +17,40 @@ Below is an example of a Pipeline with multiple Workflows.
 
 Below is a list of nodes available when **Airflow** is enabled:
 
-.. panels::
-    :container: container-lg pb-3
-    :column: text-center col-lg-6 col-md-6 col-sm-6 col-xs-12 p-2
+.. grid:: 1 2 2 2
+   :gutter: 3
 
-    :doc:`pipeline-bash-operator`
+   .. grid-item-card:: :doc:`pipeline-bash-operator`
 
-    ---
+   .. grid-item-card:: :doc:`emr-workflow-operator`
 
-    :doc:`emr-workflow-operator`
+   .. grid-item-card:: :doc:`xml-parser-node`
 
-    ---
+   .. grid-item-card:: :doc:`s3-sensor-node`
 
-    :doc:`xml-parser-node`
+   .. grid-item-card:: :doc:`add-dag-variables`
 
-    ---
+   .. grid-item-card:: :doc:`create-emr-jobflow`
 
-    :doc:`s3-sensor-node`
+   .. grid-item-card:: :doc:`add-step-emr-jobflow`
 
-    --- 
+   .. grid-item-card:: :doc:`add-dag-arguments`
 
-    :doc:`add-dag-variables`
+   .. grid-item-card:: :doc:`branch-python-operator`
 
-    ---
+   .. grid-item-card:: :doc:`python-operator`
 
-    :doc:`create-emr-jobflow`
+   .. grid-item-card:: :doc:`emr-terminate`
 
-    ---
+   .. grid-item-card:: :doc:`empty-operator`
 
-    :doc:`add-step-emr-jobflow`
+   .. grid-item-card:: :doc:`xml-mapping`
 
-    --- 
+   .. grid-item-card:: :doc:`emr-step-sensor-operator`
 
-    :doc:`add-dag-arguments`
+   .. grid-item-card:: :doc:`emr-jobflow-sensor`
 
-    --- 
-
-    :doc:`branch-python-operator`
-
-    ---
-
-    :doc:`python-operator`
-
-    ---
-
-    :doc:`emr-terminate`
-
-    ---
-
-    :doc:`empty-operator`
-	
-    --- 
-
-    :doc:`xml-mapping`
-
-    ---
-
-    :doc:`emr-step-sensor-operator`
-
-    ---
-
-    :doc:`emr-jobflow-sensor`
-
-    ---
-
-    :doc:`trigger-dag-run`
+   .. grid-item-card:: :doc:`trigger-dag-run`
 
 
 .. toctree::

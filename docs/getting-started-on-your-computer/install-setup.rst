@@ -120,7 +120,7 @@ Install on Windows
    workflows work. Workflows and apps that run on the PySpark engine do not,
    and neither do a few machine-learning features (AutoML, Prophet, ARIMA,
    scikit-learn, Keras/TensorFlow). For the full product on your computer, use
-   :doc:`Docker </installation/installation/docker-windows-install>`.
+   :doc:`Docker </installation/installation/docker-linux-install>`.
 
 For more about the Windows installer, see
 :doc:`/installation/installation/windows-laptop-desktop-installer`.
@@ -169,7 +169,7 @@ Install on a Mac
    :doc:`Docker </installation/installation/docker-linux-install>`.
 
 Options 2 and 3 on the Mac download page install the same product from the
-Terminal; see :doc:`/installation/installation/macos-install/index`.
+Terminal; see :doc:`/installation/installation/tgz-install`.
 
 .. _gs-install-steps:
 

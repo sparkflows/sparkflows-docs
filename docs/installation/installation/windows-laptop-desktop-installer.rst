@@ -3,7 +3,7 @@ Windows Installation using Installer
 
 The Sparkflows installer for Windows installs, starts, upgrades and uninstalls Sparkflows on a laptop or desktop from a single application. It checks the prerequisites, downloads and extracts Sparkflows, sets up the Python virtual environment for the Agent and Polars engines, creates the H2 database and starts the server.
 
-.. note:: On bare-metal Windows installations, the PySpark engine is not supported, so features like AutoML, Prophet, ARIMA, Scikit-learn, Keras/TensorFlow and some Python-native packages will be unavailable. For full functionality, use :doc:`docker-windows-install` or install Sparkflows on Linux.
+.. note:: On bare-metal Windows installations, the PySpark engine is not supported, so features like AutoML, Prophet, ARIMA, Scikit-learn, Keras/TensorFlow and some Python-native packages will be unavailable. For full functionality, use :doc:`docker-linux-install` or install Sparkflows on Linux.
 
 
 Installer Prerequisites

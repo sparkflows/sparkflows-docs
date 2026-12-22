@@ -66,7 +66,7 @@ Use the app
 Apps whose workflows run on the PySpark engine, such as **QA-Agentic-Apps**,
 open on your computer but do not finish when you run them. To run every sample,
 install Sparkflows with
-:doc:`Docker </installation/installation/docker-windows-install>`.
+:doc:`Docker </installation/installation/docker-linux-install>`.
 
 To learn more about using apps, see
 :doc:`/user-guide/web-app/running-analytics-app`.

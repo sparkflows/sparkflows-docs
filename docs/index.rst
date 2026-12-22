@@ -27,7 +27,7 @@ Getting Started on Your Computer
 .. toctree::
    :maxdepth: 2
 
-   getting-started-laptop/index
+   getting-started-on-your-computer/index
 
 Installation & Configuration
 --------------

@@ -37,29 +37,17 @@ Before installing Sparkflows, choose the deployment model that best fits your en
 .. grid:: 1 2 2 2
    :gutter: 3
 
-   .. grid-item-card:: :doc:`/installation/installation/linux-installation/index`
+   .. grid-item-card:: :doc:`/installation/installation/tgz-install`
 
-      Sparkflows Installation on Linux
+      Install Sparkflows from the TGZ file on Linux, macOS or Windows
 
    .. grid-item-card:: :doc:`/installation/installation/docker-linux-install`
 
-      Running Sparkflows Docker Image on Linux
-
-   .. grid-item-card:: :doc:`/installation/installation/macos-install/index`
-
-      Sparkflows Installation on MacOS
-
-   .. grid-item-card:: :doc:`/installation/installation/windows-tgz/index`
-
-      Sparkflows Installation on Windows
+      Install Sparkflows with Docker on Linux, macOS or Windows
 
    .. grid-item-card:: :doc:`/installation/installation/windows-laptop-desktop-installer`
 
       Sparkflows Installer for Windows Laptop and Desktops
-
-   .. grid-item-card:: :doc:`/installation/installation/docker-windows-install`
-
-      Running Sparkflows Docker Image on Windows 10
 
    .. grid-item-card:: :doc:`/installation/installation/kubernetes-install`
 
@@ -81,12 +69,9 @@ Before installing Sparkflows, choose the deployment model that best fits your en
 .. toctree::
    :hidden:
 
-   linux-installation/index.rst
-   macos-install/index.rst
-   windows-tgz/index.rst
-   windows-laptop-desktop-installer.rst
-   docker-windows-install.rst
+   tgz-install.rst
    docker-linux-install.rst
+   windows-laptop-desktop-installer.rst
    kubernetes-install.rst
    aws.rst
    azure.rst

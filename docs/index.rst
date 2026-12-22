@@ -188,7 +188,12 @@ Run Sparkflows on your platform
    :maxdepth: 2
    :caption: Get Started
 
-   getting-started-on-your-computer/index
+   getting-started-on-your-computer/install-setup
+   getting-started-on-your-computer/connect-free-llm
+   getting-started-on-your-computer/load-sample-agents
+   getting-started-on-your-computer/build-first-agent
+   getting-started-on-your-computer/load-sample-apps
+   getting-started-on-your-computer/build-first-app
 
 .. toctree::
    :hidden:

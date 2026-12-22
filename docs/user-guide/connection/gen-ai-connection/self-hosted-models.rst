@@ -1,6 +1,10 @@
 Self-Hosted Models
 ==================
 
+.. tip::
+
+   The **Open model** connection does this in one form, with the server's address filled in for you. See :doc:`open-model-connections`. The steps below, with the **OpenAI** and **Anthropic (Claude)** connections, keep working too.
+
 Sparkflows agents and GenAI nodes can use a model that runs on your own server, such as a model served by Ollama, vLLM, llama.cpp or LM Studio, or a hosted service such as DeepSeek or Hugging Face. To connect to it, you create an **OpenAI-compatible** or an **Anthropic-compatible** connection that points to your server:
 
 * An **OpenAI-compatible connection** is an **OpenAI** connection whose **Host URL** points to your server instead of ``api.openai.com``.

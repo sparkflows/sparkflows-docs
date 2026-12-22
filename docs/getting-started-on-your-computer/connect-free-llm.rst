@@ -2,33 +2,54 @@ Step 2: Connect a Free LLM
 ==========================
 
 Agents need an LLM to think with. On this page you get a free **Google
-Gemini** API key and connect Sparkflows to it. The free tier is enough for
-everything in this guide, and you don't need to set up billing.
+Gemini** API key from Google AI Studio and connect Sparkflows to it. The free
+tier is enough for everything in this guide, and you don't need to set up
+billing.
 
 .. contents:: On this page
    :local:
    :depth: 1
 
+Create a project in Google AI Studio
+------------------------------------
+
+Every Gemini API key belongs to a Google Cloud **project**, so you create a
+project first.
+
+#. Go to `Google AI Studio <https://aistudio.google.com/projects>`_ and sign
+   in with your Google account. If AI Studio asks you to accept its terms,
+   accept them. The **Projects** page opens.
+
+   .. figure:: ../_assets/getting-started-laptop/18a1-aistudio-projects.png
+      :alt: The Projects page in Google AI Studio with the Create a new project button at the top right
+      :width: 90%
+
+   If a project you want to use is already listed, skip to the next section.
+
+#. Click **Create a new project**.
+
+#. In **Name your project**, keep **Gemini Project** or type your own name.
+   Click **Create project**.
+
+   .. figure:: ../_assets/getting-started-laptop/18a2-aistudio-create-project.png
+      :alt: The Create a new project window with the name Gemini Project and the Create project button
+      :width: 45%
+
 Get a free Gemini API key
 -------------------------
 
-#. Go to `Google AI Studio <https://aistudio.google.com/apikey>`_ and sign in
-   with your Google account. If AI Studio asks you to accept its terms, accept
-   them. The **API Keys** page opens. If you have no keys yet, the list is
-   empty.
+#. Click **API Keys** in the left menu, then **Create API key** at the top
+   right.
 
    .. figure:: ../_assets/getting-started-laptop/18a-aistudio-api-keys.png
       :alt: The API Keys page in Google AI Studio with the Create API key button at the top right and two keys on the Free tier
       :width: 90%
 
-#. Click **Create API key** at the top right.
-
 #. In **Create a new key**, fill in:
 
    * **Name your key**: ``Sparkflows``, so that you know later what the key is
      for.
-   * **Choose an imported project**: pick a Google Cloud project. If the list
-     has none, choose **Create project** and give it a name.
+   * **Choose an imported project**: pick your project.
 
    Click **Create key**.
 

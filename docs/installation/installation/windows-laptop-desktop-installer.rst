@@ -9,9 +9,9 @@ The Sparkflows installer for Windows installs, starts, upgrades and uninstalls S
 Installer Prerequisites
 -----------------------
 
-* **Python 3.9 (64-bit)**: version 3.9.2 or later, and below 3.10 (3.9.2 to 3.9.x only). Python 3.9.0, 3.9.1 and 3.10 or later are not supported. It is used to create the Python virtual environment for the Agent and Polars engines. Download it from https://www.python.org/downloads/release/python-3913/.
+* **Python 3.9.2 to 3.14 (64-bit)**: used to create the Python virtual environment for the Agent and Polars engines. If no supported Python is found, the installer downloads a portable Python 3.12 for Sparkflows.
 * **Memory:** 8 GB RAM or more; 16 GB recommended.
-* **Internet access**, to download Sparkflows (about 2.5 GB) and the Python packages.
+* **Internet access**, to download Sparkflows (about 2.7 GB) and the Python packages.
 
 The installer takes care of the rest:
 
@@ -23,7 +23,7 @@ Download and Open the Installer
 -------------------------------
 
 #. Download the installer from `here <https://www.sparkflows.ai/download>`_ and install it.
-#. Open **Sparkflows Installer** from the desktop shortcut or the Start menu.
+#. Open **Sparkflows** from the desktop shortcut or the Start menu.
 
 The left menu of the installer has the following sections:
 
@@ -37,7 +37,7 @@ The left menu of the installer has the following sections:
      - See the status of the installation and the server, and start, stop or restart Sparkflows.
    * - Install / Upgrade
      - Install Sparkflows, or upgrade it to a newer version. Shown as **Upgrade** once Sparkflows is installed.
-   * - AI Agents & Apps
+   * - LLM & Database Setup
      - Follow step-by-step guides to get the values for LLM, vector database and JDBC connections.
    * - Logs
      - View the Sparkflows server logs and the Fire logs.
@@ -63,7 +63,7 @@ Open **Install** from the left menu and start the installation. The installer ru
    * - Step
      - What it does
    * - Prerequisites
-     - Checks Java 17, winutils and Python (3.9.2 or later, below 3.10).
+     - Checks Java 17, winutils and Python (3.9.2 to 3.14).
    * - Download
      - Downloads the Sparkflows installation package to ``C:\Users\<user>\fire``.
    * - Unzip
@@ -97,7 +97,7 @@ Open **Install** from the left menu and start the installation. The installer ru
       :alt: Python virtual environment setup window
       :width: 80%
 
-#. **Create H2 DB and choose the port.** After the H2 database is created, the installer asks which port Sparkflows should run on. Click **CONTINUE** to use port 8080, or **CHANGE PORT NUMBER** to enter another port.
+#. **Create H2 DB and choose the port.** The installer creates the H2 database. If it asks which port Sparkflows should run on, click **CONTINUE** to use port 8080, or **CHANGE PORT NUMBER** to enter another port.
 
    .. figure:: ../../_assets/installer/windows/install-port-prompt.png
       :alt: Port prompt
@@ -117,7 +117,9 @@ Open **Install** from the left menu and start the installation. The installer ru
 
    Use **OPEN IN BROWSER** to open Sparkflows again, or **CHANGE PORT** to move it to another port. Changing the port stops the server and starts it again on the new port.
 
-#. Login with the default user ``admin`` / ``admin``.
+#. On a new installation, Sparkflows opens **Create your administrator account**. Keep the username ``admin`` and choose a password with at least 8 characters, including a number, an uppercase letter and a special character. Then sign in with it.
+
+   If Sparkflows finds an existing database from an earlier installation, it keeps it: sign in with your existing username and password.
 
 Click **VIEW INSTALLATION LOGS** at the top right of the page to see the installation-level logs. The **Installation Error Log** tab shows any errors.
 
@@ -147,7 +149,7 @@ The **Dashboard** shows the state of the installation and the server.
 
 * **Installation Path**: the installation folder, the free disk space and the installation date.
 * **Python**: the Python version and the path of the Python virtual environment. Click **View installed packages** to list the Python packages in the virtual environment.
-* **Server**: whether the server is running, its URL and the default admin login.
+* **Server**: whether the server is running and its URL.
 * **Java & Hadoop**: the Java version in use and the winutils location.
 * **H2 Database**: the database files, their size and their folder.
 * **Recent Activity**: the latest installer and server events. Click **View All Activities** to open **History**.
@@ -171,10 +173,10 @@ When the server is stopped, the **Server** card shows **STOPPED**, and **Start S
 When Sparkflows is started from the Dashboard, the installer asks for the port to use, the same as during installation.
 
 
-AI Agents & Apps
-----------------
+LLM & Database Setup
+--------------------
 
-**AI Agents & Apps** is a reference for setting up the connections that AI Agents and Applications in Sparkflows need. Nothing here is configured in the installer: follow the steps to get the values, then add them in Sparkflows under **Administration -> Global & Groups Connections**. Click **READ THE GUIDE** to open the matching connection guide in the documentation.
+**LLM & Database Setup** is a reference for setting up the connections that AI Agents and Applications in Sparkflows need. Nothing here is configured in the installer: follow the steps to get the values, then add them in Sparkflows under **Administration -> Global/Group Connections**. Click **READ THE GUIDE** to open the matching connection guide in the documentation.
 
 * **AI Agents** tab: steps to create an API key and choose a model for **Azure OpenAI**, **OpenAI**, **Gemini** and **Anthropic**, and to create a **Pinecone** index for agents that search your own documents.
 * **Applications** tab: steps to install **MySQL** or **PostgreSQL** and create the database used by Sparkflows Applications through a JDBC connection.

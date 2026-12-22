@@ -8,7 +8,7 @@ It provides a centralized interface to manage the lifecycle of all machine learn
 * **Explore and Search Models :** Locate models across different projects and workflows.
 * **View Metadata and Metrics :** Access detailed information about each model including training metrics, metadata, input/output schema, tags, etc.
 * **Compare Models :** Side-by-side comparison of multiple models based on performance, version, and other metadata.
-* **Model Lifecycle Actions :** Register models, Promote to production, Undeploy or re-register, Archive or delete models. 
+* **Model Lifecycle Actions :** Register and log models in MLflow, Deploy, Promote to production, Undeploy, Archive or delete models. 
 * **Trigger Lifecycle Operations :** Actions executed via the Sparkflows MLOps server directly from the dashboard.
 * **Champion–Challenger Support :** Compare challenger models with current production (champion) models to determine promotion readiness.
 * **A/B Testing Support**

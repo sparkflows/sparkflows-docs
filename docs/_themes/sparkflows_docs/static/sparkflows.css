@@ -1052,3 +1052,18 @@ body.sf-modal-open { overflow: hidden; }
   .sf-header, .sf-sidebar, .sf-toc, .sf-feedback, .sf-pager, .sf-glow, .sf-code-head { display: none !important; }
   .sf-main { padding: 0; }
 }
+
+/* ---------- Get Started: step cards with illustration thumbnails ---------- */
+.sf-article .sf-step-cards .sd-card { overflow: hidden; }
+.sf-article .sf-step-cards .sd-card-img-top {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 8 / 5;
+  object-fit: cover;
+  background: #ece8fa;                       /* illustrations are light in both themes */
+  border-bottom: 1px solid var(--sf-border);
+  border-radius: 0;
+}
+.sf-article .sf-step-cards .sd-card-body { padding: 16px 20px 18px; }
+.sf-article .sf-step-cards .sd-card:hover .sd-card-img-top { filter: saturate(1.08); }

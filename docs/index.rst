@@ -1,11 +1,63 @@
-Getting Started with Sparkflows
-===============================
+Get Started with Sparkflows
+===========================
 
 Sparkflows makes it incredibly fast and easy to do Self-Serve Data Preparation and Advanced Analytics. With the power of Sparkflows at your hands, seamlessly find value from your data and scale to Petabytes of data.
 
 Install on the cloud, on-premise or even on your laptop. Sparkflows seamlessly integrates with the most complex of Enterprise Environments.
 
 This documentation provides how-to guidance and reference information for data analysts, data scientists, and data engineers working on the Sparkflows Product. Teams can easily collaborate with each other.
+
+Get started on your computer
+----------------------------
+
+Install Sparkflows on your own Windows computer or Mac, try the sample agents and apps that come with it, and build your first agent and app.
+
+.. grid:: 1 2 2 3
+   :gutter: 3
+   :class-container: sf-step-cards
+
+   .. grid-item-card:: Step 1: Installation and Setup
+      :link: getting-started-laptop/install-setup
+      :link-type: doc
+      :img-top: _assets/get-started/step-1-install.svg
+      :img-alt: Illustration of the Sparkflows installer and sign-in screen
+
+      Download Sparkflows, install it and sign in.
+
+   .. grid-item-card:: Step 2: Load Sample Agents
+      :link: getting-started-laptop/load-sample-agents
+      :link-type: doc
+      :img-top: _assets/get-started/step-2-sample-agents.svg
+      :img-alt: Illustration of a sample agent answering in a chat
+
+      Connect an LLM, then load a ready-made agent and run it.
+
+   .. grid-item-card:: Step 3: Build Your First Agent
+      :link: getting-started-laptop/build-first-agent
+      :link-type: doc
+      :img-top: _assets/get-started/step-3-build-agent.svg
+      :img-alt: Illustration of an agent workflow with input, agent and output nodes
+
+      Build an agent of your own, first from a form and then as a workflow.
+
+   .. grid-item-card:: Step 4: Load Sample Apps
+      :link: getting-started-laptop/load-sample-apps
+      :link-type: doc
+      :img-top: _assets/get-started/step-4-sample-apps.svg
+      :img-alt: Illustration of a gallery of sample apps
+
+      Load a ready-made app and use it.
+
+   .. grid-item-card:: Step 5: Build Your First App
+      :link: getting-started-laptop/build-first-app
+      :link-type: doc
+      :img-top: _assets/get-started/step-5-build-app.svg
+      :img-alt: Illustration of an app connected to an agent workflow
+
+      Build an app that runs your agent workflow.
+
+What Sparkflows does
+--------------------
 
 Sparkflows provides the following features:
 
@@ -126,11 +178,20 @@ Run Sparkflows on your platform
 .. toctree::
    :hidden:
    :maxdepth: 2
-   :caption: Getting Started
+   :caption: Get Started
+
+   getting-started-laptop/index
+
+.. toctree::
+   :hidden:
+   :maxdepth: 2
+   :caption: Deploy
 
    installation/index
+   aws/index
+   azure/index
+   gcp/index
    operations/index
-   migration/index
 
 .. toctree::
    :hidden:
@@ -150,6 +211,7 @@ Run Sparkflows on your platform
    what-if/index
    cdc/index
    lineage/index
+   migration/index
 
 .. toctree::
    :hidden:
@@ -166,9 +228,6 @@ Run Sparkflows on your platform
    :caption: Platforms
 
    databricks/index
-   aws/index
-   azure/index
-   gcp/index
    snowflake/index
    kubernetes/index
    cloudera-hadoop/index

@@ -8,7 +8,6 @@ Online model serving can be performed using one of the ways listed below:
 * As Registered Models in Sagemaker
 * As Registered Models in MLflow
 * As MLflow Scoring Container in Sagemaker
-* As MLflow Scoring Container in AzureML
 * As Sparkflows Score Workflow
 * As REST end point in a Standalone Docker Image
 
@@ -94,21 +93,15 @@ Once the configurations are complete, external models can be imported and deploy
 
 As Registered Models in MLflow
 ---------
-To deploy the models to MLflow, follow the steps given below:
+An admin first connects MLflow, as described in :doc:`/mlops/admin-guide/mlflow`. Then:
 
-#. **Register the Model in MLflow:** The model stored in the Sparkflows Model Registry can be logged and registered in MLflow by clicking the Register button in the Actions menu.
+#. **Register the model in MLflow:** On **Models > ML Models**, click the **Register** icon (the circled *R*) in the **Actions** column of the model.
 
-#. **Deploy the Model as a REST Endpoint:** Once the model is registered in MLflow, it can be deployed as a REST endpoint by selecting **Deploy Model** in the **Actions** menu of the Sparkflows Model Registry. The **Deploy** option will only be available for models that have been logged and registered in MLflow.
+#. **Deploy the model as a REST endpoint:** Open the ⋮ menu of the model and select **Deploy Model**. It is shown when ``mlops.target.deployment`` has a value (``mlflow`` by default), and it can be clicked when the admin has set ``mlops.model.serve`` to ``true``.
 
-#. **Access Scoring Information:** Follow the steps below:
-  
-   * After deployment, the REST endpoint, along with Python/cURL commands to score the model, will appear in the same Actions menu.
-   * You can copy the Python script or cURL sample command to use for scoring sample data.
-   * Sample code is generated only for models that have been deployed.
+#. **Get the scoring details:** After deployment, click the **View** (eye) icon of the model. It shows the endpoint URL and Python and cURL samples to score data. You can copy them from there.
 
-#. **Undeploy the Model:** If the model is no longer needed for serving, it can be undeployed by clicking the **Undeploy** button in the **Actions** menu. The **Undeploy** option will only be enabled for models that are deployed.
-
-#. **Re-register the Model:** If needed, you can Re-register the model by clicking the **Re-register** button to register the model again.
+#. **Undeploy the model:** When the model is no longer needed for serving, open the ⋮ menu and select **Undeploy Model**.
 
    .. figure:: ../../_assets/mlops/mlops_mlflow_api_end_point.png
       :alt: MLflow end point
@@ -118,9 +111,9 @@ As MLflow Scoring Container in Sagemaker
 ---------
 To deploy models on Sagemaker as MLflow scoring container, follow the steps given below:
 
-#. **Register the Model in MLflow:** The model stored in the Sparkflows Model Registry can be logged and registered in MLflow by clicking the **Register** button in the **Actions** menu.
+#. **Register the Model in MLflow:** The model stored in the Sparkflows Model Registry can be logged and registered in MLflow by clicking the **Register** icon (the circled *R*) in the **Actions** column.
 
-#. **Deploy the Model to SageMaker:** After registering the model in MLflow, it can be deployed to SageMaker by clicking the **Deploy to SageMaker** button. The steps that occur in the background are as follows:
+#. **Deploy the Model to SageMaker:** With ``mlops.target.deployment`` set to ``sagemaker`` by the admin, open the ⋮ menu of the model and select **Deploy Model**. The steps that occur in the background are as follows:
 
    * Sparkflows pushes/uses a custom Sparkflows container to ECR registry. Then, deploys the model in the same container on Sagemaker.
    * The Sagemaker then creates a REST end point for serving the model.
@@ -137,19 +130,6 @@ To deploy models on Sagemaker as MLflow scoring container, follow the steps give
    .. figure:: ../../_assets/mlops/mlops-sagemaker-deployment-1.png
       :alt: MLops Sagemaker
       :width: 60%
-
-As MLflow Scoring Container in AzureML
------------
-To deploy models on AzureML as MLflow scoring container, follow the steps given below:
-
-#. **Register the Model in MLflow:** The model stored in the Sparkflows Model Registry can be logged and registered in MLflow by clicking the **Register** button in the **Actions** menu.
-
-#. **Deploy the Model to AzureML:** After registering the model in MLflow, deploy it to AzureML by clicking the **Deploy to AzureML** button. The steps that occur in the background are as follows:
-
-   * Sparkflows pushes or uses a custom Sparkflows container to the Azure Container Registry.
-   * The model is then deployed within the custom container on AzureML.
-   * Then, AzureML creates a REST endpoint for serving the deployed model.
-   * Once the model is deployed on AzureML, the endpoint details and commands for scoring test data are displayed in the Sparkflows Model Registry.
 
 As Sparkflows Score Workflow
 -----------

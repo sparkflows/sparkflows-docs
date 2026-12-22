@@ -1,11 +1,15 @@
 Models Lifecycle Actions
 ===================
 
-Users can trigger the actions to register, deploy, promote, undeploy and re-register models from the Model Management Dashboard. The actions are executed in Sparkflows MLOps server. 
+Users can trigger the actions to register, log, deploy, promote and undeploy models from **Models > ML Models**. The actions are executed in Sparkflows MLOps server. 
 
 **Register Model:** 
 
-- By default, all models are registered in internal Model repository of Sparkflows. If you need a specific model to be registered to MLflow, this action can be used. This would register the model residing in Sparkflows model repo to MLflow model repository.
+- By default, all models are registered in internal Model repository of Sparkflows. If you need a specific model to be registered to MLflow, click the **Register** icon (the circled *R*) in the **Actions** column. This registers the model residing in Sparkflows model repo to MLflow model repository. An admin must first connect MLflow; see :doc:`/mlops/admin-guide/mlflow`.
+
+**Log Model:**
+
+- After a model is registered, the **Register** icon is replaced by the **Log Model** icon (a clock). It logs the model again to the same MLflow run. It does not create a new registered version.
 
 **Deploy Model:**
 

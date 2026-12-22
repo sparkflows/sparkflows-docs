@@ -10,7 +10,17 @@ Explore different options available in Sparkflows MLOps to deploy models.
 
    .. grid-item-card:: :doc:`/mlops/admin-guide/online-model-serving`
 
-   .. grid-item-card:: :doc:`/mlops/admin-guide/influx-db/index`
+     ---
+
+    :doc:`/mlops/admin-guide/mlflow`
+
+     ---
+
+    :doc:`/mlops/admin-guide/mlops-settings`
+
+     ---
+    
+    :doc:`/mlops/admin-guide/influx-db/index`
 
 
 
@@ -20,5 +30,7 @@ Explore different options available in Sparkflows MLOps to deploy models.
 
    offline-model-serving.rst
    online-model-serving.rst
+   mlflow.rst
+   mlops-settings.rst
    influx-db/index.rst
   

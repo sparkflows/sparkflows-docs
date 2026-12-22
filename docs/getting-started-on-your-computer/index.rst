@@ -9,43 +9,44 @@ You need a computer with **8 GB of RAM or more** (16 GB is better), about
 **10 GB of free disk space**, an internet connection, and a Google account for
 the free LLM.
 
-.. panels::
-    :container: container-lg pb-3
-    :column: col-lg-6 col-md-6 col-xs-12 p-2
+.. grid:: 1 2 2 2
+   :gutter: 3
 
-    :doc:`/getting-started-on-your-computer/install-setup`
+   .. grid-item-card:: 1. Installation and Setup
+      :link: /getting-started-on-your-computer/install-setup
+      :link-type: doc
 
-    1. Download Sparkflows, install it, and sign in.
+      Download Sparkflows, install it, and sign in.
 
-    ---
+   .. grid-item-card:: 2. Connect a Free LLM
+      :link: /getting-started-on-your-computer/connect-free-llm
+      :link-type: doc
 
-    :doc:`/getting-started-on-your-computer/connect-free-llm`
+      Get a free Google Gemini API key and connect Sparkflows to it.
 
-    2. Get a free Google Gemini API key and connect Sparkflows to it.
+   .. grid-item-card:: 3. Load Sample Agents
+      :link: /getting-started-on-your-computer/load-sample-agents
+      :link-type: doc
 
-    ---
+      Load a ready-made agent and run it.
 
-    :doc:`/getting-started-on-your-computer/load-sample-agents`
+   .. grid-item-card:: 4. Build Your First Agent
+      :link: /getting-started-on-your-computer/build-first-agent
+      :link-type: doc
 
-    3. Load a ready-made agent and run it.
+      Build an agent of your own, first from a form and then as a workflow.
 
-    ---
+   .. grid-item-card:: 5. Load Sample Apps
+      :link: /getting-started-on-your-computer/load-sample-apps
+      :link-type: doc
 
-    :doc:`/getting-started-on-your-computer/build-first-agent`
+      Load a ready-made app and use it.
 
-    4. Build an agent of your own, first from a form and then as a workflow.
+   .. grid-item-card:: 6. Build Your First App
+      :link: /getting-started-on-your-computer/build-first-app
+      :link-type: doc
 
-    ---
-
-    :doc:`/getting-started-on-your-computer/load-sample-apps`
-
-    5. Load a ready-made app and use it.
-
-    ---
-
-    :doc:`/getting-started-on-your-computer/build-first-app`
-
-    6. Build an app that runs your agent workflow.
+      Build an app that runs your agent workflow.
 
 .. toctree::
    :hidden:

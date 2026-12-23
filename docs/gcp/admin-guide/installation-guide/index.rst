@@ -10,13 +10,13 @@ Sparkflows can be installed in either of the following ways:
 
       Install Sparkflows using Sparkflows TGZ file.
 
-   .. grid-item-card:: :doc:`/gcp/admin-guide/installation-guide/docker-image`
+   .. grid-item-card:: :doc:`/installation/installation/docker-linux-install`
 
       Install Sparkflows using Sparkflows Docker Image.
 
    .. grid-item-card:: :doc:`/gcp/admin-guide/installation-guide/deployment-on-gke`
 
-      Fire Deployment on GKE with MySQL Metadata DB
+      Sparkflows Deployment on GKE with MySQL Metadata DB
 
 
 
@@ -24,6 +24,5 @@ Sparkflows can be installed in either of the following ways:
    :hidden:
 
    tgz-file.rst
-   docker-image.rst
    deployment-on-gke.rst
 

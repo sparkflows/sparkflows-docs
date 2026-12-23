@@ -13,7 +13,7 @@ Storage Connections are used in the workflows for reading and writing data.
 .. grid:: 1 2 2 2
    :gutter: 3
 
-   .. grid-item-card:: :doc:`compute-connection/index`
+   .. grid-item-card:: :doc:`/user-guide/connection/compute-connection/index`
 
    .. grid-item-card:: :doc:`storage-connection`
 
@@ -24,7 +24,6 @@ Storage Connections are used in the workflows for reading and writing data.
 .. toctree::
    :hidden:
    
-   compute-connection/index.rst
    storage-connection.rst
 
 

@@ -20,10 +20,6 @@ A number of scripts for interacting with the REST API's can be found here : http
 
       Accessing REST API Using Python.
 
-   .. grid-item-card:: :doc:`/rest-api/rest-api-java/index`
-
-      Accessing REST API Using Java.
-
    .. grid-item-card:: :doc:`/rest-api/rest-api-curl/index`
 
       Accessing REST API Using curl.
@@ -39,11 +35,6 @@ A number of scripts for interacting with the REST API's can be found here : http
 
    rest-api-python/index
 
-
-.. toctree::
-   :hidden:
-
-   rest-api-java/index
 
 .. toctree::
    :hidden:

@@ -40,10 +40,6 @@ Commands Cheatsheet
 
       PostgreSQL Commands Cheatsheet
 
-   .. grid-item-card:: :doc:`/commands/delta`
-
-      Delta Files Cheatsheet
-
    .. grid-item-card:: :doc:`/commands/windows`
 
       Windows Commands Cheatsheet
@@ -64,7 +60,6 @@ Commands Cheatsheet
    kerberos.rst
    aws.rst
    postgres.rst
-   delta.rst
    windows.rst
    kubernetes/index.rst
 

@@ -41,7 +41,7 @@ It can be created at various levels depending on the need:
 
 #. In the Add Connection dialog box, specify all the parameters e.g. SQL Server Username, Password, JDBC URL, etc.
 
-   For more details on configuration parameters read about :ref:`how to create a Snowflake connection.<Create Snowflake Connection>`
+   For more details on configuration parameters read about :ref:`how to create a Snowflake connection.<snowflake/creating-snowflake-connection:Create Snowflake Connection>`
 
    .. figure:: ../../../_assets/connections/snowflake_connection.PNG
       :alt: snowflake
@@ -53,12 +53,12 @@ It can be created at various levels depending on the need:
 **Create Project Connection:**
 
 #. Open the **Project** for which you want to create a connection.
-#. Click **Settings** tab in upper-middle bar.
-#. Click **Connections** on the LHS.
-#. Click **Add Connection or Add new connection**.
+#. Click **Settings** in the left sidebar.
+#. Click the **Connections** tab.
+#. Click **Add Connection**.
 
    .. figure:: ../../../_assets/connections/add-connection-project.png
-      :alt: snowflake
+      :alt: Project Connections tab with the Add Connection button
       :width: 55%
 
 #. In the Add Connection dialog box, fill in all the parameters as above.
@@ -98,4 +98,4 @@ Now, you are ready to start using the Snowflake Connection in Sparkflows.
      :alt: snowflake
      :width: 70%
      
-For detailed information on nodes usage read, :ref:`how to read from and write to Snowflake.<Snowflake>`    
+For detailed information on nodes usage read, :ref:`how to read from and write to Snowflake.<user-guide/concepts/connections/snowflake:Snowflake>`    

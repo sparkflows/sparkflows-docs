@@ -1,52 +1,37 @@
 Step 5 : Execute Workflow
+=========================
+
+Now run the workflow you built in step 4 and look at the results.
+
+Start the run
+-------------
+
+#. Open your project and click **Workflows** in the left sidebar.
+#. Find your workflow and click **Run** in its row.
+
+.. figure:: ../../_assets/tutorials/quickstart/Create-Workflows/CreateWorkflow-1.png
+   :alt: The Workflows page with a Run button in the row of each workflow
+   :width: 100%
+
+Check the run settings
 ----------------------
 
-After you have created a workflow, it is time to execute it and view the results. 
+The run page opens with the status **READY**. On the **Configuration** tab you can see the workflow ID and name. If your workflow has parameters, set their values under **Workflow Parameters**. If it has none, there is nothing to change.
 
-The steps involved in executing a workflow are: 
+.. figure:: ../../_assets/tutorials/quickstart/ExecuteWorkflow/Execute2.png
+   :alt: The run page of the Housing-Analysis workflow with the status READY and the Configuration tab open
+   :width: 100%
 
-#. Go to the **Workflows** tab.
-#. Go to the **workflow execute page**.
-#. Specify the **execution parameters**, if any.
-#. **Execute** the workflow to view the result.
+Run it
+------
 
-This document explains the detailed steps required to execute a workflow in Sparkflows.
+#. Click **Execute**.
+#. Sparkflows runs the nodes one by one. **Node Queue** on the left shows each node as it finishes, and the bar at the top shows how far the run has got.
+#. When the status says **COMPLETED**, the **Results** tab shows the output of the nodes. Here, the table lists the houses that cost more than 60,000. To save a table to a file, click **Download** above it.
+#. To see everything that happened during the run, open the **Logs** tab.
 
-Step 1 : Go to the Workflows Tab
-============================
+.. figure:: ../../_assets/tutorials/quickstart/ExecuteWorkflow/Execute3.png
+   :alt: The run page after the run, with the status COMPLETED and the result table on the Results tab
+   :width: 100%
 
-#. Open the **project** where your workflow resides.
-#. Click the **Workflows** tab to view the list of workflows in the project. 
-   
-   *Note: For each workflow, there is a list of Actions to trigger a specific functionality.*
-
-   .. figure:: ../../_assets/tutorials/quickstart/ExecuteWorkflow/Execute1.png
-      :alt: Workflow Listings
-      :width: 65%
-
-
-Step 2 : Go to the Workflow Execute Page
-========================
-
-#. From the **Action list**, click the **Play** action icon to reach the execute page.
-
-
-Step 3 : Specify the Execution Parameters
-======================
-
-#. If necessary, fill in the parameters for your workflow. 
-
-   .. figure:: ../../_assets/tutorials/quickstart/ExecuteWorkflow/Execute2.png
-      :alt: Workflow Execute
-      :width: 65%
-
-
-Step 4 : Execute the Workflow
-================
-
-#. Once you have specified the parameters, click the **Execute** button. 
-
-   *Note: The result of execution is streamed back into your browser.*
-
-
-
+Next, show your results in a report in :doc:`6-build-report`.

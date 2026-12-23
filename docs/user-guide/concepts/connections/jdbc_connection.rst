@@ -64,7 +64,7 @@ Creating Connection
 
    .. figure:: ../../../_assets/connections/add-connection-project.png
         :alt: Project Connections tab with the Add Connection button
-        :width: 70%
+        :width: 100%
 
 #. In the Add Connection dialog box, fill in all the parameters as above.
    

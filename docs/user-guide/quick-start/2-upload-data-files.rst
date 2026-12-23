@@ -22,7 +22,7 @@ Step 1 : Go to the File System Page
 
    .. figure:: ../../_assets/tutorials/quickstart/Upload-Files/Upload-File-1.png
       :alt: File System page with the Upload File button
-      :width: 65%
+      :width: 100%
 
 Step 2 : Choose and Upload the Files
 ------------------------------------
@@ -41,6 +41,6 @@ Step 3 : View the Uploaded Files
 
    .. figure:: ../../_assets/tutorials/quickstart/Upload-Files/Upload-File-3.png
       :alt: Uploaded CSV file listed on the File System page
-      :width: 65%
+      :width: 100%
 
 To use CSV files in the workflow, Sparkflows also allows you to wrap them in datasets. In the next step, you will create datasets from the files you have just uploaded.

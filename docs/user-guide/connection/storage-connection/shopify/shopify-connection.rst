@@ -12,7 +12,7 @@ Before creating a Shopify connection in Sparkflows, ensure the following:
 * A **Shopify Admin API Access Token** has been generated using a **Custom App**, if using **Token Authentication**.
 * A **Client Id** and **Client Secret** have been generated while creating the app in the Shopify store, if using **Client Credentials Authentication**.
 
-For detailed steps on **how to generate the token and client credentials**, refer to the following document: :ref:`Creating Shopify Token<Installing Shopify App and Creating Token>`
+For detailed steps on **how to generate the token and client credentials**, refer to the following document: :ref:`Creating Shopify Token<user-guide/connection/storage-connection/shopify/shopify-token:Installing Shopify App and Creating Token>`
 
 To create a Shopify Connection in Sparkflows, follow the steps below:
 

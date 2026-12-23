@@ -1,6 +1,6 @@
 
 Reports and Dashboards
-====
+======================
 
 .. grid:: 1 2 2 2
    :gutter: 3
@@ -10,6 +10,8 @@ Reports and Dashboards
    .. grid-item-card:: :doc:`/user-guide/data-visualization-reports/index`
 
    .. grid-item-card:: :doc:`/user-guide/data-visualization-dashboards/index`
+
+   .. grid-item-card:: :doc:`exporting-visuals`
 
    
 
@@ -23,8 +25,7 @@ Reports and Dashboards
    :hidden:
 
    visualization-processors.rst
-   data-visualization-reports/index.rst
-   data-visualization-dashboards/index.rst
+   exporting-visuals.rst
    
 
 

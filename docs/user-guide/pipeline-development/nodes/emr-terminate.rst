@@ -1,5 +1,5 @@
 Terminate EMR Jobflow
-=========
+=====================
 **Terminate EMR Jobflow** node terminates the EMR Jobflow.
 
 **Terminate EMR Jobflow** can be configured as below:

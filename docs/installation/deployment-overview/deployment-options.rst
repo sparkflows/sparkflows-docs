@@ -189,6 +189,6 @@ See also:
 
 * :doc:`/installation/deployment-overview/reference-architecture`
 * :doc:`/installation/installation/index`
-* :doc:`/installation/installation/aws`
-* :doc:`/installation/installation/azure`
-* :doc:`/installation/installation/gcp`
+* :doc:`/aws/admin-guide/deploy-aws`
+* :doc:`/azure/admin-guide/deploy-azure`
+* :doc:`Deploy Sparkflows on GCP </gcp/admin-guide/installation-guide/index>`

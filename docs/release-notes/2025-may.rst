@@ -39,9 +39,9 @@ AI & Automation
 
 Documentation
 ----
-* **Project Level variables :** Updated the documentation for managing project-level variables, including their permissions, configuration, and operations such as viewing, adding, editing, and deleting. Refer here: :ref:`Project Level Variables<Project Level Variables>`
+* **Project Level variables :** Updated the documentation for managing project-level variables, including their permissions, configuration, and operations such as viewing, adding, editing, and deleting. Refer here: :ref:`Project Level Variables<user-guide/variables-macros/variables/project-variable:Project Level Variables>`
 
-* **Airflow Snowflake Operators :** Updated the documentation to include step-by-step procedure for Airflow Snowflake Connection Setup using Key-Pair Authentication. Refer here: :ref:`Airflow Snowflake Operators<Airflow Snowflake Connection>`
+* **Airflow Snowflake Operators :** Updated the documentation to include step-by-step procedure for Airflow Snowflake Connection Setup using Key-Pair Authentication. Refer here: :ref:`Airflow Snowflake Operators<installation/integrations/pipeline/airflow-snowflake-operator:Airflow Snowflake Connection>`
 
 
 

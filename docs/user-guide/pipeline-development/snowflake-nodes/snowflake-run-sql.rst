@@ -1,5 +1,5 @@
 Snowflake Run Sql Command
-=========
+=========================
 **Snowflake Run Sql Command** node can be used to execute a SQL Query against a Snowflake Data Table.
 
 **Snowflake Run Sql Command** node can be configured as below:

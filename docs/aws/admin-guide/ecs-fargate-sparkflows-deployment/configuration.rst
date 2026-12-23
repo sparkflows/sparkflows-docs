@@ -30,6 +30,7 @@ To create the service role for Elastic Container Service (IAM console), follow t
 
 Add the ENV variable to use external MySQL otherwise the task will create and use the H2 database, by default.
 Add the following environment variable: 
+
   .. code-block:: JSON
     
     {

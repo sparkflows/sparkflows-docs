@@ -5,7 +5,7 @@ On this page you build an agent that checks expenses against a simple company
 expense policy. First you build it from a form and chat with it. Then you
 build it as an **agent workflow** of nodes, which an app can run later. You
 need the ``LLM-Connection`` from
-:doc:`/getting-started-on-your-computer/connect-free-llm`.
+:doc:`/connect-llm/index`.
 
 .. contents:: On this page
    :local:

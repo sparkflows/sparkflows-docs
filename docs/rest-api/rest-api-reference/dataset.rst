@@ -221,7 +221,7 @@ Request Structure
 For Getting List of Datasets by Application, Below Parameter are required
 
 .. list-table:: 
-   :widths: 10 20 40
+   :widths: 30 70
    :header-rows: 1
 
    * - Parameter
@@ -256,7 +256,7 @@ Request Structure
 For Getting List of Datasets by Application, Below Parameter are required
 
 .. list-table:: 
-   :widths: 10 20 40
+   :widths: 30 70
    :header-rows: 1
 
    * - Parameter

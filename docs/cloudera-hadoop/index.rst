@@ -14,6 +14,10 @@ Sparkflows is seamlessly integrated with Cloudera Hadoop Clusters.
    .. grid-item-card:: :doc:`/cloudera-hadoop/yarn-configuration`
 
       YARN Configuration
+
+   .. grid-item-card:: :doc:`/hadoop/index`
+
+      Setting up a Hadoop 3.x multi-node cluster
     
 
 
@@ -22,4 +26,5 @@ Sparkflows is seamlessly integrated with Cloudera Hadoop Clusters.
 
    connecting-spark-cluster.rst
    yarn-configuration.rst
+   /hadoop/index
 

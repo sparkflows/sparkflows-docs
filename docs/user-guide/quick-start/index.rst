@@ -1,41 +1,38 @@
-
 Quick Start Guide
-=========
+=================
 
-The quick start guide gets you started with Sparkflows. 
-
-Let's get started! 
+This guide walks you through Sparkflows from start to finish. You create a project, add your data, build and run a workflow, and show the results in a report.
 
 .. grid:: 1 1 2 2
    :gutter: 3
 
    .. grid-item-card:: :doc:`/user-guide/quick-start/1-create-application`
 
-      Create a project. It holds datasets, workflows, reports, dashboards, etc. Multiple groups can work on a project.
+      Create a project. A project holds your datasets, workflows, reports and dashboards. Several groups can work in the same project.
 
    .. grid-item-card:: :doc:`/user-guide/quick-start/2-upload-data-files`
 
-      Upload your data files to be used in workflows.
+      Upload the data files you want to work with.
 
    .. grid-item-card:: :doc:`/user-guide/quick-start/3-create-datasets`
 
-      Create datasets on top of the data files. Datasets contain the schema of the data files and can be used in workflows.
+      Create a dataset from your file. A dataset knows the columns and their types, so workflows can read it.
 
    .. grid-item-card:: :doc:`/user-guide/quick-start/4-create-workflow`
 
-      Create your workflow for processing the data, exploring it, building models, etc.
+      Build a workflow that reads your data, changes it and shows the result.
 
    .. grid-item-card:: :doc:`/user-guide/quick-start/5-execute-workflow`
 
-      Finally execute the worflow.
-
-   .. grid-item-card:: :doc:`/user-guide/quick-start/sample-workflows`
-
-      Sample workflows.
+      Run the workflow and look at the results.
 
    .. grid-item-card:: :doc:`/user-guide/quick-start/6-build-report`
 
-      Create report.
+      Show the results of your workflows together in one report.
+
+   .. grid-item-card:: :doc:`/user-guide/quick-start/sample-workflows`
+
+      Ready-made workflows that show what the nodes do.
 
 
 .. toctree::
@@ -44,9 +41,7 @@ Let's get started!
    1-create-application.rst
    2-upload-data-files.rst
    3-create-datasets.rst
-   4-create-workflow.rst 
-   5-execute-workflow.rst 
-   sample-workflows.rst
+   4-create-workflow.rst
+   5-execute-workflow.rst
    6-build-report.rst
-
-
+   sample-workflows.rst

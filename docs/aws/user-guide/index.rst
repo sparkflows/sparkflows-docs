@@ -13,6 +13,10 @@ AWS User Guide
 
       Reading and writing to an S3 bucket using Sparkflows.
 
+   .. grid-item-card:: :doc:`/aws/user-guide/s3-integration-emr`
+
+      Accessing S3 when Sparkflows runs with EMR.
+
    .. grid-item-card:: :doc:`/aws/user-guide/hive`
 
       Hive integration with Sparkflows.
@@ -37,9 +41,9 @@ AWS User Guide
 .. toctree::
    :hidden:
 
-   s3-integration-emr.rs
    copy-to-s3.rst
    s3.rst
+   s3-integration-emr.rst
    hive.rst
    redshift.rst
    sagemaker.rst

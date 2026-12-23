@@ -1,6 +1,6 @@
 Installation Guide
 ========
-Sparkflows can be installed in any one of the following two ways:
+Sparkflows can be installed in any of the following ways:
 
 
 .. grid:: 1 2 2 2
@@ -18,6 +18,10 @@ Sparkflows can be installed in any one of the following two ways:
 
       Install Sparkflows on Azure Container Apps.
 
+   .. grid-item-card:: :doc:`/azure/admin-guide/deploy-azure`
+
+      Complete guide to deploy Sparkflows on Azure, from VM privileges to installation.
+
 
 .. toctree::
    :hidden:
@@ -25,4 +29,5 @@ Sparkflows can be installed in any one of the following two ways:
    tgz-file.rst
    docker-image.rst
    azure-container-apps.rst
+   /azure/admin-guide/deploy-azure
 

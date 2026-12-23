@@ -2,28 +2,28 @@ Configure YAML files and Variables
 ==================================
 
 
-Sparkflows provides a node named ``addYamlConfiguration`` using which YAML configuration files and variables can be configured. These variables can be accessed in the pipeline nodes. Sparkflows Airflow DAG generator takes care of substituting the values of the variables.
+The ``addYamlConfiguration`` node lets you add YAML config files and variables to a pipeline. Other nodes in the pipeline can then use these variables. When Sparkflows builds the Airflow DAG, it fills in the values of the variables. This node is only offered when Airflow is turned on.
 
 YAML File Configuration
-----------------------
+-----------------------
 
-1. In ``configFilePath`` field, add the names of the config YAML files.
+1. In the ``configFilePath`` field, add the names of the YAML config files.
 
-2. In ``airflowConfigKey`` field, add the variable key name defined in airflow.The variables from airflowConfigKey gets the higher precedence.
+2. In the ``airflowConfigKey`` field, add the name of the variable key defined in Airflow. Variables from ``airflowConfigKey`` win over variables with the same name from other places.
 
-3. In ``variablesList`` field, add the variable names and variable values.
+3. In the ``variablesList`` field, add the variable names and their values.
 
 
-**Configuration details in UI can be seen as below:**
+**The node settings look like this:**
 
 .. figure:: ../../_assets/user-guide/pipeline/pipeline_upload_config_files.PNG
    :alt: configuration
    :width: 60%
    
    
-**Below is an example of YAML file and variables:**
+**Here is an example of a YAML file and variables:**
 
-**YAML file example :**
+**YAML file example:**
 
 
 .. code-block:: bash
@@ -48,7 +48,7 @@ YAML File Configuration
 
 
 
-In the below examples ``ENV = dev``, ``INPUTPATH = input`` and ``OUTPUTPATH = output`` variables should be defined in airflow.
+In the examples below, the variables ``ENV = dev``, ``INPUTPATH = input`` and ``OUTPUTPATH = output`` must be defined in Airflow.
 
 .. code-block:: bash
 
@@ -59,7 +59,7 @@ In the below examples ``ENV = dev``, ``INPUTPATH = input`` and ``OUTPUTPATH = ou
  
 
 
-Now ``input_bucketname``, ``output_bucketname``, ``input_key`` and ``output_key`` variables can be used with single curly(i.e {variable_name}) braces to define the complete paths in spark-submit command in AddEMRStepNode.
+You can now use ``input_bucketname``, ``output_bucketname``, ``input_key`` and ``output_key`` inside single curly braces, such as ``{variable_name}``, to build full paths in the spark-submit command of the AddEMRStepNode.
 
 .. figure:: ../../_assets/user-guide/pipeline/pipeline_define_variable.PNG
    :alt: variables used
@@ -67,7 +67,7 @@ Now ``input_bucketname``, ``output_bucketname``, ``input_key`` and ``output_key`
 
 
 
-**The spark-submit command would look like below:**
+**The spark-submit command looks like this:**
 
 .. code-block:: bash
 
@@ -75,12 +75,12 @@ Now ``input_bucketname``, ``output_bucketname``, ``input_key`` and ``output_key`
   
 
 
-**In airflow, define the variables used in the configuration node as below:**
+**In Airflow, define the variables used in the configuration node like this:**
 
-The variables defined below are ``ENV``, ``INPUTPATH``, ``OUTPUTPATH`` and ``customer_id``
+The variables defined below are ``ENV``, ``INPUTPATH``, ``OUTPUTPATH`` and ``customer_id``.
 
 .. figure:: ../../_assets/user-guide/pipeline/airflow_variable.PNG
    :alt: airflow variables
    :width: 60%
   
-To access the fields/variables in the nested YAML, define the parent field as variable in the airflow configuration as above.
+To reach fields in a nested YAML file, define the parent field as a variable in Airflow, as shown above.

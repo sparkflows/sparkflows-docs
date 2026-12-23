@@ -1,76 +1,42 @@
 Step 6 : Create Report
-------------------
+======================
 
-Reports allow you to display the output of multiple workflows in one place.
+A report shows the results of one or more workflows on one page. In this step you make a report that shows the houses from step 5.
 
-The steps involved in creating a report are:
+Open the Reports page
+---------------------
 
-#. Open Reports page
-#. Open Reports Designer
-#. Create and Save Report 
-#. View Report
+#. Open your project.
+#. In the left sidebar, under **Dashboards & Reports**, click **Reports**. The page lists the reports of the project.
+#. Click **Create Report** and pick **Classic Report**. If the project has no reports yet, click **Build Classic Report** instead.
 
-Step 1 : Open Reports Page
-=====================
-#. Go to **Project Overview** page.
-#. Click on **Reports** tab to reach the Report page.
+.. figure:: ../../_assets/tutorials/quickstart/report/reports-page.png
+   :alt: The Reports page with one report and the Create Report menu open, showing Classic Report and Standard Report
+   :width: 100%
 
-   .. figure:: ../../_assets/tutorials/quickstart/report/reports-page.png
-      :alt: Report
-      :width: 70%
+Build the report
+----------------
 
-   
-Step 2 : Open Reports Designer 
-=============================
-#. From the Reports page, cilck on **Create New Report or Create Report** button.
-   
-   This would open up the Report Designer Page.
+#. At the top, type a **Report Name**, such as *Housing Report*. You can also add a **Description** and a **Category**, and pick an icon with **Change Icon**.
+#. On the left, **Workflows** lists the workflows of your project. Click a workflow to see its nodes.
+#. Drag a node onto the canvas. The report shows the output of that node. Here we drag **Print First N Rows** from the *Housing-Analysis* workflow.
+#. To add more results, drag more nodes. A report can also have more than one sheet: click the **+** next to the sheet names to add one.
+#. Click **Save**.
 
-   .. figure:: ../../_assets/tutorials/quickstart/report/reports-designer.png
-      :alt: Report
-      :width: 70%
+.. figure:: ../../_assets/tutorials/quickstart/report/reports-designer.png
+   :alt: The report designer with the report name filled in and the Print First N Rows node of Housing-Analysis on the canvas
+   :width: 100%
 
-#. Give a name to your Report. You can also add a description for the new Report.
+View the report
+---------------
 
-   .. figure:: ../../_assets/tutorials/quickstart/report/save-name.png
-       :alt: Report
-       :width: 70%
+Click **View**. The report shows the output from the latest run of each workflow. If a workflow has never run, its part of the report stays empty.
 
-Step 3 : Create and Save Report
-===================================
+* **Grid Size** changes how wide each part of the report is.
+* **Download** saves a table to a file.
 
-#. On the left hand side of the Report Designer, the list of workflows would show up. With each workflow, the nodes inside the workflow would be displayed.
+.. figure:: ../../_assets/tutorials/quickstart/report/report.png
+   :alt: The Housing Report showing the table of houses that cost more than 60,000
+   :width: 100%
 
-   Nodes inside the workflow can be dragged and dropped onto canvas to make them part of the Report.
-
-   In the dashboard below we have added two nodes to the dashboard.
-
-   .. figure:: ../../_assets/tutorials/quickstart/report/drag-and-drop.png
-      :alt: report
-      :width: 70% 
-   
-#.  Click on **Save** to  save the report.
-
- 
- 
-Step 4 : View Report
-==================
-
-#. Click on the  **View** button to view the report.
-
-   The report shows the content from the latest execution of the workflow.
-
-   If the workflow has never been executed, the dashboard would not show anything.
-
-
-   .. figure:: ../../_assets/tutorials/quickstart/report/report.png
-      :alt: Report
-      :width: 70%
-
-   
- 
- 
- 
- 
-
-
+To open the report later, go to the Reports page and click the eye icon on its card. The pencil icon opens it in the designer again.

@@ -30,7 +30,7 @@ Instance OS Supported
 ++++
 
 .. list-table:: 
-   :widths: 10 10 30
+   :widths: 25 25 25 25
    :header-rows: 1
 
    * - OS

@@ -1,73 +1,79 @@
 Scheduling Workflows
 ====================
 
-Fire allows you to schedule workflows to be run at regular intervals through its built in Scheduler.
+Sparkflows has a built-in scheduler. It runs a workflow for you at set times, for example every hour or once a day.
 
-Scheduling New Workflow
------------------------
+Open the Schedule Workflow window
+---------------------------------
 
-Select Schedule option from Action column
-++++++
-
-The workflows page displays the list of various workflows. On the workflows page, in the ``Action`` column, there appears a ``Schedule`` option in the action menu that schedules any given workflow.
-
+#. Open your project and click **Workflows** in the left sidebar.
+#. In the row of the workflow, click the three dots in the **Actions** column.
+#. Click **Schedule**.
 
 .. figure:: ../../_assets/user-guide/scheduler/Scheduling-Workflows/Schedule.png
-   :alt: Scheduling New Workflow
-   :width: 70%
-   
-Click Schedule New Jobs for Workflows Button
-+++++
+   :alt: The Workflows page with the three-dot menu of the Housing-Analysis workflow open and Schedule in the list
+   :width: 80%
 
-Selecting the schedule option takes you to a page for creating new schedules for the workflow. Here, click on the ``Schedule New Jobs for Workflows`` button located on the top right corner of the page to reach the ``Scheduling Window``.
+Set the schedule
+----------------
 
-.. figure:: ../../_assets/user-guide/scheduler/Scheduling-Workflows/ScheduleNew.png
-   :alt: Scheduling New Workflow
-   :width: 70%
+The **Schedule Workflow** window opens with the project and the workflow filled in.
 
-Enter Details on the Schedule Job Window
-+++++
+#. On the **General** tab, pick how often the workflow runs under **Frequency**. Then set the time. For example, pick **Daily** and choose the **Hour** and **Minute**.
+#. The times use the **Time Zone** shown next to them. **Expected Next Execution Time** shows when the first run will start.
+#. If you want, set a **Start Date** and an **End Date**. The workflow runs only between these dates.
+#. Fill in the other tabs if you need them. They are described below.
+#. Click **Submit**.
 
-In the ``Schedule Job window`` enter all the details as per your requirement e.g. starting and ending date, frequency of execution i.e. hourly, daily, weekly, etc. and E-Mail IDs for getting failure or success mesaages.
+The workflow now runs on its own at the times you set.
 
 .. figure:: ../../_assets/user-guide/scheduler/Scheduling-Workflows/Schedulewindow.png
-   :alt: Scheduling New Workflow
-   :width: 50%
-   
-Save the Schedule by clicking Submit Button
-++++
+   :alt: The Schedule Workflow window with Daily picked as the frequency and the expected next execution time shown
+   :width: 65%
 
-Click on the ``Submit`` button to successfully save your workflow. Your scheduled workflow would automatically run as per the schedule.
+What you can set
+----------------
 
-Viewing Workflows Scheduled
--------------
+On the **General** tab:
 
-Find the ``Schedules`` button located on the left hand side on the workflows page. Click on it to view the ``Scheduled Workflows page``.
+* **JVM Conf**: Java settings for the run, such as memory sizes like ``-Xms4G -Xmx6G``. You can leave it empty.
+* **Connection**: a connection to run the workflow with. You can leave it empty.
+* **Choose lib Jars**: extra jar files to add to the run.
+* **Start Date** and **End Date**: the schedule runs only between these two dates.
+* **Frequency**: **Minute**, **Hourly**, **Daily**, **Weekly**, **Monthly** or **Cron Expression**. Each choice shows the fields it needs, such as **Hour** and **Minute**. With **Cron Expression** you type your own expression, such as ``0 0 0 * * ?`` to run at midnight every day.
 
-.. figure:: ../../_assets/user-guide/scheduler/Scheduling-Workflows/ScheduledListPage.png
-   :alt: Workflows Scheduled
-   :width: 70%
+On the **Email** tab:
 
-Editing a Scheduled Workflow
-----------------------------
+* **Email on Success** and **Email on Failure**: who gets an email when a run ends without errors or fails. See :doc:`alerts`.
 
-You can edit a schedule by clicking on the ``Edit`` icon and then updating the new values, and saving it from the ``Scheduled Workflows page``.
+On the **Parameters** tab:
 
+* **Program Parameters**: values to pass to the workflow. Click the plus button to add one.
 
-Viewing Results of the Workflow Executions
---------------------------------------
+On the **Retry** tab:
 
-When workflows are scheduled, they are executed by Fire at the specified schedule.
+* **Max Retries**: how many times to run the workflow again if it fails, from 0 to 10. The default is 0. A failed run starts again after 5 minutes.
 
-The results of the execution of the workflows can be viewed in the Workflow Executions Page. This allows us to view the results of the past execution, logs of the run, etc.
+See your schedules
+------------------
+
+Open the **Workflows** page and click the **Schedules** tab. It lists the workflow schedules of the project. If there are none yet, it says **No scheduled workflows**.
+
+Edit a schedule
+---------------
+
+On the **Schedules** tab, click the edit icon of the schedule, change the values and save.
+
+See the results of scheduled runs
+---------------------------------
+
+Every scheduled run shows up on the **Executions** tab of the **Workflows** page. There you can see the status of each run, and the **Launched** column shows how it was started. Open a run to see its results and logs.
 
 .. figure:: ../../_assets/user-guide/scheduler/Scheduling-Workflows/ExecutionPage.png
-   :alt: Workflow Executions
-   :width: 70%
+   :alt: The Executions tab of the Workflows page with a completed run and a failed run
+   :width: 100%
 
-Deleting a Scheduled Workflow
------------------------------
+Delete a schedule
+-----------------
 
-Go to the Scheduled Workflows page. It would display the list of scheduled workflows.
-
-Click on the ``Delete`` icon next to any Scheduled workflow to delete the schedule.
+On the **Schedules** tab, click the delete icon next to the schedule.

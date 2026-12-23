@@ -1,5 +1,5 @@
 Branch Python Operator
-=========
+======================
 **Branch Python Operator** node can be used to execute flow depending on the return value from the previous task.
 
 **Branch Python Operator** can be configured as below:

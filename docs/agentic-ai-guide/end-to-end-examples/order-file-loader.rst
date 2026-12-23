@@ -29,7 +29,7 @@ Do not select a production connection.
 #. Put both files in a folder the **execution engine** can read. This
    walkthrough uses ``data/docs-tutorial-orders/``. A folder on your laptop
    is not automatically available to a remote engine; use
-   :doc:`the file setup guide <../files>` if your engine is elsewhere.
+   :doc:`the file setup guide <../tools-integrations/files-documents>` if your engine is elsewhere.
 #. Prepare an empty practice table called ``public.docs_tutorial_orders``
    with these columns. The unique order key is important: it is what stops
    the repeated order from becoming a second database row.
@@ -324,4 +324,4 @@ the manual result is correct; do not delete or archive inputs until the
 saved records have been verified.
 
 For a next step, try :doc:`revenue-report` to turn saved records into a report.
-For the wiring rules, see :doc:`../data-steps`.
+For the wiring rules, see :doc:`../agent-orchestration/data-transformation`.

@@ -1,12 +1,16 @@
 Workflow Execution Result
 ==========================
 
- 
-The result of Workflow Execution is continuously streamed to the browser while tasks are getting executed. These responses are displayed in rich format on the Executions page when they are streamed. This is specifically important  as some workflows may run for a very long time for compute-intensive tasks.
+When you run a workflow, Sparkflows sends the results to your browser while the run is still going. You do not have to wait for the whole run to end. This helps with workflows that run for a long time.
 
-The result of past executions can also be viewed on the Workflow Executions page as below :
- 
-  .. figure:: ../../../_assets/user-guide/workflow/Execution-Result/ExecutionResult.png
-     :alt: Sparkflows Workflow Execution
-     :width: 70%
+The results show on the **Results** tab of the **Execute Workflow** page. The page also shows how many nodes are done and the status of the run.
 
+.. figure:: ../../../_assets/tutorials/quickstart/ExecuteWorkflow/Execute3.png
+   :alt: The Execute Workflow page after a run, with the Results tab open and the status COMPLETED
+   :width: 100%
+
+To see past runs, open the **Executions** tab on the **Workflows** page of your project. It lists each run with its status and how it was started.
+
+.. figure:: ../../../_assets/user-guide/scheduler/Scheduling-Workflows/ExecutionPage.png
+   :alt: The Executions tab of the Workflows page with a list of past runs
+   :width: 100%

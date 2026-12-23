@@ -28,7 +28,7 @@ In the Sparkflows Analytical Apps Designer, the front end is built with drag and
 
    .. grid-item-card:: :doc:`/user-guide/web-app/reference`
 
-      Describes informations about different parameters used in analytical app.
+      Describes information about different parameters used in analytical app.
 
    .. grid-item-card:: :doc:`/user-guide/web-app/design-patterns/index`
 
@@ -37,6 +37,10 @@ In the Sparkflows Analytical Apps Designer, the front end is built with drag and
    .. grid-item-card:: :doc:`/user-guide/web-app/configs-support`
 
       Support for configs in analytical app.
+
+   .. grid-item-card:: :doc:`/databricks/user-guide/integrating-with-databricks-notebook`
+
+      Running a Databricks notebook from an analytical app.
 
 
 
@@ -48,7 +52,6 @@ In the Sparkflows Analytical Apps Designer, the front end is built with drag and
    creating-anlaytics-app.rst
    adding-stages/index.rst
    export-import-analytics-app.rst
-   integrating-with-databricks-notebook.rst
    running-analytics-app.rst
    reference.rst
    design-patterns/index.rst

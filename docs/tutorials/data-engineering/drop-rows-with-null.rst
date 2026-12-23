@@ -27,7 +27,7 @@ Processor Configuration
 
 .. figure:: ../../_assets/tutorials/data-cleaning/drop-rows-with-null/read-config.png
    :alt: Drop Rows With Null
-   :width: 0%
+   :width: 60%
    
 
    

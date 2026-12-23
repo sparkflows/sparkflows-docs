@@ -1,87 +1,78 @@
 Configure Pipeline
-========================
+==================
 
-This document describes in detail the steps required to configure pipelines in Sparkflows.
+Before you can build pipelines, an administrator has to turn on the Pipelines module. To schedule and run pipelines through Apache Airflow, the Airflow settings must be filled in too.
 
-  
-To configure a pipeline in Sparkflows, follow these steps:
-
-Step 1 : Login to Sparkflows
+Step 1 : Log in to Sparkflows
 -----------------------------
-     
-#. **Login** to the Sparkflows Web Server URL using your credentials.
 
-Step 2 : Enable Pipeline Tabs
---------------------------------
-#. Navigate to **Administrations -> Configurations** to enable the following property:
+#. Open the Sparkflows web address and log in.
 
-   ::
+Step 2 : Turn on Pipelines
+--------------------------
 
-      module.enablePipeline = true
+#. Click **ADMINISTRATION** in the top bar.
+#. Click **Configurations** in the left menu.
+#. In the search box, type *enablePipeline*. The **Module** group shows up. Click the arrow on it to open it.
+#. Find **Enable Pipeline** (``module.enablePipeline``) and switch it on.
+#. Click **Save changes**.
 
-   .. figure:: ../../_assets/user-guide/pipeline/pipeline_administration.PNG
-      :alt: Pipeline List
-      :width: 60%
+   .. figure:: ../../_assets/user-guide/pipeline/enable-pipeline-module.png
+      :alt: The Module settings window with Enable Scheduler and Enable Pipeline switched on
+      :width: 70%
 
-   .. figure:: ../../_assets/user-guide/pipeline/pipeline_configurations.PNG
-      :alt: Pipeline List
-      :width: 60%
-   
+   Once the module is on, each project shows **Pipelines** in its left sidebar. The Pipelines page has three tabs: **Pipelines**, **Executions** and **Schedules**.
 
-   After enabling the configuration, you will see three new tabs in your project: **Pipelines, Executions, and Schedules**.
+   .. figure:: ../../_assets/user-guide/pipeline/create-pipeline/pipelines-tab.png
+      :alt: The Pipelines page of a project with the Pipelines, Executions and Schedules tabs
+      :width: 100%
 
-   .. figure:: ../../_assets/user-guide/pipeline/pipeline-list-new.png
-      :alt: Pipeline List
-      :width: 60% 
+Step 3 : Set up Airflow
+-----------------------
 
-Step 3 : Configure Airflow
------------------------------------
+#. On the **Configurations** page, search for *airflow* and open the **Airflow** group.
+#. Fill in the settings that match your Airflow server:
 
-#. If you are running Airflow on a remote server, set the following configurations in the **Airflow tab**: 
-  
-
-   .. list-table:: 
-      :widths: 10 20 30
+   .. list-table::
+      :widths: 20 25 40
       :header-rows: 1
 
-      * - Title
-        - Description
-        - Value
-      * - Airflow Home
-        - Airflow Home
-        - Airflow Home Directory, if running on same machine.
+      * - Setting
+        - Key
+        - What to enter
+      * - Airflow DAG
+        - ``airflow.dag``
+        - The folder where Airflow reads DAG files. If you use an S3 bucket for DAGs, enter that location.
       * - Airflow Endpoint URL
-        - Airflow Endpoint URL
-        - Airflow Endpoint URL where its running.
-      * - Enable/Disable Airflow
-        - Enable/Disable Airflow
-        - Enable Airflow
-      * - Airflow Dag
-        - Airflow Dag
-        - Airflow Dag location if you configured S3 Bucket.
+        - ``airflow.endpointURL``
+        - The web address where Airflow runs.
+      * - Enable Airflow
+        - ``airflow.enabled``
+        - Switch it on to send pipelines to Airflow.
       * - Airflow IAM Role
-        - Airflow IAM Role
-        - Airflow IAM Role used for accessing S3 Bucket for dags.
-      * - Airflow dag max check
-        - Maximum retry scheduler will do for checking availability of dag file in airflow dag directory
-        - Depending on your requirements.
-      * - Airflow dag Sync delay
-        - Airflow dag Sync delay(seconds)
-        - Depending on your requirements.
-     
-   .. figure:: ../../_assets/user-guide/pipeline/pipeline_airflow.PNG
-      :alt: Pipeline List     
-      :width: 60%
+        - ``airflow.IAMRole``
+        - The IAM role used to reach the S3 bucket that holds the DAGs.
+      * - Airflow DAG max check
+        - ``airflow.dag.maxCheck``
+        - How many times the scheduler checks that the DAG file is in the Airflow DAG folder.
+      * - Airflow DAG Sync delay
+        - ``airflow.dag.sync.delay``
+        - How many seconds to wait for the DAG to sync.
+      * - Airflow username and Airflow password
+        - ``airflow.username``, ``airflow.password``
+        - The account Sparkflows uses to sign in to Airflow.
 
-   After saving these configurations, pipelines will be automatically submitted to the Airflow server for scheduling and execution.
-  
-   .. note:: Ensure that the Airflow path and other parameters are updated with their absolute paths.
+#. Click **Save changes**.
 
-Step 4 : Access the Pipeline List
-----------------------------------------
+   .. figure:: ../../_assets/user-guide/pipeline/airflow-settings.png
+      :alt: The Airflow settings window with Airflow DAG, Airflow Endpoint URL and Enable Airflow
+      :width: 100%
 
-#. The **Pipeline tab** under a Project displays a list of all pipelines created within that project. Pipelines can be grouped under various categories for better organization.
+   After you save, Sparkflows sends pipelines to the Airflow server, which schedules and runs them.
 
-   .. figure:: ../../_assets/user-guide/pipeline/pipeline-list-new.png
-      :alt: Pipeline List
-      :width: 60%
+   .. note:: Use full paths for the Airflow folder and the other path settings.
+
+Step 4 : Open the pipeline list
+-------------------------------
+
+#. Open a project and click **Pipelines** in the left sidebar. The **Pipelines** tab lists all pipelines in the project. Use the category buttons above the list to show only the pipelines in one category.

@@ -66,8 +66,6 @@ Creating Connection
 
 #. In the Add Connection dialog box, specify all the parameters e.g. SQL Server Username, Password, JDBC URL, etc.
 
-   For more details on configuration parameters read about :ref:`configuration details.<Configuration Details>`
-
    .. figure:: ../../../_assets/connections/sql_connection.PNG
         :alt: SQL server
         :width: 55%
@@ -78,13 +76,13 @@ Creating Connection
 **Create Project Connection:**
 
 #. Open the **Project** for which you want to create a connection.
-#. Click **Settings** tab in upper-middle bar.
-#. Click **Connections** on the LHS.
-#. Click **Add Connection or Add new connection**.
+#. Click **Settings** in the left sidebar.
+#. Click the **Connections** tab.
+#. Click **Add Connection**.
 
    .. figure:: ../../../_assets/connections/add-connection-project.png
-        :alt: SQL Server
-        :width: 70%
+        :alt: Project Connections tab with the Add Connection button
+        :width: 100%
 
 #. In the Add Connection dialog box, fill in all the parameters as above.
    

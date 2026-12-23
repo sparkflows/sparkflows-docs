@@ -232,10 +232,10 @@ If Sparkflows was installed on this computer before, it keeps the database it
 finds, so your earlier projects, users and connections are still there. It
 opens on the Sign in page: sign in with your earlier username and password.
 
-Next: connect a free LLM
-------------------------
+Next: connect an LLM
+--------------------
 
-:doc:`/getting-started-on-your-computer/connect-free-llm`: connect Sparkflows
-to Google Gemini or to an open model, for free.
+:doc:`/connect-llm/index`: connect the AI model your agents will use. You can
+start for free.
 
 If something goes wrong, see :doc:`/installation/troubleshooting/index`.

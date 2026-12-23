@@ -27,7 +27,7 @@ Sparkflows has enhanced its GIT capabilities by adding the below mentioned featu
    :alt: diff
    :width: 80%
 
-   .. figure:: ..//_assets/releases/november-2022/git_wf_diff_view.PNG
+  .. figure:: ..//_assets/releases/november-2022/git_wf_diff_view.PNG
    :alt: view
    :width: 80%
 

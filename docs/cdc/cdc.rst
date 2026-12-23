@@ -1,110 +1,180 @@
-CDC - Change Data Capture
-======================
-Sparkflows supports the incremental loading of changes in relational tables through workflows and the summary page.
+Change Data Capture (CDC)
+=========================
 
-This document outlines the overview of **Change Data Capture (CDC)** using the **AutoIncrement** and **DeltaMerge** Nodes in Sparkflows.
+Change data capture (CDC) lets a workflow read only the rows that are new or changed since its last run. It does not read the whole table again every time, so runs are faster and the source system has less work to do.
 
-**Change Data Capture (CDC)** with Incremental Load using **AutoIncrement** node and Merge with **DeltaMerge** node on Delta Lake Location involves continuously capturing the changes (inserts, updates, deletes) in the source database and applying these changes to the target Delta in an efficient and scalable manner.
+In Sparkflows, the node that reads the changes is called a **change feed**. After every successful run, the feed remembers where it stopped. This saved point is called the **bookmark**, and the next run starts from it.
 
-Here's a detailed explanation of the process:
+.. _cdc-turn-on:
 
-What is Change Data Capture (CDC)?
-----------------------------------------------
+Turn on CDC
+-----------
 
-**CDC** is a technique used to track and capture the changes (like inserts, updates, and deletes) happening in a database table and apply these changes to another table or system. The purpose of **CDC** is to keep the target system synchronized with the source without fully reloading the data every time.
+An administrator needs to turn on CDC once:
 
-1. Incremental Load with JDBC Source: AutoIncrement Node
-----------------------------------------------
+#. Click **Administration** in the top bar.
+#. Click **Configurations** in the left menu.
+#. Open **Module**, search for **CDC** and switch on **Enable CDC**.
+#. Click **Save changes**.
 
-When loading data incrementally from a database, the goal is to retrieve only the new or changed records since the last load, instead of reloading all the data. This minimizes the load on the source system and increases efficiency.
+.. figure:: ../_assets/cdc/cdc-enable-module.png
+   :alt: The Module settings window filtered to Enable CDC, which is switched on
+   :width: 100%
 
-**Source Database: MySQL, Oracle, Postgres or any other RDBMS.**
+After this, every project has a **CDC** page in its left sidebar, under **Data & Workflows**.
 
-**Steps to perform Incremental Load using AutoIncrement Node:**
+The CDC page
+------------
 
-* **Identify a Change Indicator:** This could be a timestamp (e.g., last_modified column) or a monotonically increasing key (e.g., id).
+To see the change feeds of a project, open the project and click **CDC** in the left sidebar.
 
-* **Initial Load:** During the first load, all records from the source table are loaded into the target Delta Lake Location.
+.. figure:: ../_assets/cdc/cdc-page.png
+   :alt: The Change data capture page of a project with three change feeds that are up to date
+   :width: 100%
 
-* **Subsequent Loads:** After the initial load, the job only queries records that have been inserted or updated since the last load by filtering using the last_modified column or the highest id value previously loaded.
+The top of the page shows how many rows were picked up in the last 24 hours, how many feeds are up to date, when the next scheduled run is, and how many rows the latest runs read.
 
-Details of metadata of the last run are stored in the CDC page of sparkflows for each workflow.
+Below that, each change feed has its own card. Feeds that need your attention, such as late or failed ones, are shown first.
 
-**Configuration:**
-
-* **a. Type: index**
-
-.. figure:: ../_assets/cdc/cdc-autoinc-index.png
-   :alt: cdc
+.. figure:: ../_assets/cdc/cdc-feed-card.png
+   :alt: A change feed card with its method, bookmark, last saved run, and the History and Run now buttons
    :width: 60%
 
-* **b. Type: timestamp/date**
+A card shows:
 
-.. figure:: ../_assets/cdc/cdc-autoinc-ts.png
-   :alt: cdc
-   :width: 60%
+* where the data comes from and which connection is used
+* the workflow that reads the changes
+* the **Method**, which is how the feed finds the changes
+* the **Bookmark**, which is where the next run starts
+* when the feed last saved data, and how many rows it read
 
-2. Merge Incremental Data with Delta Lake: 
-----------------------------------------------
+Click **History** to see all the runs of the feed, or **Run now** to run it right away. The **...** button has more options, such as adding a schedule.
 
-Once the new or changed records are loaded into a DataFrame via AutoIncremental, you need to merge this incremental data into an existing Delta Lake Location. Delta Lake provides an efficient mechanism to perform upserts (update or insert) using the MERGE command.
+New to CDC? Click **How change data capture works** at the top of the page. It explains the setup, the nodes and the words used on the page.
 
-**Steps for the Merge Process:**
+What happens in a run
+---------------------
 
-* **Delta Lake Schema:** Ensure that the schema of the Delta Lake target location matches the schema of the incremental data.
+Every run of a change feed goes like this:
 
-* **Merge Condition:** Identify a merge condition to match records between the source and target tables. This condition will be used to determine if a record should be inserted (new record) or updated (existing record).
+#. The feed reads its bookmark.
+#. It asks the source only for the rows that changed after the bookmark.
+#. The next nodes in the workflow save these rows, like in any other workflow.
+#. When the run succeeds, the bookmark moves forward.
 
-**Explanation:**
+How a feed finds the changes
+----------------------------
 
-* **a. When Matched (Delete Condition):**
+A feed can find the changes in different ways. The node you use and its settings decide which way is used.
 
-If **source.is_deleted = true**, the matching record in the Delta Location is deleted using **.delete()**. This condition allows selective deletion of records.
+.. list-table::
+   :header-rows: 1
+   :widths: 20 60 20
 
-* **b. When Matched (Update Condition):**
+   * - Method
+     - How it works
+     - Sees deleted rows
+   * - Change column
+     - Reads the rows whose date or time column, for example ``updated_at``, is later than in the last run.
+     - No
+   * - Increasing key
+     - Reads the rows whose id is bigger than the biggest id read so far. Only new rows are picked up.
+     - No
+   * - Delta token
+     - SAP keeps track of the changes and gives the feed a token. The next run sends the token back and gets everything that changed since then.
+     - Yes
+   * - Table version
+     - Reads the changes made in the newer versions of a Delta table. The table must keep a change data feed.
+     - Yes
+   * - Modified time
+     - Reads the files that were added or changed since the last run.
+     - No
 
-If **source.is_deleted = false**, the matching record in the Delta Location is updated. The **.updateExpr()** method is used to update specific columns based on the source data. You can define multiple conditions and update clauses for more complex logic.
+These nodes can work as change feeds:
 
-* **c. When Not Matched (Insert):**
+* Read SAP OData, Read SAP Table, Read SAP SuccessFactors and Read SAP Business One
+* Read Business Central
+* Read NetSuite Incremental
+* Read Delta Sharing
+* Read SharePoint
+* Auto Increment and DB Incremental Ingestion, for database tables over a JDBC connection
 
-When the record is not matched (i.e., a new record in the source), the record is inserted into the Delta Location using .insertExpr().
+.. _cdc-create-feed:
 
-.. note:: **source.is_deleted** refers to the column in source indicating that a row has been marked as deleted.
+Create a change feed
+--------------------
 
-.. figure:: ../_assets/cdc/cdc-autoinc-deltamerge.png
-   :alt: cdc
-   :width: 60%
+The quickest way is to start from a template. A template is a ready-made workflow for one kind of source.
 
-3. Tracking Last Loaded Timestamp or ID
-----------------------------------------------
+#. On the **CDC** page, click **New change feed**.
+#. On the left, pick the system you read from, for example **Databases**.
+#. Pick a template. The right side shows what the workflow will do.
+#. Fill in the form. For a database table, choose the connection, then type the database or schema, the table and the key column. Many sources also ask for a start date and time. The first run then reads only the rows changed after it. Leave it empty to read all the rows.
+#. Click **Create and run first load**. To save the workflow without running it, click **Create workflow** instead.
 
-To efficiently capture incremental changes, you need to keep track of the last load point (either a timestamp or an ID). This is typically done in a CDC page with AutoIncrementNode.
+.. figure:: ../_assets/cdc/cdc-new-feed.png
+   :alt: The New change feed window with the Databases templates and the form of the new rows by key template
+   :width: 100%
 
-**Updating the Last Loaded Timestamp:** After each successful load and merge operation, store the new maximum value of the last_modified column (or id) in the CDC page with AutoIncrementNode.
+Sparkflows saves the workflow in your project and starts the first run. The feed shows up on the **CDC** page once this run is done.
 
-**Project >> CDC**
+.. note:: A Polars feed with a **State Folder** set keeps its bookmark in that folder. Such a feed is not listed on the **CDC** page.
 
-.. figure:: ../_assets/cdc/cdc-autoinc-cdcval.png
-   :alt: cdc
-   :width: 60%
+You can also build the workflow yourself. Add one of the nodes listed above to a workflow, fill in its settings, and add a node that saves the rows. The **Node guide** in **How change data capture works** lists the settings each node needs.
 
-* Each job reads from this metadata table to determine the last processed record for a given table used in workflow with AutoIncrementNode.
+To keep your data up to date, add a schedule from the feed's **...** menu, for example every 15 minutes.
 
-* After each successful load and merge, the workflow updates this metadata table with the new id or timestamp.
+Save the changes
+----------------
 
-In **Adminstartion >> Configuration** enable the CDC module.
+The node after the change feed decides where the rows go:
 
-4. Summary:
-----------------------------------------------
+* **Save Parquet** with the save mode **Append** adds the rows of every run to a folder.
+* **Apply Changes** updates a target table using a key. It can keep the table current, keep it current and mark the deleted rows, or keep every version of each row as history. Use it after a Polars feed.
 
-Ingesting data from **MySQL** and **Oracle**, the following steps can be implemented:
+.. _cdc-feed-page:
 
-* **a. Initial Load:** Perform a full data load for each table and store it in Delta Lake.(AutoIncrement and Save Delta Node).
+The feed's page
+---------------
 
-* **b. Incremental Load:** Subsequent loads only fetch new or updated data using incremental logic.(AutoIncrement Node)
+Click **History** on a feed card to open the feed's page.
 
-* **c. Merge with Delta:** Data is merged into Delta Lake Location, ensuring data consistency and historical tracking.(DeltaMerge Node)
+.. figure:: ../_assets/cdc/cdc-feed-details.png
+   :alt: The page of a change feed with its read path, from the source to the bookmark, and its run totals
+   :width: 100%
 
-* **d. CDC Tracking:** Metadata is updated after each job, and the next incremental load picks up where the last one left off.(AutoIncremental Node and CDC page)
+**Read path** shows what one run does: where the data comes from, which node reads the changes, where the rows are saved, and the bookmark. Below it, you can see how many runs have finished, when the feed last saved data, how many rows the last run read and when the feed runs next.
 
-* **e. Scheduled Execution:** Jobs are scheduled to run daily or at a defined interval, ensuring up-to-date data.
+The **Bookmark** box shows the bookmark now and before the last run.
+
+.. figure:: ../_assets/cdc/cdc-feed-bookmark.png
+   :alt: The Bookmark box of a change feed, with the bookmark now and before the last run
+   :width: 45%
+
+**Runs** lists every run, newest first. For each run you can see where it started and stopped reading, and how many rows it read. Click **Download** to save the list.
+
+.. figure:: ../_assets/cdc/cdc-feed-runs.png
+   :alt: The Runs list of a change feed, with a first run from the start and a later run that read one changed row
+   :width: 100%
+
+Feed status
+-----------
+
+.. list-table::
+   :header-rows: 1
+   :widths: 25 75
+
+   * - Status
+     - What it means
+   * - Up to date
+     - The last run finished without problems.
+   * - Late
+     - A scheduled run did not finish in time. A schedule that pauses at night or on weekends is not late while it is paused.
+   * - Interrupted
+     - A run stopped before it could save. The feed does not run again until it is released.
+   * - Node removed
+     - The workflow or its node no longer exists. You can remove the entry.
+   * - Workflow in trash
+     - The workflow is in the trash. If you restore it, it carries on from the bookmark.
+
+To read everything again from the beginning, use **Start over**. It removes the bookmark, so the next run works like a first run.

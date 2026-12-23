@@ -1,54 +1,72 @@
-Bedrock Connection
-----------------------
+Amazon Bedrock Connection
+=========================
 
-This connection can be created to interact with Amazon Bedrock APIs. The analytical apps and nodes can make use of the connection.
+Use Claude, Titan and other models through your company's AWS account.
 
-Amazon Bedrock is a fully managed service from AWS that lets you build and scale generative AI applications using foundation models (FMs) from leading model providers, without having to manage infrastructure or train models from scratch.
+**You need:** an AWS access key whose user may call Bedrock models. Your AWS
+administrator can create it.
 
-To create a bedrock connection follow the steps below:
+Step 1: Get the values from AWS
+-------------------------------
 
-Step 1 : Login to Sparkflows and Navigate to Connections Page
-+++++
+#. Get an **Access key ID** and a **Secret access key** for an IAM user that has
+   the ``bedrock:InvokeModel`` and ``bedrock:InvokeModelWithResponseStream``
+   permissions.
 
-#. Login to Sparkflows by entering your **login credentials** as admin.
-#. Navigate to **Administration -> Global/Group Connections**. A Connections page will open up, as shown below.
+#. Note the **region** where you use Bedrock, for example ``us-east-1``.
 
-   .. figure:: ../../../_assets/installation/connection/create_connections/connections_page.png
-      :alt: create_connections
-      :width: 60%
+#. In the Amazon Bedrock console, open the model you want to use and note its
+   **model ID**. Some models from Anthropic ask you to describe your use case
+   once before the first call.
 
-Step 2 : Adding Bedrock Connection
-++++++
+Step 2: Add the connection
+--------------------------
 
-Click on **Add Connection** button from the connections page and choose **Add Connections For All**. An Add Connection page will open up, as shown below.
+#. In Sparkflows, click **Administration** in the top bar, then **Global/Group
+   Connections** in the left menu.
 
-    
-          .. figure:: ../../../_assets/installation/connection/create_connections/add_connection1.png
-             :alt: create_connections
-             :width: 60%
+#. Click **Add Connection**, then **Add Connection For All**.
 
-Step 3 : Configuring the Bedrock Connection
-++++++
-  
-#. To configure the connection, enter the details as shown below:
+#. Click the **LLM** tab, then **Amazon Bedrock**.
 
-   * **Category Selection:** Select the category as **GenAI** because Amazon Bedrock is a generative AI service.
-   * **Connection Type:** Select **Bedrock** indicating that you are configuring a connection to Amazon Bedrock
-   * **Connection Name:** Enter a custom name for this connection.
-   * **Model ID:** It represents the specific model you intend to work with on Amazon Bedrock, such as Claude, Titan, etc.
-   * **Service Name:** It is defaulted to "bedrock-runtime," referring to the runtime service for interacting with models hosted on Bedrock.
-   * **Region Name:** It specifies the AWS region, e.g., us-east-1.
-   * **AWS Access Key ID / Secret Access Key:** Credentials to authenticate and authorize access to AWS services.
-   * **Bedrock Embedding Model:** It specifies an embedding model like amazon.titan-embed-text-v1, often used for text embeddings (e.g., similarity searches or feature extraction).
-   * **Bedrock Chat Model:** It specifies a conversational model like anthropic.claude-3-5-haiku-20241022-v1:0, suitable for chat and natural language processing tasks.
-   * **Max Tokens:** Maximum tokens for the response.
+#. Fill in these fields and leave the rest as it is:
 
+   * **Connection Name**: ``LLM-Connection``
+   * **Region Name**: your region
+   * **AWS Access Key ID** and **AWS Secret Access Key**: your access key
+   * **Model Id** and **Bedrock Chat Model**: pick the same model in both.
+     Agents use the chat model, and apps use the model ID
 
-   .. figure:: ../../../_assets/installation/connection/create_connections/add_bedrock_connection1.png
-        :alt: create_connections
-        :width: 60%
-    
+   .. figure:: /_assets/connect-llm/bedrock.png
+      :alt: The Amazon Bedrock connection form with the name LLM-Connection, the region us-east-1, an access key and a Claude model
+      :width: 100%
 
-After entering the details, click the Test Connection button to verify the connection.
+If Sparkflows runs on an AWS machine whose role may call Bedrock, you can leave
+both access key fields empty.
 
-Once this connection is configured and saved, it will enable applications or pipelines to leverage Amazon Bedrock models for tasks like text generation, embeddings, and more.
+Step 3: Test and save
+---------------------
+
+#. Click **Next**, then **Test Connection**.
+
+#. When you see **Successfully Connected**, click **Save**.
+
+If the test fails
+-----------------
+
+.. list-table::
+   :header-rows: 1
+   :widths: 40 60
+
+   * - The message mentions
+     - What to do
+   * - *AccessDenied*
+     - Ask your AWS administrator for the two permissions in Step 1.
+   * - *security token* or *signature*
+     - Copy the access key ID and the secret access key again.
+   * - *on-demand throughput isn't supported*
+     - Use the model ID that starts with a region group, such as
+       ``us.anthropic...``, instead of ``anthropic...``.
+   * - The model is not found
+     - The model may not be offered in your region. Pick another model or
+       region.

@@ -1,215 +1,147 @@
-CDC - Case Study
-======================
-Sparkflows supports the incremental loading of changes in relational tables through workflows and the summary page.
+Case Study: Employee Table (Oracle)
+===================================
 
-This document outlines the **Change Data Capture (CDC) - Case Studies** using the **AutoIncrement** and **DeltaMerge** Nodes in Sparkflows.
+This case study follows one Oracle table through four runs of the same workflow: the first load, new rows, a changed row and a deleted row. The workflow reads the changes with **Auto Increment** and merges them into a Delta table with **Delta Merge**.
 
-Case Study-Initial Load
-----------------------------------------------
+The table has an ``UPDATE_TIMESTAMP`` column. Whenever a row is added or changed, it is set to the current time. Auto Increment uses this column to find the changes.
 
-1. Table Creation
-----------------------------------------------
+.. contents::
+   :local:
+   :depth: 1
 
-* a. Create a **EMPLOYEE_MASTER** Oracle table as below:
+Set up the table and the workflow
+---------------------------------
+
+Create the ``EMPLOYEE_MASTER`` table in Oracle with these columns. ``UPDATE_TIMESTAMP`` starts with the current time, and ``IS_DELETED`` starts with ``'False'``.
 
 .. figure:: ../_assets/cdc/cdc-cs-createtable.png
-   :alt: cdc
+   :alt: The columns of the EMPLOYEE_MASTER table
    :width: 60%
 
-* b. Add following rows to the table:
+Add two rows to it:
 
 .. figure:: ../_assets/cdc/cdc-cs-addrows.png
-   :alt: cdc
+   :alt: The table with two employees, John Smith and Emily Johnson
    :width: 60%
 
-2. Workflow creation and execution
-----------------------------------------------
+Then create a Spark workflow with **Auto Increment**, **Print First N Rows** and **Delta Merge**, connected in this order:
 
-* a. Create a workflow as below:
+.. figure:: ../_assets/tutorials/cdc/cdc-tutorials-workflow.png
+   :alt: A workflow with the Auto Increment, Print First N Rows and Delta Merge nodes
+   :width: 70%
 
-.. figure:: ../_assets/cdc/cdc-cs-workflow.png
-   :alt: cdc
-   :width: 60%
+Set up **Auto Increment**:
 
-* b. Configure Autoincrement node as below:
+* **General** tab: your Oracle **Connection**, **Database Name** ``SPARKFLOWS`` and **Table Name** ``EMPLOYEE_MASTER``.
+* **InferSchema** tab: click **InferSchema** to load the columns.
+* **Properties** tab: **Key Column Name** ``UPDATE_TIMESTAMP``, **Key Column Type** **timestamp** and **Key Column Format** ``YYYY-MM-DD HH24:MI:SS.FF``.
 
 .. figure:: ../_assets/cdc/cdc-cs-autoinc.png
-   :alt: cdc
-   :width: 60%
+   :alt: The Properties tab of the Auto Increment node with UPDATE_TIMESTAMP as the key column
+   :width: 80%
 
-* c. Configure DeltaMerge node as below:
+Set up **Delta Merge** on its **General** tab:
+
+* **TargetPath**: the folder of the Delta table.
+* **Source Alias** ``source`` and **Target Alias** ``target``.
+* **Merge Condition**: ``source.EMPLOYEE_ID = target.EMPLOYEE_ID``
 
 .. figure:: ../_assets/cdc/cdc-cs-deltamerge.png
-   :alt: cdc
-   :width: 60%
+   :alt: The General tab of the Delta Merge node with the merge condition on EMPLOYEE_ID
+   :width: 80%
 
-3. With this configuration execute the workflow and output would be as followings:
-----------------------------------------------
+Run 1: the first load
+---------------------
 
-* a. Print Node
+Save the workflow and click **Execute**. The first run reads every row. **Print First N Rows** shows both rows:
 
 .. figure:: ../_assets/cdc/cdc-cs-printop.png
-   :alt: cdc
+   :alt: The two rows read by the first run
    :width: 60%
 
-* b. CDC Tab displaying the End Value
-
-.. figure:: ../_assets/cdc/cdc-cs-cdcop.png
-   :alt: cdc
-   :width: 60%
-   
-* c. Entire data from the dataset would get merged to the Targetpath as a part of Initial Load. Data from the TargetPath is as below
+Both rows are added to the Delta table:
 
 .. figure:: ../_assets/cdc/cdc-cs-mergeop.png
-   :alt: cdc
+   :alt: The Delta table with the two rows
    :width: 60%
 
-Case Study-New Row Merge
-----------------------------------------------
+On the **CDC** page of your project, the workflow is now listed as a change feed. Its bookmark is the latest ``UPDATE_TIMESTAMP`` the run read.
 
-1. New Row Addition
-----------------------------------------------
+Run 2: new rows
+---------------
 
-* a. Add a new rows to EMPLOYEE_MASTER Oracle table as below:
+Add two more rows to the table:
 
 .. figure:: ../_assets/cdc/cdc-cs1-newrows.png
-   :alt: cdc
+   :alt: The table with two new employees highlighted
    :width: 60%
 
-2. Workflow execution
-----------------------------------------------
-
-* a. Execute the CDC workflow that was created earlier
-
-.. figure:: ../_assets/cdc/cdc-cs-workflow.png
-   :alt: cdc
-   :width: 60%
-
-3. With this configuration execute the workflow and output would be as followings:
-----------------------------------------------
-
-* a. Print Node
-
-Two newly added rows would be printed by the Print Node
+Run the workflow again. It reads only the two new rows:
 
 .. figure:: ../_assets/cdc/cdc-cs1-printop.png
-   :alt: cdc
+   :alt: The two new rows read by the second run
    :width: 60%
 
-* b. CDC Tab displaying the Start Value as per the last fetch Update_Timestamp value and End Value as per the latest Max Updae_Timestamp
-
-.. figure:: ../_assets/cdc/cdc-cs1-cdcop.png
-   :alt: cdc
-   :width: 60%
-   
-* c. New rows added to the Table got merged to the Targetpath. Data from the TargetPath is as below
+They are added to the Delta table:
 
 .. figure:: ../_assets/cdc/cdc-cs1-mergeop.png
-   :alt: cdc
+   :alt: The Delta table with four rows
    :width: 60%
 
-Case Study-Update Data Merge
-----------------------------------------------
+Run 3: a changed row
+--------------------
 
-1. Update Data
-----------------------------------------------
-
-* a. Update Data in EMPLOYEE_MASTER Oracle table as below:
-
-Salary and Update_Timestamp has been updated for Employee_ID = 4
+Change the salary of the employee with ``EMPLOYEE_ID`` 4 from 15,000 to 20,000. Its ``UPDATE_TIMESTAMP`` gets the time of the change.
 
 .. figure:: ../_assets/cdc/cdc-cs2-update.png
-   :alt: cdc
+   :alt: The table with the new salary of employee 4
    :width: 60%
 
-2. Workflow execution
-----------------------------------------------
-
-* a. Execute the CDC workflow that was created earlier
-
-.. figure:: ../_assets/cdc/cdc-cs-workflow.png
-   :alt: cdc
-   :width: 60%
-
-3. With this configuration execute the workflow and output would be as followings:
-----------------------------------------------
-
-* a. Print Node
-
-Updated row would be printed by the Print node based on the update in the Update_Timestamp column (which is the CDC column in Autoincrement node)
+Run the workflow. It reads only the changed row, because only its ``UPDATE_TIMESTAMP`` is after the bookmark:
 
 .. figure:: ../_assets/cdc/cdc-cs2-printop.png
-   :alt: cdc
+   :alt: The changed row read by the third run
    :width: 60%
 
-* b. CDC Tab displaying the Start Value as per the last fetch Update_Timestamp value and End Value as per the latest Max Updae_Timestamp
-
-.. figure:: ../_assets/cdc/cdc-cs2-cdcop.png
-   :alt: cdc
-   :width: 60%
-   
-* c. Data updates (Salary and Update_Timestamp values for the Employee_ID = 4) reflect the merged data at the Targetpath. Data from the TargetPath is as below
+Delta Merge finds employee 4 in the Delta table and updates the row:
 
 .. figure:: ../_assets/cdc/cdc-cs2-mergeop.png
-   :alt: cdc
+   :alt: The Delta table with the new salary of employee 4
    :width: 60%
 
-Case Study-Delete Data Merge
-----------------------------------------------
+Run 4: a deleted row
+--------------------
 
-1. Update Delete Flag Data
-----------------------------------------------
-
-* a. Update Data in EMPLOYEE_MASTER Oracle table as below:
-
-Is_Deleted and Update_Timestamp has been updated for Employee_ID = 3. Is_Deleted flag has been set to ‘True’ marking it as deleted.
+Auto Increment cannot see a row that is removed from the table. So to delete employee 3, set its ``IS_DELETED`` to ``'True'`` instead. Its ``UPDATE_TIMESTAMP`` gets the time of the change.
 
 .. figure:: ../_assets/cdc/cdc-cs3-delete.png
-   :alt: cdc
+   :alt: The table with employee 3 marked as deleted
    :width: 60%
 
-2. Workflow execution
-----------------------------------------------
+Before you run the workflow, tell **Delta Merge** what to do with such rows.
 
-* a. Configure DeltaMerge node as below:
+On the **When Matched Update** tab, set **WhenMatched Update Action** to **update** and **Merge Condition** to ``source.IS_DELETED = 'False'``. Rows that are not deleted are updated as before.
 
-.. figure:: ../_assets/cdc/cdc-cs3-deltamerge.png
-   :alt: cdc
-   :width: 60%
-   
 .. figure:: ../_assets/cdc/cdc-cs3-deltamerge1.png
-   :alt: cdc
-   :width: 60%
-   
+   :alt: The When Matched Update tab of the Delta Merge node
+   :width: 80%
+
+On the **When Matched Delete** tab, set **WhenMatched Delete Action** to **delete** and **WhenMatched Delete Condition** to ``source.IS_DELETED = 'True'``. Rows marked as deleted are removed from the Delta table.
+
 .. figure:: ../_assets/cdc/cdc-cs3-deltamerge2.png
-   :alt: cdc
-   :width: 60%
+   :alt: The When Matched Delete tab of the Delta Merge node
+   :width: 80%
 
-* b. Execute the CDC workflow that was created earlier
-
-.. figure:: ../_assets/cdc/cdc-cs-workflow.png
-   :alt: cdc
-   :width: 60%
-
-3. With this configuration execute the workflow and output would be as followings:
-----------------------------------------------
-
-* a. Print Node
-
-Updated row would be printed by the Print node based on the update in the Update_Timestamp column (which is the CDC column in Autoincrement node). Deleted row would be printed.
+Run the workflow. It reads the deleted row:
 
 .. figure:: ../_assets/cdc/cdc-cs3-printop.png
-   :alt: cdc
+   :alt: The deleted row read by the fourth run
    :width: 60%
 
-* b. CDC Tab displaying the Start Value as per the last fetch Update_Timestamp value and End Value as per the latest Max Updae_Timestamp
-
-.. figure:: ../_assets/cdc/cdc-cs3-cdcop.png
-   :alt: cdc
-   :width: 60%
-   
-* c. Row that was marked as deleted (Employee_ID = 3) has been removed from the Targetpath after merge. Data from the TargetPath is as below
+Employee 3 is now gone from the Delta table:
 
 .. figure:: ../_assets/cdc/cdc-cs3-mergeop.png
-   :alt: cdc
+   :alt: The Delta table without employee 3
    :width: 60%
+
+To see all four runs, click **History** on the feed's card on the **CDC** page. See :ref:`cdc-feed-page`.

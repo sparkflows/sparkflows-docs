@@ -144,7 +144,7 @@ The above script expects the below command line arguments:
 
 `--access_token` : The access token generated from the Administrative tab of Sparkflows.
 
-`--project_ids` : Pass the project ID's of the porjects that need to be Exported seperated by a Pipe operator
+`--project_ids` : Pass the project ID's of the projects that need to be Exported separated by a Pipe operator
 
 **Example to export multiple projects**::  
 

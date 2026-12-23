@@ -54,9 +54,9 @@ Workflow Execution Display
 
 Documentation
 -----
-* **Snowflake Stored Procedure Execution :** Added Documentation on executing a Snowflake stored procedure—using Airflow with the Snowflake Command node and running a Python script on EMR. Refer here: :ref:`Snowflake Stored Procedure Execution<Snowflake Stored Procedure Execution>`
+* **Snowflake Stored Procedure Execution :** Added Documentation on executing a Snowflake stored procedure—using Airflow with the Snowflake Command node and running a Python script on EMR. Refer here: :ref:`Snowflake Stored Procedure Execution<tutorials/pipelines/airflow_pipelines/snowflake-sp-execution:Snowflake Stored Procedure Execution>`
 
-* **Connections :** Updated the documentation for 'Connection Creation Privileges'. Refer here: :ref:`Connections<Connection Creation Privileges>`
+* **Connections :** Updated the documentation for 'Connection Creation Privileges'. Refer here: :ref:`Connections<installation/security/user-groups/connections:Connection Creation Privileges>`
 
 
 

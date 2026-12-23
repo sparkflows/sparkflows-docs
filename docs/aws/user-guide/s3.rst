@@ -15,7 +15,7 @@ This document throws light on the below topics:
 
 Fire needs to be configured before you can read and write to S3 bucket.
 
-To know about the configuration details and steps to follow, read :ref:`Fire configurations for AWS S3.<Fire Configurations for S3>`
+To know about the configuration details and steps to follow, read :ref:`Sparkflows configurations for AWS S3.<aws/admin-guide/aws-s3-integration:Step 4 : Set Fire Configurations for S3>`
 
 **Read from S3 bucket**
 ------------
@@ -26,7 +26,7 @@ Fire allows users to read from S3 bucket through various dataset processors, som
 * **Read JSON**: Reads data  in JSON file format.
 * **Read XML**: Reads data in XML file formats.
 
-To learn more about the usage of dataset structured processors visit :ref:`reading structured files.<Read Structured Files>`
+To learn more about the usage of dataset structured processors visit :doc:`reading structured files </user-guide/reading-writing/structured-files/index>`.
 
 Now, let us try to understand the process of reading through simple steps.
 
@@ -68,7 +68,7 @@ Fire allows users to write to S3 bucket through various dataset processors, some
 * **Save Excel**: Writes data in Excel file format. 
 * **Save Avro**: Writes data in Avro file format.
 
-To learn more about the usage of dataset structured processors visit :ref:`save files.<Save Files>`
+To learn more about the usage of dataset structured processors visit :doc:`saving structured files </user-guide/reading-writing/structured-files/index>`.
 
 Now, let us try to understand the process of writing through simple steps.
 

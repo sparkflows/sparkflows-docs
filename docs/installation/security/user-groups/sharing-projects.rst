@@ -6,16 +6,10 @@ Overview
 
 A project can be shared with multiple groups. A project is visible only to users who belong to the groups with which it has been shared.
 
-Below is a project shared with the **DEFAULT** group:
-
-.. figure:: ../../../_assets/security/project_share.PNG
-   :alt: security
-   :width: 60%
-
-The following permissions can be granted to a group when sharing the project:
+To share a project, open it, click **Settings** in the left sidebar and, on the **Share** tab, click **Share project with a group**. Choose the **Group** and the permissions to grant, then click **Save**. Select **Project Admin** to let members of the group manage the project.
 
 .. figure:: ../../../_assets/security/project_group.PNG
-   :alt: security
+   :alt: Share Project window with the group and its permissions
    :width: 60%
 
 All users belonging to the group receive the associated permissions for the project.

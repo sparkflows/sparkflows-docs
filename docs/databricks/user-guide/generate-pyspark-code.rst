@@ -41,7 +41,7 @@ Step 3 : Generate Pyspark Code
 
 #. Once you select the option of Generate Pyspark Code, a window will open with Pyspark sample code for the sample workflow, **copy** it and **save** it into **.py** file.
 
-   .. figure:: ../../_assets/user-guide/generate-pyspark-code/pyspark_code.PNG
+   .. figure:: ../../_assets/user-guide/generate-pyspark-code/pyspark_code.png
       :alt: Pyspark code generate
       :width: 70%
 

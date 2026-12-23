@@ -1,59 +1,51 @@
 OpenAI Connection
-============
-This connection can be created to interact with OpenAI APIs. The analytical apps and nodes can make use of the connection.
+=================
 
-To create a OpenAI connection follow the steps below:
+Use GPT models with an API key from OpenAI.
 
-Step 1: Login to Sparkflows and Navigate to Connections Page
-+++++
+To set it up, follow the steps in :ref:`Connect an LLM <connect-llm/index:OpenAI>`. This page covers
+the other settings.
 
-#. Login to Sparkflows by entering your **login credentials** as admin.
-#. Navigate to **Administration -> Global/Group Connections**. A Connections page will open up, as shown below.
+Advanced settings
+-----------------
 
-  .. figure:: ../../../_assets/installation/connection/gen-ai/connections-page.png
-      :alt: create_connections
-      :width: 60%
+These fields are on the **Advanced Settings** tab.
 
+.. list-table::
+   :header-rows: 1
+   :widths: 34 66
 
-Step 2: Adding OpenAI Connection
-++++++
-
-1. Click on **Add Connection** button from the connections page and choose **Add Connections For All**. 
-
-2. Now select the Connection Category as **GenAI** and Connection Type as **OpenAI**.
-
-
- .. figure:: ../../../_assets/installation/connection/gen-ai/add-openai-connection.png
-     :alt: create_connections
-      :width: 60%
-
-Step 3: Configuring the OpenAI Connection
-++++++
-
-1. Fill in the information as shown below. Most of the fields are self-explanatory and can be populated with values that you like.
-
-The fields which corresponds to the OpenAI end points are:
-
- * **Api Key :**  This is the OpenAI token which you can generate by logging into your OpenAI account and following the steps as listed here:
-
-   `Generate OpenAI Access Token <https://platform.openai.com/api-keys>`_
-
- * **URL :**  This is the OpenAI endpoint URL which can be found in the official docs here: `OpenAI Endpoint URL <https://platform.openai.com/docs/api-reference/chat/create>`_
- * **Chat Model :** The chat model (e.g., gpt-4.1) used for generating responses.
- * **Embedding Model :** The embedding model used to convert text into vector representations.
- * **Embedding Url :** The API endpoint for accessing the embedding service.
- * **Max Retries :** Maximum number of retry attempts if a request fails.
- * **Embedding Context Length :** The maximum input size supported by the embedding model.
- * **Max Tokens :** Maximun tokens for the response
- * **Chat ID :** Identifier for the specific chat session with OpenAI
- * **Assistant Id :** Unique identifier for the assistant instance handling requests
+   * - Field
+     - What it does
+   * - **OpenAI Embedding Model**
+     - Turns documents into vectors, for :doc:`Knowledge </agentic-ai-guide/building-agents/rag-knowledge>`
+       search. ``text-embedding-3-small`` is already chosen.
+   * - **OpenAI Embedding Url**
+     - Change it only if your embedding model runs somewhere else.
+   * - **Max Retries**
+     - How many times to try again when a request fails.
+   * - **Embedding Context Length**
+     - The longest text the embedding model accepts, in tokens.
+   * - **OpenAI Chat ID** and **Assistant Id**
+     - Leave them empty unless you were given one.
 
 
+If the test fails
+-----------------
 
-   .. figure:: ../../../_assets/installation/connection/gen-ai/configure-openai-connection.png
-      :alt: connection
-      :width: 60%    
+.. list-table::
+   :header-rows: 1
+   :widths: 40 60
 
-2. Once you have entered the connection details, click on **Test Connection** button to test the connection. If the connection is successful, click on **Save** button to save the connection.
-
-   Now, you are ready to start using the Connection in apps and nodes.
+   * - The message mentions
+     - What to do
+   * - ``401`` or *Incorrect API key*
+     - Copy the key again. If you no longer have it, create a new one.
+   * - ``429`` or *quota*
+     - Your OpenAI account has no credit left, or you sent too many requests.
+       Check the billing page.
+   * - The model is not available
+     - Pick another model from the list.
+   * - A timeout, or the address cannot be reached
+     - The Sparkflows server has no internet access to ``api.openai.com``. Ask
+       your network administrator to allow it.

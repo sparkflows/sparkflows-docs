@@ -3,7 +3,7 @@ Step 3: Load Sample Agents
 
 Sparkflows comes with ready-made agents. On this page you load a sample agent
 and run it. It uses the ``LLM-Connection`` from
-:doc:`/getting-started-on-your-computer/connect-free-llm`.
+:doc:`/connect-llm/index`.
 
 .. contents:: On this page
    :local:

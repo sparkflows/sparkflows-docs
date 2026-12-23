@@ -13,6 +13,7 @@ Step 1 : SSH into the Azure VM
    * The `PEM` file (key file) downloaded while bringing up the Azure VM and
    * The command as below :
      ::
+
          ssh -i sparkflows.pem sparkflows@21.xxx.xxx.113
 
   
@@ -29,7 +30,7 @@ Step 2 : Follow the Installation steps below
 ---------------
 Now that you have SSH'd into the VM, you can follow the documentation below to complete the installation process.
 
-**For Linux**, follow the documenation here:
+**For Linux**, follow the documentation here:
 https://docs.sparkflows.io/en/latest/installation/installation/tgz-install.html
 
 **For Windows**, follow the documentation here:

@@ -1,187 +1,136 @@
 Passing Parameters to Workflows
 ===============================
 
+Parameters let you change the values a workflow uses without editing its nodes. For example, one workflow can filter houses by a minimum price, and you pick the price each time you run it.
 
-Sparkflows runs the Spark jobs with spark-submit. It takes in the workflow JSON as a parameter. There are multiple ways to pass extra parameters to the workflow. If the same parameter is specified multiple times, the order of precedence in which they are applied is as shown below:
- 
-  * Through workflow parameters passed during workflow Execution.
-  * By specifying the parameters in the workflow Editor.
-  * Through a Specify Parameters Processor in the workflow.
-  * A Processor creating a Variable during Execution time.
+Sparkflows runs workflows with spark-submit and passes the parameters to it. You can set parameters in several ways. If the same parameter is set in more than one place, this order decides which value wins, from strongest to weakest:
 
-By specifying the Parameters in the Workflow Editor
----------------------------------------------------
+* Parameters given when you run the workflow.
+* Parameters set in the workflow editor.
+* Parameters set by a Specify Parameters node in the workflow.
+* Parameters that a node creates while the workflow runs.
 
-Parameters can be specified in the Workflow Editor which is demonstrated below :
+Setting Parameters in the Workflow Editor
+-----------------------------------------
 
-This example prints Telco Churn Data for
-
-* a `STATE` that is passed as a parameter and
-* having `ACCOUNT LENGTH` duration greater than a value which is also passed in as a parameter.
+The example below uses a workflow that shows the houses above a minimum price that have at least a given number of bedrooms. The price and the number of bedrooms are parameters.
 
 Workflow
-^^^^^^^^^^^^^^^^^^
+^^^^^^^^
 
-Workflow performs the following processing :
+The workflow has three nodes:
 
-* Defines parameters for `State` and `Account Length`.
-* Reads data from a dataset (Telco Churn Data).
-* Filters Telco Churn Data for a `State` and `Account Length` duration that are passed in as parameters.
-* Prints filtered Telco Churn Data.
-   
-  .. figure:: ../../../_assets/user-guide/passing-parameters/Passing-Parameter/WF.png
-     :alt: Passing Parameters
-     :width: 50%
-   
+* **Housing** reads the Housing dataset.
+* **Row Filter** keeps the rows that match the parameters.
+* **Print First N Rows** shows the rows that are left.
+
+A **$** sign on a node means that the node uses a parameter.
+
+.. figure:: ../../../_assets/user-guide/passing-parameters/Passing-Parameter/WF.png
+   :alt: The workflow editor with the Housing, Row Filter and Print First N Rows nodes, with a $ sign on Row Filter
+   :width: 100%
+
 Defining Parameters
-^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^
 
-Parameters can be added by clicking on the Plus icon next to Workflow Category field.
+#. In the workflow editor, click **Add Parameters**. The **Add Description and Parameters** window opens.
+#. Under **Parameters**, type a name on the left and its value on the right. Click the plus button to add another row.
+#. Click **Save**.
 
-Two Parameters have been defined and initial values have been set which can be changed based on the need :
+This example has two parameters:
 
-* state_name
-* account_length
+* ``min_price`` with the value 60000
+* ``min_bedrooms`` with the value 3
 
-Processor Configuration
-^^^^^^^^^^^^^^^^^^
-   
-  .. figure:: ../../../_assets/user-guide/passing-parameters/Passing-Parameter/DefineParameter.png
-     :alt: Passing Parameters
-     :width: 60%
-   
-Reading from Dataset
-^^^^^^^^^^^^^^^^^^
+.. figure:: ../../../_assets/user-guide/passing-parameters/Passing-Parameter/DefineParameter.png
+   :alt: The Add Description and Parameters window with the min_price and min_bedrooms parameters
+   :width: 70%
 
-* It reads the input Dataset File (Telco Churn Data).
+Using Parameters in a Node
+^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-  .. figure:: ../../../_assets/user-guide/passing-parameters/Passing-Parameter/RowValues.png
-     :alt: Passing Parameters
-     :width: 75%
-   
-Row Filter Node
-^^^^^^^^^^^^^^^^^^
+To use a parameter in a node field, write its name as ``${name}``. When the workflow runs, Sparkflows puts the value in its place.
 
-* This node filters incoming Telco Churn dataset based on following parameterized condition :
+The **Row Filter** node in this example has this **Conditional Expression**:
 
-	* `STATE` = '$state_name' AND `ACCOUNT LENGTH` > $account_length AND CHURN = 'True'.
-		
-	* $state_name and $account_length are parameters that are passed to the workflow.
-	
-	* Filter Node would create an outgoing Dataset comprising of filtered Telco Churned Data.
+``price > ${min_price} AND bedrooms >= ${min_bedrooms}``
 
-  .. figure:: ../../../_assets/user-guide/passing-parameters/Passing-Parameter/RowFilter1.png
-     :alt: Passing Parameters
-     :width: 75%
-   
- 
-Print N Rows Node
-^^^^^^^^^^^^^^^^^^
+With the values above, it keeps the houses that cost more than 60000 and have 3 or more bedrooms.
 
-* This node prints filtered Telco Churn Data after applying parameterized filters.
+.. figure:: ../../../_assets/user-guide/passing-parameters/Passing-Parameter/RowFilter1.png
+   :alt: The Row Filter settings with the condition price > ${min_price} AND bedrooms >= ${min_bedrooms}
+   :width: 100%
 
-  .. figure:: ../../../_assets/user-guide/passing-parameters/Passing-Parameter/FilterChurnData.png
-     :alt: Passing Parameters
-     :width: 75%
-     
+PySpark nodes can also read the parameters in their code. For example, a PySpark node can get a file path from a parameter and read that file.
 
-Parameters passed can also be accessed from PySpark nodes in the code
-^^^^^^^^^^^^^^^^^^
+Giving Parameters When You Run the Workflow
+-------------------------------------------
 
-* This PySpark node gets the path as parameter from the workflow and the code is able to get the parameter and use it to read a file.
+You can give new values when you run the workflow. These values win over the values set in the workflow editor.
 
-  .. figure:: ../../../_assets/user-guide/passing-parameters/Passing-Parameter/pyspark_node_parameter.png
-     :alt: Passing Parameters
-     :width: 75%
-   
-Through Workflow Parameters passed during Workflow Execution
----------------------------------------------------   
-   
-Parameters can be passed to Fire during the workflow execution. Parameters values set during Workflow Execution would override values set in Workflow Editor Parameter page.
+#. Click **Run** next to the workflow. The **Execute Workflow** page opens.
+#. On the **Configuration** tab, find **Workflow Parameters**. You can enter the parameters in two ways:
 
-Workflow Parameters during Execution can be set using below options :
+   * **Raw Text**: type them as ``--var name=value``, with a space between each one.
 
-*	Input As Text
+     .. figure:: ../../../_assets/user-guide/passing-parameters/Passing-Parameter/ExecuteWF1.png
+        :alt: Workflow Parameters in Raw Text view with --var min_price=80000 --var min_bedrooms=4
+        :width: 80%
 
-  .. figure:: ../../../_assets/user-guide/passing-parameters/Passing-Parameter/ExecuteWF1.png
-     :alt: Passing Parameters
-     :width: 75%
-   
-*	Input As Key-Value
+   * **Key-Value**: type each name in **KEY NAME** and its value in **VALUE DEFINITION**. Click **ADD ROW** to add another one.
 
-  .. figure:: ../../../_assets/user-guide/passing-parameters/Passing-Parameter/ExecuteWF2.png
-     :alt: Passing Parameters
-     :width: 75%
-   
-Through a Specify Parameters Processor in the Workflow
----------------------------------------------------   
-   
-Parameters can be passed to the Fire using Specify Parameters Processor in Workflow.
+     .. figure:: ../../../_assets/user-guide/passing-parameters/Passing-Parameter/ExecuteWF2.png
+        :alt: Workflow Parameters in Key-Value view with min_price 80000 and min_bedrooms 4
+        :width: 80%
 
-*	Parameters can be defined using Specify Parameters Processor.
+#. Click **Execute**.
 
-  .. figure:: ../../../_assets/user-guide/passing-parameters/Passing-Parameter/SpecifyParameter.png
-     :alt: Passing Parameters
-     :width: 75%
-   
-*	Defined Parameter can be used in processors like Row Filter processors to filter rows based on parameter value set.
+Setting Parameters with the Specify Parameters Node
+---------------------------------------------------
 
-  .. figure:: ../../../_assets/user-guide/passing-parameters/Passing-Parameter/RowFilter2.png
-     :alt: Passing Parameters
-     :width: 75%
-   
-*	Value of the parameter can be set during workflow Execution.
+The **Specify Parameters** node sets parameters inside the workflow. You can find it under **Data-Preparation** > **Control-Structures** in the node list.
 
-  .. figure:: ../../../_assets/user-guide/passing-parameters/Passing-Parameter/Execute3.png
-     :alt: Passing Parameters
-     :width: 75%
-   
-A Processor creating a Variable during Execution Time
-------------------------------------------------
+#. Add the **Specify Parameters** node to the workflow and double-click it.
+#. Click the plus button and type a name under **PARAMETER NAMES** and a value under **PARAMETER VALUES**.
 
-A processor can also create a parameter during the run time. A processor creates a new variable and puts it into the JobContext.
+   .. figure:: ../../../_assets/user-guide/passing-parameters/Passing-Parameter/SpecifyParameter.png
+      :alt: The Specify Parameters settings with the parameter min_stories set to 2
+      :width: 100%
 
-jobContext.nodeGeneratedParameters.put(variable, count);
+#. Use the parameter in other nodes, for example in the **Conditional Expression** of a **Row Filter** node, such as ``stories >= ${min_stories}``.
 
-This parameter can later be used by another processor. For example :
+You can still give a new value for the parameter when you run the workflow.
 
-* NodeCount puts the count of records into a variable in the JobContext. 
-* NodeAssert uses this variable when evaluating expressions.
+A Node Creating a Parameter While the Workflow Runs
+---------------------------------------------------
 
-   
-Through --var Parameters with Spark-Submit
---------------------------------------------------
- 
-Sparkflows workflow can also be directly executed on the cluster with Spark-Submit.
+A node can also create a parameter while the workflow runs. The node puts a new variable into the JobContext:
 
-In this case, extra parameters can be passed with --var::
+``jobContext.nodeGeneratedParameters.put(variable, count);``
 
- 
+Later nodes can then use it. For example:
+
+* **NodeCount** puts the count of records into a variable in the JobContext.
+* **NodeAssert** uses this variable when it checks its expressions.
+
+Passing --var Parameters with spark-submit
+------------------------------------------
+
+You can also run a workflow on the cluster with spark-submit. In this case, pass parameters with ``--var``::
+
     spark-submit    --class fire.execute.WorkflowExecuteFromFile    --master yarn    --deploy-mode client   fire-core-3.1.0-jar-with-dependencies.jar    --postback-url http://<machine>:8080 --job-id 1      --workflow-file kmeans.wf    --var name1=value1  --var  name2=value2
 
- 
-In the workflow, these parameters can be used with ``$name1    $name2``.
- 
-Specific nodes make use of the parameters by substituting `$name` with the value provided for the name.
+In the workflow, use these parameters as ``$name1`` and ``$name2``. Nodes replace ``$name`` with the value you passed.
 
+For example, pass ``--var id=3`` and use ``id > $id`` in the **Row Filter** node. Sparkflows replaces ``$id`` with ``3``.
 
-An example would be:     ``--var id=3``.
+Setting --var Parameters for All Jobs
+-------------------------------------
 
-When specifying the expression in the RowFilter Node we can use :   ``id > $id``.
+You can also set ``--var`` parameters that Sparkflows passes to every job it runs. An administrator sets them in **Administration** > **All Configurations**, in the **app.vars** setting:
 
-In the above `$id` would be replaced with `3`.
- 
- 
+.. figure:: ../../../_assets/user-guide/passing-parameters-3.png
+   :alt: The app.vars setting in All Configurations, with its description
+   :width: 80%
 
-Specifying --var Parameters for all in Sparkflows User Interface
------------------------------------------------------------------
- 
-Sparkflows also allows specifying the **--var** parameters to be passed to all the jobs submitted through Sparkflows. Below is the screen under Administration/Configuration :
-
-  .. figure:: ../../../_assets/user-guide/passing-parameters-3.png
-     :alt: Passing Parameters to Workflows
-     :width: 75%
-   
-In the above, **app.vars** parameter allows specifying a space-separated list of `name=value` pairs. 
-
-Each of these are passed to the jobs submitted by Sparkflows with ``--var name=value``.
+**app.vars** takes a list of ``name=value`` pairs with a space between each pair. Sparkflows passes each pair to the jobs it runs as ``--var name=value``.

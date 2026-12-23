@@ -1,6 +1,6 @@
 Installation Guide
 ========
-Sparkflows can be installed in any one of the following two ways:
+Sparkflows can be installed in any of the following ways:
 
 
 .. grid:: 1 2 2 2
@@ -14,6 +14,10 @@ Sparkflows can be installed in any one of the following two ways:
 
       Install Sparkflows using Sparkflows Docker Image.
 
+   .. grid-item-card:: :doc:`/aws/admin-guide/deploy-aws`
+
+      Complete guide to deploy Sparkflows on AWS, from EC2 and S3 permissions to installation.
+
 
 
 
@@ -22,4 +26,5 @@ Sparkflows can be installed in any one of the following two ways:
 
    tgz-file.rst
    docker-image.rst
+   /aws/admin-guide/deploy-aws
 

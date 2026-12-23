@@ -247,7 +247,7 @@ Other common uses:
 Troubleshooting
 ---------------
 
-***Request had insufficient authentication scopes*.**
+**Request had insufficient authentication scopes.**
    The refresh token was issued without the scope that tool needs. Generate a new refresh token with the extra scope and update the Google connection.
 
 **Search finds nothing that you can see in Gmail.**

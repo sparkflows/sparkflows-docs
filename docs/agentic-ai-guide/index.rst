@@ -1,20 +1,20 @@
-Agentic AI Guide
-================
+Sparkflows Agents
+=================
 
 Build, orchestrate, govern and deploy enterprise AI agents in Sparkflows. Agents reason over your data,
 call your business systems, run your workflows, and pause for human review when a decision requires it.
 
-**New to agents?** Start with the :doc:`Quick Start </agentic-ai-guide/quick-start/index>` to build your
-first agent, or follow one of the :doc:`end-to-end examples </agentic-ai-guide/end-to-end-examples/index>`.
+**New to agents?** :doc:`Getting Started with Sparkflows Agents </agentic-ai-guide/quick-start/index>` takes
+you from connecting an LLM to a working agent in three steps.
 
 .. grid:: 1 2 2 2
    :gutter: 3
 
-   .. grid-item-card:: :octicon:`rocket` Quick Start
+   .. grid-item-card:: :octicon:`rocket` Getting Started
       :link: /agentic-ai-guide/quick-start/index
       :link-type: doc
 
-      How agents work, and building your first agent in Sparkflows.
+      Connect an LLM, build your first agent and turn it into a chatbot. **Start here.**
 
    .. grid-item-card:: :octicon:`tools` Building Agents
       :link: /agentic-ai-guide/building-agents/index

@@ -1,12 +1,12 @@
 
 Pipeline
-====
+========
 
-Sparkflows enables users to create Pipelines. With pipelines, multiple workflows can be scheduled to be executed either sequentially or parallely. This provides the user to automate the data processing and modeling.
+A pipeline runs several workflows one after another or at the same time. Use pipelines to automate your data processing and modeling.
 
-Sparkflows can execute the pipelines with or without Apache Airflow.
+Sparkflows can run pipelines with or without Apache Airflow.
 
-With Apache Airflow, Sparkflows supports many different kinds of nodes/tasks in the Pipeline.
+With Apache Airflow, you can use many more kinds of nodes in a pipeline.
 
 .. grid:: 1 2 2 2
    :gutter: 3
@@ -17,7 +17,7 @@ With Apache Airflow, Sparkflows supports many different kinds of nodes/tasks in 
 
    .. grid-item-card:: :doc:`create-pipeline`
 
-   .. grid-item-card:: :doc:`convert-emr-pipelines-to databricks`
+   .. grid-item-card:: :doc:`convert-emr-pipelines-to-databricks`
 
    .. grid-item-card:: :doc:`/user-guide/pipeline-development/nodes/index`
 

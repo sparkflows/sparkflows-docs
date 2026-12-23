@@ -61,7 +61,7 @@ Sparkflows latest release have added feature for Pyspark Code Generation for Pys
 Support of PostgreSQL Storage
 ----------
 
-Sparkflows latest release have enable user to select seperate storage connection for PostgreSQL and use the Connection in Read JDBC, Query JDBC and Save JDBC Node.
+Sparkflows latest release have enable user to select a separate storage connection for PostgreSQL and use the Connection in Read JDBC, Query JDBC and Save JDBC Node.
 
 .. figure:: ../_assets/releases/2022-dec/postgres_storage.PNG
    :alt: postgres

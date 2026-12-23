@@ -11,7 +11,7 @@ Workflow Overview
 -------------------
 The below workflow: 
 
-* Creates a loop to seperate the data by Product Line
+* Creates a loop to separate the data by Product Line
 * Calculates summary statistics of the sales values
 
 .. figure:: ../../_assets/tutorials/data-engineering/loop/Overview2.PNG
@@ -21,7 +21,7 @@ The below workflow:
    
 Creating Loop
 ----------------------------
-We use the ``Execute In Loop`` processor to have the nodes that follow execute repeatedly on data corresponding to different product. The ``Execute In Loop`` processor creates a list of all the unique values in the selected column and filters all values except for one at a time. This allows us to create a model for each product without editting the workflow or using a row filter. In this case we are using this processor to calculate seperate summary statistics for each Product Line without filtering the data for each seperately. For the purposes of this tutorial, distinct values that will be used to loop the workflow have also been displayed using the ``Execute In Loop`` processor. 
+We use the ``Execute In Loop`` processor to have the nodes that follow execute repeatedly on data corresponding to different product. The ``Execute In Loop`` processor creates a list of all the unique values in the selected column and filters all values except for one at a time. This allows us to create a model for each product without editting the workflow or using a row filter. In this case we are using this processor to calculate separate summary statistics for each Product Line without filtering the data for each separately. For the purposes of this tutorial, distinct values that will be used to loop the workflow have also been displayed using the ``Execute In Loop`` processor. 
 
 
 Processor Configuration

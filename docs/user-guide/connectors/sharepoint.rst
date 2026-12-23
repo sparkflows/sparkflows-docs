@@ -8,7 +8,7 @@ Prerequisite
 
 Before creating a workflow using the processor, you must first create a connection to Sharepoint, if you have not already created it. The below page has the details for creating Connection to Sharepoint.
 
-:ref:`Create SharePoint Connection<SharePoint Connection>`
+:ref:`Create SharePoint Connection<user-guide/connection/storage-connection/SharePoint:SharePoint Connection>`
 
 Data Extraction from Sharepoint
 -------------------------------

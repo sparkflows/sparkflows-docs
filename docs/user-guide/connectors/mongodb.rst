@@ -3,7 +3,7 @@ MongoDB
 
 Sparkflows has a set of processors that allows you to read and write data to MongoDB.
 
-Before creating a workflow using the Read and Save MongoDB nodes, you must first set up a connection to the MongoDB database in Sparkflows. To learn how to create this connection, click on  :ref:`Create MongoDB Connection<MongoDB Connection>`.
+Before creating a workflow using the Read and Save MongoDB nodes, you must first set up a connection to the MongoDB database in Sparkflows. To learn how to create this connection, click on  :ref:`Create MongoDB Connection<user-guide/connection/storage-connection/mongodb:MongoDB Connection>`.
 
 Workflow
 --------

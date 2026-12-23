@@ -15,7 +15,6 @@ Stripe Tools
      <div><dt>Reads / writes</dt><dd>11 / 3</dd></div>
      <div><dt>Available as</dt><dd>Agent tool only</dd></div>
      </dl>
-     <div class="tool-chips"><span class="tool-chip is-new">New</span></div>
    </div>
 
 .. container:: tutorial-intro
@@ -249,7 +248,7 @@ Other common uses:
 Troubleshooting
 ---------------
 
-***Stripe rejected the token (HTTP 401)*.**
+**Stripe rejected the token (HTTP 401).**
    The key is wrong or was rolled. Copy it again from **Developers → API keys**.
 
 **A tool answers HTTP 403.**

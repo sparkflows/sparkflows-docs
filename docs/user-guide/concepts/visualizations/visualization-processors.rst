@@ -1,18 +1,23 @@
 Visualization Processors
-==============
+========================
 
-There are several nodes/processors in Sparkflows which can be used to create rich visualizations. These processors can be added to any workflow and are applied to the data.
+Visualization processors are nodes that show your data as charts and tables. You can add them to any workflow. When the workflow runs, their output shows up in the results of the run.
 
-Visualization Processors include:
+In the workflow editor, you find them under **Data-Visualization** in the node list. They include:
 
+* Bar Chart and Bar Group Chart
+* Box Plot
+* Bubble Chart
+* Gauge Chart
+* Geo Chart
+* Graph Group By Column
+* Graph Subplots
 * Graph Values
-* Geo
-* Group by Column
-* Weekday Distribution
-* Monthly Distribution
-* Yearly Distribution
-* Heatmaps
-* Tables
-* Sub-Plots
+* Hierarchy Chart
+* Pie Chart
+* Print First N Rows
+* Print Rich Text
+* Scatter Chart and Scatter Cluster Chart
+* Word Cloud Chart
 
-
+The **Data-Profiling** group has more chart nodes, such as **Graph Month Distribution**, **Graph Week Day Distribution**, **Graph Year Distribution**, **Histogram** and **Correlation**.

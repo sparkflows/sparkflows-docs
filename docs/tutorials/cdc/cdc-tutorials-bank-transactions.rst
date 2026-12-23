@@ -1,203 +1,166 @@
-CDC Tutorials - Bank Transactions
-=================================
+Bank Transactions (Oracle)
+==========================
+
+In this tutorial, you build a workflow that keeps a copy of a bank transactions table up to date. The table is in an Oracle database. Each run reads only the transactions that were added, changed or deleted since the last run, and merges them into a Delta table.
 
 .. contents::
-   :depth: 3
+   :local:
+   :depth: 1
 
-CDC Overview
--------------------
+Before you start
+----------------
 
-**CDC (Change Data Capture)** is used to identify and track changes in a connected data table, including data insertions, updates, and deletions. 
+* CDC must be turned on. See :ref:`cdc-turn-on`.
+* Your project needs a connection to the Oracle database.
 
-It facilitates efficient incremental data loading and ensures seamless integration of these changes into the dataset. 
+The source table
+----------------
 
-CDC (Change Data Capture) Tutorials
--------------------
+The workflow reads the ``BANK_TRANSACTIONS`` table. Its columns include ``TRANSACTION_ID``, ``AMOUNT``, ``BALANCE_CHANGE``, ``TRANSACTION_DATETIME`` and ``IS_DELETED``.
 
-This tutorial will guide you on how to use Sparkflows CDC to capture changes in bank transaction data stored in an Oracle Database. The **AutoIncrement node** in Sparkflows is utilized for tracking these changes.
+Whenever a row is added or changed, ``TRANSACTION_DATETIME`` gets the current time. This is how the workflow finds the changes.
 
-This tutorial covers the steps for CDC setup, configuring the AutoIncrement node, creating the workflow, and merging the captured changes into a Delta file.
+.. figure:: ../../_assets/tutorials/cdc/cdc-tutorials-banktrans-table.png
+   :alt: The BANK_TRANSACTIONS table with ten transactions
+   :width: 70%
 
-CDC Configuration
-^^^^^^^^^^^^^^^^^^^^^^^^
-The steps to set up CDC are as follows:
+Build the workflow
+------------------
 
-#. Navigate to **Administration > Configuration > Modules.**
-#. **Enable CDC** by setting Enable CDC to **true**.
+Create a Spark workflow with these three nodes, connected in this order:
 
-   .. figure:: ../../_assets/tutorials/cdc/cdc-tutorials-config.png
-      :alt: CDC Tutorials
-      :width: 70%
+#. **Auto Increment** reads the new and changed rows.
+#. **Print First N Rows** shows the rows of each run.
+#. **Delta Merge** merges the rows into the Delta table.
 
-#. The CDC Tab on the Project Dashboard will now be visible as shown below.
+.. figure:: ../../_assets/tutorials/cdc/cdc-tutorials-workflow.png
+   :alt: A workflow with the Auto Increment, Print First N Rows and Delta Merge nodes
+   :width: 70%
 
-   .. figure:: ../../_assets/tutorials/cdc/cdc-tutorials-tab.png
-      :alt: CDC Tutorials
-      :width: 70%
+Set up Auto Increment
+^^^^^^^^^^^^^^^^^^^^^
 
-Data Source: Bank Transactions Oracle Table
-^^^^^^^^^^^^^^^^^^^^^^^^
+Double-click the **Auto Increment** node. Its settings are on three tabs.
 
-* This tutorial uses **Bank Transactions Database Table** from an Oracle database to capture changes. 
-* The table schema includes essential columns like Transaction_ID, Transaction_Datetime, Amount, Balance_Change, and IS_DELETED, as shown below.
-   
-  .. figure:: ../../_assets/tutorials/cdc/cdc-tutorials-banktrans-table.png
-     :alt: CDC Tutorials
-     :width: 70%
+On the **General** tab:
 
-CDC Workflow
-^^^^^^^^^^^^^^^^^^^^^^^^
+* **Connection**: your Oracle connection.
+* **Database Name**: the schema that has the table, such as ``SPARKFLOWS``.
+* **Table Name**: ``BANK_TRANSACTIONS``
 
-* Create a CDC Workflow using the **AutoIncrement** and **DeltaMerge nodes**.
+On the **InferSchema** tab, click **InferSchema** to load the columns of the table.
 
-  .. figure:: ../../_assets/tutorials/cdc/cdc-tutorials-workflow.png
-      :alt: CDC Tutorials
-      :width: 70%
+On the **Properties** tab:
 
-AutoIncrement Node Configuration
-^^^^^^^^^^^^^^^^^^^^^^^^
+* **Key Column Name**: ``TRANSACTION_DATETIME``. After each run, the node remembers the latest value it read.
+* **Key Column Type**: **timestamp**
+* **Key Column Format**: ``YYYY-MM-DD HH24:MI:SS.FF``
 
-* The **AutoIncrement Node** needs to be configured as shown below. It will be used to capture changes in the data based on the values in the **Key Column**.
+Click **Save**.
 
-  .. figure:: ../../_assets/tutorials/cdc/cdc-tutorials-autoincrement.png
-      :alt: CDC Tutorials
-      :width: 70%
+.. figure:: ../../_assets/tutorials/cdc/cdc-tutorials-autoincrement.png
+   :alt: The Properties tab of the Auto Increment node with TRANSACTION_DATETIME as the key column
+   :width: 80%
 
-* To configure the **AutoIncrement Node**, enter appropriate values in the required fields as follows and click the **Okay** button.
-	  
-  **Connection:** Select the **Oracle Connection** from the dropdown.
+Set up Delta Merge
+^^^^^^^^^^^^^^^^^^
 
-  **Database Name:** Enter the Database name.
+Double-click the **Delta Merge** node. The **INPUT** list on the left shows the columns that come in. On the **General** tab, fill in these fields:
 
-  **Table Name:** Specify the Database Table name(**Bank_Transactions**).
+* **TargetPath**: the folder of the Delta table that keeps the copy.
+* **Source Alias**: ``source``. This is the name of the new rows in the merge condition.
+* **Target Alias**: ``target``. This is the name of the Delta table in the merge condition.
+* **Merge Condition**: ``source.TRANSACTION_ID = target.TRANSACTION_ID``
 
-  **Key Column Name:** Enter the name of the column that will be used to capture changes(**Transaction_Datetime**).
+With this condition, a transaction that is already in the Delta table gets updated, and a new transaction gets added. Click **Save**.
 
-  **Key Column Type:** Select the datatype of the Key Column from the dropdown(**Timestamp**).
+.. figure:: ../../_assets/tutorials/cdc/cdc-tutorials-deltamerge.png
+   :alt: The General tab of the Delta Merge node with the merge condition on TRANSACTION_ID
+   :width: 80%
 
-  **Key Column Format:** Enter the data format **YYYY-MM-DD HH24:MI:SS:FF** for the Key Column.
-	  
-DeltaMerge Node Configuration
-^^^^^^^^^^^^^^^^^^^^^^^^
+Run it for the first time
+-------------------------
 
-* **DeltaMerge Node** needs to be configured as shown below. It will be used to merge changes from the source data to the target location in Delta format.
+Save the workflow and click **Execute**. The first run reads every row of the table and adds them all to the Delta table.
 
-  .. figure:: ../../_assets/tutorials/cdc/cdc-tutorials-deltamerge.png
-      :alt: CDC Tutorials
-      :width: 70%
+.. figure:: ../../_assets/tutorials/cdc/cdc-tutorials-initload.png
+   :alt: The output of the first run with all ten transactions
+   :width: 70%
 
-* To configure the **DeltaMerge Node**, enter appropriate values in the required fields as follows and click the **Okay** button.
-	  
-  **TargetPath:** Provide the Delta file path for merging changes.
+Now open the **CDC** page of your project. Your workflow is listed there as a change feed. Its bookmark is the latest ``TRANSACTION_DATETIME`` the run read, and the next run starts from there.
 
-  **Source Alias:** Enter an alias for the Source Dataset. It will be used in the joining conditions.
+New transactions
+----------------
 
-  **Target Alias:** Enter an alias for the Target Dataset. It will be used in the joining conditions.
+Later, new transactions are added to the table. They are highlighted below.
 
-  **Merge Condition:** Enter the condition **source.TRANSACTION_ID = target.TRANSACTION_ID** to join Source and Target datasets.
-	  
-Execute Workflow
-^^^^^^^^^^^^^^^^^^^^^^^^
+.. figure:: ../../_assets/tutorials/cdc/cdc-tutorials-newtrans.png
+   :alt: The table with five new transactions highlighted
+   :width: 70%
 
-* Click the **Execute** Button on the workflow to execute it. It will perform **Initial Loading** of data from the Source (BANK_TRANSACTIONS database table) and merge it into the Target Location. 
+Run the workflow again. This time it reads only the new transactions.
 
-* The output of the execution will be displayed as shown below. It will merge all the records during the first run i.e. Initial Loading.
+.. figure:: ../../_assets/tutorials/cdc/cdc-tutorials-newtransfetched.png
+   :alt: The output of the second run with only the five new transactions
+   :width: 70%
 
-  .. figure:: ../../_assets/tutorials/cdc/cdc-tutorials-initload.png
-      :alt: CDC Tutorials
-      :width: 70%
-	  
-* **CDC Tab** on the Project Dashboard will be updated as shown below. It will update the **End Value** as the max **Key Column (Transaction_Datetime)** value.
-	  
-  .. figure:: ../../_assets/tutorials/cdc/cdc-tutorials-endvalinitload.png
-     :alt: CDC Tutorials
-     :width: 70%
-	  	  
-Handling New Transactions
-^^^^^^^^^^^^^^^^^^^^^^^^
+They are added to the Delta table:
 
-* Over time new transactions will occur and new records will be added to the **BANK_TRANSACTIONS** table, as shown below. The highlighted records represent the new ones.
+.. figure:: ../../_assets/tutorials/cdc/cdc-tutorials-mergednewtrans.png
+   :alt: The Delta table with the new transactions added
+   :width: 70%
 
-  .. figure:: ../../_assets/tutorials/cdc/cdc-tutorials-newtrans.png
-      :alt: CDC Tutorials
-      :width: 70%
-	  
-* Click the **Execute** Button on the workflow to fetch new transactions, as shown below.
-	  
-  .. figure:: ../../_assets/tutorials/cdc/cdc-tutorials-newtransfetched.png
-     :alt: CDC Tutorials
-     :width: 70%
-	  
-* The **CDC Tab** on the Project Dashboard will be updated as shown below. It will update the **End Value** as the max **Key Column (Transaction_Datetime)** value. The **Start Value** will display the previously fetched max value.
-	  
-  .. figure:: ../../_assets/tutorials/cdc/cdc-tutorials-endvalnewtrans.png
-     :alt: CDC Tutorials
-     :width: 70%
-		  
-* New Transactions will be merged into the Delta File at the location shown below.
-	  
-  .. figure:: ../../_assets/tutorials/cdc/cdc-tutorials-mergednewtrans.png
-     :alt: CDC Tutorials
-     :width: 70%
+To check each run, click **History** on the feed's card on the **CDC** page. The **Runs** list shows where each run started and stopped reading, and how many rows it read. See :ref:`cdc-feed-page`.
 
-Handling Updated Transactions
-^^^^^^^^^^^^^^^^^^^^^^^^
+Changed transactions
+--------------------
 
-* Over time, some transactions may be updated in the **BANK_TRANSACTIONS** table as shown below. The highlighted record indicates an update, where the Amount and Balance_Change values have changed from 250 to 500. The **Transaction_Datetime** will be updated to reflect the updated timestamp value.
+Here, one transaction changed. Its ``AMOUNT`` and ``BALANCE_CHANGE`` went from 250 to 500, and its ``TRANSACTION_DATETIME`` got the time of the change.
 
-  .. figure:: ../../_assets/tutorials/cdc/cdc-tutorials-updtrans.png
-      :alt: CDC Tutorials
-      :width: 70%
-	  
-* Click the **Execute** Button on the workflow to fetch the updated transaction as shown below.
-	  
-  .. figure:: ../../_assets/tutorials/cdc/cdc-tutorials-updtransfetched.png
-     :alt: CDC Tutorials
-     :width: 70%
-	  
-* The **CDC Tab** on the Project Dashboard will be updated as shown below. It will update the **End Value** as the max **Key Column (Transaction_Datetime)** value i.e. as per the Updated Timestamp value. The **Start Value** will display the previously fetched max value.
-	  
-  .. figure:: ../../_assets/tutorials/cdc/cdc-tutorials-endvalupdtrans.png
-     :alt: CDC Tutorials
-     :width: 70%
-		  
-* The Updated Transaction will be merged into the Delta File at the location shown below.
-	  
-  .. figure:: ../../_assets/tutorials/cdc/cdc-tutorials-mergedupdtrans.png
-     :alt: CDC Tutorials
-     :width: 70%
+.. figure:: ../../_assets/tutorials/cdc/cdc-tutorials-updtrans.png
+   :alt: The table with one changed transaction highlighted
+   :width: 70%
 
-Handling Deleted Transactions
-^^^^^^^^^^^^^^^^^^^^^^^^
+Run the workflow. It reads only the changed transaction.
 
-* The **BANK_TRANSACTIONS** table contains a column **IS_DELETED**. This column is updated to **Y** whenever a transaction is deleted at the source; otherwise, it remains **N** by default.
+.. figure:: ../../_assets/tutorials/cdc/cdc-tutorials-updtransfetched.png
+   :alt: The output of the run with only the changed transaction
+   :width: 70%
 
-* If a transaction at the source is deleted, the flag is updated as shown below. The **Transaction_Datetime** will also be updated to reflect the deletion timestamp. 
+Delta Merge finds the transaction in the Delta table by its ``TRANSACTION_ID`` and updates it:
 
-  .. figure:: ../../_assets/tutorials/cdc/cdc-tutorials-deltrans.png
-      :alt: CDC Tutorials
-      :width: 70%
-	  
-* The **DeltaMerge** node needs to be configured to handle deleted transactions as shown below.
-	  
-  .. figure:: ../../_assets/tutorials/cdc/cdc-tutorials-deltransconfig.png
-     :alt: CDC Tutorials
-     :width: 70%
-	  
-* Click the **Execute** Button on the workflow to handle deleted transactions as shown below.
-	  
-  .. figure:: ../../_assets/tutorials/cdc/cdc-tutorials-deltransfetched.png
-     :alt: CDC Tutorials
-     :width: 70%
-	  
-* The **CDC Tab** on the Project Dashboard will be updated as shown below. It will update the **End Value** as the max **Key Column (Transaction_Datetime)** value to reflect the Deleted Timestamp value. The **Start Value** will display the previously fetched max value.
-	  
-  .. figure:: ../../_assets/tutorials/cdc/cdc-tutorials-endvaldeltrans.png
-     :alt: CDC Tutorials
-     :width: 70%
-		  
-* The Deleted Transaction will be merged into the Delta File at the location shown below. The **IS_DELETED** flag will be updated for the deleted transaction.
-	  
-  .. figure:: ../../_assets/tutorials/cdc/cdc-tutorials-mergeddeltrans.png
-     :alt: CDC Tutorials
-     :width: 70%
+.. figure:: ../../_assets/tutorials/cdc/cdc-tutorials-mergedupdtrans.png
+   :alt: The Delta table with the changed transaction updated
+   :width: 70%
+
+Deleted transactions
+--------------------
+
+Auto Increment cannot see a row that is removed from the table. So in this table, a deleted transaction is not removed. Its ``IS_DELETED`` column is set to ``Y`` instead, and its ``TRANSACTION_DATETIME`` gets the time of the delete.
+
+.. figure:: ../../_assets/tutorials/cdc/cdc-tutorials-deltrans.png
+   :alt: The table with one transaction marked as deleted
+   :width: 70%
+
+The **When Matched Delete** tab of **Delta Merge** decides if a row is removed from the Delta table. In this tutorial:
+
+* **WhenMatched Delete Action**: **ignore**
+* **WhenMatched Delete Condition**: ``source.IS_DELETED = 'N'``
+
+With **ignore**, Delta Merge never removes a row. The deleted transaction stays in the Delta table and is updated like any other change.
+
+.. figure:: ../../_assets/tutorials/cdc/cdc-tutorials-deltransconfig.png
+   :alt: The When Matched Delete tab of the Delta Merge node with the action set to ignore
+   :width: 80%
+
+Run the workflow. It reads the deleted transaction.
+
+.. figure:: ../../_assets/tutorials/cdc/cdc-tutorials-deltransfetched.png
+   :alt: The output of the run with the deleted transaction
+   :width: 70%
+
+In the Delta table, the transaction now has ``IS_DELETED`` set to ``Y``:
+
+.. figure:: ../../_assets/tutorials/cdc/cdc-tutorials-mergeddeltrans.png
+   :alt: The Delta table with the deleted transaction marked
+   :width: 70%

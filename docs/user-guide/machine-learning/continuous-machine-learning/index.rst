@@ -60,17 +60,17 @@ Run Pipeline API
 References
 --------
 
-* :ref:`ML User Guide<Machine Learning>`
+* :doc:`ML User Guide </user-guide/machine-learning/index>`
 
-* :ref:`Data Preparation User Guide<Data Preparation Basics>` 
+* :ref:`Data Preparation User Guide<tutorials/data-engineering/index:Data Preparation Basics>` 
 
 * `Workflow User Guide <https://docs.sparkflows.io/en/latest/user-guide/concepts/workflows/creating-workflows.html>`_
 
 * `Pipeline User Guide <https://docs.sparkflows.io/en/latest/tutorials/pipelines/pipeline-tutorials-create.html?highlight=workflow>`_
 
-* :ref:`Scheduling User Guide<Scheduling Pipeline>`
+* :ref:`Scheduling User Guide<user-guide/scheduler/scheduling-pipeline:Scheduling Pipeline>`
 
-* :ref:`API Usage User Guide<REST API>`
+* :doc:`API Usage User Guide </rest-api/index>`
 
 
 

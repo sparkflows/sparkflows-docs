@@ -42,10 +42,6 @@ Upload it under Workspace as a Library on to Databricks. Follow the below steps:
    To upload click on **Drop JAR here** or you may upload in **DBFS**.
 
 
-      .. figure:: ../_assets/configuration/uploadlibrary.PNG
-         :alt: Databricks
-         :width: 40%
-   
 #. Click on **Create** after ``fire-spark_3.2.1-core-3.1.0-jar-with-dependencies.jar`` has been uploaded.
 
       .. figure:: ../_assets/configuration/createlibrary.PNG
@@ -54,7 +50,7 @@ Upload it under Workspace as a Library on to Databricks. Follow the below steps:
 #. Upload ``fire-3.1.0-py3-none-any.whl``. You can:
    
      * Upload the ``fire-3.1.0-py3-none-any.whl`` inside databricks library from either ``fire-x.y.z/dist`` or
-     * Directly download it from the :ref:`Databricks Library.<Databricks Library>`
+     * Directly download it from the :ref:`Databricks Library.<databricks/admin-guide/databricks-library:Databricks Library>`
 
 #. Upload ``workflowexecutedatabricks.py`` file to DBFS.
 
@@ -214,7 +210,7 @@ Follow the below steps:
          :alt: Postback URL
          :width: 40%
 
-      For more information refer the :ref:`Sparkflows-Databricks Admin Guide.<Databricks Admin Guide>` 
+      For more information refer the :ref:`Sparkflows-Databricks Admin Guide.<databricks/admin-guide/index:Databricks Admin Guide>` 
 
 #. Test Connection
 
@@ -228,7 +224,7 @@ Follow the below steps:
          :alt: Postback URL
          :width: 40%
 
-For more information, read Sparkflows documentation on :ref:`Databricks Connection.<Databricks Connection>`
+For more information, read Sparkflows documentation on :ref:`Databricks Connection.<databricks/admin-guide/databricks-connections:Databricks Connection>`
 
 Now, we are ready to start using the Databricks Connection in Sparkflows to:
 

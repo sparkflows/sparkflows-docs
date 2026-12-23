@@ -47,7 +47,11 @@ Databricks Admin Guide
 
    .. grid-item-card:: :doc:`/databricks/admin-guide/databricks-execute-workflow-json`
 
-      Executing a workflow on a databricks cluster without fire isights installed.
+      Executing a workflow on a Databricks cluster without Sparkflows installed.
+
+   .. grid-item-card:: :doc:`/superset/index`
+
+      Connecting Superset to Databricks to visualize data in Databricks tables.
     
 
     
@@ -65,7 +69,7 @@ Databricks Admin Guide
    databricks-workspace-connection.rst
    databricks-h2o.rst
    troubleshooting.rst
-   superset-databricks.rst
+   /superset/index
    azure_integration.rst
    databricks-execute-workflow-json.rst
    

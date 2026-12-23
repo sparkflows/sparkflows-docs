@@ -131,7 +131,7 @@ If you prefer deploying Marquez without cloning the entire Marquez repository, c
 
       mkdir marquez && cd marquez
 
-#. **Create the ``docker-compose.yml`` file:**
+#. **Create the** ``docker-compose.yml`` **file:**
 
    .. code-block:: yaml
 
@@ -447,7 +447,7 @@ Now that Marquez is successfully installed and verified, note your Marquez API e
 
 Proceed to the next document to configure Sparkflows to emit data lineage to this Marquez instance:
 
-👉 **:doc:`/lineage/admin-guide/lineage_configuration`**
+👉 :doc:`/lineage/admin-guide/lineage_configuration`
 
 Key parameters you will configure in the next step using your Marquez details:
 

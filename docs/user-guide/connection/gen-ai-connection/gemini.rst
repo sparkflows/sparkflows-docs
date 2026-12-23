@@ -1,61 +1,42 @@
-Gemini Connection
-====
-This connection can be created to interact with Gemini APIs. The analytical apps and nodes can make use of the connection.
+Google Gemini Connection
+========================
 
-To create a gemini connection follow the steps below:
+Use Gemini models with an API key from Google AI Studio, or through Google Cloud.
 
-Step 1: Login to Sparkflows and Navigate to Connections Page
-+++++
+To set it up, follow the steps in :ref:`Connect an LLM <connect-llm/index:Google Gemini>`. This page covers
+the other settings.
 
-#. Login to Sparkflows by entering your **login credentials** as admin.
-#. Navigate to **Administration -> Global/Group Connections**. A Connections page will open up, as shown below.
+Gemini through Google Cloud (Vertex AI)
+---------------------------------------
 
-  .. figure:: ../../../_assets/installation/connection/gen-ai/connections-page.png
-      :alt: create_connections
-      :width: 60%
+If your company uses Gemini in its own Google Cloud project, set
+**Authentication** to **Google Cloud (Vertex AI)**. You don't need an
+API key. Fill in:
 
+* **Project**: the Google Cloud project. Leave it empty to use the project
+  Sparkflows runs in.
+* **Location**: ``global`` serves every current Gemini model. A region such as
+  ``us-central1`` keeps requests in that region.
+* **Service account key**: a JSON key with the **Vertex AI User** role. Leave it
+  empty when Sparkflows runs in Google Cloud.
 
-Step 2: Adding Gemini Connection
-++++++
+If the test fails
+-----------------
 
-1. Click on **Add Connection** button from the connections page and choose **Add Connections For All**. 
+.. list-table::
+   :header-rows: 1
+   :widths: 40 60
 
-2. Now select the Connection Category as **GenAI** and Connection Type as **Gemini**.
-
-
- .. figure:: ../../../_assets/installation/connection/gen-ai/add-gemini-connection.png
-     :alt: create_connections
-      :width: 60%
-
-Step 3: Configuring the Gemini Connection
-++++++
-1. Fill in the information as shown below. Most of the fields are self-explanatory and can be populated with values that you like.
-
-  .. figure:: ../../../_assets/installation/connection/gen-ai/configure-gemini-connection.png
-    :alt: create_connections
-    :width: 60%
-
-  * **Connection Name:** Enter a custom name for this connection.
-  * **Host URL:** Enter the base address of the Gemini API service (e.g., https://generativelanguage.googleapis.com).
-  * **Google Api Key:** Enter unique authentication token from Google Cloud that lets you access the API.
-  * **Gemini Chat Model:** Enter the specific Gemini model you want to use for generating responses (e.g., "gemini-1.5-flash" or "gemini-1.5-pro").
-  * **Max Tokens:** The maximum number of output tokens supported by that particular gemini model (e.g. Output token limit for gemini-2.5-pro is 65,536).
-
-
-2. Once you have entered the connection details, click on **Test Connection** button to test the connection. If the connection is successful, click on **Save** button to save the connection.
-
-   Now, you are ready to start using the Connection in apps and nodes.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+   * - The message mentions
+     - What to do
+   * - *API key not valid*
+     - Copy the key again with the copy icon in Google AI Studio.
+   * - ``429`` or *quota*
+     - You reached the limit of the free tier. Wait and test again, or set up
+       billing in Google AI Studio.
+   * - The model is not found
+     - Pick another model from the list.
+   * - A timeout, or the address cannot be reached
+     - The Sparkflows server has no internet access to
+       ``generativelanguage.googleapis.com``. Ask your network administrator to
+       allow it.

@@ -7,7 +7,7 @@ You choose the provider from a list and Sparkflows fills in the address. If your
 
 .. tip::
 
-   New to this? :doc:`/getting-started-on-your-computer/connect-free-llm` connects a free open model step by step.
+   New to this? Follow the steps in :ref:`Connect an LLM <connect-llm/index:Open model>`.
 
 .. contents:: On this page
    :local:
@@ -44,9 +44,9 @@ Step 1: Open the form
 #. Click **Add Connection** and choose **Add Connection For All**.
 #. Click the **LLM** tab and choose **Open model**.
 
-   .. figure:: ../../../_assets/installation/connection/gen-ai/open-model/01-open-model-card.png
+   .. figure:: /_assets/connect-llm/llm-tab.png
       :alt: The LLM tab of Add Connection with the Open model card
-      :width: 65%
+      :width: 100%
 
 If you don't see **Open model**, your Sparkflows version is older than this feature. Follow :doc:`self-hosted-models` instead.
 
@@ -60,9 +60,9 @@ Step 2: Fill in the form
 * **API Key**: paste the key. Leave it empty if your server has none.
 * **Model Name**: click the box to see the models and pick one. You can also type a name and press **Enter**.
 
-.. figure:: ../../../_assets/installation/connection/gen-ai/open-model/02-online-provider.png
+.. figure:: /_assets/connect-llm/openrouter.png
    :alt: The Open model form filled in for OpenRouter
-   :width: 65%
+   :width: 100%
 
 If **Next** is not active yet, the line beside it tells you what is still needed.
 
@@ -72,9 +72,9 @@ Step 3: Test and save
 #. Click **Next**, then **Test Connection**. Sparkflows sends a short question to the model.
 #. When it says **Successfully Connected**, click **Save**.
 
-.. figure:: ../../../_assets/installation/connection/gen-ai/open-model/03-test-connection.png
+.. figure:: /_assets/connect-llm/ollama-test.png
    :alt: The Preview and Save step with the message Successfully Connected
-   :width: 65%
+   :width: 100%
 
 If it says something else, see `If the test fails`_.
 
@@ -124,9 +124,9 @@ Copy its parts into the form:
 #. **API Key**: paste the token, here ``YOUR_TOKEN``. It also works with ``Bearer`` in front.
 #. **Model Name**: type the model, here ``my-model``, and press **Enter**.
 
-.. figure:: ../../../_assets/installation/connection/gen-ai/open-model/04-other-server.png
+.. figure:: /_assets/connect-llm/gateway-anthropic-format.png
    :alt: The Open model form for another server, with Anthropic-compatible chosen and the API Key Header field
-   :width: 65%
+   :width: 100%
 
 Sparkflows takes care of the details:
 
@@ -260,9 +260,9 @@ Skip this unless you use Knowledge Bases or document search. They need an embedd
 #. **Embedding Model**: pick one, for example ``nomic-embed-text`` on Ollama. Run ``ollama pull nomic-embed-text`` first.
 #. **Embedding URL**: leave it empty, unless the embedding model runs on another server.
 
-.. figure:: ../../../_assets/installation/connection/gen-ai/open-model/05-embedding-model.png
+.. figure:: /_assets/connect-llm/open-model-advanced.png
    :alt: The Advanced Settings tab with Embedding Model and Embedding URL
-   :width: 65%
+   :width: 100%
 
 An **Anthropic-compatible** connection has no embedding model. Create a second, OpenAI-compatible connection for it. For vector sizes and other setups, see *Use a self-hosted embedding model* in :doc:`self-hosted-models`.
 
@@ -303,7 +303,13 @@ The message tells you which address was called and why it failed.
      - Pick a model from the **Model Name** list.
    * - Could not reach ...
      - Check that the server is running. If the address has ``localhost`` but the model runs on another machine, use that machine's name or IP address.
+   * - Could not reach ..., and Sparkflows runs in **Docker**
+     - Inside Docker, ``localhost`` is the container. For a model on the same computer, use ``http://host.docker.internal:11434`` with Docker Desktop.
+   * - Could not reach ..., and the model runs on another machine
+     - Open the port in that machine's firewall. **Ollama** accepts only its own machine by default: start it with ``OLLAMA_HOST=0.0.0.0``. In **LM Studio**, turn on **Serve on Local Network**.
    * - The server is there but has no OpenAI-compatible (or Anthropic-compatible) API at this address
      - Paste the address from the provider's documentation. If it ends in ``/v1/messages``, choose **Anthropic-compatible**. If it ends in ``/chat/completions``, choose **OpenAI-compatible**.
    * - ... failed (429)
      - You reached the provider's limit. Wait a little, or choose another model or plan.
+   * - The test passes, but agents on **vLLM** never use their tools
+     - Start vLLM with ``--enable-auto-tool-choice`` and the ``--tool-call-parser`` for your model.

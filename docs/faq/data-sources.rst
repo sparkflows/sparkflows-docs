@@ -17,18 +17,18 @@ Sparkflows supports reading data from a variety of Data Sources. These include:
   * DBFS
   
   
- Which File Formats are supported?
- =====
- 
- Sparkflows supports reading a number of File Formats. These include:
- 
-   * CSV
-   * TSV
-   * JSON
-   * XML
-   * Excel
-   * Avro
-   * ORC
-   * Parquet
-   
-   
+Which File Formats are supported?
+=================================
+
+Sparkflows supports reading a number of File Formats. These include:
+
+  * CSV
+  * TSV
+  * JSON
+  * XML
+  * Excel
+  * Avro
+  * ORC
+  * Parquet
+  
+  

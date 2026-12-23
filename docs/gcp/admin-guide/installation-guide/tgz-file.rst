@@ -13,6 +13,7 @@ Step 1 : SSH into the GCP VM
 * Use the PEM file (key file) that was downloaded while bringing up the Azure VM.
 * Execute the following command to establish the SSH connection:
   ::
+
       ssh -i sparkflows.pem sparkflows@21.xxx.xxx.113
 
   
@@ -29,7 +30,7 @@ Step 2 : Follow the Installation Steps
 ---------------
 Once you have successfully SSH'd into the VM, proceed with the installation process by following the appropriate documentation based on your operating system:
 
-* **For Linux**, follow this documenation:
+* **For Linux**, follow this documentation:
   https://docs.sparkflows.io/en/latest/installation/installation/tgz-install.html
 
 * **For Windows**, follow this documentation:

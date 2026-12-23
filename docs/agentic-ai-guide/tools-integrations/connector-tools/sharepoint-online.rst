@@ -267,7 +267,7 @@ Other common uses:
 Troubleshooting
 ---------------
 
-***Access denied* on one site only.**
+**Access denied on one site only.**
    With ``Sites.Selected``, each site has to be granted to the app separately.
 
 **A list update changes nothing.**

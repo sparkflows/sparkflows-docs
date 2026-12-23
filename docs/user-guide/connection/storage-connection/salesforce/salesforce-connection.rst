@@ -37,11 +37,7 @@ Step 2 : Adding a JDBC Salesforce Connection
       :alt: connection
       :width: 60%
 
-#. Now, select the category as **Storage** and choose **JDBC** from the dropdown in the **Connection Type**, as shown below.
-
-   .. figure:: ../../../../_assets/connections/choose-jdbc-connection.png
-      :alt: connection
-      :width: 60%
+#. Now, select the category as **Storage** and choose **JDBC** from the dropdown in the **Connection Type**.
 
 Step 3 : Configuring the JDBC Salesforce Connection
 +++++++++++++++++++++++++++++++++++++++++++++++++++++++

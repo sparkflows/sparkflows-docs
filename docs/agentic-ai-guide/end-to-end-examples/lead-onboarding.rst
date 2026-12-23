@@ -24,7 +24,7 @@ Prepare a small, safe test
 
 Download :download:`leads.csv <samples/leads.csv>` and place it where the
 engine can read it, for example ``data/docs-tutorial-leads/leads.csv``.
-See :doc:`../files` if your engine runs on another computer.
+See :doc:`../tools-integrations/files-documents` if your engine runs on another computer.
 
 The file has four rows: ``new-a@example.com`` twice,
 ``existing@example.com`` once and ``new-b@example.com`` once. These are
@@ -50,7 +50,7 @@ The expected comparison result is exactly ``new-a@example.com`` and
      - A permitted test mailbox and a recipient address you control.
        See :doc:`../microsoft-connectors-setup`.
    * - AI model
-     - An approved :doc:`LLM connection <../connections>`. This example uses
+     - An approved :doc:`LLM connection <../quick-start/model-connections>`. This example uses
        only fictional contacts, never live customer data.
 
 .. dropdown:: Create and seed the practice CRM table
@@ -410,6 +410,6 @@ After your manual run, verify the actual destinations as well as the flow:
 Build on this lead flow
 -----------------------
 
-Use :doc:`../data-steps` for more Merge modes, or :doc:`refund-approval` to
+Use :doc:`../agent-orchestration/data-transformation` for more Merge modes, or :doc:`refund-approval` to
 put a human review before an action. Keep this exercise manual until its
 comparison, error handling and retry behavior are understood.

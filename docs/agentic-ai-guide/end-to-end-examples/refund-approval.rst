@@ -21,7 +21,7 @@ Prepare a safe approval exercise
 --------------------------------
 
 Use a training project, an approved LLM connection, a PostgreSQL test
-connection and an authorised reviewer. See :doc:`../connections` and
+connection and an authorised reviewer. See :doc:`../quick-start/model-connections` and
 :doc:`../database-connectors-setup` for connection setup.
 
 .. dropdown:: Create the practice log
@@ -298,7 +298,7 @@ not be mistaken for a new write.
 To answer the pause, open **Executions**, find the **Interrupted** run and
 choose **Resume Paused Run** or **View Execution**. Read the prompt, enter
 a comment and choose **Approve** or **Reject**. Resume that same run rather
-than starting a new one; see :doc:`../human-in-the-loop` for the controls.
+than starting a new one; see :doc:`../safety-guardrails/human-in-the-loop` for the controls.
 
 .. container:: tutorial-checkpoint
 
@@ -329,5 +329,5 @@ Extend the review pattern
 --------------------------
 
 Try :doc:`meeting-preparation` for a customer lookup and briefing flow or
-:doc:`../control-flow` for more Condition rules. Keep the training rule
+:doc:`../agent-orchestration/control-flow` for more Condition rules. Keep the training rule
 separate from your real approval policy.

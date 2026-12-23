@@ -1,5 +1,5 @@
 EMR Step Sensor operator
-=========
+========================
 **EMR Step Sensor operator** node will Periodically check if the last added steps in EMR are completed, skipped, or terminated.
 
 **EMR Step Sensor operator** can be configured as below:

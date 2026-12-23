@@ -19,7 +19,7 @@ Spark ML
 
    .. grid-item-card:: :doc:`/tutorials/data-science/sparkml/clustering-houses`
 
-      Cluster the houses in the best possible way using K-Means algorithm availabe in Apache Spark ML.
+      Cluster the houses in the best possible way using K-Means algorithm available in Apache Spark ML.
 
    .. grid-item-card:: :doc:`/tutorials/data-science/sparkml/tfidf`
 
@@ -28,10 +28,6 @@ Spark ML
    .. grid-item-card:: :doc:`/tutorials/data-science/sparkml/impute`
 
       This workflow imputes missing values.
-
-   .. grid-item-card:: :doc:`/tutorials/data-science/sparkml/feature-transformation`
-
-      Feature transformation is simply a function that transforms features from one representation to another.
 
    .. grid-item-card:: :doc:`/tutorials/data-science/sparkml/earthquake-prediction`
 
@@ -60,7 +56,6 @@ Spark ML
    clustering-houses.rst
    tfidf.rst
    impute.rst
-   feature-transformation.rst
    earthquake-prediction.rst
    multilayerPerceptronClassifier.rst
    smote.rst

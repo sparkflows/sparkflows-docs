@@ -47,7 +47,7 @@ UI/UX Improvements
 
 Documentation
 -----
-* **Password Reset :** Added documentation on the Password Reset feature for admin users using Database Authentication, detailing how to enable, use, and configure the functionality for secure credential management. Refer here: :ref:`Password Reset<Password Reset>`
+* **Password Reset :** Added documentation on the Password Reset feature for admin users using Database Authentication, detailing how to enable, use, and configure the functionality for secure credential management. Refer here: :ref:`Password Reset<operations/password-db-reset:Password Reset>`
 
 
 

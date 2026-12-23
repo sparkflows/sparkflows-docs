@@ -16,10 +16,12 @@ To ensure proper compatibility and seamless execution of scheduled jobs, you nee
 
 Replace the below:
 ::
+
   org.quartz.jobStore.class=org.quartz.impl.jdbcjobstore.JobStoreTX  
 
 With the below:
 ::
+
   org.quartz.jobStore.class=org.springframework.scheduling.quartz.LocalDataSourceJobStore  
 
 This change ensures that the scheduler aligns with the updated Spring-based configuration and avoids unexpected behavior during job execution.

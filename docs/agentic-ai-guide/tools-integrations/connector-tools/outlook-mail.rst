@@ -205,10 +205,10 @@ Other common uses:
 Troubleshooting
 ---------------
 
-***Access is denied* or HTTP 403.**
+**Access is denied or HTTP 403.**
    The app registration lacks the Graph permission for that tool, or admin consent was not granted after adding it.
 
-***The mailbox is either inactive, soft-deleted, or is hosted on-premise*.**
+**The mailbox is either inactive, soft-deleted, or is hosted on-premise.**
    The ``mailbox`` address has no Exchange Online mailbox. Use the user's primary SMTP address.
 
 **The agent does not call the tool, or picks the wrong one.**

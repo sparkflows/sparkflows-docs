@@ -25,8 +25,7 @@ Prepare the practice inputs
 ---------------------------
 
 Set up :doc:`../google-connectors-setup` with read access to Gmail and Drive and
-write access to Drive and Sheets, plus an approved :doc:`LLM connection
-<../connections>`. Download the
+write access to Drive and Sheets, plus an approved :doc:`LLM connection <../quick-start/model-connections>`. Download the
 :download:`practice workshop brief <samples/practice-workshop.pdf>` and the
 :download:`practice checklist <samples/practice-checklist.pdf>`, attach one to
 each of two emails in a **test** mailbox, and give both a unique subject such as

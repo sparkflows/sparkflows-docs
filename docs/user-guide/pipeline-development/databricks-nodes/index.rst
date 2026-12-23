@@ -1,5 +1,5 @@
 Databricks Nodes
-=========
+================
 This document outlines the various databricks nodes that can be added to a Airflow Databricks Pipeline in Sparkflows.
 
 Various nodes can be added to a Pipeline. Some of them are listed below:

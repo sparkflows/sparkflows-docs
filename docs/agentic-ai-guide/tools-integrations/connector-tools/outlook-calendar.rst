@@ -180,7 +180,7 @@ Other common uses:
 Troubleshooting
 ---------------
 
-***Find meeting times* is refused.**
+**Find meeting times is refused.**
    Graph serves it only to delegated (signed-in user) connections. Use **Get free/busy schedules** with application permissions instead.
 
 **Invitations go out unexpectedly.**

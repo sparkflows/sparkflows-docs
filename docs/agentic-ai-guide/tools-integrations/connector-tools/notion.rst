@@ -15,7 +15,6 @@ Notion Tools
      <div><dt>Reads / writes</dt><dd>7 / 6</dd></div>
      <div><dt>Available as</dt><dd>Agent tool only</dd></div>
      </dl>
-     <div class="tool-chips"><span class="tool-chip is-new">New</span></div>
    </div>
 
 .. container:: tutorial-intro
@@ -216,10 +215,10 @@ Other common uses:
 Troubleshooting
 ---------------
 
-***Could not find database* or *object_not_found*.**
+**Could not find database or object_not_found.**
    The page or database is not shared with the integration. Add the integration under **••• → Connections** in Notion.
 
-***Notion rejected the token (HTTP 401)*.**
+**Notion rejected the token (HTTP 401).**
    The secret is wrong or was regenerated. Copy it again from the integration page.
 
 **A property value is rejected.**

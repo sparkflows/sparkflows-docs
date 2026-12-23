@@ -1,149 +1,117 @@
-CDC Tutorials - Employee Master (Using Index Column)
-=================================
+Employee Master by Employee ID (PostgreSQL)
+===========================================
+
+In this tutorial, you build a workflow that copies new employees from a PostgreSQL table into a Delta table. The workflow uses the ``employee_id`` column to find the new rows. Each new employee gets a higher ID, so each run reads only the employees with an ID above the highest one it read before.
 
 .. contents::
-   :depth: 3
+   :local:
+   :depth: 1
 
-CDC Overview
--------------------
+Before you start
+----------------
 
-**CDC (Change Data Capture)** is used to identify and track changes such as data insertions, updates, and deletions in a connected data table.
+* CDC must be turned on. See :ref:`cdc-turn-on`.
+* Your project needs a connection to the PostgreSQL database.
 
-It facilitates efficient incremental data loading and ensures seamless integration of these changes into the dataset. 
+The source table
+----------------
 
-CDC (Change Data Capture) Tutorials
--------------------
+The workflow reads the ``employee_master`` table. It has these columns: ``employee_id``, ``first_name``, ``last_name``, ``department``, ``salary``, ``join_date``, ``update_timestamp`` and ``is_deleted``.
 
-This tutorial will guide you on how to use Sparkflows CDC to capture changes in employee master data stored in a Postgres Database. The **AutoIncrement node** in Sparkflows is utilized for tracking these changes. It is configured to track changes based on the **new Index Column data (Employee_ID)**.
+.. figure:: ../../_assets/tutorials/cdc/cdc-tutorials-empmaster-table.png
+   :alt: The employee_master table with ten employees
+   :width: 70%
 
-This tutorial covers the steps for 
+Build the workflow
+------------------
 
-* Setting Up the CDC
+Create a Spark workflow with these three nodes, connected in this order:
 
-* Configuring the AutoIncrement node 
+#. **Auto Increment** reads the new rows.
+#. **Print First N Rows** shows the rows of each run.
+#. **Delta Merge** merges the rows into the Delta table.
 
-* Creating the workflow
+.. figure:: ../../_assets/tutorials/cdc/cdc-tutorials-workflow.png
+   :alt: A workflow with the Auto Increment, Print First N Rows and Delta Merge nodes
+   :width: 70%
 
-* Merging the captured changes into a Delta file
+Set up Auto Increment
+^^^^^^^^^^^^^^^^^^^^^
 
-CDC Setup
-^^^^^^^^^^^^^^^^^^^^^^^^
-The steps to configure CDC are as follows:
+Double-click the **Auto Increment** node. Its settings are on three tabs.
 
-#. Navigate to **Administration > Configuration > Modules.**
-#. **Enable CDC** by setting Enable CDC to **true**.
+On the **General** tab:
 
-   .. figure:: ../../_assets/tutorials/cdc/cdc-tutorials-config.png
-      :alt: CDC Tutorials
-      :width: 70%
+* **Connection**: your PostgreSQL connection.
+* **Database Name**: the name of your database.
+* **Schema**: ``public``. This box shows up for PostgreSQL connections.
+* **Table Name**: ``employee_master``
 
-#. The **CDC Tab** on the Project Dashboard will now be visible, as shown below.
+On the **InferSchema** tab, click **InferSchema** to load the columns of the table.
 
-   .. figure:: ../../_assets/tutorials/cdc/cdc-tutorials-tab.png
-      :alt: CDC Tutorials
-      :width: 70%
+On the **Properties** tab:
 
-Data Source: Employee Master Postgres Table
-^^^^^^^^^^^^^^^^^^^^^^^^
+* **Key Column Name**: ``employee_id``. After each run, the node remembers the highest ID it read.
+* **Key Column Type**: **index**. Use **index** for a column of whole numbers.
+* **Key Column Format**: leave it empty.
 
-* This tutorial uses **Employee Master Database Table** from a Postgres database to capture changes. 
-* The table schema includes essential columns like **Employee_ID, First_Name, Last_Name, Department, Salary, Join_Date, Update_Timestamp,  and IS_DELETED**, as shown below.
-   
-  .. figure:: ../../_assets/tutorials/cdc/cdc-tutorials-empmaster-table.png
-     :alt: CDC Tutorials
-     :width: 70%
+Click **Save**.
 
-CDC Workflow
-^^^^^^^^^^^^^^^^^^^^^^^^
+.. figure:: ../../_assets/tutorials/cdc/cdc-tutorials-id-autoincrement.png
+   :alt: The Properties tab of the Auto Increment node with employee_id as the key column
+   :width: 80%
 
-* Create a CDC Workflow using the **AutoIncrement** and **DeltaMerge nodes**.
+Set up Delta Merge
+^^^^^^^^^^^^^^^^^^
 
-  .. figure:: ../../_assets/tutorials/cdc/cdc-tutorials-id-workflow.png
-      :alt: CDC Tutorials
-      :width: 70%
+Double-click the **Delta Merge** node. On the **General** tab, fill in these fields:
 
-AutoIncrement Node Configuration
-^^^^^^^^^^^^^^^^^^^^^^^^
+* **TargetPath**: the folder of the Delta table that keeps the copy.
+* **Source Alias**: ``source``
+* **Target Alias**: ``target``
+* **Merge Condition**: ``source.employee_id = target.employee_id``
 
-* The **AutoIncrement Node** needs to be configured as shown below. It will be used to capture changes in the data based on the values in the **Key Column**.
+With this condition, an employee who is already in the Delta table gets updated, and a new employee gets added. Click **Save**.
 
-  .. figure:: ../../_assets/tutorials/cdc/cdc-tutorials-id-autoincrement.png
-      :alt: CDC Tutorials
-      :width: 70%
+.. figure:: ../../_assets/tutorials/cdc/cdc-tutorials-id-deltamerge.png
+   :alt: The General tab of the Delta Merge node with the merge condition on employee_id
+   :width: 80%
 
-* To configure the **AutoIncrement Node**, enter appropriate values in the required fields as follows and click the **Okay** button.
-	  
-  **Connection:** Select the **Postgres Connection** from the dropdown.
+Run it for the first time
+-------------------------
 
-  **Database Name:** Enter the Database name.
+Save the workflow and click **Execute**. The first run reads all ten employees and adds them to the Delta table.
 
-  **Table Name:** Specify the Database Table name(**Employee_Master**).
+.. figure:: ../../_assets/tutorials/cdc/cdc-tutorials-id-initload.png
+   :alt: The output of the first run with all ten employees
+   :width: 70%
 
-  **Key Column Name:** Enter the name of the column that will be used to capture changes(**Employee_ID**).
+Now open the **CDC** page of your project. Your workflow is listed there as a change feed. Its bookmark is the highest ``employee_id`` the run read, 10.
 
-  **Key Column Type:** Select the datatype of the Key Column from the dropdown(**Index**).
+New employees
+-------------
 
-  **Key Column Format:** It can be left blank.
-	  
-DeltaMerge Node Configuration
-^^^^^^^^^^^^^^^^^^^^^^^^
+Later, a new employee, Sophia Williams, is added to the table with the ID 12.
 
-* **DeltaMerge Node** needs to be configured as shown below. It will be used to merge changes from the source data to the target location in Delta format.
+.. figure:: ../../_assets/tutorials/cdc/cdc-tutorials-id-newtrans.png
+   :alt: The table with the new employee highlighted
+   :width: 70%
 
-  .. figure:: ../../_assets/tutorials/cdc/cdc-tutorials-id-deltamerge.png
-      :alt: CDC Tutorials
-      :width: 70%
+Run the workflow again. It reads only the new employee, because her ID is above the bookmark.
 
-* To configure the **DeltaMerge Node**, enter appropriate values in the required fields as follows and click the **Okay** button.
-	  
-  **TargetPath:** Provide the Delta file path for merging changes.
+.. figure:: ../../_assets/tutorials/cdc/cdc-tutorials-id-newtransfetched.png
+   :alt: The output of the second run with only the new employee
+   :width: 70%
 
-  **Source Alias:** Enter an alias for the Source Dataset. It will be used in the joining conditions.
+She is added to the Delta table:
 
-  **Target Alias:** Enter an alias for the Target Dataset. It will be used in the joining conditions.
+.. figure:: ../../_assets/tutorials/cdc/cdc-tutorials-id-mergednewtrans.png
+   :alt: The Delta table with the new employee added
+   :width: 70%
 
-  **Merge Condition:** Enter the condition **source.employee_id = target.employee_id** to join Source and Target datasets.
-	  
-Execute Workflow
-^^^^^^^^^^^^^^^^^^^^^^^^
+To check each run, click **History** on the feed's card on the **CDC** page. See :ref:`cdc-feed-page`.
 
-* Click the **Execute** Button on the workflow to execute it. It will perform **Initial Loading** of data from the Source (EMPLOYEE_MASTER database table) and merge it into the Target Location. 
+Good to know
+------------
 
-* The output of the execution will be displayed as shown below. It will merge all the records during the first run i.e. Initial Loading.
-
-  .. figure:: ../../_assets/tutorials/cdc/cdc-tutorials-id-initload.png
-      :alt: CDC Tutorials
-      :width: 70%
-	  
-* The **CDC Tab** on the Project Dashboard will be updated, as shown below. It will update the **End Value** as the max **Key Column (Employee_ID)** value.
-	  
-  .. figure:: ../../_assets/tutorials/cdc/cdc-tutorials-id-endvalinitload.png
-     :alt: CDC Tutorials
-     :width: 70%
-	  	  
-Handling New Employees
-^^^^^^^^^^^^^^^^^^^^^^^^
-
-* Over time new employees will be added to the **EMPLOYEE_MASTER** table, as shown below. The highlighted records represent the new ones.
-
-  .. figure:: ../../_assets/tutorials/cdc/cdc-tutorials-id-newtrans.png
-      :alt: CDC Tutorials
-      :width: 70%
-	  
-* Click the **Execute** Button on the workflow to fetch new employees, as shown below.
-	  
-  .. figure:: ../../_assets/tutorials/cdc/cdc-tutorials-id-newtransfetched.png
-     :alt: CDC Tutorials
-     :width: 70%
-	  
-* The **CDC Tab** on the Project Dashboard will be updated, as shown below. It will update the **End Value** as the max **Key Column (Employee_ID)** value. The **Start Value** will display the previously fetched max value.
-	  
-  .. figure:: ../../_assets/tutorials/cdc/cdc-tutorials-id-endvalnewtrans.png
-     :alt: CDC Tutorials
-     :width: 70%
-		  
-* New Employee will be merged into the Delta File at the location shown below.
-	  
-  .. figure:: ../../_assets/tutorials/cdc/cdc-tutorials-id-mergednewtrans.png
-     :alt: CDC Tutorials
-     :width: 70%
+Changes to an existing employee are not read, because the ID does not change. To read changes too, use a column that gets a new value on every change, such as ``update_timestamp``.

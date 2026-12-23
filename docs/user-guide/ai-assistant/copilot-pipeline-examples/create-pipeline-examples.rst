@@ -102,7 +102,7 @@ Example 5
 
 Create a pipeline that:
 
-1. Adds a S3 Sensor node with task name "monitor_incoming_sales_data", bucket name "incoming-sales-data", bucket key "*.csv", poke interval "60", and timeout "3600"
+1. Adds a S3 Sensor node with task name "monitor_incoming_sales_data", bucket name "incoming-sales-data", bucket key "\*.csv", poke interval "60", and timeout "3600"
 2. Adds a Run Notebook node after step 1 with task name "clean_sales_data_task", notebook path "clean_sales_data"
 3. Adds a Run Snowflake Command node after step 2 with task name "load_sales_stage" and sql query "COPY INTO sales_stage FROM @incoming_sales_stage FILE_FORMAT = (TYPE = CSV);"
 4. Adds an Email Notification node after step 3 with taks name "send_success_notification", email address "data-team@example.com", subject "Sales Data Pipeline Success", and content "The sales data pipeline completed successfully and data has been loaded into the sales_stage table."

@@ -25,7 +25,7 @@ In the pop-up choose ``CSV`` and then click ``OK``.
 
 .. figure:: ../../_assets/tutorials/dataset/CreateDataSet.png
    :alt: Dataset
-   :width: %
+   :width: 75%
 
 **Dataset Details**
 

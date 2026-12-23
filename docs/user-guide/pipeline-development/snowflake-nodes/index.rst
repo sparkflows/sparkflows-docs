@@ -1,5 +1,5 @@
 Snowflake Nodes
-=========
+===============
 This document outlines the various snowflake nodes that can be added to a Airflow Pipeline in Sparkflows.
 
 Various nodes can be added to a Pipeline. Some of them are listed below:

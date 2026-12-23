@@ -14,7 +14,7 @@ Below is the list of ways through which you can operate Sparkflows using AWS:
 Onboarding New Users
 --------
 
-New users can be created in Sparklows by logging into it. Then go to Administration/Users.
+New users can be created in Sparkflows by logging into it. Then go to Administration/Users.
 
 Health Check
 -----

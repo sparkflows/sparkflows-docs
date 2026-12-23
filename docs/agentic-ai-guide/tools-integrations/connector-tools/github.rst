@@ -15,7 +15,6 @@ GitHub Tools
      <div><dt>Reads / writes</dt><dd>17 / 14</dd></div>
      <div><dt>Available as</dt><dd>Agent tool only</dd></div>
      </dl>
-     <div class="tool-chips"><span class="tool-chip is-new">New</span></div>
    </div>
 
 .. container:: tutorial-intro
@@ -346,7 +345,7 @@ Other common uses:
 Troubleshooting
 ---------------
 
-***GitHub rejected the token (HTTP 401)*.**
+**GitHub rejected the token (HTTP 401).**
    The token expired, was revoked or was mistyped. Create a new one and update the connection.
 
 **HTTP 404 on a private repository.**

@@ -1,5 +1,5 @@
 EMR Workflow
-=========
+============
 **EMR Workflow** node can be used to allow the user to add the workflow in a project to an EMR step to execute.
 
 **EMR Workflow** can be configured as below:
@@ -10,7 +10,7 @@ EMR Workflow
 
 *   **Task Name:** Enter Unique name of the task in the Airflow DAG.
 * 	**Cluster ID:** Enter a Cluster ID.
-*   **Action On Failure:** Select an action from the list that can be teaken on failure.
+*   **Action On Failure:** Select an action from the list to take when the step fails.
 *   **Spark Conf:** Add comma separated Spark Conf values in key=value pairs.
 *   **Jars:** Add comma separated jars that would be used during execution.
 *   **Workflow ID:** Select a Workflow from the list to execute.

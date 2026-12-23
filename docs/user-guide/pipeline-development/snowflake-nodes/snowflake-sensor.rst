@@ -1,5 +1,5 @@
 Snowflake Sensor
-=========
+================
 
 **Snowflake Sensor** node can be used to monitor a condition in a Snowflake table by executing a specified SQL Query at regular intervals until the success criteria are met or a timeout occurs.
 

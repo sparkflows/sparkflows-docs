@@ -1,7 +1,7 @@
 CDC
 ======================
 
-**CDC (Change Data Capture)** feature in Sparkflows facilitates to track changes in the source data.
+These tutorials show how to read only the new and changed rows of a database table, and keep a copy of the table up to date in a Delta table. To learn how CDC works first, see :doc:`/cdc/cdc`.
 
 .. grid:: 1 2 2 2
    :gutter: 3

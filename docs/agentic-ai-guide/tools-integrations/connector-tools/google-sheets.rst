@@ -173,7 +173,7 @@ Troubleshooting
 **Appended values land under the wrong columns.**
    Use ``headerRow`` match and make the keys of each row exactly match the header names, including case and spaces.
 
-***Unable to parse range*.**
+**Unable to parse range.**
    Quote tab names with spaces: ``'Sales 2026'!A1:D50``.
 
 **The agent does not call the tool, or picks the wrong one.**

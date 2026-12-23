@@ -1,50 +1,41 @@
 Exporting Visuals
-=======================
+=================
 
-Sparkflows enables you to export the output, dashboards, and visuals in various ways.
+You can save the results of a workflow run, and your reports, as files. This is useful when you want to share them or keep a copy.
 
-Exporting dashboard
--------------------
+Export the results of a workflow run
+------------------------------------
 
-Since Sparkflows is browser-based, it makes easy to export the pages as PDF files.
+#. Open your project.
+#. Click **Workflows** in the left sidebar, then click the **Executions** tab. It lists the runs of your workflows, with the latest run at the top.
 
-- Go to the dashboard under your application where you have created a batch dashboard.
-- Click on the ` `View` ` option to find the ` `Export` ` option. 
-.. figure:: ../../../_assets/user-guide/batch_dashboard.PNG
-   :alt: Dataset
-   :width: 80%
-   
-Clicking on the ` `Export` ` option, ` ` Able to Visualize` ` option etc. will export the whole batch dashboard in PDF format on the local machine.
+   .. figure:: ../../../_assets/user-guide/executionpage.PNG
+      :alt: The Executions tab of a project with a completed run of the Housing-Analysis workflow
+      :width: 100%
 
-.. figure:: ../../../_assets/user-guide/batch_dashboard_download.PNG
-   :alt: Dataset
-   :width: 80%
- 
-Exporting output
------------------
+#. Click the name of the workflow in the run you want. The results of the run open.
+#. Save the results in one of these ways:
 
-Once the workflow is completed, the output result can be exported.
+   * Click **Export PDF** to save all the results of the run in a PDF file.
+   * Each output table has its own **Download** menu. Click it, then pick **CSV** or **Excel** to save that table.
 
-- Go to the application page where you created workflow & successfully executed it.
+   .. figure:: ../../../_assets/user-guide/exportresult.PNG
+      :alt: The results of a run with the Export PDF button and the Download menu of a table open
+      :width: 100%
 
-Clicking on the ``Executions`` tab will display the latest workflow execution on the list page.
+Export a report
+---------------
 
-.. figure:: ../../../_assets/user-guide/executionpage.PNG
-   :alt: Dataset
-   :width: 80%
+#. Open your project.
+#. In the left sidebar, under **Dashboards & Reports**, click **Reports**.
+#. Click the eye icon on the card of the report to open it.
+#. At the top right, click one of these buttons:
 
-On the action icon, you can see ``view result``,  clicking on this will take you to the next page.
+   * The blue **Export** button saves the whole report as a PDF file.
+   * The green **Export tables as Excel** button saves the tables of the report in an Excel file.
 
-.. figure:: ../../../_assets/user-guide/executionresult.PNG
-   :alt: Dataset
-   :width: 80%
+   .. figure:: ../../../_assets/user-guide/batch_dashboard.PNG
+      :alt: A report open for viewing, with the Export and Export tables as Excel buttons at the top right
+      :width: 100%
 
-On opening the above link, you can view the results from the specific workflow which was executed. You will also get an export option to download the result in a local machine in PDF format.
-
-.. figure:: ../../../_assets/user-guide/exportresult.PNG
-   :alt: Dataset
-   :width: 80%
-   
-.. figure:: ../../../_assets/user-guide/exportresultlocal.PNG
-   :alt: Dataset
-   :width: 80%   
+To learn how to build a report, read :doc:`/user-guide/quick-start/6-build-report`.

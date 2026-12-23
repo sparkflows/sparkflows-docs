@@ -30,6 +30,7 @@ Unsure if Python 3.9+ is configured.
 +++++
 Run the below to verify: 
 ::
+
   python --version
 
 
@@ -55,6 +56,7 @@ Unsure about available disk storage.
 ++++++
 Use the below to check:
 ::
+
   du -sh * 
 
 5. Memory and vCPU Verification
@@ -68,6 +70,7 @@ Uncertain about memory and vCPU configuration.
 ++++++
 Use the below to check:
 ::
+
   top
 
 .. Note:: It is recommended to have at least 16GB of RAM and 4+vCPU's on the machine.
@@ -83,6 +86,7 @@ Uncertain if the fire-ui process is running.
 ++++
 Verify with the below:
 ::
+
   ps -ef | grep fire-ui
 
 .. Note:: fire-ui is the main webserver process.
@@ -164,6 +168,7 @@ Kinit:
 
 Access HDFS with below:
 ::
+
   hdfs dfs -ls /tmp
 
 11. Logs Examination for Errors
@@ -182,6 +187,7 @@ Check there are no major errors in the fire-ui log file with below:
 
 Check there are no major errors in fire log file with below:
 ::
+
   grep -i exception fire.log
 
 
@@ -209,6 +215,7 @@ Verifying Livy configuration.
 +++++
 Check if SparkPi submission to Livy works good using the below:
 ::
+
   curl
 
 14. AWS S3 Access Check

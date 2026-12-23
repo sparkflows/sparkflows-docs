@@ -47,8 +47,7 @@ Tutorials
 
    reading-writing/index.rst
    data-engineering/index.rst
-   data-engineeringII/index.rst
-   advanced-controls/index.rst
+   control-structures/index.rst
    visualization/index.rst
    data-exploration/index.rst
    analytics/index.rst
@@ -56,7 +55,6 @@ Tutorials
    end-to-end/index.rst
    Agentic AI Tutorials <../agentic-ai-guide/end-to-end-examples/index>
    time-series/index.rst
-   data-quality/index.rst
    languages/index.rst
    streaming/index.rst
    ocr/index.rst

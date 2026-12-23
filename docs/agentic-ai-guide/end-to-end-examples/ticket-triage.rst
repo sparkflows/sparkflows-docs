@@ -24,7 +24,7 @@ Prepare the practice inputs
 Download :download:`tickets.csv <samples/tickets.csv>` and put it where the
 execution engine can read it, for example
 ``data/docs-tutorial-tickets/tickets.csv``. A remote engine cannot read a
-file just because it is on your laptop; see :doc:`../files` for file setup.
+file just because it is on your laptop; see :doc:`../tools-integrations/files-documents` for file setup.
 The fixture contains fictional records:
 
 .. list-table:: Tickets in the sample
@@ -44,8 +44,7 @@ The fixture contains fictional records:
      - Resolved request
      - ``closed``
 
-For the preview you need only an approved :doc:`LLM connection
-<../connections>`. For the second stage, prepare a PostgreSQL test connection
+For the preview you need only an approved :doc:`LLM connection <../quick-start/model-connections>`. For the second stage, prepare a PostgreSQL test connection
 and an Outlook test mailbox using :doc:`../database-connectors-setup` and
 :doc:`../microsoft-connectors-setup`. Use an address you control as the draft
 recipient. Do not use real customer tickets in this exercise.
@@ -442,7 +441,7 @@ final green status:
 
    **A blank classification:** inspect **Classify ticket → response_json**.
    Check JSON output, the complete schema and the node ID in each mapping.
-   Read :doc:`../passing-data` if you are unsure which result you are using.
+   Read :doc:`../agent-orchestration/passing-data` if you are unsure which result you are using.
 
    **The ticket ID disappeared:** in Set Fields, use **Advanced → Work on this
    list instead = 4.items** (your Loop ID), not the Agent's answer. Include

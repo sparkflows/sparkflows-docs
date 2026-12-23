@@ -28,6 +28,10 @@ and prepare data between steps.
 
       Transformations performed on data using data transformation nodes.
 
+   .. grid-item-card:: :doc:`/agentic-ai-guide/node-reference`
+
+      Choosing the right node for each step, with its settings and how to connect it.
+
 .. toctree::
    :hidden:
 
@@ -36,3 +40,4 @@ and prepare data between steps.
    passing-data.rst
    control-flow.rst
    data-transformation.rst
+   /agentic-ai-guide/node-reference

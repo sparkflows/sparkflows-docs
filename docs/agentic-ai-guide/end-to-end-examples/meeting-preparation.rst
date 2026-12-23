@@ -252,7 +252,7 @@ Format: text**. Keep it tool-free. Under **Agent Instruction**, enter:
    history, commitments, attendees, deadlines or a customer relationship.
    Keep the brief under 100 words. Return text only; do not call tools or send anything.
 
-For model settings and JSON/text differences, see :doc:`../agent-node`.
+For model settings and JSON/text differences, see :doc:`../agent-orchestration/agent-node`.
 The model writes prose; it does not choose the customer, approve facts,
 or decide whether to create a document.
 
@@ -361,6 +361,6 @@ versioning policy before adding a schedule.
      repeat the small read. A successful connection test alone does not
      establish access to the selected mailbox or table.
 
-**Next:** use :doc:`../passing-data` when a field is missing, or
-:doc:`../app-actions` to reuse the fixed-read/fixed-write pattern with
+**Next:** use :doc:`../agent-orchestration/passing-data` when a field is missing, or
+:doc:`../tools-integrations/app-actions` to reuse the fixed-read/fixed-write pattern with
 another app.

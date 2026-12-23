@@ -6,8 +6,7 @@ Set Up a Database App Action
 Connect **PostgreSQL**, **MySQL** or **SQL Server**, then prove a small read
 before allowing the agent to write. Use a training database, not production.
 
-No language model is required. These are :doc:`fixed App Actions
-<app-actions>`: you choose the operation and the values it uses.
+No language model is required. These are :doc:`fixed App Actions <tools-integrations/app-actions>`: you choose the operation and the values it uses.
 
 .. contents:: On this page
    :local:
@@ -26,7 +25,7 @@ Choose an App Action or a JDBC workflow node
      - **App Action** → **PostgreSQL**, **MySQL** or **SQL Server**.
    * - A larger data-processing job with dataset reads and bulk saves
      - The database/JDBC nodes in a workflow. Configure and test that
-       workflow with its execution engine, then use :doc:`workflows-as-tools`
+       workflow with its execution engine, then use :doc:`tools-integrations/workflows-as-tools`
        if an agent needs to invoke it.
    * - A connection to one of these databases using a JDBC URL
      - A matching **JDBC** connection may be selected by the App Action.

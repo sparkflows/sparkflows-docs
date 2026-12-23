@@ -47,7 +47,7 @@ You need these connections and locations:
      - A test mailbox with permission to create drafts, plus an address you
        control for the draft's recipient. See :doc:`../microsoft-connectors-setup`.
    * - AI model
-     - An approved :doc:`LLM connection <../connections>` for writing the
+     - An approved :doc:`LLM connection <../quick-start/model-connections>` for writing the
        short explanation. Only the two regional totals need to go to it.
 
 .. dropdown:: Practice database setup — optional SQL for your administrator

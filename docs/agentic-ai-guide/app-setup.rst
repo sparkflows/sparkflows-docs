@@ -6,7 +6,7 @@ Connect an App and Try Your First Action
 Choose the app you need, set up its connection once, then try a small read.
 You do not need to configure every app to follow this guide.
 
-**Already connected?** Go straight to :doc:`app-actions` to add a step, or
+**Already connected?** Go straight to :doc:`tools-integrations/app-actions` to add a step, or
 :doc:`end-to-end-examples/index` to build a complete process.
 
 .. figure:: ../_assets/agentic-ai-guide/app-actions/app-grid.png
@@ -67,7 +67,7 @@ Create the connection once
    authentication; the account still needs permission for the particular
    mailbox, table, site or operation you will use.
 
-See :doc:`connections` for the wizard and the difference between Global,
+See :doc:`quick-start/model-connections` for the wizard and the difference between Global,
 Group and Project scope.
 
 Try one read before a write
@@ -132,5 +132,5 @@ If the first read fails
    * - Fields are missing downstream
      - Load the upstream fields again, save the read and reopen the next node.
 
-Once the read works, continue with :doc:`app-actions`. Keep the full
+Once the read works, continue with :doc:`tools-integrations/app-actions`. Keep the full
 :doc:`app-action-catalogue` for lookup, not as a checklist to learn by heart.

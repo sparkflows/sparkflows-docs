@@ -28,6 +28,10 @@ Define how your agent behaves, what it knows, and the capabilities it can use to
 
       Background information that an agent receives, for any task it is given.
 
+   .. grid-item-card:: :doc:`/agentic-ai-guide/ai-assistant`
+
+      Describing what you want in plain English and letting the AI Assistant build it.
+
 .. toctree::
    :hidden:
 
@@ -36,3 +40,4 @@ Define how your agent behaves, what it knows, and the capabilities it can use to
    rag-knowledge.rst
    skills.rst
    context-agents-md.rst
+   /agentic-ai-guide/ai-assistant

@@ -20,37 +20,37 @@ Which node do I need?
      - Start here
    * - Start by hand, on a schedule or on an event
      - **Trigger**
-     - :doc:`triggers`
+     - :doc:`triggers-automation/triggers`
    * - Read or change something in an app
      - **App Action**
-     - :doc:`app-actions`
+     - :doc:`tools-integrations/app-actions`
    * - Read a file or save records to a file
      - **Read/Write Files**
-     - :doc:`files`
+     - :doc:`tools-integrations/files-documents`
    * - Understand, classify or write text
      - **Agent Node**
-     - :doc:`models-prompts`
+     - :doc:`building-agents/models-prompts`
    * - Keep only matching records
      - **Filter**
-     - :doc:`data-steps`
+     - :doc:`agent-orchestration/data-transformation`
    * - Choose a path using an exact rule
      - **Condition**
-     - :doc:`control-flow`
+     - :doc:`agent-orchestration/control-flow`
    * - Choose a path using the meaning of a request
      - **Router**
-     - :doc:`control-flow`
+     - :doc:`agent-orchestration/control-flow`
    * - Repeat several steps for every record
      - **Loop Over Items**
-     - :doc:`data-steps`
+     - :doc:`agent-orchestration/data-transformation`
    * - Combine two sets of records
      - **Merge**
-     - :doc:`data-steps`
+     - :doc:`agent-orchestration/data-transformation`
    * - Ask a person before continuing
      - **Human Approval**
-     - :doc:`human-in-the-loop`
+     - :doc:`safety-guardrails/human-in-the-loop`
    * - Run an existing pipeline at a fixed point
      - **Workflow Execution**
-     - :doc:`workflows-as-tools`
+     - :doc:`tools-integrations/workflows-as-tools`
    * - Return the result to the caller
      - **Output**
      - The Output section below
@@ -74,7 +74,7 @@ Configure one step at a time
    optional advanced settings alone until you have a reason to change them.
 #. **Check the data.** For an App Action read, use **Load the fields** and
    inspect a sample. Click fields in **What arrives here** instead of guessing
-   their names. See :doc:`passing-data`.
+   their names. See :doc:`agent-orchestration/passing-data`.
 #. **Connect the next step.** For a branch or a loop, choose the correct outlet
    rather than drawing every wire from the same place.
 #. **Save and try a small input.** Inspect the step's result, not only the
@@ -128,7 +128,7 @@ any word. Click a node or drag it onto the canvas to add it.
 
 Every node dialog has the same layout: the settings on the right, and **What
 arrives here** on the left - the fields of the records reaching the node, which
-you click instead of typing. See :doc:`/agentic-ai-guide/passing-data`.
+you click instead of typing. See :doc:`/agentic-ai-guide/agent-orchestration/passing-data`.
 
 .. tip::
 
@@ -153,7 +153,7 @@ reads.
    :alt: The Trigger drawer asking How does this agent start
    :width: 480px
 
-Covered in full on :doc:`/agentic-ai-guide/triggers`.
+Covered in full on :doc:`/agentic-ai-guide/triggers-automation/triggers`.
 
 **Usually gets wrong:** leaving an event trigger's **N** (nothing new) outlet
 wired to steps that expect records. Leave it unwired and quiet checks simply end.
@@ -241,16 +241,16 @@ Its configuration is split across six tabs.
        AGENTS.md source.
    * - **Workflow Configuration**
      - Saved workflows this node may run as tools -
-       :doc:`/agentic-ai-guide/workflows-as-tools`.
+       :doc:`/agentic-ai-guide/tools-integrations/workflows-as-tools`.
    * - **Context**
-     - Knowledge and retrieval - :doc:`/agentic-ai-guide/rag-knowledge`.
+     - Knowledge and retrieval - :doc:`/agentic-ai-guide/building-agents/rag-knowledge`.
    * - **Skills Registry**
-     - Reusable instruction files - :doc:`/agentic-ai-guide/skills`.
+     - Reusable instruction files - :doc:`/agentic-ai-guide/building-agents/skills`.
    * - **MCP Registry**
-     - Tools from MCP servers - :doc:`/agentic-ai-guide/mcp-servers`.
+     - Tools from MCP servers - :doc:`/agentic-ai-guide/tools-integrations/mcp-servers`.
 
 The **+ Tool** badge on the node on the canvas attaches tools - connectors,
-built-in tools, workflows - straight to it (:doc:`/agentic-ai-guide/tools-actions`).
+built-in tools, workflows - straight to it (:doc:`/agentic-ai-guide/tools-integrations/tools-connectors`).
 
 **Agent Instruction** is where you say what this node does. Inside a loop, the
 instruction can name the current record with ``${...}`` references - here the
@@ -310,7 +310,7 @@ The **Supervisor Instruction** is the whole job. Name each specialist and say
    :width: 100%
 
 **Usually gets wrong:** a prompt that names the specialists without describing
-them. Use a :doc:`Router </agentic-ai-guide/control-flow>` instead when you only
+them. Use a :doc:`Router </agentic-ai-guide/agent-orchestration/control-flow>` instead when you only
 need plain N-way routing and no delegation.
 
 A2A Agent
@@ -359,7 +359,7 @@ app, the action, then the details.
    :alt: The App Action drawer listing what Google Sheets can do
    :width: 480px
 
-Covered in full on :doc:`/agentic-ai-guide/app-actions`.
+Covered in full on :doc:`/agentic-ai-guide/tools-integrations/app-actions`.
 
 **Common mistake:** assuming that a model must choose every operation. Use
 an App Action for required reads and writes. For a sensitive send or write,
@@ -378,7 +378,7 @@ Cloud Storage or Azure.
    :alt: The Read/Write Files drawer asking Read files or Write a file
    :width: 480px
 
-Covered in full on :doc:`/agentic-ai-guide/files`.
+Covered in full on :doc:`/agentic-ai-guide/tools-integrations/files-documents`.
 
 Email Notification
 ~~~~~~~~~~~~~~~~~~
@@ -394,7 +394,7 @@ type; ``ai`` has the model draft the message from the **System Prompt** and what
 arrives. The address may be a reference such as ``${digest_recipient}``.
 
 **Use it** on the **Approved** branch of an approval, or to tell someone a
-scheduled run failed - see :doc:`/agentic-ai-guide/schedule-agents`. To send
+scheduled run failed - see :doc:`/agentic-ai-guide/triggers-automation/schedule-agents`. To send
 from a specific Outlook or Gmail mailbox, with attachments or replies, use an
 App Action instead.
 
@@ -491,7 +491,7 @@ Pick the workflow; **What this workflow does** shows its steps in the order
 they run, with **Open workflow** to look inside. Then pass values into its
 parameters. Its first output row is published the same way an agent's answer
 is, so a downstream Condition reads it identically. See
-:doc:`/agentic-ai-guide/workflows-as-tools`.
+:doc:`/agentic-ai-guide/tools-integrations/workflows-as-tools`.
 
 MCP Tool
 ~~~~~~~~
@@ -505,13 +505,13 @@ in the flow.
 
 Choose the **MCP Connection**, click **Fetch Tools**, then pick the **Tool**.
 Selecting one fills in an argument template you can edit; arguments can hold
-references such as ``${inputs.topic}``. See :doc:`/agentic-ai-guide/mcp-servers`.
+references such as ``${inputs.topic}``. See :doc:`/agentic-ai-guide/tools-integrations/mcp-servers`.
 
 Control Flow
 ------------
 
 These decide where a run goes next. Full worked examples are on
-:doc:`/agentic-ai-guide/control-flow` and :doc:`/agentic-ai-guide/human-in-the-loop`.
+:doc:`/agentic-ai-guide/agent-orchestration/control-flow` and :doc:`/agentic-ai-guide/safety-guardrails/human-in-the-loop`.
 
 Human Approval
 ~~~~~~~~~~~~~~
@@ -609,7 +609,7 @@ and free.
      - What is returned when a rule trips.
 
 **Use it** before an Agent to guard the input, after one to guard the output, or
-both. See :doc:`/agentic-ai-guide/security-guardrails`.
+both. See :doc:`/agentic-ai-guide/safety-guardrails/security-guardrails`.
 
 Data Transformation
 -------------------
@@ -646,8 +646,8 @@ records match your description.
    * - **Code**
      - Your own Python or JavaScript function.
 
-All ten are covered on :doc:`/agentic-ai-guide/data-steps` and
-:doc:`/agentic-ai-guide/code-node`.
+All ten are covered on :doc:`/agentic-ai-guide/agent-orchestration/data-transformation` and
+:doc:`/agentic-ai-guide/tools-integrations/code-node`.
 
 Documentation
 -------------
@@ -669,5 +669,5 @@ and how to try it.
 Next: put nodes together
 ------------------------
 
-:doc:`/agentic-ai-guide/multi-agent-orchestration` shows how these fit together
+:doc:`/agentic-ai-guide/agent-orchestration/orchestration-overview` shows how these fit together
 on the canvas.

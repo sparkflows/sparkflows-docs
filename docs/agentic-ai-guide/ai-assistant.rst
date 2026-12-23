@@ -76,7 +76,7 @@ Fill in the dialog
        than one.
    * - **Gen AI Connection** *(required)*
      - The model connection the assistant runs on. It must already exist - see
-       :doc:`/agentic-ai-guide/connections`.
+       :doc:`/agentic-ai-guide/quick-start/model-connections`.
    * - **Generation Mode**
      - ``Default`` or ``Skill Files``. See below.
    * - **MCP Connection**
@@ -106,7 +106,7 @@ builds, pick one of your MCP connections here.
    :alt: The MCP Connection dropdown listing the configured MCP servers
    :width: 720px
 
-See :doc:`/agentic-ai-guide/mcp-servers` for how these connections are created.
+See :doc:`/agentic-ai-guide/tools-integrations/mcp-servers` for how these connections are created.
 
 Test it, then save
 ~~~~~~~~~~~~~~~~~~
@@ -140,7 +140,7 @@ that entity everywhere. Delete it to go back to the built-in bundle.
 
    These are the assistant's own skill bundles and are separate from the
    project skills your agents use at run time - see
-   :doc:`/agentic-ai-guide/skills`.
+   :doc:`/agentic-ai-guide/building-agents/skills`.
 
 .. _ai-assistant-where:
 
@@ -291,11 +291,11 @@ classifies the ticket, a **Condition** that splits urgent from routine, an
    The assistant builds the *shape* of the agent. You still finish it:
 
    * pick the model on the Agent node - see
-     :doc:`/agentic-ai-guide/models-prompts`;
+     :doc:`/agentic-ai-guide/building-agents/models-prompts`;
    * add the tools it needs - the node shows **no tools yet** until you do, see
-     :doc:`/agentic-ai-guide/tools-actions`;
+     :doc:`/agentic-ai-guide/tools-integrations/tools-connectors`;
    * check the condition and the notification settings - see
-     :doc:`/agentic-ai-guide/control-flow`.
+     :doc:`/agentic-ai-guide/agent-orchestration/control-flow`.
 
 Step 5: Build an analytics app from a database table
 ----------------------------------------------------
@@ -400,7 +400,7 @@ before anyone else uses it.
      - An Agent node with no model cannot run; one with no tools can only talk.
    * - Guardrails
      - Anything customer-facing should go through
-       :doc:`/agentic-ai-guide/security-guardrails`.
+       :doc:`/agentic-ai-guide/safety-guardrails/security-guardrails`.
    * - A real run
      - Execute it once with representative input and read the output yourself.
 
@@ -408,5 +408,5 @@ Next: test and ship
 -------------------
 
 Once the generated workflow or agent looks right, go to
-:doc:`/agentic-ai-guide/evaluate-agents` to test its behaviour properly, then
-:doc:`/agentic-ai-guide/deploy-agents` to put it in front of users.
+:doc:`/agentic-ai-guide/deploy-monitor/evaluate-agents` to test its behaviour properly, then
+:doc:`/agentic-ai-guide/deploy-monitor/deploy-agents` to put it in front of users.

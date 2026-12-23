@@ -378,12 +378,12 @@ than one if you are connecting different Google accounts.
 
 There are two ways, and the connection works for both:
 
-* **As a fixed step** - add an :doc:`App Action </agentic-ai-guide/app-actions>`,
+* **As a fixed step** - add an :doc:`App Action </agentic-ai-guide/tools-integrations/app-actions>`,
   pick Gmail, Google Sheets, Google Docs, Google Calendar or Google Drive, then
   the connection.
 * **As a tool the model decides to use** - in Agent Studio or an Agent Node,
   add the Google connector as a tool, select the connection, and tick only the
-  operations the agent may perform (:doc:`/agentic-ai-guide/tools-actions`).
+  operations the agent may perform (:doc:`/agentic-ai-guide/tools-integrations/tools-connectors`).
 
 Save the agent and test it with a simple request, such as *read my Interview
 Notes document*.

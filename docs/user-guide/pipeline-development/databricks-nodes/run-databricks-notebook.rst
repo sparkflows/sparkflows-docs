@@ -1,5 +1,5 @@
 Run Databricks Notebook
-=========
+=======================
 **Run Databricks Notebook** node can be used to execute a **Databricks Notebook** in a **Databricks Cluster** by using the details in configuration.
 
 **Run Databricks Notebook** node can be configured as below:

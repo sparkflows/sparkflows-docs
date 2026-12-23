@@ -11,7 +11,7 @@ S3 sensor
 *   **Task Name:** Enter Unique name of the task in the Airflow DAG.
 *   **Poke Interval:** Enter poke interval value in seconds.
 * 	**Timeout:** Enter a Timeout value in seconds.
-*   **Soft Fail:** Select a Soft Faile from the drop down as either True or False.
+*   **Soft Fail:** Pick True or False from the list.
 *   **Retries:** Enter a value for the number of retries.
 *   **Wildcard Match:** Select a value from the dropdown either as True or False. It indicates whether the bucket_key should be interpreted as a Unix wildcard pattern.
 *   **Bucket Key:** Enter the key being waited on.

@@ -1,5 +1,5 @@
 Databricks Run Now
-=========
+==================
 **Databricks Run Now** node can be used to execute an existing **Databricks Job**. If Databricks Job was used to run a Notebook then same would be executed. It doesn't create a new Job. It uses the same cluster info as earlier.
 
 **Databricks Run Now** node can be configured as below:

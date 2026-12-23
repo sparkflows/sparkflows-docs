@@ -1,21 +1,20 @@
 EMR Nodes
 =========
-This document outlines the various nodes that can be added to a Pipeline in Sparkflows.
+This page lists the nodes you can add to a pipeline in Sparkflows. The nodes you see in the pipeline editor depend on whether Airflow is turned on.
 
-Various nodes can be added to a Pipeline. Some of them are listed below:
+Without Airflow, the node list has the **Workflow**, **Sticky Note** and **Trigger Next Pipeline** nodes.
 
-*	**Workflow** node can be added to a Pipeline to execute a Workflow. A Workflow node can be connected to another Workflow node thus forming a series of workflows that can be executed one after another.
+* **Workflow** node runs a workflow from your project. You can connect one Workflow node to another to run a series of workflows one after another.
 
-.. note:: Workflow node is available only when Airflow Server is not configured.
+.. note:: The Workflow node is available only when no Airflow server is set up.
 
-
-Below is an example of a Pipeline with multiple Workflows.
+Here is a pipeline with three Workflow nodes connected one after another.
 
 .. figure:: ../../../_assets/user-guide/pipeline/create-pipeline-new.png
-   :alt: Pipeline
-   :width: 60%
+   :alt: Pipeline editor with three Workflow nodes connected in a row
+   :width: 100%
 
-Below is a list of nodes available when **Airflow** is enabled:
+When **Airflow** is turned on, you can add these nodes:
 
 .. grid:: 1 2 2 2
    :gutter: 3

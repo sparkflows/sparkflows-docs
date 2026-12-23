@@ -1,5 +1,5 @@
 XML Parser
-=========
+==========
 **XML Parser** node can be used as Lego Block: Execute Generic XML Parser (a wrapper around Spark XML).
 
 **XML Parser** can be configured as below:
@@ -11,7 +11,7 @@ XML Parser
 *   **Task Name:** Enter Unique name of the task in the Airflow DAG.
 *   **Step Name:** Enter name for the EMR step.
 * 	**Cluster ID:** Enter a Cluster ID.
-*   **Action On Failure:** Select an action from the list that can be teaken on failure.
+*   **Action On Failure:** Select an action from the list to take when the step fails.
 *   **Deploy Mode:** Select a Deployment mode either as Cluster or Client.
 *   **Jars:** Add comma separated jars that would be used during execution.
 *   **Files:** Add comma separated list of files to be placed on the working directory of each executor.

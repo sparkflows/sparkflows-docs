@@ -1,5 +1,5 @@
 Create Databricks Cluster
-=========
+=========================
 **Create Databricks Cluster** node creates a new **Databricks Cluster** by using the details in configuration and passes the Cluster id to the next step.
 
 **Create Databricks Cluster** node can be configured as below:

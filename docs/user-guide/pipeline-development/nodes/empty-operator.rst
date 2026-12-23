@@ -1,5 +1,5 @@
 Empty Operator
-=========
+==============
 **Empty Operator** node can be used to create an Empty Operator.
 
 **Empty Operator** can be configured as below:

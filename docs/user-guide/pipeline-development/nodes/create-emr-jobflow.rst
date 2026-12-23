@@ -1,5 +1,5 @@
 Create EMR Jobflow
-=========
+==================
 **Create EMR Jobflow** node creates a new EMR Jobflow by using the details in configuration and passes the EMR id to the next step.
 
 **Create EMR Jobflow** can be configured as below:
@@ -13,6 +13,6 @@ Create EMR Jobflow
 *   **Release Label:** Enter comma separated Release Label values.
 *   **Log URI:** Enter the Log URI path.
 *   **Application:** Enter the Application Name.
-*   **Jobflow Roke:** Enter the IAM role that specified when Jobflow was created.
+*   **Jobflow Role:** Enter the IAM role given when the job flow was created.
 *   **Service Role:** Enter the IAM role that is assumed by the Amazon EMR service to access AWS resources.
 *   **AWS Connection ID:** Enter AWS Connection ID to be used.

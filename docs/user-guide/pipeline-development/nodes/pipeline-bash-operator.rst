@@ -1,5 +1,5 @@
 Bash Operator
-=========
+=============
 **Bash Operator** node can be used to execute the commands depending on the selected trigger rule.
 
 **Bash Operator** can be configured as below:

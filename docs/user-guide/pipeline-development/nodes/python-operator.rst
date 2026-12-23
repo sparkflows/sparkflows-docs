@@ -1,5 +1,5 @@
 Python Operator
-=========
+===============
 **Python Operator** node can be used to execute python code using python operator.
 
 **Python Operator** can be configured as below:

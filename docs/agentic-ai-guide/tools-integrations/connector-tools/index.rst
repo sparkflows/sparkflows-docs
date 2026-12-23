@@ -106,7 +106,7 @@ Messaging and email
      </article>
      <article class="tutorial-card tool-card">
        <div class="tool-card-head"><img src="../../../_static/img/tools/mail_tools.svg" alt=""><h3><a href="email-imap-smtp.html">Email (IMAP and SMTP)</a></h3></div>
-       <div class="tool-chips"><span class="tool-chip is-new">New</span><span class="tool-chip">Agent tool only</span></div>
+       <div class="tool-chips"><span class="tool-chip">Agent tool only</span></div>
        <p>Read, search, move and reply to email in any IMAP mailbox.</p>
        <p class="tutorial-tools">12 tools · 5 read, 7 write<br>Email connection · host and password</p>
      </article>
@@ -125,7 +125,7 @@ CRM and commerce
      </article>
      <article class="tutorial-card tool-card">
        <div class="tool-card-head"><img src="../../../_static/img/tools/stripe.svg" alt=""><h3><a href="stripe.html">Stripe</a></h3></div>
-       <div class="tool-chips"><span class="tool-chip is-new">New</span><span class="tool-chip">Agent tool only</span></div>
+       <div class="tool-chips"><span class="tool-chip">Agent tool only</span></div>
        <p>Look up customers, invoices, subscriptions, charges and the balance.</p>
        <p class="tutorial-tools">14 tools · 11 read, 3 write<br>Stripe connection · Secret Key</p>
      </article>
@@ -139,7 +139,7 @@ Developer and work tracking
    <div class="tutorial-grid tool-grid tool-grid-3">
      <article class="tutorial-card tool-card">
        <div class="tool-card-head"><img src="../../../_static/img/tools/github.svg" alt=""><h3><a href="github.html">GitHub</a></h3></div>
-       <div class="tool-chips"><span class="tool-chip is-new">New</span><span class="tool-chip">Agent tool only</span></div>
+       <div class="tool-chips"><span class="tool-chip">Agent tool only</span></div>
        <p>Work with issues, pull requests, files, workflows and releases.</p>
        <p class="tutorial-tools">31 tools · 17 read, 14 write<br>GitHub connection · Access Token</p>
      </article>
@@ -150,7 +150,7 @@ Developer and work tracking
      </article>
      <article class="tutorial-card tool-card">
        <div class="tool-card-head"><img src="../../../_static/img/tools/notion.svg" alt=""><h3><a href="notion.html">Notion</a></h3></div>
-       <div class="tool-chips"><span class="tool-chip is-new">New</span><span class="tool-chip">Agent tool only</span></div>
+       <div class="tool-chips"><span class="tool-chip">Agent tool only</span></div>
        <p>Search pages and databases, query rows, add pages and content.</p>
        <p class="tutorial-tools">13 tools · 7 read, 6 write<br>Notion connection · Integration Token</p>
      </article>
@@ -179,7 +179,7 @@ Databases
      </article>
      <article class="tutorial-card tool-card">
        <div class="tool-card-head"><img src="../../../_static/img/tools/database.svg" alt=""><h3><a href="sql-database.html">SQL Database</a></h3></div>
-       <div class="tool-chips"><span class="tool-chip is-new">New</span><span class="tool-chip">Agent tool only</span></div>
+       <div class="tool-chips"><span class="tool-chip">Agent tool only</span></div>
        <p>Work with any SQL database: read and write rows, run SQL, manage tables.</p>
        <p class="tutorial-tools">18 tools · 8 read, 10 write<br>Database connection</p>
      </article>

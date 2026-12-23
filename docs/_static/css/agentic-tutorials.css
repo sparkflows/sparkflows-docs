@@ -242,7 +242,6 @@
     white-space: nowrap;
 }
 
-.tool-chip.is-new,
 .tool-op-kind {
     border-color: var(--sf-tip-border);
     background: var(--sf-tip-bg);
@@ -593,7 +592,6 @@ html[data-theme="dark"] .tool-chip {
     border-color: var(--sf-accent-border);
 }
 
-html[data-theme="dark"] .tool-chip.is-new,
 html[data-theme="dark"] .tool-op-kind {
     color: var(--sf-tip-text);
     background: var(--sf-tip-bg);

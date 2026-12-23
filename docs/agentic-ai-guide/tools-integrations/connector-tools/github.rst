@@ -15,7 +15,6 @@ GitHub Tools
      <div><dt>Reads / writes</dt><dd>17 / 14</dd></div>
      <div><dt>Available as</dt><dd>Agent tool only</dd></div>
      </dl>
-     <div class="tool-chips"><span class="tool-chip is-new">New</span></div>
    </div>
 
 .. container:: tutorial-intro

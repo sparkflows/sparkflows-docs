@@ -23,6 +23,7 @@
   var ICON_COPY = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
   var ICON_CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>';
   var ICON_CHEVRON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>';
+  var ICON_CLOSE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>';
 
   /* ---------- Colour mode ---------- */
   function initTheme() {
@@ -153,6 +154,75 @@
       table.parentNode.insertBefore(wrap, table);
       wrap.appendChild(table);
       table.classList.add("sf-wrapped");
+    });
+  }
+
+  /* ---------- Images: open in a viewer with a close button ---------- */
+  function initImageViewer() {
+    var images = Array.prototype.filter.call(document.querySelectorAll(".sf-article img"), function (img) {
+      var link = img.closest("a");
+      return !img.closest(".sd-card") && (!link || link.classList.contains("image-reference"));
+    });
+    if (!images.length) return;
+
+    var viewer = document.createElement("div");
+    viewer.className = "sf-viewer";
+    viewer.hidden = true;
+    viewer.setAttribute("role", "dialog");
+    viewer.setAttribute("aria-modal", "true");
+    viewer.setAttribute("aria-label", "Image");
+    viewer.innerHTML = '<button type="button" class="sf-viewer-close">' + ICON_CLOSE + "<span>Close</span></button>" +
+      '<div class="sf-viewer-stage"><img alt=""></div>';
+    document.body.appendChild(viewer);
+    var full = viewer.querySelector("img");
+    var stage = viewer.querySelector(".sf-viewer-stage");
+    var closeBtn = viewer.querySelector(".sf-viewer-close");
+    var opener = null;
+
+    function open(img, trigger) {
+      opener = trigger;
+      full.src = img.currentSrc || img.src;
+      full.alt = img.alt;
+      viewer.classList.remove("zoomed");
+      viewer.hidden = false;
+      document.body.classList.add("sf-viewer-open");
+      closeBtn.focus();
+    }
+
+    function close() {
+      viewer.hidden = true;
+      full.removeAttribute("src");
+      document.body.classList.remove("sf-viewer-open");
+      if (opener) opener.focus({ preventScroll: true });
+    }
+
+    images.forEach(function (img) {
+      var link = img.closest("a");
+      var trigger = link || img;
+      img.classList.add("sf-zoomable");
+      if (!link) {
+        img.tabIndex = 0;
+        img.setAttribute("role", "button");
+        img.addEventListener("keydown", function (e) {
+          if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(img, img); }
+        });
+      }
+      trigger.addEventListener("click", function (e) {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        e.preventDefault();
+        open(img, trigger);
+      });
+    });
+
+    closeBtn.addEventListener("click", close);
+    stage.addEventListener("click", function (e) {
+      if (e.target !== full) close();
+      else viewer.classList.toggle("zoomed");
+    });
+    document.addEventListener("keydown", function (e) {
+      if (viewer.hidden) return;
+      if (e.key === "Escape") close();
+      else if (e.key === "Tab") { e.preventDefault(); closeBtn.focus(); }
     });
   }
 
@@ -444,6 +514,7 @@
     initSidebar();
     initCode();
     initTables();
+    initImageViewer();
     initScrollspy();
     initFeedback();
     initSearch();

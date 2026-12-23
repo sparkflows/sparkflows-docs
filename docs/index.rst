@@ -1,16 +1,14 @@
 Get Started with Sparkflows
 ===========================
 
-Sparkflows makes it incredibly fast and easy to do Self-Serve Data Preparation and Advanced Analytics. With the power of Sparkflows at your hands, seamlessly find value from your data and scale to Petabytes of data.
-
-Install on the cloud, on-premise or even on your laptop. Sparkflows seamlessly integrates with the most complex of Enterprise Environments.
-
-This documentation provides how-to guidance and reference information for data analysts, data scientists, and data engineers working on the Sparkflows Product. Teams can easily collaborate with each other.
+Sparkflows is one place to prepare data, build machine learning models, and
+create AI agents and apps, with little or no code. It runs on your computer, on
+your own servers or in the cloud.
 
 Get started on your computer
 ----------------------------
 
-Install Sparkflows on your own Windows computer or Mac, connect it to a free LLM, try the sample agents and apps that come with it, and build your first agent and app.
+Install Sparkflows on your own Windows computer or Mac, connect an LLM, try the sample agents and apps that come with it, and build your first agent and app.
 
 .. grid:: 1 2 2 3
    :gutter: 3
@@ -24,13 +22,13 @@ Install Sparkflows on your own Windows computer or Mac, connect it to a free LLM
 
       Download Sparkflows, install it and sign in.
 
-   .. grid-item-card:: Step 2: Connect a Free LLM
-      :link: getting-started-on-your-computer/connect-free-llm
+   .. grid-item-card:: Step 2: Connect an LLM
+      :link: connect-llm/index
       :link-type: doc
       :img-top: _assets/get-started/step-2-connect-llm.svg
       :img-alt: Illustration of connecting an LLM provider with an API key
 
-      Connect Sparkflows to a free LLM: Google Gemini, or an open model from OpenRouter, Groq or Ollama.
+      Connect OpenAI, Claude, Gemini, an open model or your own server. You can start for free.
 
    .. grid-item-card:: Step 3: Load Sample Agents
       :link: getting-started-on-your-computer/load-sample-agents
@@ -64,64 +62,57 @@ Install Sparkflows on your own Windows computer or Mac, connect it to a free LLM
 
       Build an app that runs your agent workflow.
 
-What Sparkflows does
---------------------
-
-Sparkflows provides the following features:
-
-* Connect to various data source
-* Perform ETL and Data Preparation
-* Profile and Clean Data
-* Measure Data Quality
-* Build ML Models using various ML engines
-* Deploy and execute the ML models
-* Build Reports and Dashboards
-* Build Analytical Applications
-
-Sparkflows supports both Batch and Streaming Jobs.
-
-
-Explore the docs
-----------------
+Already have Sparkflows?
+------------------------
 
 .. grid:: 1 2 2 3
    :gutter: 3
 
-   .. grid-item-card:: :octicon:`download` Installation
-      :link: installation/index
+   .. grid-item-card:: :octicon:`dependabot` Build AI agents
+      :link: agentic-ai-guide/quick-start/index
       :link-type: doc
 
-      Install and configure Sparkflows on-premise, in the cloud or on a laptop.
+      Go from connecting an LLM to a working agent in three steps.
 
-   .. grid-item-card:: :octicon:`dependabot` Agentic AI
-      :link: agentic-ai-guide/index
-      :link-type: doc
-
-      Build, orchestrate, govern and deploy enterprise AI agents.
-
-   .. grid-item-card:: :octicon:`book` User Guide
+   .. grid-item-card:: :octicon:`book` Work with data
       :link: user-guide/index
       :link-type: doc
 
-      Connect data, build pipelines, ML models, reports and apps.
+      Connect data, build workflows, ML models, reports and apps.
 
-   .. grid-item-card:: :octicon:`mortar-board` Tutorials
+   .. grid-item-card:: :octicon:`mortar-board` Follow a tutorial
       :link: tutorials/index
       :link-type: doc
 
       Step-by-step walkthroughs of common data and ML tasks.
 
-   .. grid-item-card:: :octicon:`gear` Operations
+   .. grid-item-card:: :octicon:`download` Install on a server
+      :link: installation/index
+      :link-type: doc
+
+      Install and configure Sparkflows for your team.
+
+   .. grid-item-card:: :octicon:`gear` Run and maintain
       :link: operations/index
       :link-type: doc
 
-      Run, maintain and back up a Sparkflows deployment.
+      Monitor, back up and upgrade a Sparkflows deployment.
 
-   .. grid-item-card:: :octicon:`code` REST API
+   .. grid-item-card:: :octicon:`code` Use the REST API
       :link: rest-api/index
       :link-type: doc
 
       Automate Sparkflows from other systems over HTTP.
+
+What Sparkflows does
+--------------------
+
+* Connects to databases, files, business apps and cloud storage
+* Prepares, cleans and profiles data, and checks its quality
+* Builds, deploys and runs machine learning models
+* Builds AI agents that use your data and your business apps
+* Creates reports, dashboards and apps
+* Runs both batch and streaming jobs
 
 Run Sparkflows on your platform
 ------------------------------
@@ -189,7 +180,7 @@ Run Sparkflows on your platform
    :caption: Get Started
 
    getting-started-on-your-computer/install-setup
-   getting-started-on-your-computer/connect-free-llm
+   Step 2: Connect an LLM <connect-llm/index>
    getting-started-on-your-computer/load-sample-agents
    getting-started-on-your-computer/build-first-agent
    getting-started-on-your-computer/load-sample-apps
@@ -198,15 +189,7 @@ Run Sparkflows on your platform
 .. toctree::
    :hidden:
    :maxdepth: 2
-   :caption: Deploy
-
-   installation/index
-   operations/index
-
-.. toctree::
-   :hidden:
-   :maxdepth: 2
-   :caption: Agentic AI
+   :caption: Agents
 
    agentic-ai-guide/index
 
@@ -234,6 +217,14 @@ Run Sparkflows on your platform
    tutorials/index
    how-to/index
    best-practices/index
+
+.. toctree::
+   :hidden:
+   :maxdepth: 2
+   :caption: Install & Deploy
+
+   installation/index
+   operations/index
 
 .. toctree::
    :hidden:

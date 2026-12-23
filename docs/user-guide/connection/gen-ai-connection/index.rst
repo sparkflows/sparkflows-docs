@@ -1,29 +1,48 @@
-GenerativeAI Connections
-===================
-Enable GenerativeAI Connections in Sparkflows:
+LLM Connections
+===============
 
-   * Login to Sparkflows application i.e **Sparkflows**.
-   * Go to  **Administration -> Configurations -> CONNECTION**.
-   * Enable Gen AI connection by setting the below parameter to **true** and save the configuration.
+An LLM connection lets agents, chatbots, apps and GenAI nodes use a language
+model. An administrator creates it once under **Administration**, then
+**Global/Group Connections**, and everyone can choose it by name.
 
-     ::
-   
-       connection.gen.ai.enabled : true
+Not sure which one to create? Start with :doc:`/connect-llm/index`.
 
-   * These connections can be created to interact with LLM model exposed via APIs.
+Set up a connection
+-------------------
 
+.. list-table::
+   :header-rows: 1
+   :widths: 40 60
 
+   * - Your model
+     - Steps
+   * - OpenAI
+     - :doc:`/connect-llm/openai`
+   * - Anthropic (Claude)
+     - :doc:`/connect-llm/anthropic`
+   * - Google Gemini
+     - :doc:`/connect-llm/google-gemini`
+   * - Azure OpenAI
+     - :doc:`/connect-llm/azure-openai`
+   * - Amazon Bedrock
+     - :doc:`/connect-llm/amazon-bedrock`
+   * - OpenRouter, Groq and other online providers
+     - :doc:`/connect-llm/open-models-online`
+   * - Your own server or a company gateway
+     - :doc:`/connect-llm/self-hosted`
+
+If you don't see LLM connections in Sparkflows, go to **Administration**, then
+**Configurations**, then **Connection**, set ``connection.gen.ai.enabled`` to
+``true`` and save.
+
+More details
+------------
 
 .. toctree::
-   :maxdepth: 2
+   :maxdepth: 1
 
-   open-ai.rst
-   azure.rst
-   gemini.rst
+   open-model-connections.rst
+   self-hosted-models.rst
    nvidia.rst
    databricks-llm.rst
    palm-api.rst
-   bedrock.rst
-   open-model-connections.rst
-   self-hosted-models.rst
-

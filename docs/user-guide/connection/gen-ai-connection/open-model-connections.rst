@@ -7,7 +7,7 @@ You choose the provider from a list and Sparkflows fills in the address. If your
 
 .. tip::
 
-   New to this? :doc:`/getting-started-on-your-computer/connect-free-llm` connects a free open model step by step.
+   New to this? Follow :doc:`/connect-llm/open-models-online` or :doc:`/connect-llm/self-hosted` step by step.
 
 .. contents:: On this page
    :local:

@@ -132,7 +132,7 @@ Sparkflows can be installed to run independenly on Windows.
 
 
 Installation Steps of Sparkflows with H2 DB
-----------------------------------------------
+++++++++++++++++++++++++++++++++++++++++++++++
 
 * Download the fire tgz file from:
 
@@ -177,7 +177,7 @@ Stopping Sparkflows
 =================
 
 Stopping the Fire Server
-------------------------
+++++++++++++++++++++++++
 
 Stop the Fire Server with the below::
 
@@ -185,7 +185,7 @@ Stop the Fire Server with the below::
 
 
 Stopping Fire Helper Processes
--------------
+++++++++++++++++++++++++++++++
 
 Stop Fire helper processes with the below::
 

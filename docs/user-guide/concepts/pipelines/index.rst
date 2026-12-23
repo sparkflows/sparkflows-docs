@@ -1,52 +1,52 @@
 Pipeline
 ========
 
-Fire supports Pipelines. Pipelines allow running workflows in a defined order.
+A pipeline runs workflows in the order you set.
 
 Pipeline List
 -------------
 
-The **Pipeline tab** displays the list of Pipelines for the current Application.
+Open a project and click **Pipelines** in the left menu. The **Pipelines** tab lists the pipelines in the project.
 
    .. figure:: ../../../_assets/user-guide/fire-concepts/pipeline/pipeline-tab.png
-      :alt: Pipeline List
-      :width: 65%
+      :alt: Pipelines tab of a project with two pipelines and the Run, view, edit and delete buttons in each row
+      :width: 100%
 
 Creating a Pipeline
 --------------------
 
-Each Application now allows creating Pipelines.
+Each project can have pipelines. Click **Create** on the **Pipelines** tab to open the pipeline editor.
 
-Below is an example Pipeline with 3 Workflows.
+Below is an example pipeline with three workflows.
 
-   .. figure:: ../../../_assets/user-guide/fire-concepts/pipeline/pipeline-example.png
-      :alt: Pipeline
-      :width: 65%
-   
-   
+   .. figure:: ../../../_assets/user-guide/pipeline/create-pipeline-new.png
+      :alt: Pipeline editor with three Workflow nodes on the canvas
+      :width: 100%
+
+Each workflow in a pipeline is a **Workflow** node. Double-click a node to open its settings. Pick the workflow to run in **Workflow**, and choose when it runs in **Trigger Rule**. You can also add **Spark Conf**, **Notes** and **Parameters**.
+
+   .. figure:: ../../../_assets/user-guide/pipeline/pipeline-workflow-node.png
+      :alt: Workflow node settings with the Workflow, Spark Conf, Trigger Rule, Notes and Parameters fields
+      :width: 100%
+
 Executing a Pipeline
 --------------------
 
-Pipelines can be executed like workflows. When a Pipeline is executed, its execution is submitted to Airflow.
+You run a pipeline much like a workflow. When an Airflow server is set up, Sparkflows sends the pipeline run to Airflow.
 
-The **Pipeline tab** displays the list of Pipelines for the current Application.
+On the **Pipelines** tab, click **Run** in the row of the pipeline. The **Execute Pipeline** page opens.
 
-   .. figure:: ../../../_assets/user-guide/fire-concepts/pipeline/pipeline-tab.png
-      :alt: Pipeline List
-      :width: 65%
-   
-Clicking on the **Execute** Action icon opens the Pipeline Execute Page.
+   .. figure:: ../../../_assets/user-guide/pipeline-execute-new.png
+      :alt: Execute Pipeline page with the overall progress, the node queue, the core configuration and the Execute button
+      :width: 100%
 
-   .. figure:: ../../../_assets/user-guide/fire-concepts/pipeline/pipeline-execute-page.png
-      :alt: Pipeline Execute
-      :width: 65%
-   
+Click **Execute** to start the run.
+
 Pipeline Execution
 ------------------
 
-Once a Pipeline is fired, its details are visible in **Pipeline Executions** page.
+After you run a pipeline, you can find the run on the **Executions** tab of the **Pipelines** page.
 
-   .. figure:: ../../../_assets/user-guide/fire-concepts/pipeline/pipeline-executions-page.png
-      :alt: Pipeline Execution
-      :width: 65%
-   
+   .. figure:: ../../../_assets/user-guide/pipeline/pipeline-execution-new.png
+      :alt: Executions tab of the Pipelines page with the search box, the All Executions filter and the refresh button
+      :width: 100%

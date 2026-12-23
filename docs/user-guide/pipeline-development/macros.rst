@@ -2,19 +2,18 @@
 Airflow MACRO Usage
 -------------------
 
-A macro is a variable that can be expanded into a string at runtime. Macros allow for dynamic template generation and can be used to insert values into the SQL code for a ``SQLOperator`` or the command for a ``BashOperatorAirflow``. 
+A macro is a variable that Airflow turns into a value when the pipeline runs. You can use macros to put values into the SQL code of a ``SQLOperator`` or the command of a ``BashOperatorAirflow``.
 
-Macros can be used in sparkflows pipelines. Any of the predefined Airflow Macros can be used as listed in the documentation https://airflow.apache.org/macros.html#default-variables
+You can use macros in Sparkflows pipelines that run on Airflow. Any of the built-in Airflow macros listed in the Airflow documentation can be used: https://airflow.apache.org/docs/apache-airflow/stable/templates-ref.html
 
-``{{ prev_ds_nodash }}`` is an example of specifying a macro inside a value as follows:  ``"s3://fre-sample-data/ouput/outputIngestion/dt={{ prev_ds_nodash }}".``
+For example, this value uses the ``{{ prev_ds_nodash }}`` macro: ``"s3://fire-sample-data/output/outputIngestion/dt={{ prev_ds_nodash }}"``.
 
 
 
 Default Variables
-======
+=================
 
-The Airflow engine passes the below variables by default that are accessible
-in all templates
+Airflow passes the variables below by default. You can use them in all templates.
 
 =====================================   ====================================
 Variable                                Description
@@ -50,7 +49,7 @@ Variable                                Description
 ``{{ ti }}``                            Same as ``{{ task_instance }}``
 ``{{ params }}``                        A reference to the user-defined params dictionary which can be overridden by
                                         the dictionary passed through ``trigger_dag -c`` if you enabled
-                                        ``dag_run_conf_overrides_params` in ``airflow.cfg``
+                                        ``dag_run_conf_overrides_params`` in ``airflow.cfg``
 ``{{ var.value.my_var }}``              Global defined variables represented as a dictionary
 ``{{ var.json.my_var.path }}``          Global defined variables represented as a dictionary
                                         with deserialized JSON object, append the path to the
@@ -71,14 +70,14 @@ Variable                                Description
    :alt: Macros
    :width: 30%
    
-   In the command below, the airflow macros are encapsulated in double curly braces to get the current execute date.
+   In the command below, the Airflow macro is put inside double curly braces to get the run date.
    
    ``spark-submit,--master,yarn,--deploy-mode,client,--class,com.fire.SparkApp,s3://fire-sample-data/jar/fire-xml-parse-1.0-jar-with-dependencies.jar,--pipelineName,TestCustomXMLParser,--inputXmlLocation,s3://fire-sample-data/input/,--outputFormat,parquet,--outputLocation,s3://fire-sample-data/output/test/ --date {{execution_date.strftime('%Y%m%d') }}``
 
 
 Onboarding new Pipeline nodes
-=====
+=============================
 
-New custom nodes can be onboarded onto Sparkflows for specific actions. The steps to do the same is layed out in the link below:
+You can add your own custom pipeline nodes to Sparkflows for specific tasks. The steps are described here:
 
-https://docs.sparkflows.io/en/latest/developer-guide/pipeline-node.html
+:doc:`/developer-guide/pipeline-node`

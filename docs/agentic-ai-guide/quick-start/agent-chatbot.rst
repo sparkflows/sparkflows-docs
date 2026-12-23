@@ -1,5 +1,5 @@
-Step 3: Turn an Agent into a Chatbot
-====================================
+Step 3: Turn Your Agent into a Chatbot
+======================================
 
 A saved agent is useful to you. A **chat assistant** makes it useful to
 everyone else - colleagues get a chat window, not a builder screen.

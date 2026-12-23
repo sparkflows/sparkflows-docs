@@ -1,12 +1,12 @@
-Step 1: Create a Connection
-===========================
+Connections: How Agents Reach Models and Apps
+=============================================
 
-Before you can build an agent you need at least one thing: a **connection to a
-language model**. A connection is a stored credential - agents reference it by
-name, and the platform supplies the secret at run time.
+A **connection** stores the address and the key or password of something your
+agents use: an LLM, a database, or an app such as Slack. Agents refer to it by
+name and never see the secret.
 
-That separation is the point. You can share an agent without sharing a
-password, and rotate a password without touching a single agent.
+So you can share an agent without sharing a password, and change a password
+without editing any agent.
 
 .. note::
 
@@ -24,21 +24,19 @@ connection you can use, with its type (``azureOpenAI``, ``mysql``,
 ``postgresql``, ``mcp``, ``salesforce``, ``pinecone`` …) and the group it
 belongs to.
 
-Click **Add Connection** to start the three-step wizard.
+Add a connection
+----------------
 
-Step 1: Pick the connector
---------------------------
+Click **Add Connection**. The window has three steps:
 
-Connectors are grouped by what they are for. For an agent's model, choose the
-**LLM** category.
+#. **Select Connector**: pick a category, then what you want to connect to.
+#. **Configure**: give the connection a clear name and fill in the form.
+#. **Preview & Save**: click **Test Connection**. When it succeeds, click
+   **Save**.
 
-.. figure:: ../../_assets/agentic-ai-guide/connections/01-add-connection.png
-   :alt: Add Connection wizard with the LLM category selected
-   :width: 85%
-
-   Select **LLM** to narrow the list to connections used by agents.
-
-The other categories are for the rest of what agents reach:
+.. figure:: /_assets/connect-llm/llm-tab.png
+   :alt: The Add Connection window with the categories All, Storage, Compute, LLM, Vector DB, API, Agent and Tools
+   :width: 65%
 
 .. list-table::
    :header-rows: 1
@@ -47,12 +45,12 @@ The other categories are for the rest of what agents reach:
    * - Category
      - Use it for
    * - **LLM**
-     - The model that powers every agent. **Start here.**
+     - The model that powers every agent. **Start here:** :doc:`/connect-llm/index`.
    * - **Storage**
      - Databases and file stores an agent reads or writes.
    * - **Vector DB**
-     - Pinecone, FAISS, Milvus, Weaviate - needed for
-       :doc:`Knowledge / RAG </agentic-ai-guide/building-agents/rag-knowledge>`.
+     - Pinecone, FAISS, Milvus, Weaviate. Needed for
+       :doc:`Knowledge </agentic-ai-guide/building-agents/rag-knowledge>`.
    * - **API**
      - HTTP endpoints.
    * - **Agent**
@@ -60,56 +58,12 @@ The other categories are for the rest of what agents reach:
    * - **Compute**
      - External compute for workflows an agent runs.
 
-Step 2: Fill in the details
----------------------------
-
-Each connector asks for the settings it needs. For an Azure OpenAI connection,
-the form includes the endpoint, deployment name, API version and credential.
-Your administrator supplies these values; do not copy them from a screenshot
-or another environment.
-
-   Endpoint URLs are blurred here; yours will show your own resource.
-
-.. list-table::
-   :header-rows: 1
-   :widths: 26 74
-
-   * - Field
-     - What to enter
-   * - **Authentication Type**
-     - ``Token`` for an API key, or ``Client Credentials`` for app-based auth.
-   * - **Connection Name**
-     - What builders will see in the agent's model dropdown. Use a clear name,
-       such as ``support-assistant-model``.
-   * - **Azure Endpoint URL**
-     - Your Azure OpenAI resource URL.
-   * - **Model Name**
-     - The deployment identifier supplied by your administrator.
-   * - **Api Version**
-     - e.g. ``2025-01-01-preview``.
-   * - **Token**
-     - The API key. Stored encrypted; it is never shown again.
-   * - **Embeddings Endpoint Url**
-     - Only needed if this connection will also produce embeddings for
-       :doc:`Knowledge </agentic-ai-guide/building-agents/rag-knowledge>`.
-
-Step 3: Test, then save
------------------------
-
-The final step shows the settings you entered. Review them, test the
-connection, then save it.
-
-   Click **Test Connection** (boxed) before saving. A green *Successfully
-   Connected* means the credential works.
-
 .. important::
 
-   Always test. A connection that saves cleanly but was never tested will fail
-   later inside an agent run, where the error is much harder to read - you will
-   be looking at a failed agent, not a failed credential.
+   Always test before you save. A connection that was never tested can fail
+   later inside an agent run, where the cause is harder to see.
 
-Secrets are shown as ``••••••`` in the preview and the footer confirms
-*credentials are encrypted and securely stored*.
+Saved keys and passwords are encrypted and are not shown again.
 
 Who can use it: connection scope
 --------------------------------

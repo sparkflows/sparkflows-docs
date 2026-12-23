@@ -1,5 +1,5 @@
-Step 2: Your First Agent
-========================
+Step 2: Build Your First Agent
+==============================
 
 This builds a working agent in **Agent Studio** - the form-based way to make a
 single agent. No canvas, no wiring. About ten minutes.
@@ -22,8 +22,8 @@ takes a minute or two.
      - :doc:`/user-guide/quick-start/1-create-application`. A project is the
        folder that holds your agents, workflows and data.
    * - 2
-     - A **Model connection**
-     - :doc:`/agentic-ai-guide/quick-start/model-connections`. Every agent needs a model.
+     - An **LLM**
+     - :doc:`/connect-llm/index`. Every agent needs one.
    * - 3
      - A **file** for the agent to read
      - :doc:`/user-guide/quick-start/2-upload-data-files`. For this walkthrough,
@@ -228,7 +228,7 @@ Choose the model
 ----------------
 
 Use **Model Connection** above the instructions and pick the connection you made in
-:doc:`/agentic-ai-guide/quick-start/model-connections`.
+:doc:`/connect-llm/index`.
 
 The **Model** group on the right holds generation settings. Leave
 **Temperature** at ``0.7`` for now; lower values can reduce variation but do
@@ -330,6 +330,12 @@ Agent**.
 .. figure:: ../../_assets/agentic-ai-guide/quickstart/09-saved.png
    :alt: The saved Employee Benefits Assistant at the top of the agents list
    :width: 100%
+
+Next step
+---------
+
+Share this agent with your colleagues:
+:doc:`/agentic-ai-guide/quick-start/agent-chatbot`.
 
 What you just built
 -------------------

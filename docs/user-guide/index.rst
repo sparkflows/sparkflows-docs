@@ -1,14 +1,11 @@
-User's Guide
-===============================
+User Guide
+==========
 
-Sparkflows makes it incredibly fast and easy to do Self-Serve Data Preparation and Advanced Analytics. 
-With the power of Sparkflows at your hands you can seamlessly find value from your data and scale to Petabytes of data. 
-You can install it on the cloud, on-premise or even on your laptop. Sparkflows integrates seamlessly with the complex of Enterprise Environments.
+Everything you do in Sparkflows once it is installed: connect to your data,
+build workflows and pipelines, train models, and create reports and apps.
 
-**Building an agentic AI process?** Start with :doc:`app setup
-</agentic-ai-guide/app-setup>`, choose steps in the :doc:`node guide
-</agentic-ai-guide/node-reference>`, or follow one of the :doc:`eight end-to-end
-examples </agentic-ai-guide/end-to-end-examples/index>`.
+* **New here?** Take the :doc:`quick tour </user-guide/quick-start/index>`.
+* **Building an AI agent?** Go to :doc:`/agentic-ai-guide/quick-start/index`.
 
 .. grid:: 1 2 2 2
    :gutter: 3

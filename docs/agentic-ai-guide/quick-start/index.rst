@@ -29,7 +29,7 @@ Build your first agent in three steps
       :img-top: /_assets/get-started/step-2-connect-llm.svg
       :img-alt: Illustration of connecting an LLM provider with an API key
 
-      Give your agents an AI model: OpenAI, Claude, Gemini, or your own server.
+      Give your agents an AI model: an open model, Gemini, Claude or OpenAI.
       Skip this if your company has already set one up.
 
    .. grid-item-card:: Step 2: Build Your First Agent

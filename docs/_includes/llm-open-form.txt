@@ -1,8 +1,0 @@
-#. In Sparkflows, click **Administration** in the top bar, then **Global/Group
-   Connections** in the left menu.
-
-#. Click **Add Connection**, then **Add Connection For All**.
-
-   .. figure:: /_assets/connect-llm/add-connection.png
-      :alt: The Global/Group Connections page with the Add Connection menu open, showing Add Connection For All and Add Connection For Group
-      :width: 100%

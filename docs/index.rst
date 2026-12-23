@@ -28,7 +28,7 @@ Install Sparkflows on your own Windows computer or Mac, connect an LLM, try the 
       :img-top: _assets/get-started/step-2-connect-llm.svg
       :img-alt: Illustration of connecting an LLM provider with an API key
 
-      Connect OpenAI, Claude, Gemini, an open model or your own server. You can start for free.
+      Connect an open model, Gemini, Claude, Azure OpenAI or OpenAI. You can start for free.
 
    .. grid-item-card:: Step 3: Load Sample Agents
       :link: getting-started-on-your-computer/load-sample-agents

@@ -1,5 +1,5 @@
-Connect Amazon Bedrock
-======================
+Amazon Bedrock Connection
+=========================
 
 Use Claude, Titan and other models through your company's AWS account.
 
@@ -22,9 +22,12 @@ Step 1: Get the values from AWS
 Step 2: Add the connection
 --------------------------
 
-.. include:: /_includes/llm-open-form.txt
+#. In Sparkflows, click **Administration** in the top bar, then **Global/Group
+   Connections** in the left menu.
 
-3. Click the **LLM** tab, then **Amazon Bedrock**.
+#. Click **Add Connection**, then **Add Connection For All**.
+
+#. Click the **LLM** tab, then **Amazon Bedrock**.
 
 #. Fill in these fields and leave the rest as it is:
 
@@ -44,9 +47,9 @@ both access key fields empty.
 Step 3: Test and save
 ---------------------
 
-.. include:: /_includes/llm-test-save.txt
+#. Click **Next**, then **Test Connection**.
 
-.. include:: /_includes/llm-test-example.txt
+#. When you see **Successfully Connected**, click **Save**.
 
 If the test fails
 -----------------
@@ -67,5 +70,3 @@ If the test fails
    * - The model is not found
      - The model may not be offered in your region. Pick another model or
        region.
-
-.. include:: /_includes/llm-next.txt

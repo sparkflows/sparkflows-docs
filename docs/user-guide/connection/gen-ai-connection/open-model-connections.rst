@@ -7,7 +7,7 @@ You choose the provider from a list and Sparkflows fills in the address. If your
 
 .. tip::
 
-   New to this? Follow :doc:`/connect-llm/open-models-online` or :doc:`/connect-llm/self-hosted` step by step.
+   New to this? Follow the steps in :ref:`Connect an LLM <connect-llm/index:Open model>`.
 
 .. contents:: On this page
    :local:
@@ -303,7 +303,13 @@ The message tells you which address was called and why it failed.
      - Pick a model from the **Model Name** list.
    * - Could not reach ...
      - Check that the server is running. If the address has ``localhost`` but the model runs on another machine, use that machine's name or IP address.
+   * - Could not reach ..., and Sparkflows runs in **Docker**
+     - Inside Docker, ``localhost`` is the container. For a model on the same computer, use ``http://host.docker.internal:11434`` with Docker Desktop.
+   * - Could not reach ..., and the model runs on another machine
+     - Open the port in that machine's firewall. **Ollama** accepts only its own machine by default: start it with ``OLLAMA_HOST=0.0.0.0``. In **LM Studio**, turn on **Serve on Local Network**.
    * - The server is there but has no OpenAI-compatible (or Anthropic-compatible) API at this address
      - Paste the address from the provider's documentation. If it ends in ``/v1/messages``, choose **Anthropic-compatible**. If it ends in ``/chat/completions``, choose **OpenAI-compatible**.
    * - ... failed (429)
      - You reached the provider's limit. Wait a little, or choose another model or plan.
+   * - The test passes, but agents on **vLLM** never use their tools
+     - Start vLLM with ``--enable-auto-tool-choice`` and the ``--tool-call-parser`` for your model.

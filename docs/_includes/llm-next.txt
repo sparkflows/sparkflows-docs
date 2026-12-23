@@ -1,7 +1,0 @@
-Next step
----------
-
-Your agents can now use this LLM. Choose what to do next:
-
-* **Try a ready-made agent:** :doc:`load a sample agent </getting-started-on-your-computer/load-sample-agents>`
-* **Build your own:** :doc:`build your first agent </agentic-ai-guide/quick-start/first-agent>`

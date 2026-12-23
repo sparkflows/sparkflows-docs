@@ -1,5 +1,0 @@
-#. Click **Next**. Sparkflows shows what you entered.
-
-#. Click **Test Connection**. Sparkflows sends a short question to the model.
-
-#. When you see **Successfully Connected**, click **Save**.

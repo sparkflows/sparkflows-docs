@@ -64,10 +64,6 @@ suppress_warnings = ["autosectionlabel.*"]
 
 redirects = {
     "getting-started-on-your-computer/connect-free-llm": "../connect-llm/index.html",
-    "user-guide/connection/gen-ai-connection/azure": "../../../connect-llm/azure-openai.html",
-    "user-guide/connection/gen-ai-connection/bedrock": "../../../connect-llm/amazon-bedrock.html",
-    "user-guide/connection/gen-ai-connection/gemini": "../../../connect-llm/google-gemini.html",
-    "user-guide/connection/gen-ai-connection/open-ai": "../../../connect-llm/openai.html",
     "agentic-ai-guide/agent-node": "agent-orchestration/agent-node.html",
     "agentic-ai-guide/agent-studio": "building-agents/agent-studio.html",
     "agentic-ai-guide/agentic-app-builder": "../getting-started-on-your-computer/build-first-app.html",

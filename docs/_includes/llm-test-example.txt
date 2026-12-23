@@ -1,5 +1,0 @@
-.. figure:: /_assets/connect-llm/ollama-test.png
-   :alt: The Preview and Save step with the message Successfully Connected and the Test Connection and Save buttons
-   :width: 100%
-
-   This example shows an Ollama connection. Yours shows your own settings.

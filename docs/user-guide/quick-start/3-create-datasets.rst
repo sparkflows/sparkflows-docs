@@ -1,132 +1,67 @@
 Step 3 : Create Dataset
----------
+=======================
 
-To use a data file in multiple projects, it is ideal to wrap it into a dataset. Dataset allows the schema and other meta information of the data to be defined in one place.
+A dataset is a data file with its settings saved in one place: where the file is, how to read it, and the names and types of its columns. Once you create a dataset, you can use it in any workflow of the project.
 
-The steps involved in creating a dataset are:
+Open the Datasets page
+----------------------
 
-#. **Open** the **project** where you want to create a dataset and click **Datasets tab**.
-#. Click on **Create** and choose one of the mode from the **drop-down** list to create a Dataset.
-#. Select the **dataset type** and enter the **fields** in the dialog box.
-#. Click **Update Sample Data/Schema** to update schema and click **Eye Icon** to view the file contents.
-#. Click **Save** to save the new dataset.
+#. Open your project.
+#. Click **Datasets** in the left sidebar.
+#. Click **Create**. If the project has no datasets yet, click **Create dataset**.
 
-This document explains in detail the steps involved in creating a dataset in Sparkflows.
+Choose where the data comes from
+--------------------------------
 
-Step 1 : Open the Project
-======
+The **Create Dataset** window opens. Pick one of these:
 
-#. Click the **Projects** tab in the **top-menu bar** of the Sparkflows.
-#. Click the **Project Name** where you want to create your dataset.
-#. Click the **Datasets** tab in upper-middle bar on the Project page.
+* **From Existing File**: use a file that is already on the file system, such as the one you uploaded in step 2.
+* **By Uploading New File**: upload a file from your computer.
+* **Using Connection**: read a table from a database, such as Snowflake, MySQL, PostgreSQL or Oracle.
 
-Step 2 : Select the Mode to Create Dataset
-=============
+In this example, we pick **From Existing File**.
 
-#. Click **Create** on the **Dataset Page**.
-#. Select the mode to create the dataset from the **drop-down** list. Choose any one of the below:
-   
-   * From Existing File
-   * By Uploading New File
-   * Using Connections
-  
-  Here, we choose **From Existing File** method. 
+.. figure:: ../../_assets/tutorials/dataset/Create-Dataset/NewDataset-1.png
+   :alt: The Create Dataset window with From Existing File, By Uploading New File and Using Connection
+   :width: 65%
 
-  .. figure:: ../../_assets/tutorials/dataset/Create-Dataset/NewDataset-1.png
-   :alt: Dataset
-   :width: 60%
+Then pick the format of the file. Here, we pick **CSV**.
 
-Step 3 : Select Dataset Type and Enter the Fields
-===============
- 
-#. On the pop-up **Create Dataset Page**, select dataset type from the available file formats.
+.. figure:: ../../_assets/tutorials/dataset/Create-Dataset/NewDataset-2.png
+   :alt: The From Existing File window with the AVRO, CSV, JSON, PARQUET, DELTA and XML formats
+   :width: 65%
 
-   *Note: Fire offers AVRO, CSV, JSON, PARQUET, SEQUENCE, XML file formats.*  
-   
-   Here, we choose **CSV**.
+Fill in the details
+-------------------
 
-   .. figure:: ../../_assets/tutorials/dataset/Create-Dataset/NewDataset-2.png
-    :alt: Dataset
-    :width: 60% 
+The **Dataset Details** page opens. Fill in these fields:
 
-#. On the **Dataset Details Page**, enter the required fields as below:
+* **Name**: a name for the dataset, such as *Housing*.
+* **Category**: a word to group your datasets by, such as *Real estate*.
+* **Description**: a few words about the data.
+* **Mode**: what to do with rows that cannot be read. **PERMISSIVE** keeps them and leaves the bad values empty, **DROPMALFORMED** skips them, and **FAILFAST** stops with an error.
+* **Read Options**: extra settings for reading the file. Click **Add read option** to pick one from the list. Most of the time you can leave this empty.
+* **Path**: where the file is. Type the path, or click the **Browse** button next to it to pick the file. You can also give a folder. Then every file in it is read, so all of them must have the same columns.
+* **Delimiter**: the character between the values, such as a comma or a tab.
+* **Has Header Row**: **True** if the first row of the file has the column names.
+* **Drop Special Character In Column Name**: **True** removes special characters from the column names.
 
-   * ``Name``: Name of the new dataset. 
-   * ``Category``: An apt category that you want to tag the dataset to.
-   * ``Description``: Description of the new dataset.
-   * ``Mode``: Choose the mode to mark the strictness of parsing of the data file.
-   * ``Has Header Row``: Indicates whether the dataset has a header row specifying the names of the columns or not.
-   * ``Delimiter``: Indicates the delimiter to be used between the fields in the data.
-   * ``Path``: Path for the location of the file or directory containing the data files for the dataset.
-   * ``Drop Sepcial Character in Column Name``: Indicate whether the dataset should drop special character in column name.  
- 
-Step 4 : Update the Schema and View File Contents
-===========
+Check the data
+--------------
 
-#. Click **Update Sample Data/Schema** to update the schema of the dataset. 
+Click **UPDATE SAMPLE DATA / SCHEMA**. Sparkflows reads the first rows of the file and shows them under **Sample Data**, with the type it found for each column.
 
-   *Note: Sample data for the dataset will be displayed followed by the schema.*
+Below that, **Schema** lists every column with its name, type and format. You can change them there. For example, you can rename a column or set the format of a date column.
 
-   .. figure:: ../../_assets/tutorials/dataset/Create-Dataset/NewDataset-3.png
-    :alt: Dataset
-    :width: 60% 
+.. figure:: ../../_assets/tutorials/dataset/Create-Dataset/NewDataset-3.png
+   :alt: The Dataset Details page for a CSV file, with the sample data loaded
+   :width: 100%
 
-#. Click **Eye Icon** located adjacent to **Browse File System** button to view the file contents.
+Save the dataset
+----------------
 
-   .. figure:: ../../_assets/tutorials/dataset/Create-Dataset/NewDataset-4.png
-    :alt: Dataset
-    :width: 60%
-  
-.. note:: * We have created the dataset using a comma separated file named ``housing.csv`` which contains a header row specifying column names. 
-          * If the file does not contain the header row, Fire will give dummy column names e.g. ``C0``, ``C1``, etc.  
-          * In case of missing header row, Fire allows you to customize the column names in the schema based on your data.
+Click **Save**. The dataset now shows up on the **Datasets** page, and you can use it in your workflows.
 
-Step 5 : Save the New Dataset
-=======
-
-#. Click **Save** to save the new dataset and you are ready to use it in your workflows.
-
-View the New Dataset
-======== 
- 
-#. Click the **Datasets Tab** to view the datasets list belonging to the project.
-
-  .. figure:: ../../_assets/tutorials/dataset/Create-Dataset/NewDataset-5.png
-   :alt: Dataset
-   :width: 60%
-
-
-
-
-
-
-
- 
- 
- 
- 
- 
- 
- 
- 
-
-
-
-
-
-
-
-
-
-
- 
- 
- 
- 
- 
- 
- 
- 
-
-
-
+.. figure:: ../../_assets/tutorials/dataset/Create-Dataset/NewDataset-5.png
+   :alt: The Datasets page with the new Housing dataset
+   :width: 100%

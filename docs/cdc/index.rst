@@ -1,5 +1,7 @@
 Change Data Capture Guide
-================
+=========================
+
+Change Data Capture (CDC) lets a workflow read only the rows that are new or changed since its last run, instead of the whole table each time.
 
 .. grid:: 1 2 2 2
    :gutter: 3

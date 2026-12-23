@@ -1,76 +1,60 @@
 Creating Workflows
 ------------------
 
-Sparkflows enables users to define end-to-end workflows for data pipelining, leveraging, pre-packaged nodes for common ETL and Machine Learning Models. Workflows are then saved and executed to produce result. 
+A workflow is a chain of nodes. Each node does one job, such as reading a dataset, filtering rows or training a model. You build a workflow in the workflow editor by adding nodes and connecting them. Then you save it and run it.
 
-Sparkflows provides a very intuitive and user-friendly editor to achieve the same.
+Step 1 : Create a New Workflow
+==============================
 
-Step 1 : Define New Workflow
-===============
+#. Open your project and click **Workflows** in the left sidebar.
+#. Click **Create Workflows**.
+#. In the **Create Workflows / Tools** window, pick the kind of workflow, such as **Spark Workflows** or **PySpark Workflows**.
 
-* Click on Create New Workflow for creating a new workflow. It supports two engines - Spark & PySpark. 
+   .. figure:: ../../../_assets/tutorials/quickstart/Create-Workflows/CreateWorkflow-2.png
+      :alt: The Create Workflows / Tools window with Spark, PySpark, Polars and template options
+      :width: 65%
 
-* It will open the workflow editor where the workflow can be created.
+#. The workflow editor opens. Type a **Name** and pick a **Category** at the top.
 
+Step 2 : Add Nodes to the Workflow
+==================================
 
-   .. figure:: ../../../_assets/user-guide/workflow/Creating-Workflow/DefineNewWF.png
-      :alt: workflow
-      :width: 70%
+* The left side of the editor lists the nodes. The **All Nodes** tab has every node, grouped by type. The **Datasets** tab has the datasets of your project.
+* To find a node by name, type in **Search Nodes**.
+* Click a node or drag it to add it to the canvas.
+* Double-click a node on the canvas to open its settings.
 
- 
-Step 2 : Add New Nodes to the Workflow
-===============
+  .. figure:: ../../../_assets/tutorials/quickstart/Create-Workflows/CreateWorkflow-3.png
+     :alt: The workflow editor with the Housing, Row Filter and Print First N Rows nodes connected
+     :width: 100%
 
-* Workflows editor has a list of nodes menu on the LHS i.e. Node Repository. 
+Step 3 : Connect and Remove Edges
+=================================
 
-* Clicking on any of the nodes creates it in the workspace (makes it appear on the canvas).
+* To connect two nodes, drag from the small grey square on the right side of a node to the next node. A line, called an edge, appears between them.
+* To remove an edge, click the number on the edge and click **Delete**.
 
-   .. figure:: ../../../_assets/user-guide/workflow/Creating-Workflow/AddProcessors.png
-      :alt: workflow
-      :width: 70%
+  .. figure:: ../../../_assets/user-guide/workflow/Creating-Workflow/DeleteEdge.png
+     :alt: The Delete option shown after clicking the number on an edge
+     :width: 60%
 
+Step 4 : Save the Workflow
+==========================
 
-Step 3 : Create and Delete Edges
-===============
+* Click **Save** at the top of the editor.
+* To keep the old version as it is and save your changes as a new one, click the arrow next to **Save** and pick **Save New Version**.
+* **Validate** in the same list checks the workflow for errors.
+* To add a description, click **Add Parameters**. The same window is used to add parameters. See :doc:`passing-parameters-to-workflows`.
 
-* Create edge:
-  
-  * Nodes can be connected by edges.
-  * Click on the grey box and drag to the next node to create an edge between them.
-
-* Delete edge: 
-  
-  * Edges can be deleted by clicking on the Edge number and selecting 'Delete'.
-
-   .. figure:: ../../../_assets/user-guide/workflow/Creating-Workflow/DeleteEdge.png
-      :alt: workflow
-      :width: 70%
-
-
-Step 4 : Save Workflow
-===============
-
-* Give the workflow a name.
-* Enter the description for the workflow.
-* Click on the 'Save' button to save the newly created workflow.
-* You can also save a new version for the workflow.
-
-   .. figure:: ../../../_assets/user-guide/workflow/Creating-Workflow/SaveWF.png
-      :alt: workflow
-      :width: 70%
-
-
+  .. figure:: ../../../_assets/user-guide/workflow/Creating-Workflow/SaveWF.png
+     :alt: The Save button with its list open, showing Save New Version and Validate
+     :width: 60%
 
 Step 5 : View Workflows
-===============
+=======================
 
-* You can view the workflows by going to the workflows tab of the project.
+* Click **Workflows** in the left sidebar of the project. The page lists all the workflows of the project.
 
-   .. figure:: ../../../_assets/user-guide/workflow/Creating-Workflow/ViewWF.png
-      :alt: workflow
-      :width: 70%
-
-
-
-
-
+  .. figure:: ../../../_assets/tutorials/quickstart/Create-Workflows/CreateWorkflow-1.png
+     :alt: The Workflows page of a project with the list of workflows
+     :width: 100%

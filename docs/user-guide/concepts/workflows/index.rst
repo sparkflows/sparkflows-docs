@@ -1,6 +1,6 @@
 
 Workflows
-====
+=========
 
 .. toctree::
    :maxdepth: 2

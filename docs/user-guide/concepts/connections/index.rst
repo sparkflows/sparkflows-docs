@@ -1,14 +1,14 @@
 Connections
 ===========
 
-Sparkflows enables you to create different connections. Sparkflows comes up with two types of connections::
+In Sparkflows you can create connections to other systems. There are two types of connections:
 
 - Compute Connections
 - Storage Connections
 
-Compute Connections are used to connect with compute clusters. These include Databricks clusters, AWS EMR, AWS Glue, Azure HDInsights, Cloudera or Hortonworks, Kubernetes, etc.
+Compute connections link Sparkflows to compute clusters. These include Databricks clusters, AWS EMR, AWS Glue, Azure HDInsights, Cloudera or Hortonworks, Kubernetes, etc.
 
-Storage Connections are used in the workflows for reading and writing data.
+Storage connections are used in workflows to read and write data.
 
 .. grid:: 1 2 2 2
    :gutter: 3

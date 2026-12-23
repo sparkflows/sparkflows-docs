@@ -1,5 +1,5 @@
-Get Started with Sparkflows
-===========================
+Get Started with Sparkflows Installation
+========================================
 
 Sparkflows is one place to prepare data, build machine learning models, and
 create AI agents and apps, with little or no code. It runs on your computer, on
@@ -115,7 +115,7 @@ What Sparkflows does
 * Runs both batch and streaming jobs
 
 Run Sparkflows on your platform
-------------------------------
+-------------------------------
 
 .. grid:: 2 3 3 5
    :gutter: 2
@@ -221,7 +221,7 @@ Run Sparkflows on your platform
 .. toctree::
    :hidden:
    :maxdepth: 2
-   :caption: Install & Deploy
+   :caption: Deploy
 
    installation/index
    operations/index

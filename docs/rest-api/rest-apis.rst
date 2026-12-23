@@ -15,10 +15,10 @@ Below are the list of APIs available in Sparkflows :
 
 ::
 
-[ Base URL: localhost:8080/ ]
-http://localhost:8080/v2/api-docs?group=fire
-Sparkflows REST API Documentation
-Terms of service
+    [ Base URL: localhost:8080/ ]
+    http://localhost:8080/v2/api-docs?group=fire
+    Sparkflows REST API Documentation
+    Terms of service
 
 
 Sparkflows License Version 1.0

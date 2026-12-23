@@ -101,9 +101,9 @@ Sparkflows enable you to use new processors added for data quality great expecta
 Data Quality Page
 +++++++++++
 
-Sparkflows enable you to show Data Quality informations with Great-expectations.
+Sparkflows enable you to show Data Quality information with Great-expectations.
 
-Once the workflow with Great Expectations Processor get submitted, you can check the details informations on Data Quality page.
+Once the workflow with Great Expectations Processor get submitted, you can check the detailed information on Data Quality page.
 
 .. figure:: ..//_assets/releases/2022-april/ge.PNG
    :alt: audit

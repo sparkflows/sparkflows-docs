@@ -36,11 +36,11 @@ Variable                                Description
 ``{{ ts }}``                            Same as ``execution_date.isoformat()``. Example: ``2018-01-01T00:00:00+00:00``
 ``{{ ts_nodash }}``                     Same as ``ts`` without ``-``, ``:`` and TimeZone info. Example: ``20180101T000000``
 ``{{ ts_nodash_with_tz }}``             Same as ``ts`` without ``-`` and ``:``. Example: ``20180101T000000+0000``
-``{{ execution_date }}``                The execution_date (`pendulum.Pendulum`_)
-``{{ prev_execution_date }}``           The previous execution date (if available) (`pendulum.Pendulum`_)
-``{{ prev_execution_date_success }}``   Execution date from prior succesful dag run (if available) (`pendulum.Pendulum`_)
-``{{ prev_start_date_success }}``       Start date from prior successful dag run (if available) (`pendulum.Pendulum`_)
-``{{ next_execution_date }}``           The next execution date (`pendulum.Pendulum`_)
+``{{ execution_date }}``                The execution_date (``pendulum.Pendulum``)
+``{{ prev_execution_date }}``           The previous execution date (if available) (``pendulum.Pendulum``)
+``{{ prev_execution_date_success }}``   Execution date from prior successful dag run (if available) (``pendulum.Pendulum``)
+``{{ prev_start_date_success }}``       Start date from prior successful dag run (if available) (``pendulum.Pendulum``)
+``{{ next_execution_date }}``           The next execution date (``pendulum.Pendulum``)
 ``{{ dag }}``                           The DAG object
 ``{{ task }}``                          The Task object
 ``{{ macros }}``                        A reference to the macros package, described below

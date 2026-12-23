@@ -161,6 +161,7 @@ rate. Decreasing your request rate will reduce or eliminate this type of error.
 consistency, non-atomic rename operations i.e., every time the executors writes the result of the job,
 each of them write to a temporary directory outside the main directory (on S3) where the files had to
 be written and once all the executors are done a rename is done to get atomic exclusivity.
+
     - This is all fine in a standard filesystem like hdfs where renames are instantaneous but on an object
 store like S3, this is not conducive as renameson S3 are done at 6MB/s.
     - To overcome above problem, ensure setting the following two conf parameters

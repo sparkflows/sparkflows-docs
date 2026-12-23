@@ -46,7 +46,7 @@ Step 1 : Setting-up the Application
    
    **VALUES:** Add Values which need to be overridden for a given property name of a specified component. 
    
-   .. NOTE:: Add pipe(|) separated values for select or select boxes or radio type. Add colon(:) seperated values if label and value has to be different. Ex. Red | blue | green **or** Red:1 | blue:2 | green:3 
+   .. NOTE:: Add pipe(|) separated values for select or select boxes or radio type. Add colon(:) separated values if label and value has to be different. Ex. Red | blue | green **or** Red:1 | blue:2 | green:3 
    
    **LABEL:**  Add a Label which needs to be overridden for a given property name of a specified component.
    

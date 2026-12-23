@@ -117,6 +117,7 @@ Getting the following error when starting Fire:
 * To validate, one can use the keytool command below. 
 * If the keytool commands below throws the same keytool error, it means that one would need to create and use the correct **keystore.jks** and the corresponding password.
   ::  
+
       keytool -list -keystore <path of keystore.jks> -storepass <passoword_for_jks>`
  
   More details can be found in the `Official Documentation. <https://docs.oracle.com/javase/8/docs/technotes/tools/unix/keytool.html>`_

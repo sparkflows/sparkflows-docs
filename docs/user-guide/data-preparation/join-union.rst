@@ -138,7 +138,7 @@ Output of the Join Advance node produces three distinct output edges:
      :alt: joinsandunion_userguide
      :width: 75%
 
-* **Inner Join:** Contains merged records where keys matched, includes all selected columns from both sides, prefixes conflicting Right-side columns with Right_ (e.g., Right_id), and applies all configured renames, casts, and drops.
+* **Inner Join:** Contains merged records where keys matched, includes all selected columns from both sides, prefixes conflicting Right-side columns with ``Right_`` (e.g., Right_id), and applies all configured renames, casts, and drops.
 
   .. figure:: ../../_assets/user-guide/data-preparation/joinsandunion/join-advance-node-output-2.png
      :alt: joinsandunion_userguide

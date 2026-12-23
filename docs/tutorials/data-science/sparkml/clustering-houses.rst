@@ -3,7 +3,7 @@ Clustering Houses
 
 Here, we have a housing dataset available to us. We need to cluster the houses in the best possible way.
 
-We will perform the clustering using K-means algorithm availabe in Apache Spark ML.
+We will perform the clustering using K-means algorithm available in Apache Spark ML.
 
 Dataset
 -------

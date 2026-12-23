@@ -90,6 +90,7 @@ Get Group by id
 
 The script below gets a group based on the id
 ::
+
     curl -X GET "fire-host-url:8080/api/groups/$GROUPNUMBER' -H "accept: */*" -b /tmp/cookies.txt
     
 

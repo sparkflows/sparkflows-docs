@@ -29,6 +29,7 @@ Restart Sparkflows
 ----
 * To register the new driver, run the following command in the terminal to automatically restart Sparkflows application.
   ::
+
      ./run-fire-server.sh restart
 
 

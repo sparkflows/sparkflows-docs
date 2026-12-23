@@ -77,6 +77,7 @@ You must have a Snowflake user account with appropriate roles and permissions to
 
    #. Example SQL to create a warehouse:
       ::
+
           CREATE WAREHOUSE my_warehouse 
           WITH WAREHOUSE_SIZE = 'SMALL' 
           AUTO_SUSPEND = 60 

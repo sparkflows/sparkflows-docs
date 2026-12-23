@@ -275,7 +275,7 @@ The most likely reason is that the OS is a hardened version and is missing the b
 
    sudo apt-get install libsnappy1v5
 
-10. Error : An error occured OutofmemoryError Java heap space on Sklearn model in PySpark
+10. Error : An error occurred OutofmemoryError Java heap space on Sklearn model in PySpark
 -----------------
 
 **Problem**
@@ -283,7 +283,7 @@ The most likely reason is that the OS is a hardened version and is missing the b
 
 Getting Exception: ::
 
- An error occured OutofmemoryError Java heap space, while using Sklearn model in PySpark with large data size.
+ An error occurred OutofmemoryError Java heap space, while using Sklearn model in PySpark with large data size.
 
 **Solution**
 +++++

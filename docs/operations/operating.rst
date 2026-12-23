@@ -4,7 +4,7 @@ Operating
 Diagnostics
 ++++++++++
 
-The admin user can view detailed informations about machine environments.
+The admin user can view detailed information about machine environments.
 
 .. figure:: ../_assets/security/admin_user/admin_diagnostic_1.PNG
    :alt: security

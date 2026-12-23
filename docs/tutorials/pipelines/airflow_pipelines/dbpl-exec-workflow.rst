@@ -41,8 +41,8 @@ Defining Airflow connection
       :alt: Pipeline Tutorials
       :width: 70%
 
-		* Select the **Databricks Workspace Connection** created in the previous step.
-		* Click on the **Sync** Button to the synch the Databrick connection to the Airflow.
+   * Select the **Databricks Workspace Connection** created in the previous step.
+   * Click on the **Sync** Button to the synch the Databrick connection to the Airflow.
 	  
 Pipeline Set Up
 ^^^^^^^^^^^^^^^^^^^^^^^^

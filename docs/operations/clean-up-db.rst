@@ -74,6 +74,7 @@ You can enable automated database cleanup by configuring specific settings. Foll
 * From the Dashboard, navigate to **Administration -> Configurations**.
 * Set the following property and click on **Save Configurations** button, as shown below. 
   :: 
+
     app.db.cleanup.enabled=true
 
   .. figure:: ../_assets/DB_cleanup/data-cleanup/db-cleanup-enabled-true.png

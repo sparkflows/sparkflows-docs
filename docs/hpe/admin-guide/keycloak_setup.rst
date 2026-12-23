@@ -82,6 +82,7 @@ Step 5 : Obtain OpenID Connect Information
 
    Open ID Connect URI is as follows:
    ::
+
       https://<keycloakhost:port>/realms/{realm}/.well-known/openid-configuration
 
 Step 6 : Create a Secret Resource for Sparkflows in Kubernetes

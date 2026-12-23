@@ -1,4 +1,4 @@
-Overivew and Architecture
+Overview and Architecture
 =========================
 
 Sparkflows deployment architecture on ECS Fargate would look like below:

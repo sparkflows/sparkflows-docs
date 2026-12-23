@@ -192,7 +192,7 @@ Step 4 : Configure the Connection
         - Add the Access Token URL. Example: https://login.microsoftonline.com/{tenant-id}/oauth2/token
       * - URL
         - URL for Databricks connection
-        - Add URL in the below format for Databricks Connection.``Example: adb-1063177049.9.azuredatabricks.net:443;httpPath=sql/protocolv1/o/1063177375097049/0316-042324-ukswmgao``
+        - Add URL in the below format for Databricks Connection. Example: ``adb-1063177049.9.azuredatabricks.net:443;httpPath=sql/protocolv1/o/1063177375097049/0316-042324-ukswmgao``
    
    .. figure:: ../../_assets/installation/connection/databricks_general_AAD.png
        :alt: connection

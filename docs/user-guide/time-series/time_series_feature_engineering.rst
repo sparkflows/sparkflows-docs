@@ -56,7 +56,7 @@ It reads a simple Calendar Dataset with a Date Column and uses DateTimeFieldExtr
    :width: 65%
 
 
-**Output result of ``DateTimeFieldExtract`` Processor**
+**Output result of the DateTimeFieldExtract Processor**
 
 .. figure:: ../../_assets/ml_userguide/datetime_output_result.PNG
    :alt: ml_userguide

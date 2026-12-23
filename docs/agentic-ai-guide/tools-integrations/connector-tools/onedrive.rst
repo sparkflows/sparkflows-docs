@@ -160,10 +160,10 @@ Other common uses:
 Troubleshooting
 ---------------
 
-***itemNotFound*.**
+**itemNotFound.**
    Item ids are per drive. Make sure ``user`` is the drive owner, and get ids from **List files in a folder** rather than from a URL.
 
-**``text_status`` is no_text.**
+**The** ``text_status`` **is no_text.**
    The file is a scan without a text layer. Run OCR first, for example with the built-in **Document To Text** tool.
 
 **The agent does not call the tool, or picks the wrong one.**

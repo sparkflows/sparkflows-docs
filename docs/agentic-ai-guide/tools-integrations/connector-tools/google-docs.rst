@@ -125,7 +125,7 @@ Troubleshooting
 **An edit lands in the wrong place.**
    Positional inserts need a current index. Tell the agent to append at the end, or to replace placeholder text, rather than counting characters.
 
-***The caller does not have permission*.**
+**The caller does not have permission.**
    The Google account behind the connection cannot open that document. Share it with that account.
 
 **The agent does not call the tool, or picks the wrong one.**

@@ -299,7 +299,7 @@ Other common uses:
 Troubleshooting
 ---------------
 
-***Field ... cannot be set* on create.**
+**Field ... cannot be set on create.**
    The field is not on that project's create screen. Check the project's issue type screen, or leave the field out.
 
 **A transition fails.**

@@ -48,7 +48,7 @@ Below is the format of the event.
 Example Events
 --------------
 
-* 0|5| | | |success@sparkflows.io|failure@sparkflows.io
+* ``0|5| | | |success@sparkflows.io|failure@sparkflows.io``
 
 In the above example:
 

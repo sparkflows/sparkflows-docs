@@ -208,10 +208,10 @@ Other common uses:
 Troubleshooting
 ---------------
 
-***The mail server rejected the email address or password*.**
+**The mail server rejected the email address or password.**
    Check the address and password. Gmail and Outlook accounts with two-step verification need an app password, not the normal one.
 
-***Unable to reach the IMAP server ... on port 993*.**
+**Unable to reach the IMAP server ... on port 993.**
    Check the IMAP host (no ``https://`` and no port) and that the Sparkflows server can reach port 993.
 
 **Reading works but sending fails.**

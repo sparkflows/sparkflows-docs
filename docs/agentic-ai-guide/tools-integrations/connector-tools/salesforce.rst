@@ -563,7 +563,7 @@ Other common uses:
 Troubleshooting
 ---------------
 
-***INVALID_FIELD* or *No such column*.**
+**INVALID_FIELD or No such column.**
    The agent guessed a field name. Tick **describe** and tell it to describe the object first.
 
 **A record is not found though it exists.**

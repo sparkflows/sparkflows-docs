@@ -249,7 +249,7 @@ Other common uses:
 Troubleshooting
 ---------------
 
-***Stripe rejected the token (HTTP 401)*.**
+**Stripe rejected the token (HTTP 401).**
    The key is wrong or was rolled. Copy it again from **Developers → API keys**.
 
 **A tool answers HTTP 403.**

@@ -360,13 +360,13 @@ Other common uses:
 Troubleshooting
 ---------------
 
-***Slack rejected the token: invalid_auth*.**
+**Slack rejected the token: invalid_auth.**
    The token is wrong, revoked or from another workspace. Copy the Bot User OAuth Token again and update the connection.
 
-**``not_in_channel`` or ``channel_not_found``.**
+``not_in_channel`` **or** ``channel_not_found``
    Invite the app to the channel, and pass the channel id rather than its name for channel tools.
 
-**``missing_scope``.**
+``missing_scope``
    Add the scope from the table above, reinstall the app, and paste the new token if Slack issued one.
 
 **The agent does not call the tool, or picks the wrong one.**

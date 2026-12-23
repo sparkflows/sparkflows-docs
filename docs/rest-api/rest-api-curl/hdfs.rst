@@ -37,9 +37,9 @@ Returns list of files in HDFS in the Specified Directory(/user/sparkflows/)
 Get list of all the files on HDFS in the users home directory in sorted order
 ----------------------------------------------------------------------------------
 
-*sortPara: alphabetical
+* sortPara: alphabetical
 
-*path: /user/sparkflows/
+* path: /user/sparkflows/
 
 ::
    
@@ -57,7 +57,7 @@ Upload file
 
 Deletes a file from HDFS
 ------------------------
-*path: /user/sparkflows/Airline.csv
+* path: /user/sparkflows/Airline.csv
 
 ::
 
@@ -66,7 +66,7 @@ Deletes a file from HDFS
 Download HDFS File
 ------------------
 
-*path: /user/sparkflows/Airline.csv
+* path: /user/sparkflows/Airline.csv
 
 ::
 
@@ -75,9 +75,9 @@ Download HDFS File
 Rename HDFS File
 ----------------
 
-*sourceFilePath: /user/sparkflows/Airline.csv
+* sourceFilePath: /user/sparkflows/Airline.csv
 
-*destinationFilePath: /user/sparkflows/airline.csv
+* destinationFilePath: /user/sparkflows/airline.csv
 
 ::
    
@@ -86,7 +86,7 @@ Rename HDFS File
 Get  first X bytes of content of a file
 ----------------------------------------------------------
 
-*path: /user/sparkflows/Airline.csv
+* path: /user/sparkflows/Airline.csv
 
 ::
 

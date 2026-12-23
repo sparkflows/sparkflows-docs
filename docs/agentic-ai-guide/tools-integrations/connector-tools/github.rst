@@ -346,7 +346,7 @@ Other common uses:
 Troubleshooting
 ---------------
 
-***GitHub rejected the token (HTTP 401)*.**
+**GitHub rejected the token (HTTP 401).**
    The token expired, was revoked or was mistyped. Create a new one and update the connection.
 
 **HTTP 404 on a private repository.**

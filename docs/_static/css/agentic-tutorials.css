@@ -1,3 +1,8 @@
+.agentic-tutorial {
+    --tutorial-ink: #172554;
+    --tutorial-accent: #4f46e5;
+}
+
 .agentic-tutorial .tutorial-intro p {
     color: var(--sf-text-muted);
     font-size: 18px;
@@ -177,7 +182,6 @@
 }
 
 .sf-article dl.tool-facts {
-    flex: 1;
     display: grid;
     flex: 1;
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -492,23 +496,6 @@
     text-align: center;
 }
 
-.sf-article table.tool-table td,
-.sf-article table.tool-params td {
-    font-size: 14px;
-    vertical-align: top;
-}
-
-.sf-article table.tool-table td:first-child code {
-    font-size: 12.5px;
-    word-break: break-all;
-}
-
-@media (max-width: 700px) {
-    .tool-ops {
-        grid-template-columns: 1fr;
-    }
-}
-
 .sf-table-wrap:has(> table.figure-pair) {
     border: 0;
     border-radius: 0;
@@ -543,38 +530,22 @@
 }
 
 @media (max-width: 700px) {
-    .sf-article table.figure-pair td {
+    .tutorial-grid,
+    .tool-grid-3,
+    .tool-ops {
+        grid-template-columns: 1fr;
+    }
+
+    .sf-article table.figure-pair td,
+    .sf-article table.figure-pair td + td {
         display: block;
         padding: 0;
-    }
-}
-
-@media (max-width: 1050px) {
-    .tool-grid-3 {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .sf-article dl.tool-facts {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-}
-
-@media (max-width: 700px) {
-    .tool-grid-3 {
-        grid-template-columns: 1fr;
     }
 }
 
 html[data-theme="dark"] .agentic-tutorial {
     --tutorial-ink: var(--sf-text-strong);
     --tutorial-accent: var(--sf-accent);
-    --tutorial-muted: var(--sf-text-muted);
-}
-
-html[data-theme="dark"] .tutorial-start {
-    background: var(--sf-accent-soft);
-    border-color: var(--sf-accent-border);
-    border-left-color: var(--sf-accent);
 }
 
 html[data-theme="dark"] .tutorial-card,
@@ -614,11 +585,6 @@ html[data-theme="dark"] .sf-article dl.tool-facts dt,
 html[data-theme="dark"] .tool-op-desc,
 html[data-theme="dark"] .sf-article .tool-toc .topic-title {
     color: var(--sf-text-muted);
-}
-
-html[data-theme="dark"] .tutorial-checkpoint {
-    background: var(--sf-tip-bg);
-    border-left-color: var(--sf-tip);
 }
 
 html[data-theme="dark"] .tool-chip {

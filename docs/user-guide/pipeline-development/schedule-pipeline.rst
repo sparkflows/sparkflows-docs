@@ -1,59 +1,51 @@
 Schedule Pipeline
-=====================
+=================
 
-Sparkflows allows you to schedule a Pipeline according to your specific requirements. This document outlines the steps needed to schedule a Pipeline in Sparkflows.
+A schedule runs a pipeline for you at set times, for example every hour or once a day. This page shows how to set one up.
 
-Step 1 : Navigate to the Pipelines Tab
------------------------------------------
+Step 1 : Open the Pipelines page
+--------------------------------
 
-Go to the Pipelines tab within your project.
+Open your project and click **Pipelines** in the left sidebar.
 
-Step 2 : Locate the Desired Pipeline
------------------------------------
+Step 2 : Find the pipeline
+--------------------------
 
-Find the Pipeline you want to schedule.
+Find the pipeline you want to schedule in the list.
 
-Step 3 : Access the Schedule Option
------------------------------------
+Step 3 : Choose Schedule
+------------------------
 
-Click on the **three dots** next to the Pipeline and select the **Schedule option**. This will take you to the schedule pipeline page.
+Click the three dots in the **Actions** column of the pipeline and choose **Schedule**.
 
 .. figure:: ../../_assets/user-guide/pipeline/pipeline_scheduled.png
-   :alt: Pipeline 
-   :width: 60%
+   :alt: The Pipelines page with the three-dot menu of a pipeline open, showing Clone, Schedule and View JSON
+   :width: 80%
 
-Step 4 : Initiate Pipeline Scheduling
------------------------------------------
+Step 4 : Start a new schedule
+-----------------------------
 
-On the schedule Pipeline page, click the **Schedule New** button.
+The **Pipelines Scheduled** page opens. If the pipeline has no schedules yet, it says **No scheduled pipelines found**. Click **Schedule a Pipeline**.
 
-.. figure:: ../../_assets/user-guide/pipeline/pipeline_schedule_page.png
-   :alt: Pipeline 
-   :width: 60%
+Step 5 : Set up the schedule
+----------------------------
 
-Step 5 : Set Up the Schedule
-------------------------------------
+The **Schedule Pipeline** window opens with the project and the pipeline filled in.
 
-In the pop-up window, enter the **details** needed to schedule the Pipeline and click the **Submit** button. 
+#. On the **General** tab, pick how often the pipeline runs under **Frequency** and set the time. For example, pick **Hourly** and choose the **Minute**.
+#. If you want, set a **Start Date** and an **End Date**.
+#. To get emails about the runs, fill in the **Email** tab. To pass values to the pipeline, use the **Parameters** tab.
+#. Click **Submit**.
 
-.. figure:: ../../_assets/user-guide/pipeline/pipeline_scheduled_start.PNG
-   :alt: Pipeline 
-   :width: 60%
+.. figure:: ../../_assets/user-guide/scheduler/SCHEDULE_PIPELINE.png
+   :alt: The Schedule Pipeline window with Hourly picked as the frequency and the expected next execution time shown
+   :width: 65%
 
-The Pipeline will then be triggered automatically according to the schedule.
+Sparkflows then runs the pipeline on its own at the times you set. **Expected Next Execution Time** in the window shows when the first run will start.
 
-Step 6 : Manage the Pipeline Schedule
----------------------------------------------
+Step 6 : Manage the schedule
+----------------------------
 
-You can access, edit, or delete the Pipeline schedule from the Pipelines Scheduled page.
+The schedule shows up on the **Pipelines Scheduled** page of the pipeline. You can open, edit or delete it there. To see the schedules of all pipelines in the project, open the **Schedules** tab on the **Pipelines** page.
 
-.. figure:: ../../_assets/user-guide/pipeline/pipeline_schedule_list.png
-   :alt: Pipeline 
-   :width: 60%   
-
-
-
-
-
-
-
+To learn more about each field, see :doc:`../scheduler/scheduling-pipeline`.

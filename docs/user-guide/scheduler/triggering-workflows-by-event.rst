@@ -3,7 +3,7 @@ Triggering Workflows by Event
 
 Workflow Executions can be triggered by sending an event to a Kafka Topic.
 
-Fire can be configured to poll for events from those topics.
+Sparkflows can be set up to poll for events from those topics.
 
 Use Case
 --------
@@ -15,7 +15,7 @@ The kind of use cases this can handle are:
 * It pushes an event to a Kafka Topic to trigger the workflow.
 
 Event Format
------------
+------------
 
 Events that are pushed to Kafka are strings with the fields separated by ``|`` (pipe).
 
@@ -58,9 +58,9 @@ In the above example:
   * failure@sparkflows.io: Email address to send regarding the failure of the workflow.
   
 
-Configuring Fire to listen for Events from the Kafka Topic
-----------------------------------------------------------
+Configuring Sparkflows to listen for Events from the Kafka Topic
+----------------------------------------------------------------
 
-Fire has to be configured to listen for Events from the Kafka Topic. Each user can configure their own. The Jobs would be fired as a user who configured it.
+Sparkflows has to be set up to listen for Events from the Kafka Topic. Each user can configure their own. The Jobs would be fired as a user who configured it.
 
 

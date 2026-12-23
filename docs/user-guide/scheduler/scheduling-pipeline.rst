@@ -1,194 +1,142 @@
-
 Scheduling Pipeline
-=========
+===================
 
-Scheduling pipelines refers to the process of automating the execution of tasks, such as data processing, building machine learning models, triggering airflow jobs at a specific time or interval. It's important to consider factors such as scalability, reliability, and cost when scheduling pipelines. This can be useful in a variety of situations, such as:
+A schedule runs a pipeline for you at set times, for example every hour or once a day. Use it for jobs that must run again and again, such as loading data, building machine learning models or starting Airflow jobs.
 
-* Running every X minutes/hourly/daily/weekly/monthly data processing jobs.
-* Automatically triggering the airflow pipelines.
+You can set the time in two ways:
 
-In Sparkflows, there are two ways to schedule pipelines:
+* Pick a frequency, such as **Hourly** or **Daily**, and choose the time.
+* Type a cron expression.
 
-* Using Cron in the Scheduler. 
-* Using Scheduler with choosing options from the UI.
+To schedule a workflow instead of a pipeline, see :doc:`scheduling-workflows`.
 
+Schedule a pipeline
+-------------------
 
-Steps to Schedule and view the Scheduled jobs
----------------------------------------------
-
-Schedule Jobs
-+++++
-
-Sparkflows allows you to schedule Jobs. These jobs can be either comprise of running Workflows or Pipelines. The Scheduler takes in the below fields as input as seen in the images below. The first one corresponds to Scheduling pipeline and the next one is for Scheduling workflow:
-      
-**Pipeline Scheduler**
+#. Open your project and click **Pipelines** in the left sidebar.
+#. In the row of the pipeline, click the three dots in the **Actions** column and choose **Schedule**.
+#. The **Pipelines Scheduled** page opens. Click **Schedule a Pipeline**.
+#. Fill in the **Schedule Pipeline** window and click **Submit**.
 
 .. figure:: ../../_assets/user-guide/scheduler/SCHEDULE_PIPELINE.png
-   :alt: Schedule Pipeline 
-   :width: 60%
-      
-**Workflow Scheduler**
-      
-.. figure:: ../../_assets/user-guide/scheduler/SCHEDULE_WORKFLOW.png
-   :alt: Schedule Pipeline 
-   :width: 60%
-       
-       
-Each of the above fields is described below:
-   1. ``Project``: From the dropdown, one has to choose the Project in which the workflow or pipeline which user wants to Schedule resides.
-   2. ``Workflow``: One has to choose the workflow or the pipeline which user wants to Schedule.
-   3. ``Spark submit options``: This field can be made use of to specify the runtime options while submitting Workflows which will be run as Apache Spark jobs. If not, it can be left empty.
-   4. ``Program parameters``: If the Workflow taken in any parameters, it can be specified here. If not, it can be left empty.
-   5. ``Email on Success``: Email address of people who should be notified on success of the scheduled job can be specified in this field.
-   6. ``Email on Failure``: Email address of people who should be notified on failure of the scheduled job can be specified in this field.
-   7. ``Start date``: This can be used to specify when should the scheduled job start. One can specify date and time and the scheduled job will start executing only after the start date has elapsed. For e.g., one can schedule a job to run hourly starting three days later using this feature.
-   8. ``End date``: This can be used to specify when should the job should stop getting scheduled. One can specify date and time and the scheduled job will stop getting scheduled after the stop date has elapsed. For e.g., one can schedule a job to run hourly but stop getting scheduled three days later using this feature.
-   9. ``Schedule frequency``: One can choose the frequency of the job by choosing from the options below along with the time zone:
-         a. ``Minute`` : Will schedule the Job every X minutes with a rollover at the end of hour. More details in the notes below.
-         b. ``Hourly`` : Will schedule the Job every hour at X minutes.
-         c. ``Daily`` : Will schedule the Job daily at X hour and Y minutes.
-         d. ``Weekly``  : Will schedule the Job weekly on X day, Y hour and Z minutes.
-         e. ``Monthly`` : Will schedule the Job monthly at X day, Y hour and Z minutes.
-         f. ``Cron Expression``: Cron expression of the form can be used to schedule job in Sparkflows ``0 0/15 * * * ? *`` This Cron will schedule the job every 15 minutes.
-         
-   
-View Scheduled Jobs
-+++++
+   :alt: The Schedule Pipeline window with Hourly picked as the frequency and the expected next execution time shown
+   :width: 65%
 
-Once the Jobs are scheduled, you can view the list of scheduled jobs by clicking on the ``Schedules`` tab. One can also view other meta data of the scheduled jobs as seen in the image below.
+For the same steps with more pictures, see :doc:`../pipeline-development/schedule-pipeline`.
 
-.. figure:: ../../_assets/user-guide/scheduler/VIEW_PIPELINE_SCHEDULES.png
-   :alt: Pipeline Schedules
-   :width: 75%
-   
-         
-Check the status of the Scheduled Jobs
-+++++
+Fields in the Schedule Pipeline window
+--------------------------------------
 
-.. figure:: ../../_assets/user-guide/scheduler/VIEW_STATUS_OF_PIPELINE_EXECUTIONS.png
-   :alt: Airflow DAGs
-   :width: 60%
-   
+At the top of the window:
 
-**Note: Airflow should be enabled in Admin Configuration if Pipelines need to run in Airflow.**
+* **Project**: the project that has the pipeline.
+* **Pipeline**: the pipeline to run.
 
-View the DAG Script generated from the Pipeline
-+++++
+On the **General** tab:
 
-.. figure:: ../../_assets/user-guide/scheduler/VIEW_DAG_CODE.png
-   :alt: View DAG Code 
-   :width: 60%
+* **Choose lib Jars**: extra jar files to add to the run.
+* **Start Date**: the schedule starts after this date and time. For example, you can run a job every hour, starting three days from now.
+* **End Date**: the schedule stops after this date and time. For example, you can run a job every hour and stop three days from now.
+* **Frequency**: how often the pipeline runs.
 
+  * **Minute**: every few minutes. Read the note about this choice under **Notes** below.
+  * **Hourly**: every hour, at the minute you pick.
+  * **Daily**: every day, at the hour and minute you pick.
+  * **Weekly**: once a week, on the day and at the time you pick.
+  * **Monthly**: once a month, on the day and at the time you pick.
+  * **Cron Expression**: your own cron expression. For example, ``0 0/15 * * * ? *`` runs the pipeline every 15 minutes.
 
-Directly Trigger Pipeline Execution in Airflow
-+++++
+* **Time Zone**: the time zone of the times you pick.
+* **Expected Next Execution Time**: when the next run will start. It changes as you change the frequency and the time.
 
-.. figure:: ../../_assets/user-guide/scheduler/DIRECTLY_EXECUTE_PIPELINE_IN_AIRFLOW.png
-   :alt: Trigger Pipeline 
-   :width: 60%
+On the **Email** tab:
 
-Check the logs for Pipeline and Airflow Interaction
-+++++
+* **Email on Success**: who gets an email when a run ends without errors.
+* **Email on Failure**: who gets an email when a run fails.
 
-.. figure:: ../../_assets/user-guide/scheduler/VIEW_LOGS_OF_PIPELINE_AIRFLOW_INTERACTION.png
-   :alt: View logs in Pipeline 
-   :width: 60%
-        
-View the DAGs in Pipeline
-+++++
+On the **Parameters** tab:
 
-.. figure:: ../../_assets/user-guide/scheduler/VIEW_AIRFLOW_DAGS.png
-   :alt: View DAGS in Pipeline Editor
-   :width: 60%        
-        
+* **Program Parameters**: values to pass to the pipeline. Click the plus button to add one.
 
-View the DAGs in Airflow
-+++++
-.. figure:: ../../_assets/user-guide/scheduler/VIEW_JOBS_IN_AIRFLOW.png
-   :alt: Airflow DAGs
-   :width: 60%
-        
-Verify if DAGs are triggered in Airflow as per Schedules
-+++++
-.. figure:: ../../_assets/user-guide/scheduler/TEST_SCHEDULED.png
-   :alt: Airflow DAGs
-   :width: 60%
+See schedules and runs
+----------------------
 
+* To see the pipeline schedules of the project, open the **Pipelines** page and click the **Schedules** tab. If there are none yet, it says **No scheduled pipelines found**.
+* To see the runs and their status, click the **Executions** tab on the same page.
 
-Notes  
+Run pipelines in Airflow
+------------------------
+
+Sparkflows can send pipelines to Apache Airflow. An administrator must first turn on Airflow under **Administration** > **Configurations**, in the **Airflow** card.
+
+When Airflow is on:
+
+* Sparkflows makes an Airflow DAG script from the pipeline and sends it to Airflow.
+* The **Airflow DAGs** tab on the **Pipelines** page lists these DAGs. From there you can open the DAG script that Sparkflows made.
+* To run a pipeline right away, click **Run** in its row. The run page shows each step as Sparkflows sends the job to Airflow.
+* The server logs show every call between Sparkflows and Airflow.
+* In the Airflow web page you can see the DAGs and check that they run at the times in your schedule.
+
+Notes
 -----
 
-* One can use the scheduler in Sparkflows to trigger Airflow pipelines.
-
-* Redeployment of the Sparkflows application will not remove the already scheduled workflows and pipelines. The jobs will start to get scheduled once the application is restarted.
-
-* The scheduler will continue to trigger the workflow even if the compute cluster is not reachable.
-
-* The scheduler will continue to trigger the airlfow pipelines even if the airflow cluster is not reachable.
-
-* The scheduler will continue to trigger the next executions regardless of the previous trigger status.
-
-* If there are too many pipelines yet to be exeucted, they will get queued up and will execute once the previous pipelines have completed.
-
-* If the job is scheduled at every X minutes, it will execute at the beginning of the hour and then every X minutes in that hour" and then then the counter resets. For example: If the current time is 5:00 and a job is scheduled to run every 25 minutes , it would run at 5:00, 5:25,5:50, 6:00, 6:25, 6:50. If  the job needs to run at 5:00, 5:25, :5:50, 6:15, 6:40 (every 25 minutes in true sense), then one would need to use a CRON expression.
-
-* The Pipeline and existing DAG checksum are compared at the time of trigerring the Pipeline. If it is found that the Pipeline has been updated then the DAG script is regnerated and redeployed so that Airflow can execute the latest DAG. 
-
-* Cron Maker can be used to create the cron expression - http://www.cronmaker.com/
-
+* You can use the scheduler to start Airflow pipelines.
+* Schedules stay in place when Sparkflows is deployed again. They start running again once the application restarts.
+* The scheduler keeps starting workflows even when the compute cluster cannot be reached.
+* The scheduler keeps starting Airflow pipelines even when the Airflow cluster cannot be reached.
+* The scheduler starts each run on time, whether the last run passed or failed.
+* If many pipelines are waiting to run, they wait in a queue. Each one starts when the ones before it finish.
+* **Minute** counts from the start of each hour. For example, if it is 5:00 and you pick every 25 minutes, the job runs at 5:00, 5:25, 5:50, then 6:00, 6:25 and 6:50. To run every 25 minutes without starting over each hour (5:00, 5:25, 5:50, 6:15, 6:40), use a cron expression.
+* Each time a pipeline starts, Sparkflows checks if the pipeline changed since its DAG script was made. If it did, Sparkflows makes a new DAG script and sends it to Airflow, so Airflow always runs the latest pipeline.
+* Cron Maker can help you write a cron expression: http://www.cronmaker.com/
 
 Troubleshooting
------
+---------------
 
-1. Pipeline is not running consistently in Airflow
-+++++
+1. The pipeline does not run on time in Airflow
++++++++++++++++++++++++++++++++++++++++++++++++
 
-**Issue Details**
+**What happens**
 
-There could be different reasons for this issue.
+This can have a few causes:
 
-* The Background Event Trigger Thread is stalled.
-* The Websocket doesn't receive events in timely manner.
-* Airflow DAG Execution requests are not trigerred in timely manner.
-  
-**Resolution**
+* The background thread that starts the runs is stuck.
+* The websocket does not get events on time.
+* Requests to run the Airflow DAG are not sent on time.
 
-Check the Machine Configuration.
+**What to do**
 
-* Ensure minumum 8 cores and 16 GB RAM are used.
-* Check if any additional processes (running in the same VM where Sparkflows is running) hogging the memory and processes.
+Check the machine that runs Sparkflows:
 
-  Examples of additional processes: 
-    * Agent handling the traffic between Load Balancer and installed service. 
-    * any Applications (e.g. Envoy) which scans the deployed App and logs (CPU, Mem).  
+* Make sure it has at least 8 cores and 16 GB of RAM.
+* Check if other programs on the same machine use a lot of memory or CPU. For example:
 
-* Check DAGs in Airflow are not queued up.
-* Ensure Airflow Instance is configured with enough Memory and Processing Cores. 
+  * An agent that passes traffic between a load balancer and the installed service.
+  * A program, such as Envoy, that scans the deployed application and its logs.
 
+* Make sure the DAGs are not stuck in a queue in Airflow.
+* Make sure Airflow has enough memory and CPU cores.
 
-2. It seems job is running at a wrong schedule
-+++++
+2. The job seems to run at the wrong time
++++++++++++++++++++++++++++++++++++++++++
 
-**Issue Details**
+**What happens**
 
-Lets conside a typical example of misperception.
-The Piopeline Schedule is showing that Job is running at say every 15th minute of the hour as opposed to 45th min of the hour
+The pipeline schedule shows that the job runs at minute 15 of each hour, but you set it to run at minute 45.
 
-**Resolution**
+**What to do**
 
-Let's assume a Job was scheduled in IST time to run every 45th minute.
-But when viewed in CDT timezone it may give a wrong impression that the job is running at the 15th min of the hour.
-Note: 8:45 am IST is 9:15 pm CDT
+Check the time zone. Say the job was set up in IST to run at minute 45 of each hour. When you look at it in CDT, it seems to run at minute 15, because 8:45 AM IST is 9:15 PM CDT.
 
-One need to ensure correct cron expression is used for running the job every 45th min.
+Make sure the cron expression is right for running at minute 45.
 
-3. Pipeline is not getting trigerred at all
-+++++
+3. The pipeline does not start at all
++++++++++++++++++++++++++++++++++++++
 
-**Issue Details**
+**What happens**
 
-Let's assume the Cron Expression has been copied from external website like http://www.cronmaker.com/. Then one tries to run the Pipeline and the job fails.
+You copied a cron expression from a website such as http://www.cronmaker.com/, and the job fails when the pipeline runs.
 
-**Resolution**
+**What to do**
 
-Ensure that there is no extra space and unwanted characters in the Cron Expression. 
+Make sure the cron expression has no extra spaces or other characters.

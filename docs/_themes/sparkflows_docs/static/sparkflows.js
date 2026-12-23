@@ -161,7 +161,7 @@
   function initImageViewer() {
     var images = Array.prototype.filter.call(document.querySelectorAll(".sf-article img"), function (img) {
       var link = img.closest("a");
-      return !img.closest(".sd-card, .tool-hero, .tool-card-head") && (!link || link.classList.contains("image-reference"));
+      return !img.closest(".sd-card, .tutorial-card, .tool-hero") && (!link || link.classList.contains("image-reference"));
     });
     if (!images.length) return;
 

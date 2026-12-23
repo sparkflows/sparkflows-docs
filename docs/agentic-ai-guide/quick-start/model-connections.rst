@@ -36,7 +36,7 @@ Click **Add Connection**. The window has three steps:
 
 .. figure:: /_assets/connect-llm/llm-tab.png
    :alt: The Add Connection window with the categories All, Storage, Compute, LLM, Vector DB, API, Agent and Tools
-   :width: 65%
+   :width: 100%
 
 .. list-table::
    :header-rows: 1

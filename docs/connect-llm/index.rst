@@ -99,7 +99,7 @@ The steps are the same for every LLM:
 
    .. figure:: /_assets/connect-llm/llm-tab.png
       :alt: The Add Connection window on the LLM tab, with cards for Amazon Bedrock, Anthropic (Claude), Azure OpenAI, Google Gemini, Open model and OpenAI
-      :width: 65%
+      :width: 100%
 
 #. **Test and save.** Sparkflows asks the model a short question to check that
    everything works.

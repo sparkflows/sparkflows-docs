@@ -71,7 +71,7 @@ key to copy.
 
    .. figure:: /_assets/connect-llm/ollama.png
       :alt: The Open model form with the name LLM-Connection, the provider Ollama, no key and the model llama3.2
-      :width: 65%
+      :width: 100%
 
 #. Go on to `Test and save`_.
 
@@ -110,7 +110,7 @@ B. A model on another machine
 
    .. figure:: /_assets/connect-llm/vllm.png
       :alt: The Open model form with the provider vLLM, the server URL http://llm-server:8000 and the model Qwen3-32B
-      :width: 65%
+      :width: 100%
 
 #. Go on to `Test and save`_.
 
@@ -166,7 +166,7 @@ Everything the form needs is in it:
 
    .. figure:: /_assets/connect-llm/gateway.png
       :alt: The Open model form with Other provider or server, a company address, a token and the model my-model
-      :width: 65%
+      :width: 100%
 
 #. Go on to `Test and save`_.
 
@@ -178,6 +178,8 @@ Test and save
 -------------
 
 .. include:: /_includes/llm-test-save.txt
+
+.. include:: /_includes/llm-test-example.txt
 
 If the test fails
 -----------------

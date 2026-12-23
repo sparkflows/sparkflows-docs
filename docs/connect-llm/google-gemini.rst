@@ -76,7 +76,7 @@ Step 3: Add the connection
 
    .. figure:: /_assets/connect-llm/gemini.png
       :alt: The Google Gemini connection form with the name LLM-Connection, API key authentication, a key and the chat model gemini-2.5-flash
-      :width: 65%
+      :width: 100%
 
 #. On the **Advanced Settings** tab, set **Max Tokens** to ``8192``, so that
    longer answers are not cut off.
@@ -85,6 +85,8 @@ Step 4: Test and save
 ---------------------
 
 .. include:: /_includes/llm-test-save.txt
+
+.. include:: /_includes/llm-test-example.txt
 
 Gemini through Google Cloud (Vertex AI)
 ---------------------------------------

@@ -37,7 +37,7 @@ Step 2: Add the connection
 
    .. figure:: /_assets/connect-llm/openai.png
       :alt: The OpenAI connection form with the name LLM-Connection, a key and the chat model gpt-4.1
-      :width: 65%
+      :width: 100%
 
    **Host URL** is already filled in with OpenAI's address.
 
@@ -45,6 +45,10 @@ Step 3: Test and save
 ---------------------
 
 .. include:: /_includes/llm-test-save.txt
+
+.. figure:: /_assets/connect-llm/openai-test.png
+   :alt: The Preview and Save step for the OpenAI connection with the message Successfully Connected
+   :width: 100%
 
 If the test fails
 -----------------

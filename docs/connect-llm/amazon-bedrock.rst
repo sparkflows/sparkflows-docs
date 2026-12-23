@@ -36,7 +36,7 @@ Step 2: Add the connection
 
    .. figure:: /_assets/connect-llm/bedrock.png
       :alt: The Amazon Bedrock connection form with the name LLM-Connection, the region us-east-1, an access key and a Claude model
-      :width: 65%
+      :width: 100%
 
 If Sparkflows runs on an AWS machine whose role may call Bedrock, you can leave
 both access key fields empty.
@@ -45,6 +45,8 @@ Step 3: Test and save
 ---------------------
 
 .. include:: /_includes/llm-test-save.txt
+
+.. include:: /_includes/llm-test-example.txt
 
 If the test fails
 -----------------

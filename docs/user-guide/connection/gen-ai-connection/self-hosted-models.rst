@@ -93,7 +93,7 @@ Step 1: Open the connection form (OpenAI)
 #. Go to **Administration > Global/Group Connections**.
 #. Click **Add Connection** and choose **Add Connection For All**.
 
-   .. figure:: ../../../_assets/installation/connection/gen-ai/compatible/01-add-connection.png
+   .. figure:: /_assets/connect-llm/add-connection.png
       :alt: Add Connection For All
       :width: 100%
 

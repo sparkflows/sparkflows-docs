@@ -54,12 +54,14 @@ Step 2: Add the connection
 
    .. figure:: /_assets/connect-llm/azure.png
       :alt: The Azure OpenAI connection form with Token authentication, the name LLM-Connection, an endpoint, a token, the model gpt-4.1 and an API version
-      :width: 65%
+      :width: 100%
 
 Step 3: Test and save
 ---------------------
 
 .. include:: /_includes/llm-test-save.txt
+
+.. include:: /_includes/llm-test-example.txt
 
 Sign in with an app instead of a key
 ------------------------------------

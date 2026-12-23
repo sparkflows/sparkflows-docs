@@ -3,9 +3,3 @@
 #. Click **Test Connection**. Sparkflows sends a short question to the model.
 
 #. When you see **Successfully Connected**, click **Save**.
-
-   .. figure:: /_assets/connect-llm/test-connection.png
-      :alt: The Preview and Save step with the message Successfully Connected and the Test Connection and Save buttons
-      :width: 60%
-
-      This example shows an Ollama connection. Yours shows your own settings.

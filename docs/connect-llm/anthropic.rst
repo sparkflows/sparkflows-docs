@@ -33,7 +33,7 @@ Step 2: Add the connection
 
    .. figure:: /_assets/connect-llm/anthropic.png
       :alt: The Anthropic connection form with the name LLM-Connection, Anthropic API chosen, a key and the chat model claude-sonnet-5-6
-      :width: 65%
+      :width: 100%
 
 #. On the **Advanced Settings** tab, set **Max Tokens** to ``8192``, so that
    longer answers are not cut off.
@@ -42,6 +42,10 @@ Step 3: Test and save
 ---------------------
 
 .. include:: /_includes/llm-test-save.txt
+
+.. figure:: /_assets/connect-llm/anthropic-test.png
+   :alt: The Preview and Save step for the Anthropic connection with the message Successfully Connected
+   :width: 100%
 
 Claude through a company gateway
 --------------------------------

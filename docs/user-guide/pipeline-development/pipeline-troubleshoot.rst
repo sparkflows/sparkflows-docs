@@ -4,9 +4,9 @@ Troubleshooting Guide
 Pipeline Troubleshooting
 ----------------------------
 
-`Click here <https://docs.sparkflows.io/en/latest/troubleshooting/pipelines.html>`_ to find details on troubleshooting pipeline.
+See :doc:`/troubleshooting/pipelines` for help with pipeline problems.
 
 Websocket Troubleshooting
 ---------------------------------
 
-`Click here <https://docs.sparkflows.io/en/latest/troubleshooting/websockets.html>`_ to find details on troubleshooting websocket.
+See :doc:`/troubleshooting/websockets` for help with websocket problems.

@@ -1,7 +1,7 @@
-Data Cleaning Price Elasticity
-=================================
+Data Cleaning - Price Elasticity
+================================
 
-This tutorial will cover how to clean data related to book sales. The data has been taken from Kaggle courtesy of the BookCrossing project.  
+This tutorial will cover how to prepare the sample sales data for modelling price elasticity. It finds how many products the dataset contains and keeps only the columns needed to model the relationship between price and quantity. The data has been taken from Kaggle courtesy of Assert Solutions.
 
 .. contents::
    :depth: 2
@@ -9,137 +9,83 @@ This tutorial will cover how to clean data related to book sales. The data has b
 
 Workflow Overview
 -------------------
-The below workflow: 
+The below workflow:
 
-* Casts a string columns to a double type column
-* Joins the Books and Ratings datasets
-* Filters out rows that will be detrimental to modelling
-* Joins the Users with other datasets
-* Drops unnecessary columns
-* Calculates summary statistics
-* Coalesces data for export
-* Saves data to HDFS for later use
+* Reads the sample sales dataset.
+* Finds the distinct product codes and counts them.
+* Drops all the columns except the quantity ordered, the price and the product code.
+* Saves the result to a CSV file, which the :doc:`data-modelling` workflow reads as its input.
 
-.. figure:: ../../../_assets/tutorials/data-engineering/price-elasticity/data-cleaning/Modelling_Overview.PNG
-   :alt: titanic-data-cleaning
-   :width: 90%
-   
-Casting String to Double
-----------------------------
-We use the ``Cast to Single Type`` processor to cast the selected columns to a different data type. In this case we are using this processor to a correct an issue with our data ingest, and casting the Age column from a string type to a double type. 
+   .. figure:: ../../../_assets/tutorials/data-engineering/price-elasticity/data-cleaning/Overview.PNG
+      :alt: Data cleaning workflow with Distinct Values In Column, Count, Print N Rows, Drop Columns, Coalesce and Save CSV nodes
+      :width: 70%
 
 
-Processor Configuration
-^^^^^^^^^^^^^^^^^^^^^^^^
-
-.. figure:: ../../../_assets/tutorials/data-engineering/price-elasticity/data-cleaning/Modelling_Overview.PNG
-   :alt: titanic-data-cleaning
-   :width: 90%
-   
-   
-Joining Books and Ratings Datasets
---------------------------------------------
-We use the ``Join on Columns`` processor to create a new dataset from 2 other datasets using SQL-style joins. In this case we are using an inner join to only capture the intersection of the 2 datasets. 
-
-
-Processor Configuration
-^^^^^^^^^^^^^^^^^^^^^^^^
-
-.. figure:: ../../../_assets/tutorials/data-engineering/price-elasticity/data-cleaning/Modelling_Overview.PNG
-   :alt: titanic-data-cleaning
-   :width: 90%
-   
-   
-Filtering Rows
--------------------
-We use the ``Row Filter`` to filter out rows based on a conditional statement. In this dataset a zero ratings can represent either an implicit or explicit ratings. Since there is no way to split these 2 sources, zero ratings introduce ambiguity in the dataset. In order to preserve data quality and not hinder model performance we remove zero ratings. 
-
-
-Processor Configuration
-^^^^^^^^^^^^^^^^^^^^^^^^
-
-.. figure:: ../../../_assets/tutorials/data-engineering/price-elasticity/data-cleaning/Modelling_Overview.PNG
-   :alt: titanic-data-cleaning
-   :width: 90%
-   
-   
-Joining Users and Other Datasets
+Finding the Distinct Product Codes
 ----------------------------------
-We use the ``Join on Columns`` processor to create a new dataset from 2 other datasets using SQL-style joins. In this case we are using an inner join to only capture the intersection of the 2 datasets. 
+We use the ``Distinct Values In Column`` processor to list each value of the selected column once. Price elasticity is modelled separately for each product, so we select the ``PRODUCTCODE`` column to see which products the dataset contains. The ``Print N Rows`` processor connected to it displays the first product codes.
 
 
 Processor Configuration
 ^^^^^^^^^^^^^^^^^^^^^^^^
 
-.. figure:: ../../../_assets/tutorials/data-engineering/price-elasticity/data-cleaning/Modelling_Overview.PNG
-   :alt: titanic-data-cleaning
-   :width: 90%
-   
-   
-Dropping Useless Columns
---------------------------
-We use the ``Drop Columns`` processor to remove columns from the dataset. Due to the implementation of joins in Spark, when using an inner join, duplicate columns may be created that should be removed. 
+   .. figure:: ../../../_assets/tutorials/data-engineering/price-elasticity/data-cleaning/Distinct_Values_Config.PNG
+      :alt: Distinct Values In Column configuration with the PRODUCTCODE column selected
+      :width: 75%
 
 
-Processor Configuration
-^^^^^^^^^^^^^^^^^^^^^^^^
-
-.. figure:: ../../../_assets/tutorials/data-engineering/price-elasticity/data-cleaning/Modelling_Overview.PNG
-   :alt: titanic-data-cleaning
-   :width: 90%
-   
-   
-Calculating Summary Statistics
----------------------------------
-
-We use the ``Summary Statistics`` processor to calculate basic summary statistics about the selected numeric columns. After joining multiple datasets and transforming datasets, it is always prudent to spot check the basline statistics of the final dataset. In the case of joins it is especially important to pay attention to the count of rows in each columns to make sure they are equivelant for modelling. 
-
-Processor Configuration
-^^^^^^^^^^^^^^^^^^^^^^^^^
-
-.. figure:: ../../../_assets/tutorials/data-engineering/price-elasticity/data-cleaning/Modelling_Overview.PNG
-   :alt: titanic-data-cleaning
-   :width: 90%
-
-   
 Processor Output
-^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^^
 
-.. figure:: ../../../_assets/tutorials/data-engineering/price-elasticity/data-cleaning/Modelling_Overview.PNG
-   :alt: titanic-data-cleaning
-   :width: 90%
-   
-   
-Coalesce Data
-----------------
-We use the ``Coalesce`` processor with 1 partition to create a single dataset in storage prior to export. Due to the way Spark distributes data for processing, it is necessary to coalesce the data before export to create a single data file. If ``Coalesce`` is not used, the data will be split into multiple data files during export. 
+   .. figure:: ../../../_assets/tutorials/data-engineering/price-elasticity/data-cleaning/Distinct_Values_Output.PNG
+      :alt: List of distinct product codes
+      :width: 75%
+
+
+Counting the Products
+--------------------------
+We use the ``Count`` processor to count the rows produced by ``Distinct Values In Column``, which gives the number of products. The count is stored in the variable named in **Variable Name**, here ``count``, and **Printcount** set to true displays it in the output. The dataset contains 109 products.
 
 
 Processor Configuration
 ^^^^^^^^^^^^^^^^^^^^^^^^
 
-.. figure:: ../../../_assets/tutorials/data-engineering/price-elasticity/data-cleaning/Modelling_Overview.PNG
-   :alt: titanic-data-cleaning
-   :width: 90%
-   
-   
+   .. figure:: ../../../_assets/tutorials/data-engineering/price-elasticity/data-cleaning/Count_Config.PNG
+      :alt: Count configuration with the variable name count and Printcount set to true
+      :width: 75%
+
+
+Processor Output
+^^^^^^^^^^^^^^^^^^^^^^^^
+
+   .. figure:: ../../../_assets/tutorials/data-engineering/price-elasticity/data-cleaning/Count_Output.PNG
+      :alt: Count output showing 109 products
+      :width: 75%
+
+
+Keeping the Columns Needed for Modelling
+----------------------------------------
+We use the ``Drop Columns`` processor to remove the columns that are not needed for modelling. All the columns are selected except ``QUANTITYORDERED``, ``PRICEEACH`` and ``PRODUCTCODE``, which are kept.
+
+
+Processor Configuration
+^^^^^^^^^^^^^^^^^^^^^^^^
+
+   .. figure:: ../../../_assets/tutorials/data-engineering/price-elasticity/data-cleaning/Drop_Columns_Config.PNG
+      :alt: Drop Columns configuration keeping QUANTITYORDERED, PRICEEACH and PRODUCTCODE
+      :width: 75%
+
+
 Saving Data to CSV
 ---------------------
+We use the ``Coalesce`` processor to reduce the number of partitions of the data, so that ``Save CSV`` writes fewer output files. We then use the ``Save CSV`` processor to save the dataset as a CSV file with a header row. The Save Mode is set to Overwrite, so the file is replaced each time the workflow runs.
 
-We use the ``Save CSV`` to save the dataset to the HDFS as a CSV file. An important option is the Save Mode, which tells the processor what to do if a file with the same name already exists in the specified location. This is especially important when a workflow is expected to be executed multiple times and for version control. In this case the workflow has been executed in the past and we do not want the saved file to be overwritten, so we use the ErrorIfExists save mode to intentionally error out the workflow when it reaches this stage. 
 
 Processor Configuration
 ^^^^^^^^^^^^^^^^^^^^^^^^^
 
-.. figure:: ../../../_assets/tutorials/data-engineering/price-elasticity/data-cleaning/Modelling_Overview.PNG
-   :alt: titanic-data-cleaning
-   :width: 90%
+   .. figure:: ../../../_assets/tutorials/data-engineering/price-elasticity/data-cleaning/Save_CSV_Config.PNG
+      :alt: Save CSV configuration with Save Mode set to Overwrite and Header set to true
+      :width: 75%
 
-   
-Processor Output
-^^^^^^^^^^^^^^^^^
-
-.. figure:: ../../../_assets/tutorials/data-engineering/price-elasticity/data-cleaning/Modelling_Overview.PNG
-   :alt: titanic-data-cleaning
-   :width: 90%
-
+The saved file is the input of the next tutorial, :doc:`data-modelling`.

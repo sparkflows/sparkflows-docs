@@ -10,7 +10,7 @@ Diagnose Sparkflows issues using built-in diagnostics and the troubleshooting gu
 
       Built-in diagnostics for Python, resources, connections, cloud, and database.
 
-   .. grid-item-card:: :doc:`/installation/troubleshooting/common-issues`
+   .. grid-item-card:: :doc:`Common issues </troubleshooting/index>`
 
       Common installation, authentication, Python, Kubernetes, and cloud issues.
 
@@ -18,4 +18,3 @@ Diagnose Sparkflows issues using built-in diagnostics and the troubleshooting gu
    :hidden:
 
    diagnostics/index
-   common-issues.rst

@@ -1,5 +1,5 @@
-Installation Guide
-======
+Deploy Sparkflows on AWS
+========================
 
 Sparkflows can run the jobs on the same machine, or it can be connected to an AWS EMR cluster for job executions. 
 
@@ -110,6 +110,7 @@ Follow the below steps to install Sparkflows using tgz file :
    * The `PEM` file (key file) downloaded while bringing up the AWS Instance and
    * The command as below :
      ::
+
          ssh -i sparkflows.pem ec2-user@21.xxx.xxx.113
 
   
@@ -118,7 +119,7 @@ Follow the below steps to install Sparkflows using tgz file :
             * Run all the below steps as a user with sudo permission. If unsure, please run the below commands as `root` user.
             * If you are using Ubuntu, you may have to run the following and then select ``No``. ::
 
-              sudo dpkg-reconfigure dash
+                sudo dpkg-reconfigure dash
 
 
 #. **Download and install JDK 8**
@@ -144,11 +145,7 @@ Follow the below steps to install Sparkflows using tgz file :
       
          java -version
 
-   On successful installation and checking java version, one would see the below:
-
-      .. figure:: ../../_assets/aws/aws-deployment/install.png
-         :alt: aws-deployment
-         :width: 60%
+   On successful installation, the command prints the installed Java version.
 
 #. **Download the latest Sparkflows TAR**
    
@@ -181,10 +178,12 @@ Follow the below steps to install Sparkflows using tgz file :
      
      * Go to inside the sparkflows binary extracted directory :
        ::
+
           cd  fire-3.x.y_spark_3.2.1
 
      * Create the DB and schema by running the following :
        ::
+
           ./create-h2-db.sh
 
        .. Note:: For detailed information on connecting to RDS, `click here. <https://docs.sparkflows.ai/en/latest/installation/configuration/database/mysql-db.html#>`_
@@ -193,6 +192,7 @@ Follow the below steps to install Sparkflows using tgz file :
    
    * For CentOS, run the below commands to install all the Python dependencies using :
      ::
+
         cd ..
 
      ::
@@ -233,6 +233,7 @@ Follow the below steps to install Sparkflows using tgz file :
 
    * For Ubuntu, run the below commands to install all the Python dependencies using :
      ::
+
         cd ..
 
      ::
@@ -269,12 +270,14 @@ Follow the below steps to install Sparkflows using tgz file :
 
    * Check the system wide version of python installed by running : 
      ::
+
         python3.7 --version
 
    * Install Python Libraries :
      
      Create the virtual environment, activate it and install the python libraries inside it by running :
      ::
+
         python3.7 -m venv venv
 
      ::
@@ -295,12 +298,14 @@ Follow the below steps to install Sparkflows using tgz file :
 
    * Install all the other python libraries from the `requirements.txt` file :
      ::
+
         pip install -r fire-3.x.y_spark_3.2.1/dist/fire/requirements.txt
 
      .. Note:: This can run into `Memory error` if there is not enough free RAM on the machine. In that case, please split the dependencies in `requirements.txt` into multiple parts and install.
 
    * Check if all dependencies are installed by running :
      ::
+
         pip list
 
 #. **Start Sparkflows Server**
@@ -329,10 +334,12 @@ To download Sparkflows using Docker Image, follow the steps given below :
       * Download the Docker CE
       * Verify that the docker is up and running and the the docker version by running the following :
         ::
+
             docker --version
      
       * Executing the Docker Command Without Sudo(Optional) :
         ::
+
            sudo usermod -aG docker ${USER}
 
 #. **Installation Steps**
@@ -345,6 +352,7 @@ To download Sparkflows using Docker Image, follow the steps given below :
 
      Replace **XX** with the Sparkflows version you want to install :
      ::
+
         export SPARK_VERSION=3.2.1
         export RELEASE_VERSION=3.X.XX
         export FIRE_VERSION=3.1.0
@@ -352,6 +360,7 @@ To download Sparkflows using Docker Image, follow the steps given below :
 
    * Pull the latest Sparkflows docker image from Docker hub :
      ::
+
          docker pull sparkflows/fire:py_${SPARK_VERSION}_${RELEASE_VERSION}
 
 
@@ -365,6 +374,7 @@ To download Sparkflows using Docker Image, follow the steps given below :
 
      Eg: Using ``-m 8g`` will allocate 8GB to the Sparkflows container.
      ::
+
         docker run -m 16g -p 8080:8080 -p 9443:9443 \
         -v ${SPARKFLOWS_ROOT}:/usr/local/fire-${RELEASE_VERSION}_spark_${SPARK_VERSION} \
         -e KEYSTORE_PASSWORD=12345678 \
@@ -386,7 +396,7 @@ By default Sparkflows comes with default user **admin** and **test** with defaul
 
 If you want to create new users, it can be done from Sparkflows **Administration Tab** by choosing **Users** as shown in the image below :
 
-      .. figure:: ../../_assets/aws/livy/administration.PNG
+      .. figure:: ../../_assets/aws/livy/administration.png
          :alt: livy
          :width: 60%
 

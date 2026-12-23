@@ -10,23 +10,23 @@ Connect Sparkflows to compute engines, pipelines, and external platforms.
 
       Configure Airflow pipelines with Sparkflows.
 
-   .. grid-item-card:: :doc:`/installation/integrations/databricks`
+   .. grid-item-card:: :doc:`/databricks/index`
 
       Databricks admin and user guides.
 
-   .. grid-item-card:: :doc:`/installation/integrations/emr`
+   .. grid-item-card:: :doc:`AWS EMR </aws/admin-guide/emr/index>`
 
       AWS EMR integration.
 
-   .. grid-item-card:: :doc:`/installation/integrations/emr-serverless`
+   .. grid-item-card:: :doc:`Amazon EMR Serverless </aws/admin-guide/emr_serverless/index>`
 
       Amazon EMR Serverless integration.
 
-   .. grid-item-card:: :doc:`/installation/integrations/glue`
+   .. grid-item-card:: :doc:`AWS Glue </aws/admin-guide/glue-integration/index>`
 
       AWS Glue integration.
 
-   .. grid-item-card:: :doc:`/installation/integrations/dataproc`
+   .. grid-item-card:: :doc:`Google Dataproc </gcp/admin-guide/dataproc/index>`
 
       Google Dataproc integration.
 
@@ -34,8 +34,3 @@ Connect Sparkflows to compute engines, pipelines, and external platforms.
    :hidden:
 
    pipeline/index
-   databricks.rst
-   emr.rst
-   emr-serverless.rst
-   glue.rst
-   dataproc.rst

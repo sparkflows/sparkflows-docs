@@ -53,17 +53,17 @@ Before installing Sparkflows, choose the deployment model that best fits your en
 
       Sparkflows Installation on Kubernetes
 
-   .. grid-item-card:: :doc:`/installation/installation/aws`
+   .. grid-item-card:: :doc:`/aws/admin-guide/deploy-aws`
 
-      Deploy Sparkflows on AWS
+      Deploy Sparkflows on Amazon Web Services (EC2 and related services). See also the :doc:`/aws/index`.
 
-   .. grid-item-card:: :doc:`/installation/installation/azure`
+   .. grid-item-card:: :doc:`/azure/admin-guide/deploy-azure`
 
-      Deploy Sparkflows on Azure
+      Deploy Sparkflows on Microsoft Azure. See also the :doc:`/azure/index`.
 
-   .. grid-item-card:: :doc:`/installation/installation/gcp`
+   .. grid-item-card:: :doc:`Deploy Sparkflows on GCP </gcp/admin-guide/installation-guide/index>`
 
-      Deploy Sparkflows on GCP
+      Deploy Sparkflows on Google Cloud Platform. See also the :doc:`/gcp/index`.
 
 
 .. toctree::
@@ -73,6 +73,3 @@ Before installing Sparkflows, choose the deployment model that best fits your en
    docker-linux-install.rst
    windows-laptop-desktop-installer.rst
    kubernetes-install.rst
-   aws.rst
-   azure.rst
-   gcp.rst

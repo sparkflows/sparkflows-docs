@@ -201,9 +201,6 @@ Run Sparkflows on your platform
    :caption: Deploy
 
    installation/index
-   aws/index
-   azure/index
-   gcp/index
    operations/index
 
 .. toctree::
@@ -219,12 +216,15 @@ Run Sparkflows on your platform
    :caption: User Guide
 
    user-guide/index
-   jupyter-guide/index
-   mlops/index
-   what-if/index
-   cdc/index
-   lineage/index
-   migration/index
+   user-guide/basics
+   user-guide/data-access
+   user-guide/building-workflows
+   user-guide/pipelines-scheduling
+   user-guide/machine-learning-mlops
+   user-guide/generative-ai-assistant
+   user-guide/reports-dashboards-apps
+   user-guide/notebooks-code
+   user-guide/administration-governance
 
 .. toctree::
    :hidden:
@@ -241,6 +241,9 @@ Run Sparkflows on your platform
    :caption: Platforms
 
    databricks/index
+   aws/index
+   azure/index
+   gcp/index
    snowflake/index
    kubernetes/index
    cloudera-hadoop/index

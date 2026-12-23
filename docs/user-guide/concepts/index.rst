@@ -33,7 +33,7 @@ Sparkflows has datasets, workflows, scheduler, connections, etc. This guide will
    workflows/index.rst
    visualizations/index.rst
    connections/index.rst
-   pipeline/index.rst
+   pipelines/index.rst
    
 
 

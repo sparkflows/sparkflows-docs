@@ -16,7 +16,7 @@ Access S3 in fire-ui
 
 Go to Fire-UI page and Dropdown databrowser there we have S3 Browser as a option
 
-.. figure:: ../_assets/tutorials/awscli/AWS3.PNG
+.. figure:: ../../_assets/tutorials/awscli/AWS3.PNG
    :alt: awscli
    :align: center
    
@@ -28,7 +28,7 @@ Protecting Data Using Server Side Encryption
 Data encryption settings on S3 buckets: https://docs.aws.amazon.com/AmazonS3/latest/dev/serv-side-encryption.html
 
 
-.. figure:: ../_assets/tutorials/awscli/AWS4.PNG
+.. figure:: ../../_assets/tutorials/awscli/AWS4.PNG
    :alt: awscli
    :align: center
    

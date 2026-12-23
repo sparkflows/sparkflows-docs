@@ -50,8 +50,8 @@ Pipeline Observability
 Documentation
 -----
 
-* :ref:`EMR Serverless Nodes<EMR Serverless Nodes>` documentation has been added with the details on various EMR Serverless nodes.
-* :ref:`Copilot Additional Features<Copilot Additional Features>` documentation has been added with the details on new Copilot features.
+* :ref:`EMR Serverless Nodes<user-guide/pipeline-development/emr-serverless-nodes/index:EMR Serverless Nodes>` documentation has been added with the details on various EMR Serverless nodes.
+* :ref:`Copilot Additional Features<user-guide/ai-assistant/copilot-wf:Additional Features for AI Assistant in Workflow Designer>` documentation has been added with the details on new Copilot features.
 
 
 

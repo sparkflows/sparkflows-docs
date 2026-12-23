@@ -4,7 +4,7 @@ Anomaly Detection
 Sparkflows provides the below processors for performing Anomaly Detection using Keras.
 Below is an example of implementing Autoencoders for detecting anomalies in a dataset using Keras, providing a powerful approach to identify outliers and abnormal patterns in complex data.
 
-.. figure:: ../../../../docs/_assets/machinelearning/anomaly-dtection-keras.png
+.. figure:: ../../../_assets/machinelearning/anomaly-dtection-keras.png
    :alt: Deep Learning
    :width: 90%
 
@@ -50,7 +50,7 @@ Nodes Overview
        * - Unsupervised
          - Specify whether to enable the autoencoder in unsupervised mode. Options: `false` (default) for supervised, or `true` for unsupervised.
 
-   .. figure:: ../../../../docs/_assets/machinelearning/keras_sequential.png
+   .. figure:: ../../../_assets/machinelearning/keras_sequential.png
       :alt: Deep Learning
       :width: 90%
 
@@ -79,7 +79,7 @@ Nodes Overview
         - Specify target tensors (optional).
 
 
-   .. figure:: ../../../../docs/_assets/machinelearning/keras_model_compile.png
+   .. figure:: ../../../_assets/machinelearning/keras_model_compile.png
       :alt: Deep Learning
       :width: 90%
 
@@ -119,7 +119,7 @@ Nodes Overview
        * - Validation Steps
          - Total number of validation steps to run. Default value is None (i.e., -1).
        * - Validation Frequency
-        - Perform validation every `x` number of epochs. Default value is 1.
+         - Perform validation every `x` number of epochs. Default value is 1.
        * - Max Queue Size
          - Maximum size for the generator queue. Default value is 10.
        * - Workers
@@ -129,11 +129,11 @@ Nodes Overview
        * - Unsupervised
          - Boolean value indicating whether the model is unsupervised. Default value is `false`.
 
-   .. figure:: ../../../../docs/_assets/machinelearning/keras_modelfit_1.png
+   .. figure:: ../../../_assets/machinelearning/keras_modelfit_1.png
       :alt: Deep Learning
       :width: 90%
 
-   .. figure:: ../../../../docs/_assets/machinelearning/keras_model_fit_2.png
+   .. figure:: ../../../_assets/machinelearning/keras_model_fit_2.png
       :alt: Deep Learning
       :width: 90%
 
@@ -171,11 +171,11 @@ Nodes Overview
          - The loss function to be used for determining the threshold during anomaly detection. Options include `mse` (mean squared error) and `mae` (mean absolute error). Default value is `mse`.
 
 
-   .. figure:: ../../../../docs/_assets/machinelearning/keras_predict_1.png
+   .. figure:: ../../../_assets/machinelearning/keras_predict_1.png
       :alt: Deep Learning
       :width: 90%
 
-   .. figure:: ../../../../docs/_assets/machinelearning/keras_predict_2.png
+   .. figure:: ../../../_assets/machinelearning/keras_predict_2.png
       :alt: Deep Learning
       :width: 90%
 

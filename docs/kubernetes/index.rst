@@ -15,7 +15,7 @@ Sparkflows adds the following services:
 
   * Sparkflows : for self-serve Advanced Data Analytics.
   * Minio : for distributed storage.
-  * Apache HIVE : for Data Catelog.
+  * Apache HIVE : for Data Catalog.
   * Apache Spark : for Distributed Processing.
   * Jupyter : For Machine Learning with Notebooks.
 
@@ -31,7 +31,7 @@ This document captures the steps for installing Sparkflows.
 
    .. grid-item-card:: :doc:`/kubernetes/fire-insights`
 
-      Installing Fire Inisights on Kubernetes Cluster.
+      Installing Sparkflows on Kubernetes Cluster.
 
    .. grid-item-card:: :doc:`/kubernetes/minio`
 
@@ -57,7 +57,6 @@ This document captures the steps for installing Sparkflows.
 .. toctree::
    :hidden:
    
-   kubernetes/index.rst
    rancher.rst
    fire-insights.rst
    minio.rst

@@ -57,9 +57,9 @@ Documentation
 * **Access Tokens :** Added documentation on managing access tokens in Sparkflows, including permissions for editing descriptions, deleting tokens (individually or in bulk), and ensuring transparency through detailed deletion summaries. Refer here: `Access Tokens <https://docs.sparkflows.ai/en/latest/installation/security/user-groups/Access-Token.html>`_
 
 
-* **Manage Nodes :** Added documentation on managing the visibility of workflow and pipeline nodes in Sparkflows by configuring node access for different user groups based on permissions. Refer here: :ref:`Manage Nodes<Manage Nodes>`
+* **Manage Nodes :** Added documentation on managing the visibility of workflow and pipeline nodes in Sparkflows by configuring node access for different user groups based on permissions. Refer here: :ref:`Manage Nodes<installation/security/user-groups/manage-nodes:Manage Nodes>`
 
-* **Azure OpenAI Connection :** Updated documentation to include support for the Client Credentials authentication type in Azure OpenAI Connection, along with details of its configuration fields. Refer here: :ref:`Azure OpenAI Connection<Azure OpenAI Connection>`
+* **Azure OpenAI Connection :** Updated documentation to include support for the Client Credentials authentication type in Azure OpenAI Connection, along with details of its configuration fields. Refer here: :ref:`Azure OpenAI Connection<user-guide/connection/gen-ai-connection/azure:Azure OpenAI Connection>`
 
 
 

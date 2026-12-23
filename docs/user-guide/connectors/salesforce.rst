@@ -67,7 +67,7 @@ Below are the steps to configure cdata JDBC Driver in Sparkflows and read and wr
 Read Salesforce
 ---------------
 
-Before creating a workflow using the Read and Save Salesforce nodes, you must first set up a connection to the Salesforce data cloud using JDBC connection in Sparkflows. To learn how to create this connection, click on  :ref:`Create Salesforce JDBC Connection<Creating Salesforce Connection>`.
+Before creating a workflow using the Read and Save Salesforce nodes, you must first set up a connection to the Salesforce data cloud using JDBC connection in Sparkflows. To learn how to create this connection, click on  :ref:`Create Salesforce JDBC Connection<user-guide/connection/storage-connection/salesforce/salesforce-connection:Creating Salesforce Connection>`.
 
 Sparkflows has a processor **Read Salesforce** that allows you to read data from Salesforce. It reads data from the specified Table in the Query.
 

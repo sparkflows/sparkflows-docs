@@ -89,9 +89,9 @@ Pipeline Node Fixes
 Documentation
 ---------------
 
-* :ref:`User / Group / Role / Permission<User / Group / Role / Permission>` documentation has been updated with credential store integration for ADLS, AWS, and GCP, improved UI organization, secure secret referencing using **$secret_key**, and expanded AWS credential configuration support.  
+* :doc:`User / Group / Role / Permission </installation/security/user-groups/user-group-roles-permissions>` documentation has been updated with credential store integration for ADLS, AWS, and GCP, improved UI organization, secure secret referencing using **$secret_key**, and expanded AWS credential configuration support.  
   
-* :ref:`Copilot with MCP Connection<Copilot with MCP Connection>` documentation is now updated to reflect improved query handling that gracefully processes non-MCP-related requests, ensuring uninterrupted workflow generation even when the MCP server is unavailable.  
+* :doc:`Copilot with MCP Connection </user-guide/ai-assistant/mcp-copilot>` documentation is now updated to reflect improved query handling that gracefully processes non-MCP-related requests, ensuring uninterrupted workflow generation even when the MCP server is unavailable.  
  
 
 

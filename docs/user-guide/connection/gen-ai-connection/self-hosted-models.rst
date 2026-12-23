@@ -119,7 +119,7 @@ Step 2: Fill in the General tab (OpenAI)
 Step 3: Advanced Settings, optional (OpenAI)
 ---------------------------------------------
 
-You need these fields only if you use embeddings: knowledge retrieval (RAG) in agents, Knowledge Bases, or embedding nodes. Chat alone does not need them. See :ref:`Use a self-hosted embedding model` below for each setup.
+You need these fields only if you use embeddings: knowledge retrieval (RAG) in agents, Knowledge Bases, or embedding nodes. Chat alone does not need them. See :ref:`user-guide/connection/gen-ai-connection/self-hosted-models:Use a self-hosted embedding model` below for each setup.
 
 * **OpenAI Embedding Model**: the embedding model's name on your server, for example ``nomic-embed-text`` on Ollama.
 * **OpenAI Embedding Url**: leave it as it is if the embedding model runs on the same server as the chat model. Sparkflows then sends embeddings to the **Host URL**. Change it only when the embedding model runs on another server.

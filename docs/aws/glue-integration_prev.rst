@@ -4,13 +4,6 @@ AWS Glue Integration
 Sparkflows can be configured to submit jobs to the AWS Glue cluster.
 
 
-Architecture diagram
-----------
-
-.. figure:: ..//_assets/aws/glue/architecture.png
-   :alt: aws
-   :width: 60%
-
 Below are the steps for AWS Glue Network Connection to submit the job from Sparkflows application to AWS Glue cluster.
 
 Pre-requisite

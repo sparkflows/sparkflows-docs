@@ -17,7 +17,7 @@ With Apache Airflow, Sparkflows supports many different kinds of nodes/tasks in 
 
    .. grid-item-card:: :doc:`create-pipeline`
 
-   .. grid-item-card:: :doc:`convert-emr-pipelines-to databricks`
+   .. grid-item-card:: :doc:`convert-emr-pipelines-to-databricks`
 
    .. grid-item-card:: :doc:`/user-guide/pipeline-development/nodes/index`
 

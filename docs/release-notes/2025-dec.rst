@@ -83,7 +83,7 @@ Bug Fixes
 Documentation
 ----
 
-* :ref:`Box Connection<Box Connection>` documentation is now added to guide users on setting up a Box storage connection in Sparkflows.
+* :ref:`Box Connection<user-guide/connection/storage-connection/box:Box Connection>` documentation is now added to guide users on setting up a Box storage connection in Sparkflows.
 
 
 

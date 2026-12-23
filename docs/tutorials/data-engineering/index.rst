@@ -72,6 +72,10 @@ Data Preparation Basics
 
       Shows how to wrangle the Titanic Dataset with Sparkflows.
 
+   .. grid-item-card:: :doc:`/tutorials/data-engineering/who-data-cleaning`
+
+      Shows how to clean the WHO Life Expectancy dataset with Sparkflows.
+
    .. grid-item-card:: :doc:`/tutorials/data-engineering/data-validation`
 
       Performs different kinds of data validation on input datasets like valid/invalid email, valid/invalid date, null/not null check, etc.
@@ -83,6 +87,18 @@ Data Preparation Basics
    .. grid-item-card:: :doc:`/tutorials/data-engineering/data-wrangling`
 
       Process of gathering, selecting, and transforming data to answer an analytical question.
+
+   .. grid-item-card:: :doc:`/tutorials/data-engineering/data-preparation`
+
+      Cleaning and transforming raw data before processing and analysis.
+
+   .. grid-item-card:: :doc:`/tutorials/data-engineering/complex-data-preparation`
+
+      Complex data preparation and ETL on retail sales data.
+
+   .. grid-item-card:: :doc:`/tutorials/data-engineering/feature-selection`
+
+      Selecting features using feature importance and correlation.
      
      
 .. toctree::
@@ -96,7 +112,6 @@ Data Preparation Basics
    remove-duplicate-rows.rst
    remove-special-characters.rst
    rename-columns.rst
-   decision-json-sort.rst
    rest-csv-reader-and-parse.rst
    rest-read-and-parse-json.rst
    date-time-field-extract.rst
@@ -105,12 +120,15 @@ Data Preparation Basics
    split-by-expression.rst
    pivot.rst
    string-functions-multiple.rst
-   data-preparation-1.rst
    data-cleaning.rst
    titanic-data-cleaning.rst
+   who-data-cleaning.rst
    data-validation.rst
    data-validation-multiple.rst
    data-wrangling.rst
+   data-preparation.rst
+   complex-data-preparation.rst
+   feature-selection.rst
 
    
       

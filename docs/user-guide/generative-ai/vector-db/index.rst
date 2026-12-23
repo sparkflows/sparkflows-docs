@@ -30,16 +30,11 @@ For a step-by-step guide on setting up a vector database, check out the followin
 
       Pinecone Tutorial
 
-   .. grid-item-card:: :doc:`/user-guide/generative-ai/vector-db/milvus`
-
-      Milvus Tutorial
-
 
     
 .. toctree::
    :hidden:
 
    pinecone.rst
-   milvus.rst
 
 

@@ -46,9 +46,9 @@ Model Serving
 
 Documentation
 ----
-* **ML Data Metrics :** Added documentation on *ML Data Metrics* node, covering node configuration, workflow integration for training and prediction and the output generated. Refer here: :ref:`ML Data Metrics<ML Data Metrics>`
+* **ML Data Metrics :** Added documentation on *ML Data Metrics* node, covering node configuration, workflow integration for training and prediction and the output generated. Refer here: :ref:`ML Data Metrics<mlops/user-guide/model-monitoring/node-ml-data-metrics:ML Data Metrics>`
 
-* **Offline Model Drift Detection :** Added documentation on Sparkflows offline model and feature drift detection capabilities, including monitoring data behavior, detecting distribution shifts, and maintaining model reliability in production. Refer here: :ref:`Offline Model Drift Detection<Offline Model Drift Detection>`
+* **Offline Model Drift Detection :** Added documentation on Sparkflows offline model and feature drift detection capabilities, including monitoring data behavior, detecting distribution shifts, and maintaining model reliability in production. Refer here: :ref:`Offline Model Drift Detection<mlops/user-guide/offline-model-drift-detection:Offline Model Drift Detection>`
 
 * **Feature Engineering :** Added documentation on nodes for generating engineered features like grouping, time-series attributes and moving averages. Refer here: `Feature Engineering <https://docs.sparkflows.io/en/latest/user-guide/machine-learning/feature-engg.html#feature-engineering>`_
 

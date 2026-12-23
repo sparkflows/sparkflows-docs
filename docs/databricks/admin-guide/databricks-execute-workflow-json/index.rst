@@ -6,7 +6,7 @@ The workflows created in Sparkflows can be executed on Databricks without having
 Architecture diagram
 ----------
 
-.. figure:: ..//_assets/databricks/WorkflowExecution.png
+.. figure:: ../../../_assets/databricks/WorkflowExecution.png
    :alt: databricks
    :width: 60%
 

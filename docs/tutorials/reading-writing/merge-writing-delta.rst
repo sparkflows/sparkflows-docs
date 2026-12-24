@@ -17,31 +17,31 @@ The following workflow demonstrates how to use the Merge write option. The steps
    :width: 60%
 
 Reads Incremental Sales Dataset
----------------------
+-------------------------------
 
 This step reads the incremental sales data from a source file.
 
 Processor configuration
-^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^
 
 .. figure:: ../../_assets/user-guide/read-write/merge-delta/read-incremental-dataset.png
    :alt: read-incremental-dataset
    :width: 60%
    
 Processor output
-^^^^^^
+^^^^^^^^^^^^^^^^
 
 .. figure:: ../../_assets/user-guide/read-write/merge-delta/display-incremental-output.png
    :alt: display-incremental-output
    :width: 60%
 
 Merge Data into Delta Table
-----------------
+---------------------------
 
 This step merges the incremental data into the Delta table using the merge operation, applying conditions for updates, deletions, or insertions.
 
 Processor configuration
-^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^
 
 .. figure:: ../../_assets/user-guide/read-write/merge-delta/merge-delta-general.png
    :alt: merge-delta-general

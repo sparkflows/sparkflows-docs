@@ -20,7 +20,7 @@ The sample workflow below, contains "SaveAsHIVETable" Processor. It reads Transa
 Fill the required fields.
 
 .. figure:: ../../_assets/tutorials/dataset/save-hive-config.png
-   :alt: Dataset
+   :alt: Save As Hive Table configuration
    :width: 60%
    
 When the sample workflow is executed, data is written into HIVE Table as 'sample_08'.   

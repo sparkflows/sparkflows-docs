@@ -8,6 +8,10 @@ Read and Write Data
 
       Reading data from CSV file.
 
+   .. grid-item-card:: :doc:`/tutorials/reading-writing/reading-excel-file`
+
+      Reading data from Excel file.
+
    .. grid-item-card:: :doc:`/tutorials/reading-writing/reading-json-file`
 
       Reading data from JSON file.
@@ -35,6 +39,10 @@ Read and Write Data
    .. grid-item-card:: :doc:`/tutorials/reading-writing/writing-csv`
 
       Reading data from CSV file and saving it to specified location.
+
+   .. grid-item-card:: :doc:`/tutorials/reading-writing/writing-excel`
+
+      Reads data and write to Excel file.
 
    .. grid-item-card:: :doc:`/tutorials/reading-writing/writing-parquet`
 
@@ -96,6 +104,7 @@ Read and Write Data
    :hidden:
 
    read-csv-file.rst
+   reading-excel-file.rst
    reading-json-file.rst
    reading-parquet-file.rst
    reading-delta.rst
@@ -103,6 +112,7 @@ Read and Write Data
    reading-from-rdbms.rst
    elasticsearch.rst
    writing-csv.rst
+   writing-excel.rst
    writing-parquet.rst
    writing-delta.rst
    merge-writing-delta.rst

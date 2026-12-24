@@ -14,32 +14,36 @@ Workflow for reading from MySQL
 Below is a workflow which reads data from MySQL and prints the result from ``Print N Rows`` processor. It reads in the data from the ``Loandata`` table in MySQL.
 
 .. figure:: ../../_assets/user-guide/read-jdbc-wf.png
-   :alt: JDBC Workflowt
+   :alt: JDBC workflow
    :width: 60%
    
    
 JDBC Processor Configuration
 ----------------------------
 
-Below are the configuration details of the JDBC Processor. It uses the provided user credentials for reading from the MySQL database. On clicking on `Refresh Schema`, Fire gets the schema of the table from MySQL and populates the entries.
+On the **General** tab of the Read JDBC processor, fill in these fields:
+
+* **Connection** : Select the saved connection to your database. See :doc:`/user-guide/connection/storage-connection/index` to create one.
+* **Database** : Enter the database name, or pick it with **Browse DB**.
+* **Table** : Enter the table name, or pick it with **Browse Table**.
 
 .. figure:: ../../_assets/user-guide/JDBCNodeConfiguration1.png
-   :alt: JDBC Processor Dialog
+   :alt: Read JDBC General tab
    :width: 60%
    
-Results of reading from MySQL Table
+Getting the Table Schema
 ------------------------------------
 
-The below image displays schema of the table from the MySQL table by Fire.
+On the **InferSchema** tab, click **InferSchema**. Sparkflows reads the table from MySQL and fills in the column names and types.
 
 .. figure:: ../../_assets/user-guide/JDBCShemaRefresh1.png
-   :alt: JDBC Get Schema
+   :alt: Read JDBC InferSchema tab
    :width: 60%
 
 Specifying a Sub-Query
 ----------------------
 
-In the configuration of the JDBC node for ``DB TABLE``, anything that is valid in a FROM clause of a SQL query can be used. For example, instead of a full table we could also use a subquery.
+In the **Table** field of the Read JDBC processor, anything that is valid in a FROM clause of a SQL query can be used. For example, instead of a full table we could also use a subquery.
 
  
 More details are available on the Spark Guide : https://spark.apache.org/docs/1.6.0/sql-programming-guide.html#jdbc-to-other-databases
@@ -62,7 +66,7 @@ Below are the JDBC URL's for some databases:
 * Oracle : oracle.jdbc.driver.OracleDriver
 
 Examples of JDBC URL
-----------------
+--------------------
 
 Below are some examples of JDBC URL for reading from Relational sources:
 

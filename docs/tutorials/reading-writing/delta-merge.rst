@@ -33,14 +33,14 @@ After matching (target.id = source.id):
 - If salary <= 0 --> DELETE
 - If no match --> INSERT
 
-Node UI Configuration (Your 4 Tabs)
-------------------------------
+Configure the Delta Merge Processor
+-----------------------------------
 
 General 
 ~~~~~~~~~~
   
 .. figure:: ../../_assets/tutorials/read-write/delta-merge/deltamerge-general-config.png
-    :alt: Delta Merge
+    :alt: Delta Merge General tab
     :width: 70%
 
 - **Target Path:** /tmp/delta/employee
@@ -67,7 +67,7 @@ Mapping:
 +------------------+------------------+
 
 .. figure:: ../../_assets/tutorials/read-write/delta-merge/deltamerge-when-matched-update-config.png
-    :alt: Delta Merge
+    :alt: Delta Merge When Matched Update tab
     :width: 70%
 
 When Matched Delete
@@ -77,7 +77,7 @@ When Matched Delete
 - **Condition:** source.salary <= 0
 
 .. figure:: ../../_assets/tutorials/read-write/delta-merge/deltamerge-when-matched-delete-config.png
-    :alt: Delta Merge
+    :alt: Delta Merge When Matched Delete tab
     :width: 70%
 
 When Not Matched 
@@ -101,7 +101,7 @@ Mapping:
 +------------------+------------------+
 
 .. figure:: ../../_assets/tutorials/read-write/delta-merge/deltamerge-when-not-matched-config.png
-    :alt: Delta Merge
+    :alt: Delta Merge When Not Matched tab
     :width: 70%
 
 Final Output

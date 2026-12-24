@@ -5,7 +5,7 @@ Sparkflows enables you to write your DataFrame to JSON files.
 
 
 Workflow for writing as JSON files
-----------------------
+----------------------------------
 
 
 .. figure:: ../../_assets/tutorials/read-write/writing-json/save-json-wf.png
@@ -31,14 +31,14 @@ Processor output
    :width: 70%
 
 SaveJSON Processor Configuration
---------------------
+--------------------------------
 
 
 Node ``SaveJSON`` saves DataFrame into the specified path in JSON Format. When running on Hadoop, JSON files gets saved into HDFS.
 
    
 .. figure:: ../../_assets/tutorials/read-write/writing-json/save-json-config.png
-   :alt: JSONWorkflow
+   :alt: Save JSON configuration
    :width: 70%
 
 Once the workflow is executed successfully the json file will be saved to specified location.

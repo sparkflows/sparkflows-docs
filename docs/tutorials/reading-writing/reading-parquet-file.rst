@@ -1,5 +1,5 @@
 Read Parquet Files
-================
+==================
 
 Sparkflows enables users to read Parquet files.
 
@@ -12,26 +12,34 @@ Below is the workflow. It does the following:
 * Prints the sample result.
 
 .. figure:: ../../_assets/tutorials/read-write/writing-parquet/parquet-wf.png
-   :alt: readwrite
+   :alt: Read Parquet workflow
    :width: 60%
 
 Reading from Parquet File
----------------------
+-------------------------
 
 It reads data from a Parquet file using the Read Parquet processor.
 
 Processor Configuration
-^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^
+
+On the **General** tab, enter the path of the Parquet file or pick it with **Browse File System**.
+
+.. figure:: ../../_assets/tutorials/read-write/writing-parquet/parquet-config-general.png
+   :alt: Read Parquet General tab
+   :width: 60%
+
+On the **InferSchema** tab, click **InferSchema**. Sparkflows reads the file and fills in the column names and types.
 
 .. figure:: ../../_assets/tutorials/read-write/writing-parquet/parquet-config.png
-   :alt: readwrite
+   :alt: Read Parquet InferSchema tab
    :width: 60%
    
 Processor Output
-^^^^^^
+^^^^^^^^^^^^^^^^
 
 .. figure:: ../../_assets/tutorials/read-write/writing-parquet/parquet-output.png
-   :alt: readwrite
+   :alt: Read Parquet output
    :width: 60%
 
 Prints the Results

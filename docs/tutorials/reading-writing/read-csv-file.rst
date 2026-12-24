@@ -12,7 +12,7 @@ The below workflow does the following:
 * Prints a few records of the DataFrame.
 
 .. figure:: ../../_assets/user-guide/read-write/csv-wf.png
-   :alt: readwrite
+   :alt: Read CSV workflow
    :width: 60%
 
 Reading from CSV File
@@ -20,29 +20,37 @@ Reading from CSV File
 
 It reads data from a CSV File using Read CSV processor.
 
-* **PATH** : Path of CSV file.
-* **SEPARATOR** : CSV separator.
-* **HEADER** : Whether the CSV file has a header line.
-* **DROP SPECIAL CHARACTER IN COLUMNNAME** : Whether to drop the special characters and spaces in column name.
-* **MODE** : Mode for dealing with corrupt records during parsing.
-* **ENFORCE SCHEMA** : If it is set to true, the specified or inferred schema will be forcibly applied to datasource files, and headers in CSV files will be ignored. If the option is set to false, the schema will be validated against all headers in CSV files in the case when the header option is set to true.
-* **WHETHER TO ADD INPUT FILE NAME AS A COLUMN IN THE DATAFRAME** : Add the new field:input_file_name.
-* **ENCODING** : Decodes the CSV files by the given encoding type.
-* **QUOTE** : Sets a single character used for escaping quoted values where the separator can be part of the value.
-* **ESCAPE** : Sets a single character used for escaping quotes inside an already quoted value.
+* **Path** : Path of CSV file.
+* **Separator** : CSV separator.
+* **Header** : Whether the CSV file has a header line.
+* **Drop Special Character In ColumnName** : Whether to drop the special characters and spaces in column name.
+* **Mode** : Mode for dealing with corrupt records during parsing.
+* **Enforce Schema** : If it is set to true, the specified or inferred schema will be forcibly applied to datasource files, and headers in CSV files will be ignored. If the option is set to false, the schema will be validated against all headers in CSV files in the case when the header option is set to true.
+* **Whether to Add Input File Name as Column in the Dataframe** : Adds a new column named input_file_name.
+* **Encoding** : Decodes the CSV files by the given encoding type.
+* **Quote** : Sets a single character used for escaping quoted values where the separator can be part of the value.
+* **Escape** : Sets a single character used for escaping quotes inside an already quoted value.
 
 Processor Configuration
-^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^
+
+On the **General** tab, enter the path of the CSV file or pick it with **Browse File System**.
+
+.. figure:: ../../_assets/user-guide/read-write/CSV-Config-General.png
+   :alt: Read CSV General tab
+   :width: 60%
+
+On the **InferSchema** tab, click **InferSchema**. Sparkflows reads the file and fills in the column names and types.
 
 .. figure:: ../../_assets/user-guide/read-write/CSV-Config.png
-   :alt: readwrite
+   :alt: Read CSV InferSchema tab
    :width: 60%
    
 Processor Output
-^^^^^^
+^^^^^^^^^^^^^^^^
 
 .. figure:: ../../_assets/user-guide/read-write/CSV-Output.png
-   :alt: readwrite
+   :alt: Read CSV output
    :width: 60%
 
 Prints the Results

@@ -8,6 +8,10 @@ Read and Write Data
 
       Reading data from CSV file.
 
+   .. grid-item-card:: :doc:`/tutorials/reading-writing/reading-excel-file`
+
+      Reading data from Excel file.
+
    .. grid-item-card:: :doc:`/tutorials/reading-writing/reading-json-file`
 
       Reading data from JSON file.
@@ -96,6 +100,7 @@ Read and Write Data
    :hidden:
 
    read-csv-file.rst
+   reading-excel-file.rst
    reading-json-file.rst
    reading-parquet-file.rst
    reading-delta.rst

@@ -40,6 +40,10 @@ Read and Write Data
 
       Reading data from CSV file and saving it to specified location.
 
+   .. grid-item-card:: :doc:`/tutorials/reading-writing/writing-excel`
+
+      Reads data and write to Excel file.
+
    .. grid-item-card:: :doc:`/tutorials/reading-writing/writing-parquet`
 
       Reads data and write into Parquet file.
@@ -108,6 +112,7 @@ Read and Write Data
    reading-from-rdbms.rst
    elasticsearch.rst
    writing-csv.rst
+   writing-excel.rst
    writing-parquet.rst
    writing-delta.rst
    merge-writing-delta.rst

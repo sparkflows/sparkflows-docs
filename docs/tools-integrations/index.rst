@@ -66,6 +66,12 @@ Related
 
       Read and write connected data in a workflow.
 
+   .. grid-item-card:: :octicon:`cloud` Deployment & Administration
+      :link: /installation/index
+      :link-type: doc
+
+      Install Sparkflows on a laptop, a server, the cloud or Kubernetes, and keep it running.
+
 .. toctree::
    :hidden:
 

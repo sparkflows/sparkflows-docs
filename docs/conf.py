@@ -277,7 +277,7 @@ html_theme_options = {
         {'title': 'Home', 'doc': 'index', 'icon': 'home'},
         {'title': 'Guides', 'doc': 'guides', 'icon': 'book', 'default': True},
         {'title': 'Tutorials', 'doc': 'tutorials/index', 'icon': 'mortar-board'},
-        {'title': 'Integrations', 'doc': 'tools-integrations/index', 'icon': 'plug'},
+        {'title': 'Integrations', 'doc': 'tools-integrations/index', 'icon': 'plug', 'sections': ['installation/index']},
         {'title': 'API Reference', 'doc': 'developer-reference/index', 'icon': 'code'},
         {'title': "What's New", 'doc': 'release-notes/index', 'icon': 'megaphone'},
     ],

@@ -27,7 +27,7 @@
 
 {%- macro sidebar_groups(groups) -%}
 {%- for group in groups %}
-<div class="sf-group{% if group.active %} active sf-open{% endif %}">
+<div class="sf-group{% if group.active %} active sf-open{% endif %}" data-section="{{ group.doc }}">
   <a class="sf-group-title" href="{{ group.url }}"><span>{{ group.title|e }}</span>{% if groups|length > 1 %}{{ icon("right", "sf-group-arrow") }}{% endif %}</a>
   {%- if group.active %}
   <div class="sf-group-items">
@@ -123,15 +123,47 @@
       {%- endfor %}
     </nav>
     {%- endif %}
-    <nav class="sf-nav">
+    <nav class="sf-nav" data-tab="{{ sf_views[0].tab if sf_views[0].tab is not none }}" data-section="{{ sf_views[0].section or '' }}">
       {{ sidebar_groups(sf_groups) }}
     </nav>
+    {%- for view in sf_views[1:] %}
+    <template class="sf-view" data-tab="{{ view.tab }}" data-section="{{ view.section }}" data-eyebrow="{{ view.eyebrow|e }}">{{ sidebar_groups(view.groups) }}</template>
+    {%- endfor %}
   </aside>
   {%- endif %}
 
   <main class="sf-main" id="sf-main">
     <div class="sf-content">
       {%- if sf_eyebrow %}<p class="sf-eyebrow">{{ sf_eyebrow }}</p>{% endif %}
+      {%- if sf_views|length > 1 %}
+      <script>
+        (function () {
+          var from = [];
+          try { from = (sessionStorage.getItem("sf-from") || "").split(" "); } catch (e) {}
+          var nav = document.querySelector(".sf-nav");
+          var best = nav;
+          function score(view) {
+            return (view.dataset.section === from[1] ? 2 : 0) + (view.dataset.tab === from[0] ? 1 : 0);
+          }
+          document.querySelectorAll("template.sf-view").forEach(function (view) {
+            if (score(view) > score(best)) best = view;
+          });
+          if (best === nav) return;
+          nav.replaceChildren(best.content);
+          nav.dataset.tab = best.dataset.tab;
+          nav.dataset.section = best.dataset.section;
+          document.querySelector(".sf-eyebrow").textContent = best.dataset.eyebrow;
+          document.querySelectorAll(".sf-tabs-inner, .sf-sidebar-tabs").forEach(function (tabs) {
+            Array.prototype.forEach.call(tabs.children, function (tab, i) {
+              var active = String(i) === best.dataset.tab;
+              tab.classList.toggle("active", active);
+              if (active) tab.setAttribute("aria-current", "true");
+              else tab.removeAttribute("aria-current");
+            });
+          });
+        })();
+      </script>
+      {%- endif %}
       <article class="sf-article" role="main">
         {% block body %}{% endblock %}
       </article>

@@ -28,7 +28,7 @@
 {%- macro sidebar_groups(groups) -%}
 {%- for group in groups %}
 <div class="sf-group{% if group.active %} active sf-open{% endif %}">
-  <a class="sf-group-title" href="{{ group.url }}"><span>{{ group.title|e }}</span>{{ icon("right", "sf-group-arrow") }}</a>
+  <a class="sf-group-title" href="{{ group.url }}"><span>{{ group.title|e }}</span>{% if groups|length > 1 %}{{ icon("right", "sf-group-arrow") }}{% endif %}</a>
   {%- if group.active %}
   <div class="sf-group-items">
     <ul><li{% if group.current %} class="current"{% endif %}><a class="{% if group.current %}current {% endif %}reference internal" href="{{ group.url }}">Overview</a></li></ul>

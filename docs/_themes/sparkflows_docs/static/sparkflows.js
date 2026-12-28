@@ -75,6 +75,7 @@
   function initSection(group) {
     var title = group.querySelector(".sf-group-title");
     var loading = null;
+    if (!title.querySelector(".sf-group-arrow")) return;
 
     function load() {
       if (group.querySelector(".sf-group-items")) return Promise.resolve();

@@ -4,12 +4,13 @@ A Sphinx theme (inherits ``basic``) with a sticky navbar, header tabs, a left
 sidebar, an "On this page" column and a modal search.
 
 Sidebar: every entry of the toctree in the master document (``index.rst``) is
-one section. All sections are always listed; the one being read is expanded.
+one section. The home page lists all sections. Every other page lists the
+sections of its header tab, with the one being read open.
 
 Header tabs: the ``header_tabs`` theme option in ``conf.py``, a list of
-``{"title": ..., "doc": ...}``. A tab whose ``doc`` is a sidebar section is
-active on every page of that section. The tab marked ``"default": True`` is
-active on the pages of all other sections.
+``{"title": ..., "doc": ...}``. A tab whose ``doc`` is a sidebar section lists
+that section. The tab marked ``"default": True`` lists the sections without a
+tab of their own.
 """
 
 from __future__ import annotations
@@ -109,11 +110,19 @@ def _section_items(app: Sphinx, pagename: str, current: str, section: dict, maxd
     return app.builder.render_partial(pages)["fragment"] if pages else ""
 
 
-def _header_tabs(options: list[dict], pathto, pagename: str, section: str | None) -> list[dict]:
-    active = next((t for t in options if t["doc"] in (pagename, section)), None)
-    if active is None and section:
-        active = next((t for t in options if t.get("default")), None)
-    return [{"title": t["title"], "url": pathto(t["doc"]), "active": t is active} for t in options]
+def _view(tabs: list[dict], sections: list[dict], pagename: str, home: str | None) -> dict:
+    titles = {s["doc"]: s["title"] for s in sections}
+    own = {t["doc"] for t in tabs}
+    listed = [[d for d in titles if d == t["doc"] or (t.get("default") and d not in own)] for t in tabs]
+    tab = next((i for i, docs in enumerate(listed) if home in docs), None)
+    if tab is None:
+        tab = next((i for i, t in enumerate(tabs) if t["doc"] == pagename), None)
+    shown = (listed[tab] if tab is not None else None) or titles
+    # Eyebrow above the page title: the section, or the header tab for a section's own page.
+    eyebrow = titles.get(home, "")
+    if home == pagename:
+        eyebrow = tabs[tab]["title"] if tab is not None else ""
+    return {"tab": tab, "sections": [s for s in sections if s["doc"] in shown], "eyebrow": eyebrow}
 
 
 def _on_page_context(app: Sphinx, pagename: str, templatename: str, context: dict, doctree) -> None:
@@ -128,33 +137,25 @@ def _on_page_context(app: Sphinx, pagename: str, templatename: str, context: dic
     if current is None and pagename in app.env.all_docs:
         # Pages outside the toctree use the sidebar of the nearest index page.
         current = _nearest_mapped(pagename, doc_map)
-    active = doc_map.get(current) if current else None
+    home = doc_map.get(current) if current else None
     maxdepth = int(context.get("theme_sidebar_maxdepth", 5) or 5)
+    tabs = context.get("theme_header_tabs") or []
 
-    groups = []
-    for section in sections:
-        is_active = section["doc"] == active
-        groups.append(
-            {
-                "title": section["title"],
-                "url": pathto(section["doc"]),
-                "active": is_active,
-                "current": section["doc"] == current,
-                "items": _section_items(app, pagename, current, section, maxdepth) if is_active else "",
-            }
-        )
-
-    tabs = _header_tabs(context.get("theme_header_tabs") or [], pathto, pagename, active)
-    context["sf_tabs"] = tabs
-    context["sf_groups"] = groups
-
-    # Eyebrow above the page title: the section, or the header tab for a section's own page.
-    eyebrow = ""
-    if active and active != pagename:
-        eyebrow = next(s["title"] for s in sections if s["doc"] == active)
-    elif active:
-        eyebrow = next((t["title"] for t in tabs if t["active"]), "")
-    context["sf_eyebrow"] = eyebrow
+    view = _view(tabs, sections, pagename, home)
+    context["sf_tabs"] = [
+        {"title": t["title"], "url": pathto(t["doc"]), "active": i == view["tab"]} for i, t in enumerate(tabs)
+    ]
+    context["sf_groups"] = [
+        {
+            "title": s["title"],
+            "url": pathto(s["doc"]),
+            "active": s["doc"] == home,
+            "current": s["doc"] == current,
+            "items": _section_items(app, pagename, current, s, maxdepth) if s["doc"] == home else "",
+        }
+        for s in view["sections"]
+    ]
+    context["sf_eyebrow"] = view["eyebrow"]
 
 
 def _on_build_inited(app: Sphinx) -> None:

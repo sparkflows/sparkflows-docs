@@ -67,6 +67,12 @@ Build
 
       Use large language models, RAG and document processing inside data workflows.
 
+   .. grid-item-card:: :octicon:`mortar-board` AI Agent Tutorials
+      :link: /agentic-ai-guide/end-to-end-examples/index
+      :link-type: doc
+
+      Complete agent flows, built step by step.
+
 Control
 -------
 
@@ -121,12 +127,6 @@ Related
 
       Put your agents, workflows and models in apps for business users.
 
-   .. grid-item-card:: :octicon:`mortar-board` AI Agent Tutorials
-      :link: /agentic-ai-guide/end-to-end-examples/index
-      :link-type: doc
-
-      Complete agent flows, built step by step.
-
    .. grid-item-card:: :octicon:`code` Programmatic Agent Invocation
       :link: /agentic-ai-guide/tools-integrations/rest-apis
       :link-type: doc
@@ -150,3 +150,4 @@ Related
    Agent Evaluation </agentic-ai-guide/deploy-monitor/evaluate-agents>
    Agent Deployment </agentic-ai-guide/deploy-monitor/index>
    Monitoring </agentic-ai-guide/deploy-monitor/monitor-govern>
+   AI Agent Tutorials </agentic-ai-guide/end-to-end-examples/index>

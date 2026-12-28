@@ -15,13 +15,19 @@ Datasets
 Dataset Creation
 ----------------
 
-Navigate to the ``Datasets`` tab in your application where you want to create a new dataset. Click on the ``Create`` button and choose Dataset. In the pop-up choose ``JSON`` and then click ``OK``.   
+Navigate to the ``Datasets`` page of your project. Click on the ``Create`` button and choose ``From Existing File``.
+
+.. figure:: ../../_assets/tutorials/dataset/CreateDataSetSource.png
+   :alt: Dataset
+   :width: 60%
+
+Then choose ``JSON`` as the file type.
 
 .. figure:: ../../_assets/tutorials/dataset/CreateDatasetJson.png
    :alt: Dataset
    :width: 60%
    
-Clicking ``OK`` will take you to Dataset Details page where you can enter information about your dataset. In the image given below, we create a dataset from customer.json file.   
+Choosing ``JSON`` will take you to Dataset Details page where you can enter information about your dataset. In the image given below, we create a dataset from the emp.json file.   
 
 .. figure:: ../../_assets/tutorials/dataset/DatasetFormJson.png
    :alt: Dataset
@@ -32,6 +38,10 @@ We specified a name, category, description & path of JSON file for the dataset w
 Once we have specified the above, we hit the ``Update Sample Data/Schema`` button. This brings up the sample data, infers the schema and displays it. We can change the column names and also the data types. Format column is used for specifying the format for date/time fields.
 
 .. figure:: ../../_assets/tutorials/dataset/UpdatedSampleDataJson.png
+   :alt: Dataset
+   :width: 60%
+
+.. figure:: ../../_assets/tutorials/dataset/SchemaDatasetJson.png
    :alt: Dataset
    :width: 60%
 

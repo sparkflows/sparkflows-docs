@@ -88,8 +88,8 @@ It does the following processing of data:
 
 *	It computes difference between two Date columns (DOJ and Today) in number of Days, Hours, Minutes and Seconds using Date Difference node. Difference of calculated values are added as new columns.
 *	Date columns from incoming Dataset between which difference needs to be calculated are to be selected as **From Date** and **To Date**.
-*	If difference needs to be calculated with respect to Current Date then **USECURRENTDATEASTOCOL** needs to be set to **True**.
-*	**Day**, **Hours**, **Minutes** and **Seconds** need to be set to **True** to compute difference, i.e., if Hours is set to true then difference would be computed in Number of Hours. 
+*	If difference needs to be calculated with respect to Current Date then **Use Current Date As To Date** needs to be set to **True**.
+*	**Days**, **Hours**, **Minutes** and **Seconds** need to be set to **True** to compute difference, i.e., if Hours is set to true then difference would be computed in Number of Hours. 
 *	Difference Calculated values would be added as new columns to the outgoing Dataset.
 
 .. figure:: ../../_assets/user-guide/data-preparation/datetime/datediff-node-config.png

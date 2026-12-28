@@ -22,9 +22,9 @@ It does the following processing of data:
 
 The Read Avro node is configured as below.
 
-*	An ``Avro Data File`` needs to be selected in the ``Path``. The ``Browse HDFS`` option can be used to browse and select an Avro file from HDFS.
-*	Once an Avro file is selected the ``Refresh Schema`` button needs to be clicked to list Schema defined in the ``Avro Data File``.
-*	``OK`` button needs to be clicked to complete configuration.
+*	An ``Avro Data File`` needs to be selected in the ``Path``. The ``Browse File System`` option can be used to browse and select an Avro file.
+*	Once an Avro file is selected the ``InferSchema`` button in the ``InferSchema`` tab needs to be clicked to list Schema defined in the ``Avro Data File``.
+*	``Save`` button needs to be clicked to complete configuration.
 
 .. figure:: ../../../_assets/user-guide/read-write/read-structured/AvroConfig.png
    :alt: readavro_node_userguide

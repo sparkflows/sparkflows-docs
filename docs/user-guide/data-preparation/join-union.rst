@@ -453,7 +453,7 @@ Join Using SQL node is configured as below to join incoming datasets.
 
 *	Temp Table Name needs to be provided for each incoming dataset. Order of the Temp Table names matches to the order and count of incoming datasets.
 *	SQL statement to join incoming datasets needs to be written in the ``SQL`` box.
-*	Once SQL Statement is written schema needs to be refreshed by clicking on the ``Refresh Schema`` button in the ``Schema`` tab. Columns listed would be passed on to the output.
+*	Once SQL Statement is written schema needs to be refreshed by clicking on the ``InferSchema`` button in the ``InferSchema`` tab. Columns listed would be passed on to the output.
 
 .. figure:: ../../_assets/user-guide/data-preparation/joinsandunion/join_sql/join_sql_config.PNG
    :alt: joinsandunion_userguide
@@ -526,6 +526,8 @@ Watch tutorial videos at Sparkflows YouTube Channel to get more insights. Find t
 Join On Common Column
 ----------------------------------------
 
+In the current version, this processor is listed as **Join Using Column**.
+
 Below is a sample workflow which contains Join On Common Column processor in Sparkflows. It demonstrates the usage of Join On Common Column node to join two datasets.
 
 It does following processing of data:
@@ -560,7 +562,7 @@ Join On Common Column node is configured as below to join incoming datasets.
 *	Incoming datasets are joined using a common column. Only one column can be selected to join datasets.
 *	First Dataset selected is the Left Dataset and second one is the Right Dataset.
 *	``Join Type`` can be selected as Inner, Outer, Left Outer, Right Outer and Left Semi mode. Output would be impacted by ``Join Type`` selected.
-*	Schema needs to be refreshed by clicking on the  ``Refresh Schema`` button in the ``Schema`` tab. Columns listed would be passed on to the output.
+*	Schema needs to be refreshed by clicking on the  ``InferSchema`` button in the ``InferSchema`` tab. Columns listed would be passed on to the output.
 
 .. figure:: ../../_assets/user-guide/data-preparation/joinsandunion/joincolumns/joincolumns_config.PNG
    :alt: joinsandunion_userguide
@@ -576,6 +578,8 @@ Output of ``Join On Common Column`` node joining incoming datasets is shown belo
    
 Join On Common Columns
 ----------------------------------------
+
+In the current version, this processor is listed as **Join Using Columns**.
 
 Below is a sample workflow which contains ``Join On Common Columns`` processor in Sparkflows. It demonstrates the usage of ``Join On Common Columns`` node to join two datasets.
 
@@ -612,7 +616,7 @@ Join On Common Columns node is configured as below to join incoming datasets.
 *	First Dataset selected is the Left Dataset and second one is the Right Dataset.
 *	``Join Type`` can be selected as Inner, Outer, Left Outer, Right Outer and Left Semi mode. Output would be impacted by ``Join Type`` selected.
 *	Where condition can be entered in the ``Where Clause`` box to filter the output.
-*	Schema needs to be refreshed by clicking on the ``Refresh Schema`` button in the ``Schema`` tab. Columns listed would be passed on to the output.
+*	Schema needs to be refreshed by clicking on the ``InferSchema`` button in the ``InferSchema`` tab. Columns listed would be passed on to the output.
 
 .. figure:: ../../_assets/user-guide/data-preparation/joinsandunion/joincolumns/join_columns_config.PNG
    :alt: joinsandunion_userguide

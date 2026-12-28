@@ -32,18 +32,18 @@ Enter the required details in the General Tab fields, as shown below:
       :alt: read-delta-processor
       :width: 70%
       
-* **PATH:** Select the path to the **Delta file**. Use the **Browse** option to navigate and select a Delta file path from the configured file system.
+* **PATH:** Select the path to the **Delta file**. Use the **Browse File System** option to navigate and select a Delta file path from the configured file system.
 
-**Step 2 : Configuring the Schema Tab**
+**Step 2 : Configuring the InferSchema Tab**
 
-*	Once the Delta file is selected, click the **Refresh Schema** button to list Schema defined in the **Delta File**, as shown below.
+*	Once the Delta file is selected, click the **InferSchema** button to list Schema defined in the **Delta File**, as shown below.
 
       .. figure:: ../../../_assets/user-guide/read-write/read-delta/read-delta-processor-2.png
          :alt: read-delta-processor
          :width: 70%
 
       
-**Step 3 : Configuring the Extra Options Tab**
+**Step 3 : Configuring the Properties Tab**
 
 * The extra options can be added in key-value pairs, as shown below. These will be used when reading Delta files.
 
@@ -52,7 +52,7 @@ Enter the required details in the General Tab fields, as shown below:
       :width: 70%
       
      
-* To complete the configuration, click on **Okay** button.
+* To complete the configuration, click on **Save** button.
 
 
 |
@@ -81,6 +81,7 @@ Below is a sample workflow which contains the Save Delta processor in Sparkflows
 It does the following processing of data:
 
 *	Reads the incoming dataset.
+*	Coalesce node is used to define the number of partitions to be created while saving.
 *	Partitions and Saves the incoming dataset using the Save Delta node.
 
 
@@ -94,7 +95,7 @@ To configure the Save Delta node follow the steps below:
 
 Enter the required details in General Tab fields, as shown below:
 
- .. figure:: ../../../_assets/user-guide/read-write/Save-Delta/save-delta-general.png
+ .. figure:: ../../../_assets/user-guide/read-write/Save-Delta/save-delta-employees-general.png
          :alt: save-delta-general
          :width: 75%
       
@@ -109,17 +110,13 @@ Enter the required details in the Advanced Tab fields, as shown below.
          :alt: save-delta-general
          :width: 75%
 
-   .. figure:: ../../../_assets/user-guide/read-write/Save-Delta/save-delta-advanced-1a.png
-         :alt: save-delta-general
-         :width: 75%
-
 *	**PARTITION COLUMN NAMES:** Select the set of columns from the list that need to be used for partitioning data. A separate file is created for each partition.
 *	**MERGE SCHEMA:** By default, it is **false**, indicating that the schema of the new data must match the existing Delta table schema. If there are any schema differences, the merge operation will fail.
 *	**OVERWRITE SCHEMA:** This option when enabled allows schema overwriting. By default, it is **false**, indicating that the schema of the data being written must match the existing schema of the Delta table. If there are any schema differences, the write operation will fail.
 *	**OPTIMIZE WRITE:** This option when enabled, optimizes file sizes during the write operation. By default it is **false**, indicating that Delta Lake will not optimize file sizes during the write operation, potentially leading to many small files.
 *	**OVERWRITE PARTITION PREDICATE:** This option allows you to selectively overwrite specific partitions in a Delta table based on partition values, providing flexibility in updating and managing partitioned data.
 
-**Step 3 : Configuring the Extra Options Tab**
+**Step 3 : Configuring the Properties Tab**
 
 *	The extra options can be added in key-value pairs, as shown below. These will be used while saving Delta Files.
 
@@ -127,7 +124,7 @@ Enter the required details in the Advanced Tab fields, as shown below.
       :alt: save-delta-general
       :width: 75%
 
-* To complete the configuration, click on **Okay** button.
+* To complete the configuration, click on **Save** button.
 
       
 **Save Delta - Execution Success Message**

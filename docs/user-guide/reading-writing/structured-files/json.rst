@@ -22,10 +22,10 @@ It does the following processing of data:
 
 The Read JSON node is configured as below.
 
-*	``Path``: Select a **JSON Data File**. The **Browse HDFS** option can be used to browse and select a JSON file from HDFS.
+*	``Path``: Select a **JSON Data File**. The **Browse File System** option can be used to browse and select a JSON file.
 *	``Multiline``: Select it as **True** if a record data in the JSON file is present in multiple lines.
-*	``Refresh Schema``: Once a JSON file is selected click on **Refresh Schema** button to list Schema defined in the **JSON Data File**. 
-*	``Okay``: To complete the configuration click this button.
+*	``InferSchema``: Once a JSON file is selected, open the **InferSchema** tab and click on the **InferSchema** button to list Schema defined in the **JSON Data File**. 
+*	``Save``: To complete the configuration click this button.
 
 .. figure:: ../../../_assets/user-guide/read-write/read-structured/json_config.PNG
    :alt: readjson_node_userguide

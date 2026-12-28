@@ -140,6 +140,8 @@ The output of Add Columns node displaying dataset with new columns added to the 
 Add Column Advanced
 ----------------------------------------
 
+In the current version, this processor is listed as **Add Constant Column**.
+
 Below is a sample workflow which contains Add Column Advanced processor in Sparkflows. It demonstrates usage of Add Column Advanced node to add new columns with Current Date, Current Time, String Constant and Integer Column values. Multiple columns can be added in single go.
 
 It does the following processing of data:
@@ -209,10 +211,10 @@ This node is configured as follows:
 
 *	**Input:** The node processes the incoming dataset.
 *	**Output Column Name:** Enter a column name to list computed value in the output.
-*	**When Condition:** Enter a Conditional Expression in this box.  
-*	**Value:** Enter a value to be assigned to column in this box.
-*	**Key Value Array:** For each condition, a new row must be added to the Key Value Array. Conditions should be defined in such a manner that only one of them evaluates to true at a time.
-*	**Else:** If none of the defined conditions are met, enter the value that needs to be assigned, as shown below. The output of this node will display the dataset with new computed column added to the incoming dataset.
+*	**Case Condition (When):** Enter a Conditional Expression in this box.  
+*	**Value (Then):** Enter a value to be assigned to column in this box.
+*	**Adding conditions:** For each condition, add a new row. Conditions should be defined in such a manner that only one of them evaluates to true at a time.
+*	**Else Value:** If none of the defined conditions are met, enter the value that needs to be assigned, as shown below. The output of this node will display the dataset with new computed column added to the incoming dataset.
 
    .. figure:: ../../_assets/user-guide/data-preparation/addcolumn/casewhen-config.png
       :alt: addcolumns_userguide
@@ -230,6 +232,8 @@ The output of Case When node displaying the dataset with new computed column add
 
 Case When Advance
 ----------------------------------------
+
+In the current version, this processor is listed as **Case When Advanced**.
 
 Below is a sample workflow which contains Case When Advance processor in Sparkflows. It demonstrates usage of Case When Advance node to evaluate multiple group of expressions and derives multiple column values based on condition met.
 
@@ -255,10 +259,10 @@ This node is configured as follows:
 
 *	**Input:** The node processes the incoming dataset.
 *	**Output Column Name:** Enter a column name to list computed value in the output.	       
-*  **When Condition:** Enter a Conditional Expression in this box.  
-*	**Value:** Enter a value to be assigned to column in this box.
-*	**Key Value Array:** For each condition, a new row must be added to the Key Value Array. Conditions should be defined in such a manner that only one of them evaluates to true at a time.
-*	**Else:** If none of the defined conditions are met, enter the value that needs to be assigned. The output of this node will display the dataset with new computed column added to the incoming dataset.
+*  **Case Condition (When):** Enter a Conditional Expression in this box.  
+*	**Case Value (Then):** Enter a value to be assigned to column in this box.
+*	**Adding conditions:** For each condition, add a new row. Conditions should be defined in such a manner that only one of them evaluates to true at a time.
+*	**Else Value:** If none of the defined conditions are met, enter the value that needs to be assigned. The output of this node will display the dataset with new computed column added to the incoming dataset.
 *  Add details to the multiple Case When tabs to add multiple columns to the output dataset, as shown below.
 
 **Case When Advance Tab 1**
@@ -310,7 +314,7 @@ This node is configured as follows:
 *	**Input:** Incoming dataset is the input for this node.
 *	**Columns:** Select the columns that need to be joined together from the list.
 *	**Concatenated Column Name:** Enter a column name to list the joined data.
-*	**Separator:** Enter a separator that needs to be used to separate the joined data, as shown below and click on **Okay** button. The output of this node will display the dataset containing values of multiple columns joined together.
+*	**Separator:** Enter a separator that needs to be used to separate the joined data, as shown below and click the **Save** button. The output of this node will display the dataset containing values of multiple columns joined together.
 
    .. figure:: ../../_assets/user-guide/data-preparation/addcolumn/concat-input-01.png
       :alt: addcolumns_userguide
@@ -355,9 +359,9 @@ It does the following processing of data:
 This node is configured as follows:
 
 *	**Input:** Incoming dataset is the input for this node.
-*	**New Columns Name:** Enter a column name that lists computed values in the box.
-*	**Expressions:** Enter an Expression to computed value in the box.
-*	**Key Value Array:** For each computed value, a new row needs to be added, as shown below. The output of this node will display the dataset containing new columns computed using expression evaluation.
+*	**Column Name:** Enter a column name that lists computed values in the box.
+*	**Expression:** Enter an Expression to computed value in the box.
+*	**Adding columns:** For each computed value, a new row needs to be added, as shown below. The output of this node will display the dataset containing new columns computed using expression evaluation.
 
    .. figure:: ../../_assets/user-guide/data-preparation/addcolumn/expressions-config.png
       :alt: addcolumns_userguide
@@ -398,7 +402,7 @@ It does the following processing of data:
 This node is configured as follows:
 
 *	**Input:** The incoming dataset is the input for this node.
-*	**UID Column Name:** Enter a column name that lists generated UID value in the box and click on **OK** button, as shown below. The output of this node will display the dataset containing Unique Index/Value generated for each row/partition.
+*	**UID Column Name:** Enter a column name that lists generated UID value in the box and click the **Save** button, as shown below. The output of this node will display the dataset containing Unique Index/Value generated for each row/partition.
 
    .. figure:: ../../_assets/user-guide/data-preparation/addcolumn/genuid-config.png
       :alt: addcolumns_userguide
@@ -439,7 +443,7 @@ It does the following processing of data:
 This node is configured as follows:
 
 *	**Input:** Incoming dataset is the input for this node.
-*	**Output Column:** Enter a column name that lists generated UUID value in the box, as shown below and click on **OK** button. The output of this node will display the dataset containing UUID value generated for each row.
+*	**Output Column:** Enter a column name that lists generated UUID value in the box, as shown below and click the **Save** button. The output of this node will display the dataset containing UUID value generated for each row.
 
    .. figure:: ../../_assets/user-guide/data-preparation/addcolumn/genuuid-config.png
       :alt: addcolumns_userguide
@@ -482,7 +486,7 @@ This node is configured as follows:
 *	**Input:** Incoming dataset is the input for this node.
 *	**Columns:** Select a column that needs to be used for hash value computation from the list.
 *	**Hashing Algorithm:** Select a Hashing Algorithm to be used from the dropdown.
-*	**Output Column Name:** Enter a column name that lists generated hash value, as shown below and click on **OK** button. The output of this node will display the dataset containing Hash value generated for each row.
+*	**Output Column Name:** Enter a column name that lists generated hash value, as shown below and click the **Save** button. The output of this node will display the dataset containing Hash value generated for each row.
 
    .. figure:: ../../_assets/user-guide/data-preparation/addcolumn/hash-config1.png
       :alt: addcolumns_userguide
@@ -527,7 +531,7 @@ It does the following processing of data:
 This node is configured as follows:
 
 *	**Input:** Incoming dataset is the input for this node.
-*	**Index Column Name:** Enter a column name that lists generated index value, as shown below and click on **OK** button. The output of this node will display the dataset containing Index value generated for each row.
+*	**Index Column Name:** Enter a column name that lists generated index value, as shown below and click the **Save** button. The output of this node will display the dataset containing Index value generated for each row.
 
    .. figure:: ../../_assets/user-guide/data-preparation/addcolumn/zipwithindex-config.png
       :alt: addcolumns_userguide

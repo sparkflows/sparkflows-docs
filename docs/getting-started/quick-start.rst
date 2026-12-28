@@ -56,7 +56,7 @@ and build your first agent and app.
 
       Build an app that runs your agent workflow.
 
-**Installing for a team?** Go to :doc:`/installation/index`.
+**Installing for a team?** See :doc:`/getting-started/installation` for servers, Kubernetes and the cloud.
 
 .. toctree::
    :hidden:

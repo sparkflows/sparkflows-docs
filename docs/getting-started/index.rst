@@ -33,6 +33,12 @@ Install and build
 .. grid:: 1 2 2 2
    :gutter: 3
 
+   .. grid-item-card:: :octicon:`download` Sparkflows Installation
+      :link: /getting-started/installation
+      :link-type: doc
+
+      Install Sparkflows on your computer, a server, Kubernetes or the cloud.
+
    .. grid-item-card:: :octicon:`rocket` Quick Start
       :link: /getting-started/quick-start
       :link-type: doc
@@ -93,5 +99,6 @@ Quick Start steps
    Platform Overview </getting-started/platform-overview>
    Architecture </installation/deployment-overview/reference-architecture>
    Core Concepts </user-guide/concepts/index>
+   Sparkflows Installation </getting-started/installation>
    Quick Start </getting-started/quick-start>
    Build Your First Workflow </user-guide/quick-start/index>

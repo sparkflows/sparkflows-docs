@@ -139,7 +139,7 @@ def _on_page_context(app: Sphinx, pagename: str, templatename: str, context: dic
                 "title": section["title"],
                 "url": pathto(section["doc"]),
                 "active": is_active,
-                "current": section["doc"] == pagename,
+                "current": section["doc"] == current,
                 "items": _section_items(app, pagename, current, section, maxdepth) if is_active else "",
             }
         )

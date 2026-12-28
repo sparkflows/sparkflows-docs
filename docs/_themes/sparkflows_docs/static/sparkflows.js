@@ -41,7 +41,7 @@
     });
   }
 
-  /* ---------- Sidebar: chevrons, drawer ---------- */
+  /* ---------- Sidebar: sections, chevrons, drawer ---------- */
   function isPlainClick(e) {
     return !(e.metaKey || e.ctrlKey || e.shiftKey || e.altKey);
   }
@@ -72,10 +72,44 @@
     });
   }
 
+  function initSection(group) {
+    var title = group.querySelector(".sf-group-title");
+    var loading = null;
+
+    function load() {
+      if (group.querySelector(".sf-group-items")) return Promise.resolve();
+      loading = loading || fetch(title.href).then(function (res) {
+        if (!res.ok) throw new Error(String(res.status));
+        return res.text();
+      }).then(function (html) {
+        var page = new DOMParser().parseFromString(html, "text/html");
+        var items = page.querySelector(".sf-group.active > .sf-group-items");
+        items.querySelectorAll("a").forEach(function (a) {
+          a.href = new URL(a.getAttribute("href"), title.href).href.replace(/#$/, "");
+        });
+        items.querySelectorAll(".current").forEach(function (el) { el.classList.remove("current"); });
+        addChevrons(items);
+        group.appendChild(items);
+      });
+      return loading;
+    }
+
+    title.setAttribute("aria-expanded", String(group.classList.contains("sf-open")));
+    title.addEventListener("pointerenter", function () { load().catch(function () {}); });
+    title.addEventListener("click", function (e) {
+      if (!isPlainClick(e)) return;
+      e.preventDefault();
+      var open = group.classList.toggle("sf-open");
+      title.setAttribute("aria-expanded", String(open));
+      if (open) load().catch(function () { location.href = title.href; });
+    });
+  }
+
   function initSidebar() {
     var nav = document.querySelector(".sf-nav");
     if (nav) {
       addChevrons(nav);
+      nav.querySelectorAll(".sf-group").forEach(initSection);
       var current = nav.querySelector("a.current");
       var sidebar = document.querySelector(".sf-sidebar");
       if (current && sidebar && window.innerWidth >= 1024) {

@@ -21,6 +21,7 @@ from __future__ import annotations
 
 import inspect
 import os
+import posixpath
 from typing import Any
 
 from docutils import nodes
@@ -54,7 +55,7 @@ def _nearest_mapped(pagename: str, doc_map: dict[str, list[str]]) -> str | None:
                 return candidate
     return None
 
-# Per-process cache: {"sections": [...], "doc_map": {doc: [section docnames]}}
+# Per-process cache: {"sections": [...], "doc_map": {doc: [section docnames]}, "items": {...}}
 _CACHE: dict[str, Any] = {}
 
 
@@ -82,7 +83,7 @@ def _build_sections(app: Sphinx) -> tuple[list[dict], dict[str, list[str]]]:
                 doc_map.setdefault(child, []).append(doc)
                 queue.extend(env.toctree_includes.get(child, []))
 
-    _CACHE["sections"], _CACHE["doc_map"] = sections, doc_map
+    _CACHE["sections"], _CACHE["doc_map"], _CACHE["items"] = sections, doc_map, {}
     return sections, doc_map
 
 
@@ -92,6 +93,15 @@ def _node_text(node: nodes.Node) -> str:
 
 def _section_items(app: Sphinx, pagename: str, current: str, section: dict, maxdepth: int) -> str:
     """Render the pages below one section, with the branch of ``current`` open."""
+    if current == pagename:
+        return _render_items(app, pagename, current, section, maxdepth)
+    key = (section["doc"], current, posixpath.dirname(app.builder.get_target_uri(pagename)))
+    if key not in _CACHE["items"]:
+        _CACHE["items"][key] = _render_items(app, pagename, current, section, maxdepth)
+    return _CACHE["items"][key]
+
+
+def _render_items(app: Sphinx, pagename: str, current: str, section: dict, maxdepth: int) -> str:
     env = app.env
     toctree = section["toctree"].deepcopy()
     toctree["entries"] = [(t, d) for t, d in toctree["entries"] if d == section["doc"]]

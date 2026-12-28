@@ -24,6 +24,18 @@ Connect agents, apps and workflows to your business apps, data platforms, AI mod
 
       SAP, Salesforce, Microsoft Dynamics 365, Oracle, ServiceNow and more.
 
+   .. grid-item-card:: :octicon:`database` Data Connections
+      :link: /user-guide/connection/index
+      :link-type: doc
+
+      Connect to databases, storage and compute.
+
+   .. grid-item-card:: :octicon:`download` Connecting to Data
+      :link: /user-guide/connectors/index
+      :link-type: doc
+
+      Read and write connected data in a workflow.
+
    .. grid-item-card:: :octicon:`cloud` Cloud & Data Platforms
       :link: /tools-integrations/cloud-data-platforms
       :link-type: doc
@@ -54,18 +66,6 @@ Related
 .. grid:: 1 2 2 2
    :gutter: 3
 
-   .. grid-item-card:: :octicon:`database` Data Connections
-      :link: /user-guide/connection/index
-      :link-type: doc
-
-      Connect to databases, storage and compute.
-
-   .. grid-item-card:: :octicon:`download` Connecting to Data
-      :link: /user-guide/connectors/index
-      :link-type: doc
-
-      Read and write connected data in a workflow.
-
    .. grid-item-card:: :octicon:`cloud` Deployment & Administration
       :link: /installation/index
       :link-type: doc
@@ -78,6 +78,8 @@ Related
    Tool Development </tools-integrations/tool-development>
    Tool Catalog </tools-integrations/tool-catalog>
    Enterprise Applications </tools-integrations/enterprise-applications>
+   Data Connections </user-guide/connection/index>
+   Connecting to Data </user-guide/connectors/index>
    Cloud & Data Platforms </tools-integrations/cloud-data-platforms>
    Infrastructure </tools-integrations/infrastructure>
    LLM Providers </user-guide/connection/gen-ai-connection/index>

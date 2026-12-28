@@ -102,6 +102,8 @@ Output is displayed as below.
 Fixed Length Fields
 ----------------------------------------
 
+In the current version, this processor is listed as **Fixed Length**.
+
 Below is a sample workflow which contains ``Fixed Length Fields`` processor in Sparkflows. It demonstrates the usage of ``Fixed Length Fields`` node to split a column value into multiple data columns of fixed length. Splitted columns are appended to output.
 
 It does the following processing of data:
@@ -172,6 +174,8 @@ Output is displayed as below.
    
 Parse JSON Col
 ----------------------------------------
+
+In the current version, this processor is listed as **Parse JSON Column**.
 
 Below is a sample workflow which contains ``Parse JSON Col`` processor in Sparkflows. It demonstrates the usage of ``Parse JSON Col`` node to parse JSON data present in the incoming dataset. Extracted data is appended to the output dataset. Multiple data parts can be extracted from input columns.
 

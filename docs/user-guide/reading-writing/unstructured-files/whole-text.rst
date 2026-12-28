@@ -18,8 +18,8 @@ It does following processing of data:
 
 The Whole Text Files node is configured as below.
 
-*	``PATH``: Select the path of a directory containing the Text files. The ``Browse HDFS`` option can be used to browse and select a directory from HDFS.
-*	``OK`` button needs to be clicked to complete the configuration.
+*	``PATH``: Select the path of a directory containing the Text files. The ``Browse File System`` option can be used to browse and select a directory.
+*	``Save`` button needs to be clicked to complete the configuration.
 
 .. figure:: ../../../_assets/user-guide/read-write/read-unstructured/readwholetext-configuration.png
    :alt: readwholetext_node_userguide

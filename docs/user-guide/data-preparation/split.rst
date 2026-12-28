@@ -271,10 +271,6 @@ It does the following processing of data:
    :alt: splitting_userguide
    :width: 70%
    
-.. figure:: ../../_assets/user-guide/data-preparation/splitting/splitbyexp-incoming-dataset2.png
-   :alt: splitting_userguide
-   :width: 70%
-
 **Split By Expression Node Configuration**
 
 *	``Split By Expression`` node is configured as below.

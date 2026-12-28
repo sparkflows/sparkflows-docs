@@ -53,11 +53,11 @@ It does the following processing of data:
 Impute Advanced node is configured as below.
 
 *	Input of this node is the incoming dataset.
-*	Each row in the ``Variables List`` specifies imputing details for each columns.
+*	Each row specifies imputing details for each columns.
 *	Column in which missing values need to be replaced with Constant value or a particular value to be replaced with either Mean/Median/Mode value is to be selected in ``Columns`` list.
 *  ``Impute Strategy`` needs to be selected. It can have either Constant/Mean/Median/Mode value.
 *  Enter a value in ``Replace Value`` box. If Strategy has been selected as Mean/Median/Mode then entered value in the column would be replaced as per the selected Strategy. 
-*	Constant value that needs to be used to replace missing value is to be entered in ``Constants`` box. It would be used if Strategy has been selected as ``Constant``.
+*	Constant value that needs to be used to replace missing value is to be entered in ``Constant`` box. It would be used if Strategy has been selected as ``Constant``.
 *	Additional rows need to be added for each imputing requirement.
 *	Output of this node would display transformed values.
 
@@ -76,6 +76,8 @@ Output of Impute Advanced node displaying transformed values.
  
 Imputing With Constant
 ----------------------------------------
+
+In the current version, this processor is listed as **Replace Missing Value With Constant**.
 
 Below is a sample workflow which contains Imputing With Constant processor in Sparkflows. It demonstrates the usage of Imputing With Constant node to replace missing values with constant values.
 
@@ -100,7 +102,7 @@ It does the following processing of data:
 Imputing With Constant node is configured as below.
 
 *	Input of this node is the incoming dataset.
-*	Each row in the ``Variables List`` specifies imputing details for each columns.
+*	Each row specifies imputing details for each columns.
 *	Column in which missing values need to be replaced with Constant value is to be selected in ``Columns`` list.
 *	Constant value that needs to be used to replace missing value is to be entered in ``Constants`` box.
 *	Additional rows need to be added for each imputing requirement.
@@ -121,6 +123,8 @@ Output of Imputing With Constant node displaying misssing values replaced with C
 
 Imputing With Mean Value
 ----------------------------------------
+
+In the current version, this processor is listed as **Replace Missing Value With Mean**.
 
 Below is a sample workflow which contains Imputing With Mean Value processor in Sparkflows. It demonstrates the usage of Imputing With Mean Value node to replace missing values with Mean value of the column.
 
@@ -164,6 +168,8 @@ Output of Imputing With Mean Value node displaying missing values replaced with 
 Imputing With Median
 ----------------------------------------
 
+In the current version, this processor is listed as **Replace Missing Value With Median**.
+
 Below is a sample workflow which contains Imputing With Median processor in Sparkflows. It demonstrates the usage of Imputing With Median node to replace missing values with Meadian value.
 
 It does the following processing of data:
@@ -187,7 +193,7 @@ It does the following processing of data:
 Imputing With Median node is configured as below.
 
 *	Input of this node is the incoming dataset.
-*	Numeric columns in which missing values are to be replaced with Median values need to be selected in ``Column Names`` list.
+*	Numeric columns in which missing values are to be replaced with Median values need to be selected in ``Input Columns`` list.
 *	Multiple numeric columns can be selected.
 *	Output of this node would display dataset containing missing values replaced with Median values.
 
@@ -205,6 +211,8 @@ Output of Imputing With Median node displaying missing values replaced with Medi
    
 Imputing With Mode Value
 ----------------------------------------
+
+In the current version, this processor is listed as **Replace Missing Value With Mode**.
 
 Below is a sample workflow which contains Imputing With Mode Value processor in Sparkflows. It demonstrates the usage of Imputing With Mode Value node to replace missing values with Mode value.
 

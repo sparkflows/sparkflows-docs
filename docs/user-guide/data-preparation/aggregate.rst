@@ -197,7 +197,7 @@ It does the following processing of data:
 
 *	It computes aggregation against all combinations of selected Cube columns values. Aggregated value (Sum of Salary) is computed using ``Cube`` node against all combinations of selected Cube Columns (Location and Dept) values.
 *	Columns from incoming datasets against whom Aggregated values need to be calculated are to be selected as ``Cube Columns``. Multiple columns can be selected as ``Cube Columns``.
-*	Columns on which aggregated values need to be computed are to be selected as ``Aggregated Columns``. If aggregated values need to be calculated on multiple columns then additional rows need to be added.
+*	Columns on which aggregated values need to be computed are to be selected as ``Aggregate Columns``. If aggregated values need to be calculated on multiple columns then additional rows need to be added.
 *	Function that needs to be used for Aggregated Value calculation is to be selected in ``Aggregate Operation To Use``. It can be different for each row.
 
 
@@ -239,8 +239,8 @@ It does the following processing of data:
 
 *	It computes aggregation of data by grouping rows together based on Group By columns. Aggregated value (Sum of Salary) is computed using ``Group By`` node by grouping rows together based on ``Group By`` column (Location).
 *	Columns from incoming Datasets against whom Aggregated values need to be calculated are to be selected as ``Grouping Columns``. Multiple columns can be selected as ``Grouping Columns``.
-*	Columns on whom aggregated values need to be computed are to be selected as ``Aggregated Columns``. If aggregated values need to be calculated on multiple columns then additional rows need to be added.
-*	Function that needs to be used for Aggregated Value calculation is to be selected in ``Aggregate Operation To Use``. It can be different for each row.
+*	Columns on whom aggregated values need to be computed are to be selected as ``Aggregate Columns``. If aggregated values need to be calculated on multiple columns then additional rows need to be added.
+*	Function that needs to be used for Aggregated Value calculation is to be selected in ``Aggregate Operation``. It can be different for each row.
 *	``Where Clause`` and ``Having Clause`` in the ``Filter Setting`` tab can be used to filter outgoing dataset.
 
 .. figure:: ../../_assets/user-guide/data-preparation/aggregate/GroupBy1.png
@@ -288,7 +288,7 @@ It does the following processing of data:
 *	It computes aggregation of data using Grouping columns and display it against each Pivot Column value. Aggregated value (Employee Count) is computed using ``Pivot By`` node by grouping rows together based on ``Group By`` column (Department) and displayed against each ``Pivot Column`` value (Location).
 *	Columns from incoming Datasets against which Aggregated values need to be calculated are to be selected as ``Grouping Columns``. Multiple columns can be selected as ``Grouping Columns``.
 *	Columns from incoming datasets against whom Aggregated values for each Group need to be displayed are to be selected as ``Pivot Columns``. Values from ``Pivot Columns`` would be displayed as Columns in the output. Multiple columns can be selected as ``Pivot Columns``.
-*	Columns on which aggregated values need to be computed are to be selected as ``Aggregated Columns``. If aggregated values need to be calculated on multiple columns then additional rows need to be added.
+*	Columns on which aggregated values need to be computed are to be selected as ``Aggregate Columns``. If aggregated values need to be calculated on multiple columns then additional rows need to be added.
 *	Function that needs to be used for Aggregated Value calculation is to be selected in ``Aggregate Operation To Use``. It can be different for each row.
 
 
@@ -337,7 +337,7 @@ It does the following processing of data:
 
 *	It computes aggregation of data using ``Rollup Columns``. Output is displayed in hierarchical order depicting the manner in which aggregation rolls-up upward. Aggregated value (Sum of Salary) is computed using ``Rollup`` node for combinations of selected ``Rollup Columns`` (Location and Dept).
 *	Columns from incoming datasets against which Aggregated values need to be calculated are to be selected as ``Rollup Columns``. Multiple columns can be selected as ``Rollup Columns``.
-*	Columns on which aggregated values are to be computed need to be selected as ``Aggregated Columns``. If aggregated values are to be calculated on multiple columns then additional rows need to be added.
+*	Columns on which aggregated values are to be computed need to be selected as ``Aggregate Columns``. If aggregated values are to be calculated on multiple columns then additional rows need to be added.
 *	Function that needs to be used for Aggregated Value calculation is to be selected in ``Aggregate Operation To Use``. It can be different for each row.
 
 .. figure:: ../../_assets/user-guide/data-preparation/aggregate/Rollup1.png

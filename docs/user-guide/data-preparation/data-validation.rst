@@ -93,6 +93,8 @@ Output of ``Compare Datasets`` node would be datasets created by comparing incom
 Node Schema Validation
 ----------------------------------------
 
+In the current version, this processor is listed as **Schema Validation**.
+
 Below is a sample workflow that contains ``Node Schema Validation`` processor in Sparkflows. It demonstrates the usage of ``Node Schema Validation`` node to validate incoming dataset schema against defined schema validation rules. It also imputes missing values as per rules definition.
 
 It does the following processing of data:
@@ -207,11 +209,10 @@ It does the following processing of data:
 **Validate Fields Advanced Node Configuration**
 
 *	``Validate Fields Advanced`` node is configured as below.
-*	Short description of validation performed is to be entered in ``Description`` box.
 *	Percentage indicating result of validation is to be entered in ``Validation Successful If Percent Good Records>=`` box. Data of each row is validated using validation rules and validation score of 1 is assigned for pass. Summation of validation score percentage against entire dataset for all rules determine Validation Success Percentage.
 *	Column that needs to be validated is to be selected in ``Columns`` list.
 *	Validation Function that needs to be used to validate data is to be selected in ``Function`` list.
-*	If Validation Function compared incoming data against a value then it needs to be entered in ``Value`` box.
+*	If Validation Function compared incoming data against a value then it needs to be entered in ``Values`` box.
 *	Logical Operator that needs to be used to join addition validation condition is to be selected in ``Condition`` list.
 * 	Three different condiiton can be checked in a validation rule defined for a column.
 *	A new row needs to be added to define additional validation rule. 
@@ -231,6 +232,8 @@ Output of ``Validate Fields Advanced`` node prints dataset containing rows that 
 
 Validate Fields Simple
 ----------------------------------------
+
+In the current version, this processor is listed as **Validate Fields**.
 
 Below is a sample workflow that contains ``Validate Fields Simple`` processor in Sparkflows. It demonstrates the usage of ``Validate Fields Simple`` node to validate incoming dataset based on validation rules defined using validation functions.
 
@@ -253,10 +256,9 @@ It does the following processing of data:
 **Validate Fields Simple Node configuration**
 
 *	``Validate Fields Simple`` node is configured as below.
-*	Short description of validation performed is to be entered in ``Description`` box.
 *	Column that needs to be validated is to be selected in ``Columns`` list.
 *	Validation Function that needs to be used to validate data is to be selected in ``Function`` list.
-*	If Validation Function compared incoming data against a value then it needs to be entered in ``Value`` box.
+*	If Validation Function compared incoming data against a value then it needs to be entered in ``Values`` box.
 *	A new row needs to be added to define additional validation rule. 
 *	Output prints dataset containing rows that pass validation rules.
 

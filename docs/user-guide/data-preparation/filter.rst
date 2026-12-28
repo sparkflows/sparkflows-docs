@@ -43,6 +43,8 @@ Watch tutorial videos at Sparkflows YouTube channel. Find the links below.
 Select Columns
 ----------------------------------------
 
+In the current version, this processor is listed as **Column Filter**.
+
 Below is a sample workflow which contains Select Columns processor in Sparkflows. It demonstrates the usage of Select Columns node to create outgoing dataset from columns selected from the incoming dataset.
 
 It does following processing of data:

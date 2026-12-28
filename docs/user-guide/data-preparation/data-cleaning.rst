@@ -120,7 +120,7 @@ Below is a sample workflow which contains Data Cleansing processor in Sparkflows
 It does the following processing of data:
 
 *	Reads incoming dataset.
-*	Changes String values to Title case, removes null rows (rows containing null values), removes blank spaces from data, and replaces Null values in columns with Spaces or 0. 
+*	Changes String values to Title case, removes extra blank spaces from data, and replaces Null values in columns with Blanks or 0. 
 * 	Output data is printed using the Print node.
 
 **Data Cleansing Node Sample Workflow**
@@ -159,8 +159,8 @@ Data Cleansing node is configured as below.
    :alt: datacleaning_userguide
    :width: 75%
 
-*  **Replace With Blanks (String Fields)** - This option would replace missing or null values with blanks in the select String columns.
-*  **Replace With 0 (Numeric Fields)** - This option would replace missing or null values with 0 in the select Numeric columns.
+*  **Replace Nulls To Blank (String Fields)** - This option would replace missing or null values with blanks in the select String columns.
+*  **Replace Nulls To 0 (Numeric Fields)** - This option would replace missing or null values with 0 in the select Numeric columns.
 
 .. figure:: ../../_assets/user-guide/data-preparation/datacleaning/datacleansing-config-new3.png
    :alt: datacleaning_userguide
@@ -187,6 +187,8 @@ Output of Data Cleansing node which displays modified values is shown below:
 
 Drop Null Rows For Selected Columns
 ----------------------------------------
+
+In the current version, this processor is listed as **Drop Rows With Null (Multiple Columns)**.
 
 Below is a sample workflow which contains Drop Null Rows For Selected Columns processor in Sparkflows. It demonstrates the usage of Drop Null Rows For Selected Columns node to remove rows having null value in the selected columns.
 
@@ -349,7 +351,7 @@ It does the following processing of data:
 Find And Replace Using Regex Multiple node is configured as below.
 
 *	Input of this node is the incoming dataset.
-*	In the ``Variables List``, Column in which data needs to be replaced is to be selected as ``Input Columns``. 
+*	Column in which data needs to be replaced is to be selected as ``Input Columns``. 
 *	String Pattern that needs to be searched is to be entered in ``Find`` box.
 *	String Pattern that replaces matched values in the output is to be entered in ``Replace`` box.
 *	Multiple transformation for different columns can be entered as separate rows.
@@ -405,8 +407,8 @@ It does following processing of data:
 Dedup node is configured as below.
 
 *	Input of this node are the incoming datasets.
-*	Column name that lists ``ConfidenceScore`` in the output needs to be entered in the ``ConfidenceScore`` box.
-*	Columns that are used for comparison need to be selected as ``LHS Variables`` and ``RHS Variables`` respectively. 
+*	Column name that lists ``ConfidenceScore`` in the output needs to be entered in the ``Confidence Score`` box.
+*	Columns that are used for comparison need to be selected as ``LHS Columns`` and ``RHS Columns`` respectively. 
 *	Algorithm to be used for comparison needs to be selected in ``Algorithm To Use`` drop down.
 *	Weightage of each column that contributes to final ConfidenceScore calculation needs to be entered in ``Weights`` box.
 *	Column name displaying the result of each column comaprison needs to be entered in ``Output Column`` box.
@@ -588,7 +590,7 @@ It does the following processing of data:
 Remove Unwanted Characters Advanced node is configured as below.
 
 *	Input of this node is the incoming dataset.
-*	In the ``Variables List``, columns from which unwanted characters need to be removed are to be selected in ``Input Columns`` list.
+*	Columns from which unwanted characters need to be removed are to be selected in ``Input Columns`` list.
 *	Based on the requirement of character removal, White Spaces, Letters, Digits, Signs and Commas dropdown need to be selected as ``True``.
 *	Multiple transformations for different columns can be added as separate rows.
 *	Output of this node would contain transformed data based on the selection.

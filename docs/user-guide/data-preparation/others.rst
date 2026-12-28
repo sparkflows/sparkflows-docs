@@ -210,7 +210,7 @@ It does the following processing of data:
 *	Input of this node are the incoming datasets.
 *	Incoming columns that need to be renamed is to be selected in ``Current Column Names`` list.
 *	New column name is to be entered in ``Columns New Name`` box.
-*	A new ``Variables List`` row needs to be added for additional renaming requirement.	
+*	A new row needs to be added for additional renaming requirement.	
 *	Output of this node would be a dataset with incoming columns renamed to new values.
 
 .. figure:: ../../_assets/user-guide/data-preparation/others/colsrename-config.png
@@ -314,6 +314,8 @@ Output of ``Count`` node would display row count of incoming dataset.
 Moving Windows Function
 ----------------------------------------
 
+In the current version, this processor is listed as **Moving Window Functions**.
+
 Below is a sample workflow that contains ``Moving Windows Function`` processor in Sparkflows. It demonstrates the usage of ``Moving Windows Function`` node to compute moving values such as average/max/min by application of specified function on the windows of rows defined.
 
 It does the following processing of data:
@@ -336,8 +338,8 @@ It does the following processing of data:
 
 *	``Moving Windows Function`` node is configured as below.
 *	Input of this node are the incoming datasets.
-*	Number of rows above the current row that needs to be included in the windows is to be entered in ``Window Start`` box. If it contains -2 then window for row would start at 2 rows above.
-*	Number of rows below the current row that needs to be included in the windows is to be entered in ``Window End`` box. If it contains 2 then window for row would end at 2 rows below.
+*	Number of rows above the current row that needs to be included in the windows is to be entered in ``Window Start`` box in the ``Advanced`` tab. If it contains -2 then window for row would start at 2 rows above.
+*	Number of rows below the current row that needs to be included in the windows is to be entered in ``Window End`` box in the ``Advanced`` tab. If it contains 2 then window for row would end at 2 rows below.
 *	Partition defines boudary of windows definition. Column that is used to define partition is to be selected in ``Partition Column Name`` list.
 *	Column used to order rows within a partition is to be selected in ``Order Column Name`` list.
 *	Column that is used to compute output by application of Windows Function is to be selected in ``Input Columns`` list.
@@ -361,6 +363,8 @@ Output of ``Moving Windows Function`` node would display a dataset with computed
 Multi Windows Analytics
 ----------------------------------------
 
+In the current version, this processor is listed as **Multi Window Analytics**.
+
 Below is a sample workflow that contains ``Multi Windows Analytics`` processor in Sparkflows. It demonstrates the usage of ``Multi Windows Analytics`` node to select a value by application of windows functions such as first_val / last_val within a group of rows.
 
 It does the following processing of data:
@@ -383,11 +387,11 @@ It does the following processing of data:
 
 *	``Multi Windows Analytics`` node is configured as below.
 *	Input of this node are the incoming datasets.
-*	Column that is used to compute output by application of Windows Function is to be selected in ``AnalyticsColumn`` list.
-*	Windows function to be used is to be selected in ``Windows Function`` list.
-*	Column that is used to define partition is to be entered in ``PartitionBy`` box.
-*	Column used to order rows is to be entered in ``OrderBy`` box.
-*	Column name in the output to list computed value is to be entered in ``OutputColumn`` box.
+*	Column that is used to compute output by application of Windows Function is to be selected in ``Analytics Column`` list.
+*	Windows function to be used is to be selected in ``Window Function`` list.
+*	Column that is used to define partition is to be entered in ``Partition By`` box.
+*	Column used to order rows is to be entered in ``Order By`` box.
+*	Column name in the output to list computed value is to be entered in ``Output Column`` box.
 *	Output would be a dataset with a value selected within a group using windows function.
 
 .. figure:: ../../_assets/user-guide/data-preparation/others/mulwinanalytics-config.png
@@ -405,6 +409,8 @@ Output of ``Multi Windows Analytics`` node would display a dataset with a value 
 
 Multi Windows Ranking
 ----------------------------------------
+
+In the current version, this processor is listed as **Multi Window Ranking**.
 
 Below is a sample workflow that contains ``Multi Windows Ranking`` processor in Sparkflows. It demonstrates the usage of ``Multi Windows Ranking`` node to rank rows within a group using a windows function.
 
@@ -428,10 +434,10 @@ It does the following processing of data:
 
 *	``Multi Windows Ranking`` node is configured as below.
 *	Input of this node are the incoming dataset.
-*	Windows function to be used is to be selected in ``WindowsFunction`` list.
-*	Column that is used to define partition is to be entered in ``PartitionBy`` box.
-*	Column used to order rows is to be entered in ``OrderBy`` box.
-*	Column name in the output to list computed value / rank is to be entered in ``OutputColumn`` box.
+*	Windows function to be used is to be selected in ``Window Function`` list.
+*	Column that is used to define partition is to be entered in ``Partition By`` box.
+*	Column used to order rows is to be entered in ``Order By`` box.
+*	Column name in the output to list computed value / rank is to be entered in ``Output Column`` box.
 *	Output would be a dataset with rank value for each row computed using windows function.
 
 .. figure:: ../../_assets/user-guide/data-preparation/others/mulwinrank-config.png
@@ -472,9 +478,9 @@ It does the following processing of data:
 
 *	``Sample`` node is configured as below.
 *	Input of this node are the incoming datasets.
-*	If selected sample can be picked again in subsequent sampling run then ``Replacement Values`` is to be selected as true.
+*	If selected sample can be picked again in subsequent sampling run then ``With Replacement`` is to be selected as true.
 *	Fraction of incoming dataset that needs to be selected as sample is to be entered in ``Fraction`` box.
-*	Seed value of the sample selected is to be entered in ``OrderBy`` box. Same sample would be picked if same seed value is entered for multiple runs. 
+*	Seed value of the sample selected is to be entered in ``Seed`` box. Same sample would be picked if same seed value is entered for multiple runs. 
 *	Output would be a Sample dataset.
 
 .. figure:: ../../_assets/user-guide/data-preparation/others/sample-config.png
@@ -514,7 +520,6 @@ It does the following processing of data:
 
 *	``Sort By`` node is configured as below.
 *	Input of this node are the incoming datasets.
-*	Description of sorting operation needs to be entered in ``Description`` box.
 *	Column used to sort incoming dataset is to be selected in ``Columns`` list.
 *	Order in which output is to be displayed; either in ascending or descending order of selected column is to be selected in ``Sorting Order`` list.
 *	Output would be a Sorted dataset.
@@ -600,8 +605,8 @@ It does the following processing of data:
 
 *	``Transpose`` node is configured as below.
 *	Input of this node are the incoming datasets.
-*	Column against which incoming dataset is to be transposed is to be selected in ``TransposeByColumn Name`` list.
-*	Data of the selectd Column would be displayed in rows in the output and other columns data would be displayed in columns. 
+*	Column against which incoming dataset is to be transposed is to be selected in ``Transpose By Column Name`` list.
+*	Each value of the selected column becomes a column in the output, and each of the other columns becomes a row.
 *	Output would be a dataset displaying transposed dataset against selected column.
 
 .. figure:: ../../_assets/user-guide/data-preparation/others/transpose-config.png
@@ -618,6 +623,8 @@ Output of ``Transpose`` node would display a dataset displaying transposed datas
    
 Windows Analytics
 ----------------------------------------
+
+In the current version, this processor is listed as **Window Analytics**.
 
 Below is a sample workflow that contains ``Windows Analytics`` processor in Sparkflows. It demonstrates the usage of ``Windows Analytics`` node to select a value by application of windows functions such as first_val / last_val within a group of rows.
 
@@ -643,7 +650,7 @@ It does the following processing of data:
 *	Input of this node are the incoming datasets.
 *	Column that is used to define partition is to be entered in ``PartitionBy`` box.
 *	Column used to order rows is to be entered in ``OrderBy`` box.
-*	Windows function to be used is to be selected in ``Windows Function`` list.
+*	Windows function to be used is to be selected in ``Window Function`` list.
 *	Column that is used to compute output by application of Windows Function is to be selected in ``Analytics Column`` list.
 *	Lead and Lag value to be used for selection is to be entered in ``Window Offset`` box.
 *	Output would be a dataset with a value selected within a group using windows function.
@@ -662,6 +669,8 @@ Output of ``Windows Analytics`` node would display a dataset with a value select
 
 Windows Ranking
 ----------------------------------------
+
+In the current version, this processor is listed as **Window Ranking**.
 
 Below is a sample workflow that contains ``Windows Ranking`` processor in Sparkflows. It demonstrates the usage of ``Windows Ranking`` node to rank rows within a group using a windows function.
 

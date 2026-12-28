@@ -44,20 +44,19 @@ The Read Excel Advanced node is configured as below.
    * **Read Subdirectory Recursively:** If enabled, the node reads Excel files from all subfolders within the given directory.
    * **Read All Sheets:** Reads every sheet in the Excel file. When set to false, you can select specific sheets.
    * **Select Sheets:** Allows you to manually choose which sheet(s) to read or leave empty to read all the sheets.
-   * **Named Range:** Lets you import data from a defined named range inside the Excel file.
-   * **Range:** Allows specifying a cell range using Excel notation (e.g., A1:D20).
+   * **Data Source Mode:** Choose **FullSheet** to read the entire sheet, or **CellRange** to read only a specific range of cells.
+   * **Range:** Available when **Data Source Mode** is **CellRange**. Allows specifying a cell range using Excel notation (e.g., A1:D20).
    * **Start Data Import on Line:** Defines the row number from which data import begins.
-   * **Header Handling Mode:** Decides whether the first row should be treated as a header row:
+   * **Header Handling Mode:** Decides which row supplies the column names:
       
-      * TRUE - First row becomes column names
-      * FALSE - Columns are auto-generated (Col_1, Col2, …)
+      * FIRST_ROW - The first row at the start line becomes the column names
+      * PREVIOUS_ROW - The row before the start line is the header
+      * CUSTOM_ROW - You specify which row contains the headers
+      * NO_HEADER - Columns are auto-generated (_c0, _c1, …)
 
-   * **Custom Header Row:** If the header isn’t in the first row, you can specify which row contains actual column headers.
+   * **Custom Header Row:** Available when **Header Handling Mode** is **CUSTOM_ROW**. Specifies which row contains the actual column headers.
    * **Drop Special Character in Column Name:** Removes special characters from column names to keep them clean and compatible.
    * **Import Only Sheet Names:** When enabled, it returns only the sheet names instead of data (useful for exploration).
-   * **Output File Name as Field:** Adds the file name as a separate column in the output.
-   * **Output Sheet Name as Field:** Adds the sheet name as a separate column in the output.
-   * **Enforce Schema:** If enabled, the node applies a predefined schema and rejects records that don't conform.
 
   .. figure:: ../../../_assets/user-guide/read-write/read-structured/read-excel-adv-node-config-1.png
      :alt: readwrite_userguide
@@ -67,7 +66,10 @@ The Read Excel Advanced node is configured as below.
 
   Column types and names can be controlled using schema settings.
 
-   * **Infer Schema:** If enabled, the node automatically detects column data types by sampling the Excel data.
+   * **Output File Name as Field:** Adds the file name as a separate column in the output.
+   * **Output Sheet Name as Field:** Adds the sheet name as a separate column in the output.
+   * **Enforce Schema:** If enabled, the node applies a predefined schema and rejects records that don't conform.
+   * **InferSchema:** Click this button and the node automatically detects column data types by sampling the Excel data.
    * **Custom Schema:** You may additionally define a custom schema to override the inferred one.
 
 
@@ -140,7 +142,7 @@ Below is a sample workflow which contains the Read Excel processor in Sparkflows
 
 It does the following processing of data:
 
-*	Creates a dataset from an excel file using Dataset Structured node.
+*	Creates a dataset from an excel file using Read Excel node.
 *	Prints the created dataset.
 
 .. figure:: ../../../_assets/user-guide/read-write/read-structured/ReadExcelWF.png

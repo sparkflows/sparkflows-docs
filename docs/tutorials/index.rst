@@ -1,79 +1,60 @@
+Tutorials & Examples
+====================
 
-Tutorials
-==========
+Learn by building. Pick a topic and follow it step by step.
 
-.. grid:: 1 3 3 3
+.. grid:: 1 2 2 2
    :gutter: 3
 
-   .. grid-item-card:: :doc:`/tutorials/reading-writing/index`
-
-   .. grid-item-card:: :doc:`/tutorials/data-engineering/index`
-
-   .. grid-item-card:: :doc:`/tutorials/control-structures/index`
-
-   .. grid-item-card:: :doc:`/tutorials/visualization/index`
-
-   .. grid-item-card:: :doc:`/tutorials/data-exploration/index`
-
-   .. grid-item-card:: :doc:`/tutorials/analytics/index`
-
-   .. grid-item-card:: :doc:`/tutorials/data-science/index`
-
-   .. grid-item-card:: :doc:`/tutorials/end-to-end/index`
-
-   .. grid-item-card:: :doc:`Agentic AI Tutorials </agentic-ai-guide/end-to-end-examples/index>`
+   .. grid-item-card:: :octicon:`dependabot` AI Agent Tutorials
+      :link: /agentic-ai-guide/end-to-end-examples/index
+      :link-type: doc
 
       Build a complete agent flow, check its results, and learn when to use each node.
 
-   .. grid-item-card:: :doc:`/tutorials/time-series/index`
+   .. grid-item-card:: :octicon:`browser` App Tutorials
+      :link: /jupyter-guide/analytics-app-end-to-end/index
+      :link-type: doc
 
-   .. grid-item-card:: :doc:`/tutorials/languages/index`
+      Build example apps backed by Jupyter notebooks.
 
-   .. grid-item-card:: :doc:`/tutorials/streaming/index`
+   .. grid-item-card:: :octicon:`database` Data Engineering Tutorials
+      :link: /tutorials/data-engineering-tutorials
+      :link-type: doc
 
-   .. grid-item-card:: :doc:`/tutorials/ocr/index`
+      Read, clean, validate, transform and stream data.
 
-   .. grid-item-card:: :doc:`/tutorials/pipelines/index`
+   .. grid-item-card:: :octicon:`cpu` Machine Learning Tutorials
+      :link: /tutorials/machine-learning-tutorials
+      :link-type: doc
 
-   .. grid-item-card:: :doc:`/tutorials/cdc/index`
+      Build models with Spark ML, H2O and scikit-learn, and forecast time series.
 
-   .. grid-item-card:: :doc:`/tutorials/reload-sample-projects/index`
+   .. grid-item-card:: :octicon:`graph` Analytics Tutorials
+      :link: /tutorials/analytics-tutorials
+      :link-type: doc
 
-   .. grid-item-card:: :doc:`/tutorials/data-profiling-n-quality/index`
-    
-    
+      Explore, analyze and visualize real datasets.
+
+   .. grid-item-card:: :octicon:`briefcase` Industry Use Cases and Solutions
+      :link: /tutorials/solutions
+      :link-type: doc
+
+      Campaign analytics, price elasticity and recommendations, from end to end.
+
+   .. grid-item-card:: :octicon:`download` Load Sample Projects
+      :link: /tutorials/reload-sample-projects/index
+      :link-type: doc
+
+      Load the sample projects that come with Sparkflows.
+
 .. toctree::
    :hidden:
 
-   reading-writing/index.rst
-   data-engineering/index.rst
-   control-structures/index.rst
-   visualization/index.rst
-   data-exploration/index.rst
-   analytics/index.rst
-   data-science/index.rst
-   end-to-end/index.rst
-   Agentic AI Tutorials <../agentic-ai-guide/end-to-end-examples/index>
-   time-series/index.rst
-   languages/index.rst
-   streaming/index.rst
-   ocr/index.rst
-   pipelines/index.rst
-   cdc/index.rst
-   reload-sample-projects/index.rst
-   data-profiling-n-quality/index.rst
-
-  
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-   
-
-  
+   AI Agent Tutorials </agentic-ai-guide/end-to-end-examples/index>
+   App Tutorials </jupyter-guide/analytics-app-end-to-end/index>
+   Data Engineering Tutorials </tutorials/data-engineering-tutorials>
+   Machine Learning Tutorials </tutorials/machine-learning-tutorials>
+   Analytics Tutorials </tutorials/analytics-tutorials>
+   Industry Use Cases and Solutions </tutorials/solutions>
+   Load Sample Projects </tutorials/reload-sample-projects/index>

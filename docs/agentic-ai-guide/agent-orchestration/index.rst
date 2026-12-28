@@ -1,7 +1,7 @@
-Agent Orchestration
-===================
+Multi-Agent Orchestration
+=========================
 
-Agent Orchestration covers using the canvas to build a multi-agent orchestration flows.
+Multi-Agent Orchestration covers using the canvas to build flows with several agents.
 It explains how to add and connect agents, pass data between them, control which path a run takes,
 and prepare data between steps.
 

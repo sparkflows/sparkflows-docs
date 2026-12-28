@@ -80,10 +80,11 @@ Step 3 : Adding a Connection
 
   
 
+For **GenerativeAI Connections**, see :doc:`/user-guide/connection/gen-ai-connection/index`.
+
 .. toctree::
    :maxdepth: 4
 
    compute-connection/index.rst
    storage-connection/index.rst
-   gen-ai-connection/index.rst
    vector-database-connection/index.rst

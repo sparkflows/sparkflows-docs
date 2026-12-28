@@ -1,5 +1,5 @@
-MWAA
-====
+MWAA Best Practices
+===================
 
 MWAA For Each Tenant
 ++++

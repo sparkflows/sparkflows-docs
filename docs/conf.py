@@ -34,7 +34,7 @@ import os
 import sys
 
 # Local Sphinx theme (docs/_themes/sparkflows_docs); it is also a small extension
-# that builds the section tabs and per-tab sidebar.
+# that builds the header tabs and the sidebar.
 sys.path.insert(0, os.path.abspath('_themes'))
 
 html_theme = "sparkflows_docs"  # was "sphinx_rtd_theme"; see RTD_THEME_OPTIONS below
@@ -63,7 +63,6 @@ autosectionlabel_prefix_document = True
 suppress_warnings = ["autosectionlabel.*"]
 
 redirects = {
-    "getting-started-on-your-computer/connect-free-llm": "../connect-llm/index.html",
     "agentic-ai-guide/agent-node": "agent-orchestration/agent-node.html",
     "agentic-ai-guide/agent-studio": "building-agents/agent-studio.html",
     "agentic-ai-guide/agentic-app-builder": "../getting-started-on-your-computer/build-first-app.html",
@@ -141,6 +140,7 @@ redirects = {
     "agentic-ai-guide/tools-actions": "tools-integrations/tools-connectors.html",
     "agentic-ai-guide/triggers": "triggers-automation/triggers.html",
     "agentic-ai-guide/workflows-as-tools": "tools-integrations/workflows-as-tools.html",
+    "best-practices/index": "../guides.html",
     "commands/delta": "index.html",
     "commands/kubernetes": "kubernetes/kubernetes-commands.html",
     "faq/00-installation": "index.html",
@@ -151,7 +151,9 @@ redirects = {
     "getting-started-laptop/install-setup": "../getting-started-on-your-computer/install-setup.html",
     "getting-started-laptop/load-sample-agents": "../getting-started-on-your-computer/load-sample-agents.html",
     "getting-started-laptop/load-sample-apps": "../getting-started-on-your-computer/load-sample-apps.html",
-    "getting-started-on-your-computer/index": "install-setup.html",
+    "getting-started-on-your-computer/connect-free-llm": "../connect-llm/index.html",
+    "getting-started-on-your-computer/index": "../getting-started/quick-start.html",
+    "how-to/index": "analytical-apps.html",
     "incorta/admin-guide/installation-guide/tgz-file": "../../../installation/installation/tgz-install.html",
     "installation/installation/aws": "../../aws/admin-guide/deploy-aws.html",
     "installation/installation/azure": "../../azure/admin-guide/deploy-azure.html",
@@ -173,6 +175,7 @@ redirects = {
     "installation/integrations/emr": "../../aws/admin-guide/emr/index.html",
     "installation/integrations/emr-serverless": "../../aws/admin-guide/emr_serverless/index.html",
     "installation/integrations/glue": "../../aws/admin-guide/glue-integration/index.html",
+    "installation/security/index": "../../security-governance/index.html",
     "installation/troubleshooting/common-issues": "../../troubleshooting/index.html",
     "mlops/model_info": "index.html",
     "mlops/model_serving": "admin-guide/online-model-serving.html",
@@ -180,14 +183,24 @@ redirects = {
     "rest-api/rest-api-java/index": "../index.html",
     "tutorials/data-science/sparkml/feature-transformation": "index.html",
     "tutorials/pipelines/pipelines": "index.html",
+    "user-guide/administration-governance": "../installation/index.html",
     "user-guide/analytical-apps/index": "../web-app/index.html",
+    "user-guide/basics": "../getting-started/index.html",
+    "user-guide/building-workflows": "../workflows-automation/index.html",
     "user-guide/concepts/connections/compute-connection/aws-glue": "../../../connection/compute-connection/glue.html",
     "user-guide/concepts/connections/compute-connection/databricks": "../../../connection/compute-connection/databricks.html",
     "user-guide/concepts/connections/compute-connection/index": "../../../connection/compute-connection/index.html",
     "user-guide/concepts/connections/compute-connection/livy": "../../../connection/compute-connection/livy.html",
     "user-guide/concepts/connections/compute-connection/spark-submit": "../../../connection/compute-connection/spark-submit.html",
     "user-guide/concepts/machine-learning/index": "../../machine-learning/index.html",
+    "user-guide/data-access": "../data-engineering/index.html",
+    "user-guide/generative-ai-assistant": "generative-ai/index.html",
+    "user-guide/index": "../guides.html",
+    "user-guide/machine-learning-mlops": "../machine-learning/index.html",
     "user-guide/machine-learning/model-serving/index": "../../../mlops/admin-guide/online-model-serving.html",
+    "user-guide/notebooks-code": "../developer-reference/index.html",
+    "user-guide/pipelines-scheduling": "../workflows-automation/index.html",
+    "user-guide/reports-dashboards-apps": "../reports-dashboards/index.html",
 }
 
 
@@ -253,12 +266,21 @@ RTD_THEME_OPTIONS = {'sticky_navigation': False, 'titles_only': True, 'collapse_
                      # sphinx_rtd_theme 3.x replaced display_version with these
                      'version_selector': False, 'language_selector': False}
 
-# Theme options for docs/_themes/sparkflows_docs. Section tabs come from the
-# captioned toctrees in index.rst.
+# Theme options for docs/_themes/sparkflows_docs. The sidebar sections come from
+# the toctree in index.rst; header_tabs are shortcuts to some of them. The tab
+# marked "default" is active on the pages of every section without its own tab.
 html_theme_options = {
     'light_logo': '_static/logo.svg',        # navy wordmark, for light backgrounds
     'dark_logo': '_static/logo-light.svg',   # white wordmark, for dark backgrounds
     'github_url': 'https://github.com/sparkflows/sparkflows-docs',
+    'header_tabs': [
+        {'title': 'Home', 'doc': 'index'},
+        {'title': 'Guides', 'doc': 'guides', 'default': True},
+        {'title': 'Tutorials', 'doc': 'tutorials/index'},
+        {'title': 'Integrations', 'doc': 'tools-integrations/index'},
+        {'title': 'API Reference', 'doc': 'developer-reference/index'},
+        {'title': "What's New", 'doc': 'release-notes/index'},
+    ],
     'cta_label': 'Download',
     'cta_url': 'https://www.sparkflows.io/download',
     'nav_links': [

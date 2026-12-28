@@ -1,7 +1,7 @@
-Tools and Integrations
-======================
+Tool Development
+================
 
-Tools and Integrations covers how agents and flows connect to other systems.
+Tool Development covers how agents and flows connect to other systems.
 It explains Sparkflows and connector tools, App Actions, workflows as tools, MCP servers,
 the REST API, files and documents, and custom code.
 Use tools when the agent should decide what to call, and fixed steps when an action must always happen.
@@ -49,11 +49,7 @@ Use tools when the agent should decide what to call, and fixed steps when an act
    :hidden:
 
    tools-connectors.rst
-   sparkflows-tools.rst
-   connector-tools/index.rst
    app-actions.rst
    workflows-as-tools.rst
-   mcp-servers.rst
-   rest-apis.rst
    files-documents.rst
    code-node.rst

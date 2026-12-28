@@ -22,5 +22,4 @@ Scheduler
 
    scheduling-workflows.rst
    alerts.rst
-   triggering-workflows-by-event.rst
    scheduling-pipeline.rst

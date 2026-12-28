@@ -1,142 +1,52 @@
-Troubleshooting Guide
-==============
+Troubleshooting & FAQs
+======================
 
-The first step to troubleshoot issues with Sparkflows is to identify what kinds of issue you are having.
-
-Below are steps for troubleshooting some of the common issues.
+Find the kind of problem you have, then follow the steps to fix it.
 
 .. grid:: 1 2 2 2
    :gutter: 3
 
-   .. grid-item-card:: :doc:`/troubleshooting/testing-environment`
+   .. grid-item-card:: :octicon:`download` Installation and Upgrade
+      :link: /troubleshooting/installation-upgrade
+      :link-type: doc
 
-      Steps to troubleshoot the testing environmnet
+      Installing, upgrading, Python, the H2 database and built-in diagnostics.
 
-   .. grid-item-card:: :doc:`/troubleshooting/installation`
+   .. grid-item-card:: :octicon:`gear` Configuration
+      :link: /troubleshooting/configuration
+      :link-type: doc
 
-      Steps to troubleshoot installation
+      LDAP, HTTPS, networking, WebSockets, Git and the scheduler.
 
-   .. grid-item-card:: :doc:`/troubleshooting/python`
+   .. grid-item-card:: :octicon:`plug` Connectivity
+      :link: /troubleshooting/connectivity
+      :link-type: doc
 
-      Steps to troubleshoot python
+      Databricks, AWS, Livy, Kubernetes, Airflow and Incorta.
 
-   .. grid-item-card:: :doc:`/troubleshooting/upgrade`
+   .. grid-item-card:: :octicon:`dependabot` Agent Execution
+      :link: /agentic-ai-guide/deploy-monitor/deployments/troubleshooting-reference
+      :link-type: doc
 
-      Steps to troubleshoot upgrades
+      Agent deployments that do not start, respond or finish.
 
-   .. grid-item-card:: :doc:`/troubleshooting/h2-db`
+   .. grid-item-card:: :octicon:`alert` Common Errors
+      :link: /troubleshooting/common-errors
+      :link-type: doc
 
-      Steps to troubleshoot h2-db
+      Workflows, pipelines, models, Delta files and logs.
 
-   .. grid-item-card:: :doc:`/troubleshooting/running-workflows`
+   .. grid-item-card:: :octicon:`question` FAQs
+      :link: /faq/index
+      :link-type: doc
 
-      Steps to troubleshoot running workflows
-
-   .. grid-item-card:: :doc:`/troubleshooting/logs`
-
-      Steps to troubleshoot logs
-
-   .. grid-item-card:: :doc:`/troubleshooting/ldap`
-
-      Steps to troubleshoot ldap
-
-   .. grid-item-card:: :doc:`/troubleshooting/databricks`
-
-      Steps to troubleshoot databricks
-
-   .. grid-item-card:: :doc:`/troubleshooting/aws`
-
-      Steps to troubleshoot aws
-
-   .. grid-item-card:: :doc:`/troubleshooting/livy`
-
-      Steps to troubleshoot livy
-
-   .. grid-item-card:: :doc:`/troubleshooting/github`
-
-      Steps to troubleshoot GitHub  
-
-   .. grid-item-card:: :doc:`/troubleshooting/pipelines`
-
-      Steps to troubleshoot Pipelines
-
-   .. grid-item-card:: :doc:`/troubleshooting/airflow`
-
-      Steps to troubleshoot Airflow
-
-   .. grid-item-card:: :doc:`/troubleshooting/kubernetes`
-
-      Steps to troubleshoot Kubernetes
-
-   .. grid-item-card:: :doc:`/troubleshooting/websockets`
-
-      Steps to troubleshoot WebSockets
-
-   .. grid-item-card:: :doc:`/troubleshooting/https`
-
-      Steps to troubleshoot HTTPS
-
-   .. grid-item-card:: :doc:`/troubleshooting/networking`
-
-      Steps to troubleshoot Networking
-
-   .. grid-item-card:: :doc:`/troubleshooting/scheduler`
-
-      Steps to troubleshoot Scheduler
-
-   .. grid-item-card:: :doc:`/troubleshooting/sparkml`
-
-      Steps to troubleshoot SparkML
-
-   .. grid-item-card:: :doc:`/troubleshooting/mlops`
-
-      Steps to troubleshoot MLOps
-
-   .. grid-item-card:: :doc:`/troubleshooting/delta`
-
-      Steps to troubleshoot Delta Files
-
-   .. grid-item-card:: :doc:`/troubleshooting/incorta`
-
-      Steps to troubleshoot Incorta specific issues
-
-   .. grid-item-card:: :doc:`/troubleshooting/bootstrap-script-python`
-
-      Steps to troubleshoot bootstrap script issues
-
+      Short answers to common questions.
 
 .. toctree::
    :hidden:
 
-   testing-environment.rst
-   installation.rst
-   python.rst
-   upgrade.rst
-   h2-db.rst
-   running-workflows.rst
-   logs.rst
-   ldap.rst
-   databricks.rst
-   aws.rst
-   livy.rst
-   github.rst
-   pipelines.rst
-   airflow.rst
-   kubernetes.rst
-   websockets.rst
-   https.rst
-   networking.rst
-   scheduler.rst
-   sparkml.rst
-   mlops.rst
-   delta.rst
-   incorta.rst
-   bootstrap-script-python.rst
-   
-   
-   
-   
-   
-   
-   
-   
+   Installation and Upgrade </troubleshooting/installation-upgrade>
+   Configuration </troubleshooting/configuration>
+   Connectivity </troubleshooting/connectivity>
+   Common Errors </troubleshooting/common-errors>
+   FAQs </faq/index>

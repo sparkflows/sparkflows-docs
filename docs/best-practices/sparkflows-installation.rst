@@ -1,5 +1,5 @@
-Sparkflows Installation
-=======================
+Installation Best Practices
+===========================
 
 Installation on Kubernetes
 --------------------------

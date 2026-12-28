@@ -110,14 +110,9 @@
     </nav>
     {%- endif %}
     <nav class="sf-nav">
-      {%- if sf_tabs and sf_tabs[0].active %}
-      <div class="sf-group">
-        <ul><li{% if pagename == root_doc %} class="current"{% endif %}><a class="{% if pagename == root_doc %}current {% endif %}reference internal" href="{{ pathto(root_doc) }}">Introduction</a></li></ul>
-      </div>
-      {%- endif %}
       {%- for group in sf_groups %}
-      <div class="sf-group">
-        <a class="sf-group-title{% if group.current %} current{% endif %}" href="{{ group.url }}">{{ group.title }}</a>
+      <div class="sf-group{% if group.active %} active{% endif %}">
+        <a class="sf-group-title{% if group.current %} current{% endif %}" href="{{ group.url }}"{% if group.current %} aria-current="page"{% endif %}>{{ group.title|e }}{{ icon("right") }}</a>
         {{ group["items"] }}
       </div>
       {%- endfor %}

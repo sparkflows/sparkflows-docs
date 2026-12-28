@@ -1,118 +1,93 @@
-Get Started with Sparkflows Installation
-========================================
+Sparkflows Documentation
+========================
 
-Sparkflows is one place to prepare data, build machine learning models, and
-create AI agents and apps, with little or no code. It runs on your computer, on
-your own servers or in the cloud.
+Sparkflows is the platform to build, deploy and govern enterprise AI agents and AI applications. Connect your data and
+business systems, automate your workflows, and keep people in control of the decisions that matter.
 
-Get started on your computer
-----------------------------
+What do you want to do?
+-----------------------
 
-Install Sparkflows on your own Windows computer or Mac, connect an LLM, try the sample agents and apps that come with it, and build your first agent and app.
+.. grid:: 1 2 2 3
+   :gutter: 3
+
+   .. grid-item-card:: :octicon:`dependabot` Build AI Agents
+      :link: /agentic-ai-guide/index
+      :link-type: doc
+
+      Build, orchestrate and deploy enterprise AI agents.
+
+   .. grid-item-card:: :octicon:`browser` Build AI Applications
+      :link: /ai-applications/index
+      :link-type: doc
+
+      Create interactive AI applications with human-in-the-loop capabilities.
+
+   .. grid-item-card:: :octicon:`workflow` Automate Workflows
+      :link: /workflows-automation/index
+      :link-type: doc
+
+      Design and automate complex business processes.
+
+   .. grid-item-card:: :octicon:`plug` Connect Your Systems
+      :link: /tools-integrations/index
+      :link-type: doc
+
+      Integrate enterprise applications, data and AI platforms.
+
+   .. grid-item-card:: :octicon:`graph` Engineering & Analytics
+      :link: /data-engineering/index
+      :link-type: doc
+
+      Build data pipelines, ML models and dashboards.
+
+   .. grid-item-card:: :octicon:`shield-check` Deploy & Govern
+      :link: /installation/index
+      :link-type: doc
+
+      Secure, deploy, manage and monitor enterprise AI solutions.
+
+New to Sparkflows?
+------------------
+
+Install Sparkflows on your own computer and build your first agent and app. The :doc:`/getting-started/quick-start` has all
+six steps.
 
 .. grid:: 1 2 2 3
    :gutter: 3
    :class-container: sf-step-cards
 
-   .. grid-item-card:: Step 1: Installation and Setup
-      :link: getting-started-on-your-computer/install-setup
+   .. grid-item-card:: Install Sparkflows
+      :link: /getting-started-on-your-computer/install-setup
       :link-type: doc
       :img-top: _assets/get-started/step-1-install.svg
       :img-alt: Illustration of the Sparkflows installer and sign-in screen
 
       Download Sparkflows, install it and sign in.
 
-   .. grid-item-card:: Step 2: Connect an LLM
-      :link: connect-llm/index
-      :link-type: doc
-      :img-top: _assets/get-started/step-2-connect-llm.svg
-      :img-alt: Illustration of connecting an LLM provider with an API key
-
-      Connect an open model, Gemini, Claude, Azure OpenAI or OpenAI. You can start for free.
-
-   .. grid-item-card:: Step 3: Load Sample Agents
-      :link: getting-started-on-your-computer/load-sample-agents
-      :link-type: doc
-      :img-top: _assets/get-started/step-3-sample-agents.svg
-      :img-alt: Illustration of a sample agent answering in a chat
-
-      Load a ready-made agent and run it.
-
-   .. grid-item-card:: Step 4: Build Your First Agent
-      :link: getting-started-on-your-computer/build-first-agent
+   .. grid-item-card:: Build Your First Agent
+      :link: /getting-started-on-your-computer/build-first-agent
       :link-type: doc
       :img-top: _assets/get-started/step-4-build-agent.svg
       :img-alt: Illustration of an agent workflow with input, agent and output nodes
 
       Build an agent of your own, first from a form and then as a workflow.
 
-   .. grid-item-card:: Step 5: Load Sample Apps
-      :link: getting-started-on-your-computer/load-sample-apps
-      :link-type: doc
-      :img-top: _assets/get-started/step-5-sample-apps.svg
-      :img-alt: Illustration of a gallery of sample apps
-
-      Load a ready-made app and use it.
-
-   .. grid-item-card:: Step 6: Build Your First App
-      :link: getting-started-on-your-computer/build-first-app
+   .. grid-item-card:: Build Your First App
+      :link: /getting-started-on-your-computer/build-first-app
       :link-type: doc
       :img-top: _assets/get-started/step-6-build-app.svg
       :img-alt: Illustration of an app connected to an agent workflow
 
       Build an app that runs your agent workflow.
 
-Already have Sparkflows?
-------------------------
+Explore more
+------------
 
-.. grid:: 1 2 2 3
-   :gutter: 3
-
-   .. grid-item-card:: :octicon:`dependabot` Build AI agents
-      :link: agentic-ai-guide/quick-start/index
-      :link-type: doc
-
-      Go from connecting an LLM to a working agent in three steps.
-
-   .. grid-item-card:: :octicon:`book` Work with data
-      :link: user-guide/index
-      :link-type: doc
-
-      Connect data, build workflows, ML models, reports and apps.
-
-   .. grid-item-card:: :octicon:`mortar-board` Follow a tutorial
-      :link: tutorials/index
-      :link-type: doc
-
-      Step-by-step walkthroughs of common data and ML tasks.
-
-   .. grid-item-card:: :octicon:`download` Install on a server
-      :link: installation/index
-      :link-type: doc
-
-      Install and configure Sparkflows for your team.
-
-   .. grid-item-card:: :octicon:`gear` Run and maintain
-      :link: operations/index
-      :link-type: doc
-
-      Monitor, back up and upgrade a Sparkflows deployment.
-
-   .. grid-item-card:: :octicon:`code` Use the REST API
-      :link: rest-api/index
-      :link-type: doc
-
-      Automate Sparkflows from other systems over HTTP.
-
-What Sparkflows does
---------------------
-
-* Connects to databases, files, business apps and cloud storage
-* Prepares, cleans and profiles data, and checks its quality
-* Builds, deploys and runs machine learning models
-* Builds AI agents that use your data and your business apps
-* Creates reports, dashboards and apps
-* Runs both batch and streaming jobs
+* **Data and models:** :doc:`Data Engineering & Quality </data-engineering/index>`, :doc:`Machine Learning & MLOps </machine-learning/index>` and :doc:`Reports & Dashboards </reports-dashboards/index>`
+* **Run it for your team:** :doc:`Deployment & Administration </installation/index>` and :doc:`Security & Governance </security-governance/index>`
+* **Extend and automate:** :doc:`Developer & API Reference </developer-reference/index>`
+* **Learn by example:** :doc:`Tutorials & Examples </tutorials/index>`
+* **Get help:** :doc:`Troubleshooting & FAQs </troubleshooting/index>` and :doc:`Migration Guides </migration/index>`
 
 Run Sparkflows on your platform
 -------------------------------
@@ -171,87 +146,25 @@ Run Sparkflows on your platform
       :text-align: center
 
 ..
-   Each captioned toctree below is one tab in the top navigation; its entries
-   are the sidebar groups of that tab.
+   Each entry below is one section of the sidebar, in order. The header tabs are
+   set by html_theme_options["header_tabs"] in conf.py.
 
 .. toctree::
    :hidden:
    :maxdepth: 2
-   :caption: Get Started
 
-   getting-started-on-your-computer/install-setup
-   Step 2: Connect an LLM <connect-llm/index>
-   getting-started-on-your-computer/load-sample-agents
-   getting-started-on-your-computer/build-first-agent
-   getting-started-on-your-computer/load-sample-apps
-   getting-started-on-your-computer/build-first-app
-
-.. toctree::
-   :hidden:
-   :maxdepth: 2
-   :caption: Agents
-
-   agentic-ai-guide/index
-
-.. toctree::
-   :hidden:
-   :maxdepth: 2
-   :caption: User Guide
-
-   user-guide/index
-   user-guide/basics
-   user-guide/data-access
-   user-guide/building-workflows
-   user-guide/pipelines-scheduling
-   user-guide/machine-learning-mlops
-   user-guide/generative-ai-assistant
-   user-guide/reports-dashboards-apps
-   user-guide/notebooks-code
-   user-guide/administration-governance
-
-.. toctree::
-   :hidden:
-   :maxdepth: 2
-   :caption: Tutorials
-
-   tutorials/index
-   how-to/index
-   best-practices/index
-
-.. toctree::
-   :hidden:
-   :maxdepth: 2
-   :caption: Deploy
-
-   installation/index
-   operations/index
-
-.. toctree::
-   :hidden:
-   :maxdepth: 2
-   :caption: Platforms
-
-   databricks/index
-   aws/index
-   azure/index
-   gcp/index
-   snowflake/index
-   kubernetes/index
-   cloudera-hadoop/index
-   hpe/index
-   incorta/index
-   spark-standalone/index
-
-.. toctree::
-   :hidden:
-   :maxdepth: 2
-   :caption: Reference
-
-   rest-api/index
-   developer-guide/index
-   commands/index
-   performance/index
-   troubleshooting/index
-   faq/index
-   release-notes/index
-   third-party
+   Getting Started </getting-started/index>
+   AI Agents </agentic-ai-guide/index>
+   AI Applications </ai-applications/index>
+   Workflows & Automation </workflows-automation/index>
+   Data Engineering & Quality </data-engineering/index>
+   Machine Learning & MLOps </machine-learning/index>
+   Reports & Dashboards </reports-dashboards/index>
+   Tools & Integrations </tools-integrations/index>
+   Deployment & Administration </installation/index>
+   Security & Governance </security-governance/index>
+   Developer & API Reference </developer-reference/index>
+   Tutorials & Examples </tutorials/index>
+   Migration Guides </migration/index>
+   Troubleshooting & FAQs </troubleshooting/index>
+   Release Notes </release-notes/index>

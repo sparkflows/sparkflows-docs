@@ -1,7 +1,7 @@
-Safety and Guardrails
-=====================
+Guardrails
+==========
 
-Safety and Guardrails covers the controls that limit agent behavior: restricted tool operations
+Guardrails covers the controls that limit agent behavior: restricted tool operations
 and connection scope, rule-based input checks, and human approval for critical actions.
 
 .. grid:: 1 1 2 2
@@ -20,4 +20,3 @@ and connection scope, rule-based input checks, and human approval for critical a
    :hidden:
 
    security-guardrails.rst
-   human-in-the-loop.rst

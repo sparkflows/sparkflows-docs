@@ -1,5 +1,5 @@
-Airflow
-=======
+Airflow Best Practices
+======================
 
 Long DAGs
 ++++

@@ -1,5 +1,5 @@
-Sparkflows Agents
-=================
+AI Agents
+=========
 
 Build, orchestrate, govern and deploy enterprise AI agents in Sparkflows. Agents reason over your data,
 call your business systems, run your workflows, and pause for human review when a decision requires it.
@@ -7,38 +7,41 @@ call your business systems, run your workflows, and pause for human review when 
 **New to agents?** :doc:`Getting Started with Sparkflows Agents </agentic-ai-guide/quick-start/index>` takes
 you from connecting an LLM to a working agent in three steps.
 
+Build
+-----
+
 .. grid:: 1 2 2 2
    :gutter: 3
 
-   .. grid-item-card:: :octicon:`rocket` Getting Started
+   .. grid-item-card:: :octicon:`rocket` Agent Quick Start
       :link: /agentic-ai-guide/quick-start/index
       :link-type: doc
 
       Connect an LLM, build your first agent and turn it into a chatbot. **Start here.**
 
-   .. grid-item-card:: :octicon:`tools` Building Agents
+   .. grid-item-card:: :octicon:`tools` Agent Builder
       :link: /agentic-ai-guide/building-agents/index
       :link-type: doc
 
-      Agent Studio, models and prompts, Knowledge/RAG, Skills and agent context.
+      Build an agent in Agent Studio or with the AI Assistant, and give it skills and context.
 
-   .. grid-item-card:: :octicon:`plug` Tools and Integrations
-      :link: /agentic-ai-guide/tools-integrations/index
+   .. grid-item-card:: :octicon:`sliders` LLM Configuration
+      :link: /agentic-ai-guide/building-agents/models-prompts
       :link-type: doc
 
-      Connector tools, App Actions, workflows as tools, MCP servers, REST API and custom code.
+      Choose a model, set its parameters and write the prompts.
 
-   .. grid-item-card:: :octicon:`workflow` Agent Orchestration
+   .. grid-item-card:: :octicon:`database` RAG & Knowledge Bases
+      :link: /agentic-ai-guide/building-agents/rag-knowledge
+      :link-type: doc
+
+      Ground an agent in your own documents with a knowledge base and a vector database.
+
+   .. grid-item-card:: :octicon:`workflow` Multi-Agent Orchestration
       :link: /agentic-ai-guide/agent-orchestration/index
       :link-type: doc
 
-      Multi-agent flows on the canvas: connect agents, pass data and route runs.
-
-   .. grid-item-card:: :octicon:`shield-check` Safety and Guardrails
-      :link: /agentic-ai-guide/safety-guardrails/index
-      :link-type: doc
-
-      Restricted tools and connections, input checks and human approval.
+      Connect agents on the canvas, pass data between them and route runs.
 
    .. grid-item-card:: :octicon:`zap` Triggers and Automation
       :link: /agentic-ai-guide/triggers-automation/index
@@ -46,27 +49,90 @@ you from connecting an LLM to a working agent in three steps.
 
       Start runs on a schedule, from app events, file arrivals or external systems.
 
-   .. grid-item-card:: :octicon:`graph` Deploy and Monitor
+   .. grid-item-card:: :octicon:`sparkle-fill` Generative AI in Workflows
+      :link: /user-guide/generative-ai/index
+      :link-type: doc
+
+      Use large language models, RAG and document processing inside data workflows.
+
+Control
+-------
+
+.. grid:: 1 2 2 2
+   :gutter: 3
+
+   .. grid-item-card:: :octicon:`person` Human-in-the-Loop
+      :link: /agentic-ai-guide/safety-guardrails/human-in-the-loop
+      :link-type: doc
+
+      Pause a run for a person to approve, reject or add information.
+
+   .. grid-item-card:: :octicon:`shield-check` Guardrails
+      :link: /agentic-ai-guide/safety-guardrails/index
+      :link-type: doc
+
+      Limit what an agent can do with restricted tools, connections and input checks.
+
+Run in production
+-----------------
+
+.. grid:: 1 2 2 2
+   :gutter: 3
+
+   .. grid-item-card:: :octicon:`checklist` Agent Evaluation
+      :link: /agentic-ai-guide/deploy-monitor/evaluate-agents
+      :link-type: doc
+
+      Check agent quality with run traces, execution analytics and a test set.
+
+   .. grid-item-card:: :octicon:`upload` Agent Deployment
       :link: /agentic-ai-guide/deploy-monitor/index
       :link-type: doc
 
-      Evaluate, deploy and monitor agents in production.
+      Make an agent available to users, or run it as a standalone service.
 
-   .. grid-item-card:: :octicon:`book` End-to-End Examples
+   .. grid-item-card:: :octicon:`pulse` Monitoring
+      :link: /agentic-ai-guide/deploy-monitor/monitor-govern
+      :link-type: doc
+
+      Follow runs, traces, token costs and approvals once an agent is live.
+
+Related
+-------
+
+.. grid:: 1 2 2 2
+   :gutter: 3
+
+   .. grid-item-card:: :octicon:`plug` Tool Development
+      :link: /agentic-ai-guide/tools-integrations/index
+      :link-type: doc
+
+      Give agents tools: connectors, workflows, files and custom code.
+
+   .. grid-item-card:: :octicon:`mortar-board` AI Agent Tutorials
       :link: /agentic-ai-guide/end-to-end-examples/index
       :link-type: doc
 
-      Complete agentic flows built step by step.
+      Complete agent flows, built step by step.
+
+   .. grid-item-card:: :octicon:`code` Programmatic Agent Invocation
+      :link: /agentic-ai-guide/tools-integrations/rest-apis
+      :link-type: doc
+
+      Run and monitor agents from your own systems over the REST API.
 
 .. toctree::
    :hidden:
 
-   quick-start/index
-   building-agents/index
-   tools-integrations/index
-   agent-orchestration/index
-   safety-guardrails/index
-   triggers-automation/index
-   deploy-monitor/index
-   end-to-end-examples/index
-   
+   Agent Quick Start </agentic-ai-guide/quick-start/index>
+   Agent Builder </agentic-ai-guide/building-agents/index>
+   LLM Configuration </agentic-ai-guide/building-agents/models-prompts>
+   RAG & Knowledge Bases </agentic-ai-guide/building-agents/rag-knowledge>
+   Multi-Agent Orchestration </agentic-ai-guide/agent-orchestration/index>
+   Triggers and Automation </agentic-ai-guide/triggers-automation/index>
+   Generative AI in Workflows </user-guide/generative-ai/index>
+   Human-in-the-Loop </agentic-ai-guide/safety-guardrails/human-in-the-loop>
+   Guardrails </agentic-ai-guide/safety-guardrails/index>
+   Agent Evaluation </agentic-ai-guide/deploy-monitor/evaluate-agents>
+   Agent Deployment </agentic-ai-guide/deploy-monitor/index>
+   Monitoring </agentic-ai-guide/deploy-monitor/monitor-govern>

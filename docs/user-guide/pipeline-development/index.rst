@@ -56,7 +56,6 @@ With Apache Airflow, you can use many more kinds of nodes in a pipeline.
    pipeline-overview.rst
    configure-pipeline.rst
    create-pipeline.rst
-   convert-emr-pipelines-to-databricks.rst
    nodes/index.rst
    emr-serverless-nodes/index.rst
    databricks-nodes/index.rst

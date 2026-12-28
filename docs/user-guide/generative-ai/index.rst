@@ -59,6 +59,5 @@ Sparkflows empowers users to leverage the remarkable Generative AI capabilities 
    gen-ai-implementations.rst
    gen-ai-nlq.rst
    vector-db/index.rst
-   mcp/index.rst
 
 

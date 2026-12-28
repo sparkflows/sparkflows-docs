@@ -1,5 +1,5 @@
-Multi-Tenancy
-=============
+Multi-Tenancy Best Practices
+============================
 
 Using Groups
 ++++

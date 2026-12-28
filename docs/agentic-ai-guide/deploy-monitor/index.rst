@@ -1,7 +1,7 @@
-Deploy and Monitor
-==================
+Agent Deployment
+================
 
-Deploy and Monitor covers taking an agent from testing to production: evaluating its quality,
+Agent Deployment covers taking an agent from testing to production: evaluating its quality,
 making it available to users and systems, and monitoring its behavior once it is live.
 
 .. grid:: 1 2 2 2
@@ -36,5 +36,3 @@ making it available to users and systems, and monitoring its behavior once it is
 
    deploy-agents.rst
    deployments/index
-   evaluate-agents.rst
-   monitor-govern.rst

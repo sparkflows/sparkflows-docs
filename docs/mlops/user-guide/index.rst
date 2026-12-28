@@ -29,13 +29,4 @@ User Guide
    :hidden:
 
    introduction.rst
-   model_management_dashboard.rst
-   model_lifecycle_action.rst
-   model_deployment.rst
-   offline-model-serving.rst
-   online-model-serving.rst
-   model-monitoring/index
-   model_observability_retraining.rst
-   modeldoc-guide.rst
-   offline-model-drift-detection.rst
 

@@ -745,7 +745,7 @@ html:not([data-theme="dark"]) .sf-article div[class*="highlight-"] { border-colo
   font-size: 15px;
   font-weight: 600;
 }
-.sf-article .sd-card .sd-card-title .sd-octicon { color: var(--sf-accent); width: 18px; height: 18px; }
+.sf-article .sd-card .sd-card-title .sd-octicon { flex: none; color: var(--sf-accent); width: 18px; height: 18px; }
 .sf-article .sd-card .sd-card-text, .sf-article .sd-card .sd-card-body p {
   margin: 0;
   color: var(--sf-text-muted);

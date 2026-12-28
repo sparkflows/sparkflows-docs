@@ -290,7 +290,7 @@ html_theme_options = {
     'social_links': [
         {'title': 'Sparkflows website', 'url': 'https://www.sparkflows.io/', 'icon': 'globe'},
     ],
-    'sidebar_maxdepth': 5,
+    'sidebar_maxdepth': 6,
 }
 
 html_static_path = ['_static']

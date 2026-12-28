@@ -1,7 +1,7 @@
-Building Agents
-================
+Agent Builder
+=============
 
-Building Agents covers the core components users configure when creating an AI agent in Sparkflows.
+Agent Builder covers the core components users configure when creating an AI agent in Sparkflows.
 It explains how to use Agent Studio, models and prompts, Knowledge/RAG, Skills, and agent context.
 Define how your agent behaves, what it knows, and the capabilities it can use to accomplish tasks.
 
@@ -36,8 +36,6 @@ Define how your agent behaves, what it knows, and the capabilities it can use to
    :hidden:
 
    agent-studio.rst
-   models-prompts.rst
-   rag-knowledge.rst
    skills.rst
    context-agents-md.rst
    /agentic-ai-guide/ai-assistant

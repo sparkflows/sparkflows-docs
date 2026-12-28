@@ -33,34 +33,30 @@ ___________________________________________
 
       Enter the desired values in the above fields as follows:
       
-      *	**PATH:** Select a CSV Data File. The **Browse** option can be used to browse and select a CSV file from respective filesystem.
+      *	**PATH:** Select a CSV Data File. The **Browse File System** option can be used to browse and select a CSV file from respective filesystem.
       *	**SEPARATOR:** Select a Delimiter or Character used to separate two columns' data. In most of the cases comma(' **,** ') is used to separate two columns.
       *	**HEADER:** Select it to **True** or **False** based on whether data file contains header row that can be used in the imported dataset.
       *  **DROP SPECIAL CHARACTER IN COLUMN NAME:** Select it to **True** or **False** based on whether special characters such as **_ or - or # and so on** need to be removed from the column name.
       *  **WHETHER TO ADD FILE NAME AS COLUMN IN THE DATAFRAME** needs to be selected as **True** or **False** based on whether the file name needs to be added as column to the dataset.
 
-**Step 2 : Schema Tab Configurations**
-_______________________________________
+**Step 2 : InferSchema Tab Configurations**
+____________________________________________
 
-      Once a CSV file is selected click on **Refresh Schema** button to list Schema defined in the CSV Data File, as shown below.
+      Once a CSV file is selected open the **InferSchema** tab and click on the **InferSchema** button to list Schema defined in the CSV Data File, as shown below.
 
       .. figure:: ../../../_assets/user-guide/read-write/read-structured/CSVConfig_2.png
          :alt: readcsv_node_userguide
          :width: 70%
       
       
-**Step 3 : Extra Options Tab Configurations**
-________________________________________________
+**Step 3 : Extra Properties**
+________________________________
 
-*	Enter extra options in key-value pair. They can be used while reading the CSV file. For e.g. Option **comment** can be added to skip comments from the file while reading it, as shown below.
+*	In the **Extra Properties** section at the bottom of the **General** tab, enter extra options as name and value pairs. They can be used while reading the CSV file. For e.g. Option **comment** can be added to skip comments from the file while reading it, as shown in the General tab image above.
 
-     .. figure:: ../../../_assets/user-guide/read-write/read-structured/CSVConfig_3.png
-        :alt: readcsv_node_userguide
-        :width: 70%
-      
       
 
-* To complete the configurations, click on **Okay** button.
+* To complete the configurations, click on **Save** button.
 
 **Read CSV Node Output**
 +++++++++++++++++++++++++++++++
@@ -125,7 +121,7 @@ Enter the required details in the fields shown below as follows:
     :width: 75%
 
 *	**PARTITION COLUMN NAMES:** Select the set of columns in the list, that need to be used to partition data. One file would be created for each partition.
-*	After selecting columns, click on **Okay** button. It saves the incoming dataset in CSV format.
+*	After selecting columns, click on **Save** button. It saves the incoming dataset in CSV format.
 
 
    

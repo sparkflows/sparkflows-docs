@@ -50,11 +50,9 @@ In the Sparkflows Analytical Apps Designer, the front end is built with drag and
    :hidden:
 
    creating-anlaytics-app.rst
-   adding-stages/index.rst
    export-import-analytics-app.rst
    running-analytics-app.rst
    reference.rst
-   design-patterns/index.rst
    configs-support.rst
    
 

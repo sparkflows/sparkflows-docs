@@ -1,5 +1,5 @@
-Developer & API
-===============
+Programmatic Agent Invocation
+=============================
 
 Run any saved agent from your own systems over the Agent REST API - start a run,
 poll its status, answer an approval, and read the result.

@@ -15,13 +15,19 @@ Datasets
 Dataset Creation
 ----------------
 
-Navigate to the ``Datasets`` tab in your application where you want to create a new dataset. Click on the ``Create`` button and choose Dataset. In the pop-up choose ``AVRO`` and then click ``OK``.   
+Navigate to the ``Datasets`` page of your project. Click on the ``Create`` button and choose ``From Existing File``.
+
+.. figure:: ../../_assets/tutorials/dataset/CreateDataSetSource.png
+   :alt: Dataset
+   :width: 60%
+
+Then choose ``AVRO`` as the file type.
 
 .. figure:: ../../_assets/tutorials/dataset/CreateAvro.png
    :alt: Dataset
    :width: 60%
    
-Clicking ``OK`` will take you to Dataset Details page where you can enter information about your dataset. In the image given below, we create a dataset from  sample.avro file.   
+Choosing ``AVRO`` will take you to Dataset Details page where you can enter information about your dataset. In the image given below, we create a dataset from the emp.avro file.   
 
 .. figure:: ../../_assets/tutorials/dataset/DataSetFormAvro.png
    :alt: Dataset

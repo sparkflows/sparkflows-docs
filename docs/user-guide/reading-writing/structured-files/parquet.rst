@@ -21,9 +21,9 @@ It does following processing of data:
 
 The Read Parquet node is configured as below.
 
-*	A ``Parquet Data File`` needs to be selected in the ``Path``. The ``Browse HDFS`` option can be used to browse and select a Parquet file from HDFS.
-*	Once a Parquet file is selected the ``Refresh Schema`` button needs to be clicked to list Schema defined in the ``Parquet Data File``. 
-*	``OK`` button needs to be clicked to complete the configuration.
+*	A ``Parquet Data File`` needs to be selected in the ``Path``. The ``Browse File System`` option can be used to browse and select a Parquet file.
+*	Once a Parquet file is selected the ``InferSchema`` button in the ``InferSchema`` tab needs to be clicked to list Schema defined in the ``Parquet Data File``. 
+*	``Save`` button needs to be clicked to complete the configuration.
 
 .. figure:: ../../../_assets/user-guide/read-write/read-structured/ParquetConfig.png
    :alt: readparquet_node_userguide

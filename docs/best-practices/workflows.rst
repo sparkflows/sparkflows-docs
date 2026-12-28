@@ -1,5 +1,5 @@
-Workflows
-=========
+Workflow Best Practices
+=======================
 
 PGP Decryption
 ++++

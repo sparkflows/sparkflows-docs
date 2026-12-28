@@ -1,53 +1,31 @@
-Alteryx to Sparkflows Migration
-===================================
+Migration Guides
+================
 
-Sparkflows allows users to seamlessly transfer existing workflows from Alteryx platform into Sparkflows, preserving logic and structure while enabling immediate execution, validation, and scalability.
-
-The Alteryx to Sparkflows Migration feature provides a simple and direct way to **import existing Alteryx Designer workflows (.yxmd) into Sparkflows**. After upload, the file is automatically converted into a native Sparkflows workflow that can be executed immediately once the corresponding datasets are provided.
-This allows teams to continue their existing analytics processes in Sparkflows without rebuilding workflows from scratch.
-
-Purpose
-----
-This feature is intended for users who want to modernize their workflows and operate within an open, scalable environment while retaining control of their data and logic.
-
-Key Benefits
-++++
-
-**1. Preserve Workflow Structure**: Automatically converts and maintains node connectivity, parameters, and logic from the original Alteryx workflow.
-
-**2. Rapid Validation**: Quickly test migrated workflows by running them directly within Sparkflows, without additional setup or re-configuration.
-
-**3. Flexible Deployment**: Run locally on a laptop or PC for validation, then scale to enterprise or cloud environments without modification.
-
-**4. Reduced Re-engineering Effort**: Significantly decreases the manual work required to recreate complex workflows.
-
-**5. Freedom and Portability**: Helps organizations avoid vendor lock-in by moving to an open, Spark-based platform where workflows can be customized, extended, and maintained independently.
+Move existing workflows and pipelines to Sparkflows, or from one compute platform to another.
 
 .. grid:: 1 2 2 2
    :gutter: 3
 
-   .. grid-item-card:: :doc:`/migration/migration-process`
+   .. grid-item-card:: :octicon:`arrow-switch` Alteryx Migration
+      :link: /migration/alteryx
+      :link-type: doc
 
-      Step-by-Step Guide to Migrating Alteryx Workflows to Sparkflows
+      Import Alteryx Designer workflows into Sparkflows.
 
+   .. grid-item-card:: :octicon:`sync` EMR Pipelines to Databricks
+      :link: /user-guide/pipeline-development/convert-emr-pipelines-to-databricks
+      :link-type: doc
+
+      Convert the Amazon EMR nodes of a pipeline to Databricks.
+
+   .. grid-item-card:: :octicon:`database` H2 Database to MySQL
+      :link: /operations/h2-database/migrating-h2-db-to-mysql
+      :link-type: doc
+
+      Move the Sparkflows database from H2 to MySQL.
 
 .. toctree::
    :hidden:
 
-   migration-process.rst
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+   Alteryx Migration </migration/alteryx>
+   EMR Pipelines to Databricks </user-guide/pipeline-development/convert-emr-pipelines-to-databricks>

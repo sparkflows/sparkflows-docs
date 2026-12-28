@@ -39,8 +39,6 @@ Sparkflows integrates with Jupyter.
    overview.rst  
    jupyter-lab/index.rst
    jupyter-hub/index.rst
-   analytical-apps/index.rst
-   analytics-app-end-to-end/index.rst
 
 
    

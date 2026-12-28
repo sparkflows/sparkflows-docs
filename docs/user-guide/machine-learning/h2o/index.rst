@@ -36,5 +36,4 @@ H2O
    regression-classification/index.rst
    anomaly-detection.rst
    PCA.rst
-   shapley.rst
    

@@ -17,5 +17,4 @@ Plan your Sparkflows deployment before installing. Start here to understand how 
 .. toctree::
    :hidden:
 
-   reference-architecture.rst
    deployment-options.rst

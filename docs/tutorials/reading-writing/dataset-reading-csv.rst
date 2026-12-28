@@ -20,8 +20,14 @@ Dataset Creation
  
 **Choose type of Dataset to Create**
 
-Navigate to the ``Datasets`` tab in your application. Click on the ``Create`` button and choose any dataset.
-In the pop-up choose ``CSV`` and then click ``OK``.
+Navigate to the ``Datasets`` page of your project. Click on the ``Create`` button and choose ``From Existing File``.
+
+.. figure:: ../../_assets/tutorials/dataset/CreateDataSetSource.png
+   :alt: Dataset
+   :width: 60%
+
+
+Then choose ``CSV`` as the file type.
 
 .. figure:: ../../_assets/tutorials/dataset/CreateDataSet.png
    :alt: Dataset
@@ -29,14 +35,10 @@ In the pop-up choose ``CSV`` and then click ``OK``.
 
 **Dataset Details**
 
-Clicking ``OK`` will take you to dataset details page where you can enter information about your dataset. In the image given below, we create a dataset from a Clickthru.csv file. It is a comma separated file with a header row specifying the names of the various columns.   
+Choosing ``CSV`` will take you to dataset details page where you can enter information about your dataset. In the image given below, we create a dataset from the employees.csv file. It is a comma separated file with a header row specifying the names of the various columns.   
 
 
-.. figure:: ../../_assets/tutorials/dataset/DatasetFileContentView.png
-   :alt: Dataset
-   :width: 60%
-   
-For Clickthru.csv file, we will fill in the required fields as below.   
+For the employees.csv file, we fill in the required fields as below.   
 
 
 .. figure:: ../../_assets/tutorials/dataset/DataSetForm.png
@@ -63,10 +65,6 @@ Once we have specified the above, we hit the ``Update Sample data/schema`` butto
 
 Clicking the ```Save`` button creates the new dataset. The dataset is now ready for use in any workflow within the specific application.
 
-.. figure:: ../../_assets/tutorials/dataset/SaveDataset.png
-   :alt: Dataset
-   :width: 60%
-   
 You can find your created dataset on dataset list page.
   
 .. figure:: ../../_assets/tutorials/dataset/CreatedDatasetList.png

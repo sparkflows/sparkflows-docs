@@ -37,6 +37,12 @@ Build
 
       Ground an agent in your own documents with a knowledge base and a vector database.
 
+   .. grid-item-card:: :octicon:`plug` Tools and Connectors
+      :link: /agentic-ai-guide/tools-integrations/index
+      :link-type: doc
+
+      Let an agent use Slack, Gmail, GitHub, databases, your own workflows and code.
+
    .. grid-item-card:: :octicon:`workflow` Multi-Agent Orchestration
       :link: /agentic-ai-guide/agent-orchestration/index
       :link-type: doc
@@ -109,12 +115,6 @@ Related
 
       Put your agents, workflows and models in apps for business users.
 
-   .. grid-item-card:: :octicon:`plug` Tool Development
-      :link: /agentic-ai-guide/tools-integrations/index
-      :link-type: doc
-
-      Give agents tools: connectors, workflows, files and custom code.
-
    .. grid-item-card:: :octicon:`mortar-board` AI Agent Tutorials
       :link: /agentic-ai-guide/end-to-end-examples/index
       :link-type: doc
@@ -134,6 +134,7 @@ Related
    Agent Builder </agentic-ai-guide/building-agents/index>
    LLM Configuration </agentic-ai-guide/building-agents/models-prompts>
    RAG & Knowledge Bases </agentic-ai-guide/building-agents/rag-knowledge>
+   Tools and Connectors </agentic-ai-guide/tools-integrations/index>
    Multi-Agent Orchestration </agentic-ai-guide/agent-orchestration/index>
    Triggers and Automation </agentic-ai-guide/triggers-automation/index>
    Generative AI in Workflows </user-guide/generative-ai/index>

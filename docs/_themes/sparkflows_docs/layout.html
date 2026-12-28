@@ -134,7 +134,7 @@
 
   <main class="sf-main" id="sf-main">
     <div class="sf-content">
-      {%- if sf_eyebrow %}<p class="sf-eyebrow">{{ sf_eyebrow }}</p>{% endif %}
+      {%- if sf_eyebrow or sf_views|length > 1 %}<p class="sf-eyebrow">{{ sf_eyebrow }}</p>{% endif %}
       {%- if sf_views|length > 1 %}
       <script>
         (function () {

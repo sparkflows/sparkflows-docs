@@ -166,6 +166,8 @@ def _views(tabs: list[dict], sections: list[dict], pagename: str, homes: list[st
         eyebrow = titles.get(home, "")
         if home == pagename:
             eyebrow = tabs[tab]["title"] if tab is not None else ""
+            if eyebrow == titles[home]:
+                eyebrow = ""
         views.append(
             {
                 "tab": tab,

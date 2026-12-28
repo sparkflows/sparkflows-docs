@@ -407,6 +407,7 @@ a.sf-group-title {
   line-height: 1.4;
   color: var(--sf-accent-text);
 }
+.sf-eyebrow:empty { display: none; }
 
 .sf-article { color: var(--sf-text); overflow-wrap: break-word; }
 .sf-article section { scroll-margin-top: calc(var(--sf-header-h) + 16px); }

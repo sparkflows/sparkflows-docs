@@ -42,26 +42,40 @@
   }
 
   /* ---------- Sidebar: chevrons, drawer ---------- */
+  function isPlainClick(e) {
+    return !(e.metaKey || e.ctrlKey || e.shiftKey || e.altKey);
+  }
+
+  function addChevrons(root) {
+    root.querySelectorAll("li").forEach(function (li) {
+      var sub = li.querySelector(":scope > ul");
+      var link = li.querySelector(":scope > a");
+      if (!sub || !link) return;
+      var isCurrent = li.classList.contains("current");
+      li.classList.add("sf-has-children");
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "sf-chevron";
+      btn.setAttribute("aria-label", "Toggle " + link.textContent.trim());
+      btn.setAttribute("aria-expanded", String(isCurrent));
+      btn.innerHTML = ICON_CHEVRON;
+      function toggle(e) {
+        e.preventDefault();
+        var on = li.classList.toggle(isCurrent ? "sf-closed" : "sf-open");
+        btn.setAttribute("aria-expanded", String(on !== isCurrent));
+      }
+      btn.addEventListener("click", toggle);
+      link.addEventListener("click", function (e) {
+        if (isPlainClick(e) && link.href.split("#")[0] === location.href.split("#")[0]) toggle(e);
+      });
+      link.after(btn);
+    });
+  }
+
   function initSidebar() {
     var nav = document.querySelector(".sf-nav");
     if (nav) {
-      nav.querySelectorAll("li").forEach(function (li) {
-        var sub = li.querySelector(":scope > ul");
-        var link = li.querySelector(":scope > a");
-        if (!sub || !link) return;
-        li.classList.add("sf-has-children");
-        var btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "sf-chevron";
-        btn.setAttribute("aria-label", "Toggle " + link.textContent.trim());
-        btn.innerHTML = ICON_CHEVRON;
-        btn.addEventListener("click", function (e) {
-          e.preventDefault();
-          if (li.classList.contains("current")) li.classList.toggle("sf-closed");
-          else li.classList.toggle("sf-open");
-        });
-        link.after(btn);
-      });
+      addChevrons(nav);
       var current = nav.querySelector("a.current");
       var sidebar = document.querySelector(".sf-sidebar");
       if (current && sidebar && window.innerWidth >= 1024) {

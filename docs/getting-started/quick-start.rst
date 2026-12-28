@@ -56,4 +56,14 @@ and build your first agent and app.
 
       Build an app that runs your agent workflow.
 
-**Installing for a team?** Go to :doc:`/installation/index`.
+**Installing for a team?** See :doc:`/getting-started/installation` for servers, Kubernetes and the cloud.
+
+.. toctree::
+   :hidden:
+
+   Step 1: Installation and Setup </getting-started-on-your-computer/install-setup>
+   Step 2: Connect an LLM </connect-llm/index>
+   Step 3: Load Sample Agents </getting-started-on-your-computer/load-sample-agents>
+   Step 4: Build Your First Agent </getting-started-on-your-computer/build-first-agent>
+   Step 5: Load Sample Apps </getting-started-on-your-computer/load-sample-apps>
+   Step 6: Build Your First App </getting-started-on-your-computer/build-first-app>

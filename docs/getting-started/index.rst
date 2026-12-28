@@ -33,11 +33,29 @@ Install and build
 .. grid:: 1 2 2 2
    :gutter: 3
 
+   .. grid-item-card:: :octicon:`download` Sparkflows Installation
+      :link: /getting-started/installation
+      :link-type: doc
+
+      Install Sparkflows on your computer, a server, Kubernetes or the cloud.
+
    .. grid-item-card:: :octicon:`rocket` Quick Start
       :link: /getting-started/quick-start
       :link-type: doc
 
       Six steps from installing Sparkflows on your computer to your first app.
+
+   .. grid-item-card:: :octicon:`workflow` Build Your First Workflow
+      :link: /user-guide/quick-start/index
+      :link-type: doc
+
+      Create a project, upload data, and build a workflow and a report.
+
+Quick Start steps
+-----------------
+
+.. grid:: 1 2 2 2
+   :gutter: 3
 
    .. grid-item-card:: :octicon:`download` Step 1: Installation and Setup
       :link: /getting-started-on-your-computer/install-setup
@@ -75,23 +93,12 @@ Install and build
 
       Build an app that runs your agent workflow.
 
-   .. grid-item-card:: :octicon:`workflow` Build Your First Workflow
-      :link: /user-guide/quick-start/index
-      :link-type: doc
-
-      Create a project, upload data, and build a workflow and a report.
-
 .. toctree::
    :hidden:
 
    Platform Overview </getting-started/platform-overview>
    Architecture </installation/deployment-overview/reference-architecture>
    Core Concepts </user-guide/concepts/index>
+   Sparkflows Installation </getting-started/installation>
    Quick Start </getting-started/quick-start>
-   Step 1: Installation and Setup </getting-started-on-your-computer/install-setup>
-   Step 2: Connect an LLM </connect-llm/index>
-   Step 3: Load Sample Agents </getting-started-on-your-computer/load-sample-agents>
-   Step 4: Build Your First Agent </getting-started-on-your-computer/build-first-agent>
-   Step 5: Load Sample Apps </getting-started-on-your-computer/load-sample-apps>
-   Step 6: Build Your First App </getting-started-on-your-computer/build-first-app>
    Build Your First Workflow </user-guide/quick-start/index>

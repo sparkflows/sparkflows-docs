@@ -1,10 +1,9 @@
-Tool Development
-================
+Tools and Connectors
+====================
 
-Tool Development covers how agents and flows connect to other systems.
-It explains Sparkflows and connector tools, App Actions, workflows as tools, MCP servers,
-the REST API, files and documents, and custom code.
-Use tools when the agent should decide what to call, and fixed steps when an action must always happen.
+Tools let an agent work in other systems. It can send a Slack message, read a Google Sheet or query a database.
+This section lists every tool and connector, and shows you how to set them up.
+Use a tool when the agent should decide what to call. Use a fixed step, such as an App Action, when something must always happen.
 
 .. grid:: 1 1 2 2
    :gutter: 3
@@ -24,6 +23,18 @@ Use tools when the agent should decide what to call, and fixed steps when an act
    .. grid-item-card:: :doc:`/agentic-ai-guide/tools-integrations/app-actions`
 
       Adding fixed steps that read from or write to your business apps every time a flow runs.
+
+   .. grid-item-card:: :doc:`/agentic-ai-guide/tools-integrations/app-action-apps/index`
+
+      The 17 apps you can use in an App Action, with a page for each one.
+
+   .. grid-item-card:: :doc:`/agentic-ai-guide/app-action-catalogue`
+
+      Every App Action, with its inputs and outputs.
+
+   .. grid-item-card:: :doc:`/tools-integrations/enterprise-applications`
+
+      Connecting Google, Microsoft 365, Salesforce, Jira, Slack and database accounts.
 
    .. grid-item-card:: :doc:`/agentic-ai-guide/tools-integrations/workflows-as-tools`
 
@@ -48,8 +59,15 @@ Use tools when the agent should decide what to call, and fixed steps when an act
 .. toctree::
    :hidden:
 
-   tools-connectors.rst
-   app-actions.rst
-   workflows-as-tools.rst
-   files-documents.rst
-   code-node.rst
+   Tools Overview <tools-connectors>
+   Sparkflows Tools <sparkflows-tools>
+   Connector Tools <connector-tools/index>
+   App Actions <app-actions>
+   App Action Apps <app-action-apps/index>
+   App Action Lookup </agentic-ai-guide/app-action-catalogue>
+   Enterprise Applications </tools-integrations/enterprise-applications>
+   Workflows as Tools <workflows-as-tools>
+   MCP Servers <mcp-servers>
+   Programmatic Agent Invocation <rest-apis>
+   Read/Write Files <files-documents>
+   Code Node <code-node>

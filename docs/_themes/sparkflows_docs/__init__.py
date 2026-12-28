@@ -4,24 +4,34 @@ A Sphinx theme (inherits ``basic``) with a sticky navbar, header tabs, a left
 sidebar, an "On this page" column and a modal search.
 
 Sidebar: every entry of the toctree in the master document (``index.rst``) is
-one section. All sections are always listed; the one being read is expanded.
+one section. The home page lists all sections. Every other page lists the
+sections of its header tab, with the one being read open.
 
 Header tabs: the ``header_tabs`` theme option in ``conf.py``, a list of
-``{"title": ..., "doc": ...}``. A tab whose ``doc`` is a sidebar section is
-active on every page of that section. The tab marked ``"default": True`` is
-active on the pages of all other sections.
+``{"title": ..., "doc": ..., "icon": ...}``. A tab whose ``doc`` is a sidebar
+section lists that section, and the ones in its ``sections`` list. The tab marked
+``"default": True`` also lists the sections without a tab of their own.
+
+A page listed in several tabs or sections opens in the one the reader came from,
+or else in the tab of its section, or in the first. The others are added to the
+page as alternative views.
+
+Icons: ``icon`` in ``header_tabs`` and the ``section_icons`` theme option, a
+``{section doc: name}`` mapping, take the octicon names of sphinx-design.
 """
 
 from __future__ import annotations
 
 import inspect
 import os
+import posixpath
 from typing import Any
 
 from docutils import nodes
 from sphinx import addnodes
 from sphinx.application import Sphinx
 from sphinx.environment.adapters.toctree import _resolve_toctree
+from sphinx_design.icons import get_octicon
 
 __version__ = "0.1.0"
 THEME_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -40,7 +50,7 @@ class _LinksFrom:
         return getattr(self._builder, name)
 
 
-def _nearest_mapped(pagename: str, doc_map: dict[str, tuple[int, str]]) -> str | None:
+def _nearest_mapped(pagename: str, doc_map: dict[str, list[str]]) -> str | None:
     parts = pagename.split("/")
     for i in range(len(parts) - 1, 0, -1):
         base = "/".join(parts[:i])
@@ -49,34 +59,48 @@ def _nearest_mapped(pagename: str, doc_map: dict[str, tuple[int, str]]) -> str |
                 return candidate
     return None
 
-# Per-process cache: {"sections": [...], "doc_map": {doc: section docname}}
+# Per-process cache: {"sections": [...], "doc_map": {doc: [section docnames]}, "items": {...}}
 _CACHE: dict[str, Any] = {}
 
 
-def _build_sections(app: Sphinx) -> tuple[list[dict], dict[str, str]]:
-    """List the sections of the master toctree and map every document to its section."""
+def _build_sections(app: Sphinx) -> tuple[list[dict], dict[str, list[str]]]:
+    """List the sections of the master toctree and map every document to its sections."""
     if "sections" in _CACHE:
         return _CACHE["sections"], _CACHE["doc_map"]
 
     env = app.env
+    icons = app.config.html_theme_options.get("section_icons", {})
     sections: list[dict] = []
-    doc_map: dict[str, str] = {}
+    doc_map: dict[str, list[str]] = {}
     for toctree in env.master_doctree.findall(addnodes.toctree):
         for title, doc in toctree["entries"]:
             if doc not in env.all_docs:
                 continue
-            sections.append({"doc": doc, "title": title or _node_text(env.titles[doc]), "toctree": toctree})
+            sections.append(
+                {
+                    "doc": doc,
+                    "title": title or _node_text(env.titles[doc]),
+                    "icon": _octicon(icons.get(doc)),
+                    "toctree": toctree,
+                }
+            )
             # Breadth-first walk of the toctree below the section's landing page.
             queue = [doc]
+            seen = set()
             while queue:
                 child = queue.pop(0)
-                if child in doc_map:
+                if child in seen:
                     continue
-                doc_map[child] = doc
+                seen.add(child)
+                doc_map.setdefault(child, []).append(doc)
                 queue.extend(env.toctree_includes.get(child, []))
 
-    _CACHE["sections"], _CACHE["doc_map"] = sections, doc_map
+    _CACHE["sections"], _CACHE["doc_map"], _CACHE["items"] = sections, doc_map, {}
     return sections, doc_map
+
+
+def _octicon(name: str | None) -> str:
+    return get_octicon(name, "16px") if name else ""
 
 
 def _node_text(node: nodes.Node) -> str:
@@ -85,6 +109,15 @@ def _node_text(node: nodes.Node) -> str:
 
 def _section_items(app: Sphinx, pagename: str, current: str, section: dict, maxdepth: int) -> str:
     """Render the pages below one section, with the branch of ``current`` open."""
+    if current == pagename:
+        return _render_items(app, pagename, current, section, maxdepth)
+    key = (section["doc"], current, posixpath.dirname(app.builder.get_target_uri(pagename)))
+    if key not in _CACHE["items"]:
+        _CACHE["items"][key] = _render_items(app, pagename, current, section, maxdepth)
+    return _CACHE["items"][key]
+
+
+def _render_items(app: Sphinx, pagename: str, current: str, section: dict, maxdepth: int) -> str:
     env = app.env
     toctree = section["toctree"].deepcopy()
     toctree["entries"] = [(t, d) for t, d in toctree["entries"] if d == section["doc"]]
@@ -109,11 +142,41 @@ def _section_items(app: Sphinx, pagename: str, current: str, section: dict, maxd
     return app.builder.render_partial(pages)["fragment"] if pages else ""
 
 
-def _header_tabs(options: list[dict], pathto, pagename: str, section: str | None) -> list[dict]:
-    active = next((t for t in options if t["doc"] in (pagename, section)), None)
-    if active is None and section:
-        active = next((t for t in options if t.get("default")), None)
-    return [{"title": t["title"], "url": pathto(t["doc"]), "active": t is active} for t in options]
+def _views(tabs: list[dict], sections: list[dict], pagename: str, homes: list[str]) -> list[dict]:
+    titles = {s["doc"]: s["title"] for s in sections}
+    own = {t["doc"] for t in tabs}
+    listed = [
+        [d for d in titles if d in (t["doc"], *t.get("sections", ())) or (t.get("default") and d not in own)]
+        for t in tabs
+    ]
+    places = [
+        (i, home)
+        for home in homes
+        for i in sorted(range(len(tabs)), key=lambda i: tabs[i]["doc"] != home)
+        if home in listed[i]
+    ]
+    if not places:
+        tab = next((i for i, t in enumerate(tabs) if t["doc"] == pagename), None)
+        places = [(tab, homes[0] if homes else None)]
+
+    views = []
+    for tab, home in places:
+        shown = (listed[tab] if tab is not None else None) or titles
+        # Eyebrow above the page title: the section, or the header tab for a section's own page.
+        eyebrow = titles.get(home, "")
+        if home == pagename:
+            eyebrow = tabs[tab]["title"] if tab is not None else ""
+            if eyebrow == titles[home]:
+                eyebrow = ""
+        views.append(
+            {
+                "tab": tab,
+                "section": home,
+                "sections": [s for s in sections if s["doc"] in shown],
+                "eyebrow": eyebrow,
+            }
+        )
+    return views
 
 
 def _on_page_context(app: Sphinx, pagename: str, templatename: str, context: dict, doctree) -> None:
@@ -128,33 +191,39 @@ def _on_page_context(app: Sphinx, pagename: str, templatename: str, context: dic
     if current is None and pagename in app.env.all_docs:
         # Pages outside the toctree use the sidebar of the nearest index page.
         current = _nearest_mapped(pagename, doc_map)
-    active = doc_map.get(current) if current else None
     maxdepth = int(context.get("theme_sidebar_maxdepth", 5) or 5)
+    tabs = context.get("theme_header_tabs") or []
 
-    groups = []
-    for section in sections:
-        is_active = section["doc"] == active
-        groups.append(
+    homes = doc_map.get(current, [])
+    items = {s["doc"]: _section_items(app, pagename, current, s, maxdepth) for s in sections if s["doc"] in homes}
+
+    views = _views(tabs, sections, pagename, homes)
+    for view in views:
+        view["groups"] = [
             {
-                "title": section["title"],
-                "url": pathto(section["doc"]),
-                "active": is_active,
-                "current": section["doc"] == pagename,
-                "items": _section_items(app, pagename, current, section, maxdepth) if is_active else "",
+                "doc": s["doc"],
+                "title": s["title"],
+                "icon": s["icon"],
+                "url": pathto(s["doc"]),
+                "active": s["doc"] == view["section"],
+                "current": s["doc"] == current,
+                "items": items[s["doc"]] if s["doc"] == view["section"] else "",
             }
-        )
+            for s in view["sections"]
+        ]
 
-    tabs = _header_tabs(context.get("theme_header_tabs") or [], pathto, pagename, active)
-    context["sf_tabs"] = tabs
-    context["sf_groups"] = groups
-
-    # Eyebrow above the page title: the section, or the header tab for a section's own page.
-    eyebrow = ""
-    if active and active != pagename:
-        eyebrow = next(s["title"] for s in sections if s["doc"] == active)
-    elif active:
-        eyebrow = next((t["title"] for t in tabs if t["active"]), "")
-    context["sf_eyebrow"] = eyebrow
+    context["sf_tabs"] = [
+        {
+            "title": t["title"],
+            "icon": _octicon(t.get("icon")),
+            "url": pathto(t["doc"]),
+            "active": i == views[0]["tab"],
+        }
+        for i, t in enumerate(tabs)
+    ]
+    context["sf_groups"] = views[0]["groups"]
+    context["sf_eyebrow"] = views[0]["eyebrow"]
+    context["sf_views"] = views
 
 
 def _on_build_inited(app: Sphinx) -> None:

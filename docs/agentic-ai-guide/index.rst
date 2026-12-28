@@ -31,11 +31,23 @@ Build
 
       Choose a model, set its parameters and write the prompts.
 
+   .. grid-item-card:: :octicon:`cpu` LLM Providers
+      :link: /user-guide/connection/gen-ai-connection/index
+      :link-type: doc
+
+      OpenAI, Azure OpenAI, Anthropic, Gemini, Bedrock, self-hosted models and more.
+
    .. grid-item-card:: :octicon:`database` RAG & Knowledge Bases
       :link: /agentic-ai-guide/building-agents/rag-knowledge
       :link-type: doc
 
       Ground an agent in your own documents with a knowledge base and a vector database.
+
+   .. grid-item-card:: :octicon:`plug` Tools and Connectors
+      :link: /agentic-ai-guide/tools-integrations/index
+      :link-type: doc
+
+      Let an agent use Slack, Gmail, GitHub, databases, your own workflows and code.
 
    .. grid-item-card:: :octicon:`workflow` Multi-Agent Orchestration
       :link: /agentic-ai-guide/agent-orchestration/index
@@ -54,6 +66,12 @@ Build
       :link-type: doc
 
       Use large language models, RAG and document processing inside data workflows.
+
+   .. grid-item-card:: :octicon:`mortar-board` AI Agent Tutorials
+      :link: /agentic-ai-guide/end-to-end-examples/index
+      :link-type: doc
+
+      Complete agent flows, built step by step.
 
 Control
 -------
@@ -103,17 +121,11 @@ Related
 .. grid:: 1 2 2 2
    :gutter: 3
 
-   .. grid-item-card:: :octicon:`plug` Tool Development
-      :link: /agentic-ai-guide/tools-integrations/index
+   .. grid-item-card:: :octicon:`browser` AI Applications
+      :link: /ai-applications/index
       :link-type: doc
 
-      Give agents tools: connectors, workflows, files and custom code.
-
-   .. grid-item-card:: :octicon:`mortar-board` AI Agent Tutorials
-      :link: /agentic-ai-guide/end-to-end-examples/index
-      :link-type: doc
-
-      Complete agent flows, built step by step.
+      Put your agents, workflows and models in apps for business users.
 
    .. grid-item-card:: :octicon:`code` Programmatic Agent Invocation
       :link: /agentic-ai-guide/tools-integrations/rest-apis
@@ -127,7 +139,9 @@ Related
    Agent Quick Start </agentic-ai-guide/quick-start/index>
    Agent Builder </agentic-ai-guide/building-agents/index>
    LLM Configuration </agentic-ai-guide/building-agents/models-prompts>
+   LLM Providers </user-guide/connection/gen-ai-connection/index>
    RAG & Knowledge Bases </agentic-ai-guide/building-agents/rag-knowledge>
+   Tools and Connectors </agentic-ai-guide/tools-integrations/index>
    Multi-Agent Orchestration </agentic-ai-guide/agent-orchestration/index>
    Triggers and Automation </agentic-ai-guide/triggers-automation/index>
    Generative AI in Workflows </user-guide/generative-ai/index>
@@ -136,3 +150,4 @@ Related
    Agent Evaluation </agentic-ai-guide/deploy-monitor/evaluate-agents>
    Agent Deployment </agentic-ai-guide/deploy-monitor/index>
    Monitoring </agentic-ai-guide/deploy-monitor/monitor-govern>
+   AI Agent Tutorials </agentic-ai-guide/end-to-end-examples/index>

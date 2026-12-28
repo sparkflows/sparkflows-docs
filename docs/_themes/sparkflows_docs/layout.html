@@ -25,6 +25,20 @@
 <svg class="sf-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.29-1.69-1.29-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
 {%- endmacro -%}
 
+{%- macro sidebar_groups(groups) -%}
+{%- for group in groups %}
+<div class="sf-group{% if group.active %} active sf-open{% endif %}" data-section="{{ group.doc }}">
+  <a class="sf-group-title" href="{{ group.url }}">{{ group.icon }}<span>{{ group.title|e }}</span>{% if groups|length > 1 %}{{ icon("right", "sf-group-arrow") }}{% endif %}</a>
+  {%- if group.active %}
+  <div class="sf-group-items">
+    <ul><li{% if group.current %} class="current"{% endif %}><a class="{% if group.current %}current {% endif %}reference internal" href="{{ group.url }}">Overview</a></li></ul>
+    {{ group["items"] }}
+  </div>
+  {%- endif %}
+</div>
+{%- endfor %}
+{%- endmacro -%}
+
 {%- set logo_href = theme_logo_url or pathto(root_doc) -%}
 
 {%- block htmltitle %}
@@ -82,7 +96,7 @@
   <nav class="sf-tabs" aria-label="Sections">
     <div class="sf-tabs-inner">
       {%- for tab in sf_tabs %}
-      <a class="sf-tab{% if tab.active %} active{% endif %}" href="{{ tab.url }}"{% if tab.active %} aria-current="true"{% endif %}>{{ tab.title }}</a>
+      <a class="sf-tab{% if tab.active %} active{% endif %}" href="{{ tab.url }}"{% if tab.active %} aria-current="true"{% endif %}>{{ tab.icon }}{{ tab.title }}</a>
       {%- endfor %}
     </div>
   </nav>
@@ -105,24 +119,51 @@
     {%- if sf_tabs %}
     <nav class="sf-sidebar-tabs" aria-label="Sections">
       {%- for tab in sf_tabs %}
-      <a class="{% if tab.active %}active{% endif %}" href="{{ tab.url }}">{{ tab.title }}</a>
+      <a class="{% if tab.active %}active{% endif %}" href="{{ tab.url }}">{{ tab.icon }}{{ tab.title }}</a>
       {%- endfor %}
     </nav>
     {%- endif %}
-    <nav class="sf-nav">
-      {%- for group in sf_groups %}
-      <div class="sf-group{% if group.active %} active{% endif %}">
-        <a class="sf-group-title{% if group.current %} current{% endif %}" href="{{ group.url }}"{% if group.current %} aria-current="page"{% endif %}>{{ group.title|e }}{{ icon("right") }}</a>
-        {{ group["items"] }}
-      </div>
-      {%- endfor %}
+    <nav class="sf-nav" data-tab="{{ sf_views[0].tab if sf_views[0].tab is not none }}" data-section="{{ sf_views[0].section or '' }}">
+      {{ sidebar_groups(sf_groups) }}
     </nav>
+    {%- for view in sf_views[1:] %}
+    <template class="sf-view" data-tab="{{ view.tab }}" data-section="{{ view.section }}" data-eyebrow="{{ view.eyebrow|e }}">{{ sidebar_groups(view.groups) }}</template>
+    {%- endfor %}
   </aside>
   {%- endif %}
 
   <main class="sf-main" id="sf-main">
     <div class="sf-content">
-      {%- if sf_eyebrow %}<p class="sf-eyebrow">{{ sf_eyebrow }}</p>{% endif %}
+      {%- if sf_eyebrow or sf_views|length > 1 %}<p class="sf-eyebrow">{{ sf_eyebrow }}</p>{% endif %}
+      {%- if sf_views|length > 1 %}
+      <script>
+        (function () {
+          var from = [];
+          try { from = (sessionStorage.getItem("sf-from") || "").split(" "); } catch (e) {}
+          var nav = document.querySelector(".sf-nav");
+          var best = nav;
+          function score(view) {
+            return (view.dataset.section === from[1] ? 2 : 0) + (view.dataset.tab === from[0] ? 1 : 0);
+          }
+          document.querySelectorAll("template.sf-view").forEach(function (view) {
+            if (score(view) > score(best)) best = view;
+          });
+          if (best === nav) return;
+          nav.replaceChildren(best.content);
+          nav.dataset.tab = best.dataset.tab;
+          nav.dataset.section = best.dataset.section;
+          document.querySelector(".sf-eyebrow").textContent = best.dataset.eyebrow;
+          document.querySelectorAll(".sf-tabs-inner, .sf-sidebar-tabs").forEach(function (tabs) {
+            Array.prototype.forEach.call(tabs.children, function (tab, i) {
+              var active = String(i) === best.dataset.tab;
+              tab.classList.toggle("active", active);
+              if (active) tab.setAttribute("aria-current", "true");
+              else tab.removeAttribute("aria-current");
+            });
+          });
+        })();
+      </script>
+      {%- endif %}
       <article class="sf-article" role="main">
         {% block body %}{% endblock %}
       </article>

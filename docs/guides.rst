@@ -50,13 +50,13 @@ Everything you need to build, run and govern AI agents, AI applications, workflo
 
       Share results as reports, dashboards and charts.
 
-   .. grid-item-card:: :octicon:`server` Deployment & Administration
+   .. grid-item-card:: :octicon:`cloud` Deployment & Administration
       :link: /installation/index
       :link-type: doc
 
       Plan, install, configure and operate Sparkflows.
 
-   .. grid-item-card:: :octicon:`shield-lock` Security & Governance
+   .. grid-item-card:: :octicon:`shield-check` Security & Governance
       :link: /security-governance/index
       :link-type: doc
 

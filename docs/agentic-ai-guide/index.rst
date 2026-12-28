@@ -31,6 +31,12 @@ Build
 
       Choose a model, set its parameters and write the prompts.
 
+   .. grid-item-card:: :octicon:`cpu` LLM Providers
+      :link: /user-guide/connection/gen-ai-connection/index
+      :link-type: doc
+
+      OpenAI, Azure OpenAI, Anthropic, Gemini, Bedrock, self-hosted models and more.
+
    .. grid-item-card:: :octicon:`database` RAG & Knowledge Bases
       :link: /agentic-ai-guide/building-agents/rag-knowledge
       :link-type: doc
@@ -133,6 +139,7 @@ Related
    Agent Quick Start </agentic-ai-guide/quick-start/index>
    Agent Builder </agentic-ai-guide/building-agents/index>
    LLM Configuration </agentic-ai-guide/building-agents/models-prompts>
+   LLM Providers </user-guide/connection/gen-ai-connection/index>
    RAG & Knowledge Bases </agentic-ai-guide/building-agents/rag-knowledge>
    Tools and Connectors </agentic-ai-guide/tools-integrations/index>
    Multi-Agent Orchestration </agentic-ai-guide/agent-orchestration/index>

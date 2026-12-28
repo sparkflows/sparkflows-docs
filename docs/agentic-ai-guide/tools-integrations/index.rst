@@ -25,6 +25,10 @@ Use tools when the agent should decide what to call, and fixed steps when an act
 
       Adding fixed steps that read from or write to your business apps every time a flow runs.
 
+   .. grid-item-card:: :doc:`/agentic-ai-guide/tools-integrations/app-action-apps/index`
+
+      The 17 apps you can use in an App Action, with a page for each one.
+
    .. grid-item-card:: :doc:`/agentic-ai-guide/tools-integrations/workflows-as-tools`
 
       Adding a saved workflow to an agent as a tool it can call.
@@ -50,6 +54,7 @@ Use tools when the agent should decide what to call, and fixed steps when an act
 
    tools-connectors.rst
    app-actions.rst
+   app-action-apps/index.rst
    workflows-as-tools.rst
    files-documents.rst
    code-node.rst

@@ -518,10 +518,4 @@ Next
 
    </details>
 
-These technical references open only when needed and are not separate entries
-under App Actions in the sidebar.
-
-.. toctree::
-   :hidden:
-
-   app-action-apps/index
+These technical references open only when needed.

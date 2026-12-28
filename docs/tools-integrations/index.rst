@@ -7,7 +7,7 @@ Connect agents, apps and workflows to your business apps, data platforms, AI mod
    :gutter: 3
 
    .. grid-item-card:: :octicon:`tools` Tool Development
-      :link: /agentic-ai-guide/tools-integrations/index
+      :link: /tools-integrations/tool-development
       :link-type: doc
 
       Give agents connector tools, workflows, files and custom code.
@@ -75,7 +75,7 @@ Related
 .. toctree::
    :hidden:
 
-   Tool Development </agentic-ai-guide/tools-integrations/index>
+   Tool Development </tools-integrations/tool-development>
    Tool Catalog </tools-integrations/tool-catalog>
    Enterprise Applications </tools-integrations/enterprise-applications>
    Cloud & Data Platforms </tools-integrations/cloud-data-platforms>

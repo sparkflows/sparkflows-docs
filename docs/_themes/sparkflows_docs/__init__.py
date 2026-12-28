@@ -8,13 +8,16 @@ one section. The home page lists all sections. Every other page lists the
 sections of its header tab, with the one being read open.
 
 Header tabs: the ``header_tabs`` theme option in ``conf.py``, a list of
-``{"title": ..., "doc": ...}``. A tab whose ``doc`` is a sidebar
+``{"title": ..., "doc": ..., "icon": ...}``. A tab whose ``doc`` is a sidebar
 section lists that section, and the ones in its ``sections`` list. The tab marked
 ``"default": True`` also lists the sections without a tab of their own.
 
 A page listed in several tabs or sections opens in the one the reader came from,
 or else in the tab of its section, or in the first. The others are added to the
 page as alternative views.
+
+Icons: ``icon`` in ``header_tabs`` and the ``section_icons`` theme option, a
+``{section doc: name}`` mapping, take the octicon names of sphinx-design.
 """
 
 from __future__ import annotations
@@ -28,6 +31,7 @@ from docutils import nodes
 from sphinx import addnodes
 from sphinx.application import Sphinx
 from sphinx.environment.adapters.toctree import _resolve_toctree
+from sphinx_design.icons import get_octicon
 
 __version__ = "0.1.0"
 THEME_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -65,13 +69,21 @@ def _build_sections(app: Sphinx) -> tuple[list[dict], dict[str, list[str]]]:
         return _CACHE["sections"], _CACHE["doc_map"]
 
     env = app.env
+    icons = app.config.html_theme_options.get("section_icons", {})
     sections: list[dict] = []
     doc_map: dict[str, list[str]] = {}
     for toctree in env.master_doctree.findall(addnodes.toctree):
         for title, doc in toctree["entries"]:
             if doc not in env.all_docs:
                 continue
-            sections.append({"doc": doc, "title": title or _node_text(env.titles[doc]), "toctree": toctree})
+            sections.append(
+                {
+                    "doc": doc,
+                    "title": title or _node_text(env.titles[doc]),
+                    "icon": _octicon(icons.get(doc)),
+                    "toctree": toctree,
+                }
+            )
             # Breadth-first walk of the toctree below the section's landing page.
             queue = [doc]
             seen = set()
@@ -85,6 +97,10 @@ def _build_sections(app: Sphinx) -> tuple[list[dict], dict[str, list[str]]]:
 
     _CACHE["sections"], _CACHE["doc_map"], _CACHE["items"] = sections, doc_map, {}
     return sections, doc_map
+
+
+def _octicon(name: str | None) -> str:
+    return get_octicon(name, "16px") if name else ""
 
 
 def _node_text(node: nodes.Node) -> str:
@@ -185,6 +201,7 @@ def _on_page_context(app: Sphinx, pagename: str, templatename: str, context: dic
             {
                 "doc": s["doc"],
                 "title": s["title"],
+                "icon": s["icon"],
                 "url": pathto(s["doc"]),
                 "active": s["doc"] == view["section"],
                 "current": s["doc"] == current,
@@ -196,6 +213,7 @@ def _on_page_context(app: Sphinx, pagename: str, templatename: str, context: dic
     context["sf_tabs"] = [
         {
             "title": t["title"],
+            "icon": _octicon(t.get("icon")),
             "url": pathto(t["doc"]),
             "active": i == views[0]["tab"],
         }

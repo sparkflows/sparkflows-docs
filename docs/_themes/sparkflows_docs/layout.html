@@ -28,7 +28,7 @@
 {%- macro sidebar_groups(groups) -%}
 {%- for group in groups %}
 <div class="sf-group{% if group.active %} active sf-open{% endif %}" data-section="{{ group.doc }}">
-  <a class="sf-group-title" href="{{ group.url }}"><span>{{ group.title|e }}</span>{% if groups|length > 1 %}{{ icon("right", "sf-group-arrow") }}{% endif %}</a>
+  <a class="sf-group-title" href="{{ group.url }}">{{ group.icon }}<span>{{ group.title|e }}</span>{% if groups|length > 1 %}{{ icon("right", "sf-group-arrow") }}{% endif %}</a>
   {%- if group.active %}
   <div class="sf-group-items">
     <ul><li{% if group.current %} class="current"{% endif %}><a class="{% if group.current %}current {% endif %}reference internal" href="{{ group.url }}">Overview</a></li></ul>
@@ -96,7 +96,7 @@
   <nav class="sf-tabs" aria-label="Sections">
     <div class="sf-tabs-inner">
       {%- for tab in sf_tabs %}
-      <a class="sf-tab{% if tab.active %} active{% endif %}" href="{{ tab.url }}"{% if tab.active %} aria-current="true"{% endif %}>{{ tab.title }}</a>
+      <a class="sf-tab{% if tab.active %} active{% endif %}" href="{{ tab.url }}"{% if tab.active %} aria-current="true"{% endif %}>{{ tab.icon }}{{ tab.title }}</a>
       {%- endfor %}
     </div>
   </nav>
@@ -119,7 +119,7 @@
     {%- if sf_tabs %}
     <nav class="sf-sidebar-tabs" aria-label="Sections">
       {%- for tab in sf_tabs %}
-      <a class="{% if tab.active %}active{% endif %}" href="{{ tab.url }}">{{ tab.title }}</a>
+      <a class="{% if tab.active %}active{% endif %}" href="{{ tab.url }}">{{ tab.icon }}{{ tab.title }}</a>
       {%- endfor %}
     </nav>
     {%- endif %}

@@ -264,11 +264,14 @@ a.sf-tab {
   position: relative;
   display: flex;
   align-items: center;
+  gap: 7px;
   font-size: 14px;
   font-weight: 500;
   color: var(--sf-nav-link);
   white-space: nowrap;
 }
+.sf-tab svg, .sf-sidebar-tabs svg { flex: none; fill: currentColor; opacity: 0.65; }
+.sf-tab:hover svg, .sf-tab.active svg, .sf-sidebar-tabs a:hover svg, .sf-sidebar-tabs a.active svg { opacity: 1; }
 .sf-tab:hover { color: var(--sf-accent-text); }
 .sf-tab.active { color: var(--sf-accent-text); font-weight: 600; }
 .sf-tab.active::after {
@@ -331,7 +334,7 @@ a.sf-tab {
 a.sf-group-title {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 12px;
   padding: 7px 9px 7px 12px;
   border-radius: 10px;
   font-weight: 600;
@@ -340,10 +343,13 @@ a.sf-group-title {
 }
 .sf-group-title span { flex: 1; }
 .sf-group-title svg { flex: none; }
+.sf-group-title .sd-octicon { fill: currentColor; color: var(--sf-text-muted); opacity: 0.65; }
 .sf-group-arrow { width: 14px; height: 14px; color: var(--sf-text-muted); transition: transform 0.15s ease; }
 .sf-group.sf-open > .sf-group-title .sf-group-arrow { transform: rotate(90deg); }
 .sf-group-title:hover { background: var(--sf-hover); color: var(--sf-accent-text); }
+.sf-group-title:hover .sd-octicon { color: inherit; opacity: 1; }
 .sf-group.active > .sf-group-title { color: var(--sf-accent-text); }
+.sf-group.active > .sf-group-title .sd-octicon { color: var(--sf-accent-text); opacity: 1; }
 .sf-group.active:not(.sf-open) > .sf-group-title { background: var(--sf-accent-soft); }
 .sf-group-items { display: none; margin-top: 2px; padding-left: 10px; }
 .sf-group.sf-open > .sf-group-items { display: block; }
@@ -1088,7 +1094,7 @@ body.sf-modal-open { overflow: hidden; }
     border-bottom: 1px solid var(--sf-border);
     font-size: 14px;
   }
-  .sf-sidebar-tabs a { padding: 6px 12px; border-radius: 10px; color: var(--sf-nav-link); font-weight: 500; }
+  .sf-sidebar-tabs a { display: flex; align-items: center; gap: 12px; padding: 6px 12px; border-radius: 10px; color: var(--sf-nav-link); font-weight: 500; }
   .sf-sidebar-tabs a:hover { color: var(--sf-accent-text); }
   .sf-sidebar-tabs a.active { color: var(--sf-accent-text); background: var(--sf-accent-soft); font-weight: 600; }
 

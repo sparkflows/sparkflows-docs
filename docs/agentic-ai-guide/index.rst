@@ -103,6 +103,12 @@ Related
 .. grid:: 1 2 2 2
    :gutter: 3
 
+   .. grid-item-card:: :octicon:`browser` AI Applications
+      :link: /ai-applications/index
+      :link-type: doc
+
+      Put your agents, workflows and models in apps for business users.
+
    .. grid-item-card:: :octicon:`plug` Tool Development
       :link: /agentic-ai-guide/tools-integrations/index
       :link-type: doc

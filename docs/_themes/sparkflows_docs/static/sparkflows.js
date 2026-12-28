@@ -132,7 +132,12 @@
     document.querySelectorAll(".sf-tabs-inner, .sf-sidebar-tabs").forEach(function (tabs) {
       Array.prototype.forEach.call(tabs.children, function (tab, i) {
         tab.addEventListener("click", function (e) {
-          if (isPlainClick(e)) rememberPlace(i, "");
+          if (!isPlainClick(e)) return;
+          rememberPlace(i, "");
+          if (tab.getAttribute("href") === "#" && !tab.classList.contains("active")) {
+            e.preventDefault();
+            location.reload();
+          }
         });
       });
     });

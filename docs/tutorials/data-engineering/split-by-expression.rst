@@ -1,52 +1,53 @@
 Split Dataset By Expression
 ===========================
 
-Sparkflows allows you to split incoming DataFrames. Based on your needs, use the processors described below: 
+You can split the rows of a dataset into two or more groups. Sparkflows has three processors for this:
 
-**SplitByExpression:** This processor splits the incoming dataset based on an expression. Rows satisfying the expression go into one DataFrame and the rest go into another DataFrame.
-
-**SplitByMultipleExpressions:** This processor splits the incoming dataset into multiple DataFrames based on up to five conditional expressions.The output of each expression is routed to a separate output path.
-
-**Split:** This processor splits the incoming DataFrame into two based on the percentage specified for the split. Split processor is especially useful in machine learning workflows.
+* **Split By Expression:** Splits the rows in two. Rows that match the condition go one way and all other rows go the other way.
+* **Split By Multiple Expressions:** Takes up to five conditions. The rows that match each condition go to their own output.
+* **Split:** Splits the rows in two by size, for example 80% and 20%. This is useful when you train a machine learning model.
 
 Workflow
 --------
 
 .. figure:: ../../_assets/tutorials/data-preparation/Split-Dataset-By-Expression/split-by-exp-wf.png
    :alt: Dataset
-   :width: 60%
-   
-   
-In the sample workflow above, ``Split By Multiple Expressions`` processor splits the incoming DataFrame into three output DataFrames. The three conditions are on column ``c1 - c1<3`` , ``c1>=3 and c1<5``, and ``c1>=5``. As mentioned earlier, ``SplitByMultipleExpressions`` can split incoming DataFrame in up to five DataFrames. 
+   :width: 100%
 
+
+The sample workflow above uses two ``Split By Expression`` processors to split a dataset into three groups, based on the ``account_length`` column.
+
+The first one sends the rows below 100 one way and all other rows to the second processor:
 
 .. figure:: ../../_assets/tutorials/data-preparation/Split-Dataset-By-Expression/split_config.PNG
    :alt: Dataset
-   :width: 60%
+   :width: 80%
 
-.. figure:: ../../_assets/tutorials/data-preparation/Split-Dataset-By-Expression/split_output.PNG
+The second one splits the remaining rows at 200:
+
+.. figure:: ../../_assets/tutorials/data-preparation/Split-Dataset-By-Expression/split_config_2.png
    :alt: Dataset
-   :width: 60%
+   :width: 80%
 
 Output
 ------
 
-For the sample workflow, the three output DataFrames as per condition passed on ``Split By Multiple Expressions`` processor are shown below:
+The three groups are shown below.
 
-Output DataFrame 1:
+Rows with ``account_length`` below 100:
 
 .. figure:: ../../_assets/tutorials/data-preparation/Split-Dataset-By-Expression/split_datafarme_1.PNG
    :alt: Dataset
-   :width: 60%
+   :width: 80%
 
-Output DataFrame 2:
+Rows with ``account_length`` from 100 to 199:
 
 .. figure:: ../../_assets/tutorials/data-preparation/Split-Dataset-By-Expression/split_dataframe_2.PNG
    :alt: Dataset
-   :width: 60%
+   :width: 80%
 
-Output DataFrame 3:
+Rows with ``account_length`` of 200 and above:
 
 .. figure:: ../../_assets/tutorials/data-preparation/Split-Dataset-By-Expression/split_dataframe_3.PNG
    :alt: Dataset
-   :width: 60%   
+   :width: 80%

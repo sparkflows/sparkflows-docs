@@ -1,99 +1,74 @@
 Retail Data Preparation
 =========================
 
-Sparkflows allows you to quickly do complex data preparation and ETL on Big Data.
-
-Sparkflows has a number of features for enabling it including: 
-
-- Reading data from multiple sources. 
-- Cleaning data.
-- Joins, GroupBy, Cube, SQL, etc. to transform data.
-- CaseWhen and FlagOutlier.
-- Writing results to various sinks.
-
-Sparkflows also gives you detailed control over your Spark jobs with Repartition, Coalesce, Cache, etc.
+This tutorial shows a longer workflow that prepares retail sales data. It reads three files, cleans them, joins them and saves the results.
 
 Overview
 ---------
 
-In this example, we start with 3 datasets, read them in & understand their schema in the process, perform data cleaning and then apply appropriate aggregations and joins.
-
-The cleansed and tranformed datasets are written to HDFS as CSV files.
+The workflow has two results. One is a file with the total weekly sales of each store. The other is a file with clean sales data, without unusual values.
 
 Datasets
 --------
 
-- stores-data-set.csv : Contains fixed length records of store data.
-- features-data-set.csv : Contains features data.  
-- sales-data-set.csv: Contains sales data.
+- ``stores-data-set.csv``: The type and size of each store.
+- ``features-data-set.csv``: Details for each store and date, such as temperature, fuel price, markdowns and unemployment.
+- ``sales-data-set.csv``: The weekly sales of each department in each store.
 
 
 Workflow
 --------
 
-The workflow achieves the following tasks: 
+The below workflow:
 
-- Parses the facts data and performs various cleanup operations on it. 
-- Performs groupby with aggregations operations and saves it to a file.  
-- Joins the fact data with various dimensions to create a large table and saves it to a CSV file.
+- Reads the three files and cleans them.
+- Joins them into one table.
+- Adds up the sales of each store and date, and saves the result to a CSV file.
+- Flags unusual sales values, removes them and saves the rest to a second CSV file.
 
 The workflow is shown below:
 
 .. figure:: ../../_assets/tutorials/data-engineering/data-preparation_1/retail-data-preparation-WF.png
-   :alt: Dataset
-   :width: 65%
-   
-Data Parsing and Cleaning
---------------------------
+   :alt: Retail Data Preparation
+   :width: 100%
 
-While the various dimension data is available as CSV files, the fact data is in fixed field size format. 
+Clean the Data
+--------------
 
-Each record has a fixed number of characters. In each record each field consists of fixed number of characters. The steps for data parsing and cleaning are as follows: 
+- ``Row Filter`` removes the rows where ``MarkDown1`` is ``NA``.
+- ``Cast To Different Types`` changes ``MarkDown1``, ``CPI`` and ``Unemployment`` from text to numbers.
+- ``Drop Columns`` drops ``IsHoliday`` from the sales data, because the features data already has it.
 
-- Read in the fixed length record.
-- Filter out invalid records.
-- Cast some columns to numeric values. 
+Join the Datasets
+-----------------
 
-Group By and Aggregates
------------------------
+- The first ``Join Using Columns`` joins the stores and the features on ``Store``.
+- The second ``Join Using Columns`` adds the sales, using ``Store`` and ``Date``.
 
-The data is then aggregated and counted and averages are calculated. It is then saved as CSV file.
+Add Up the Sales
+----------------
 
-Joins with various Dimension Data
----------------------------------
+``Group By`` adds up ``Weekly_Sales`` for each store and date. ``Save CSV`` then saves the result as a CSV file.
 
-The fact data is then joined with various dimension data. These include: 
+Case When
+---------
 
-- Store  
-- Product  
-- Customer  
-- Date 
-
-CaseWhen Statement
-------------------
-
-Use the CaseWhen node for processing the IsHoliday column.
-
-* WHENCONDITION IS : IsHoliday  == 'TRUE' Value is 0 ELSE Value is 1
+``Case When`` turns the ``IsHoliday`` column into a number. The new column ``IsHoliday_Flag`` is 0 for a holiday week and 1 for all other weeks.
 
 .. figure:: ../../_assets/tutorials/data-engineering/data-preparation_1/case-when-config.png
-   :alt: Dataset
-   :width: 65%
-   
-FlagOutlier
------------
+   :alt: Retail Data Preparation
+   :width: 80%
 
-* INPUT COLUMN TO FLAG THE OUTLIER : Select input column to flag outlier.
-* LOWERQUANTILE : Select Lowerqantile value.
-* UPPERQUANTILE : Select Upperquantile value.
+Flag Outlier
+------------
+
+``Flag Outlier`` finds sales values that are much higher or lower than the rest:
+
+* **Input Column to flag the outlier:** The column to check. Here, it is ``Weekly_Sales``.
+* **Lower Quantile** and **Upper Quantile:** The two points used to work out the normal range. The usual settings are 0.25 and 0.75.
 
 .. figure:: ../../_assets/tutorials/data-engineering/data-preparation_1/flag-outlier-config.png
-   :alt: Dataset
-   :width: 65%
+   :alt: Retail Data Preparation
+   :width: 80%
 
-The final dataset is saved as CSV file.
-   
-   
-
-
-
+It adds the column ``is_Weekly_Sales_outlier``. The last ``Row Filter`` keeps only the rows where this column is ``NO``, and ``Save CSV`` saves them as a CSV file.

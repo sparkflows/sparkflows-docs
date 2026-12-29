@@ -6,7 +6,7 @@ Data Preparation Basics
 
    .. grid-item-card:: :doc:`/tutorials/data-engineering/column-filter`
 
-      Filter the selected columns from the original dataset.
+      Keep only the columns you need.
 
    .. grid-item-card:: :doc:`/tutorials/data-engineering/drop-columns`
 
@@ -14,91 +14,91 @@ Data Preparation Basics
 
    .. grid-item-card:: :doc:`/tutorials/data-engineering/drop-rows-with-null`
 
-      Drop Rows from the incoming Dataframe which have null values. 
+      Drop the rows that have empty cells.
 
    .. grid-item-card:: :doc:`/tutorials/data-engineering/dedup-customers`
 
-      Dedup records between two datasets.    
+      Find records in two datasets that belong to the same person.
 
    .. grid-item-card:: :doc:`/tutorials/data-engineering/handling-null-values`
 
-      Handling Null Values.
+      Fill the empty cells with fixed values.
 
    .. grid-item-card:: :doc:`/tutorials/data-engineering/remove-duplicate-rows`
 
-      Removes duplicate rows from the original CSV file and prints the result.
+      Remove duplicate rows from a CSV file.
 
    .. grid-item-card:: :doc:`/tutorials/data-engineering/remove-special-characters`
 
-      Removes the special characters from columns of original dataset and prints result.
+      Remove special characters from a column.
 
    .. grid-item-card:: :doc:`/tutorials/data-engineering/rename-columns`
 
-      Renames columns from original dataset and prints result.
+      Give columns new names.
 
    .. grid-item-card:: :doc:`/tutorials/data-engineering/rest-csv-reader-and-parse`
 
-      Reads in a dataset from URL then, parses dataset and prints result.
+      Read a CSV file from a URL and split it into columns.
 
    .. grid-item-card:: :doc:`/tutorials/data-engineering/rest-read-and-parse-json`
 
-      Reads in a single record JSON from given URL then, parses dataset and prints result.
+      Read a JSON record from a URL and turn its fields into columns.
 
    .. grid-item-card:: :doc:`/tutorials/data-engineering/date-time-field-extract`
 
-      Creates a new DataFrame by extracting the “year”, “month”, “day of month”, “hour”,” minute”, “second”,: week of the year” from the Timestamp Column.
+      Take the year, month, day, hour and more out of a date column.
 
    .. grid-item-card:: :doc:`/tutorials/data-engineering/concat-columns`
 
-      Concats columns in the input dataset with specified separator.
+      Join several columns into one, with a separator between the values.
 
    .. grid-item-card:: :doc:`/tutorials/data-engineering/time-function`
 
-      Takes in the Timestamp Column and then applies various “TimeFunctions” to it to generate additional output columns.
+      Turn text into dates and add columns such as year, month and hour.
 
    .. grid-item-card:: :doc:`/tutorials/data-engineering/split-by-expression`
 
-      Split incoming dataframes.
+      Split the rows of a dataset into groups.
 
    .. grid-item-card:: :doc:`/tutorials/data-engineering/string-functions-multiple`
 
-      Allows you to apply common string operations such as trim, upper, lower, lefttrim, righttrim, etc. to strings.
+      Change text to upper case, remove extra spaces and more.
 
    .. grid-item-card:: :doc:`/tutorials/data-engineering/data-cleaning`
 
-      Cleans the input data.
+      Fill empty cells and turn text values into numbers.
 
    .. grid-item-card:: :doc:`/tutorials/data-engineering/titanic-data-cleaning`
 
-      Shows how to wrangle the Titanic Dataset with Sparkflows.
+      Clean the Titanic dataset and pick out the rows you want.
 
    .. grid-item-card:: :doc:`/tutorials/data-engineering/who-data-cleaning`
 
-      Shows how to clean the WHO Life Expectancy dataset with Sparkflows.
+      Clean the WHO Life Expectancy dataset and flag values that look wrong.
 
    .. grid-item-card:: :doc:`/tutorials/data-engineering/data-validation`
 
-      Performs different kinds of data validation on input datasets like valid/invalid email, valid/invalid date, null/not null check, etc.
+      Check the email address in each row and separate valid rows from invalid ones.
 
    .. grid-item-card:: :doc:`/tutorials/data-engineering/data-validation-multiple`
 
-      Performs multiple validations on each incoming record.
+      Run several checks on each row and see why a row fails.
 
    .. grid-item-card:: :doc:`/tutorials/data-engineering/data-wrangling`
 
-      Process of gathering, selecting, and transforming data to answer an analytical question.
+      Change a dataset with a few simple rules.
 
    .. grid-item-card:: :doc:`/tutorials/data-engineering/data-preparation`
 
-      Cleaning and transforming raw data before processing and analysis.
+      Clean raw data step by step and get it ready to use.
 
    .. grid-item-card:: :doc:`/tutorials/data-engineering/complex-data-preparation`
 
-      Complex data preparation and ETL on retail sales data.
+      Clean and join three retail files and save the results.
 
    .. grid-item-card:: :doc:`/tutorials/data-engineering/feature-selection`
 
-      Selecting features using feature importance and correlation.
+      Find the columns that matter most for a prediction.
      
      
 .. toctree::

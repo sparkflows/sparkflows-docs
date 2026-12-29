@@ -1,61 +1,71 @@
 Data Wrangling
-=============
+==============
 
-Data wrangling is the process of gathering, selecting, and transforming data to answer an analytical question.  Also known as ``Data Cleaning`` or ``Munging``,
-this workflow reads in a dataset. It then wrangles the dataset based on provided conditions and prints the results.
+Data wrangling means getting raw data into the shape you need. This workflow reads a dataset, changes it with a few simple rules and prints the result.
 
 Workflow
--------
+--------
 
 The below workflow:
 
 * Reads data from a dataset.
-* It then creates new DataFrame based on the rules provided.
+* Applies the rules you write, one after the other.
 * Prints the result.
 
 .. figure:: ../../_assets/tutorials/data-engineering/data-wrangling/wrangle-wf.png
    :alt: data-wrangling
-   :width: 65%
-   
+   :width: 80%
+
 Reading from Dataset
 ---------------------
 
-``DatasetStructured`` Processor creates a DataFrame of your dataset by reading data from HDFS, HIVE, etc. which has been defined earlier in Fire by using the Dataset feature.
+It reads the file ``housing.csv``.
 
-  
+
 Processor Output
-^^^^^^
+^^^^^^^^^^^^^^^^
 
 .. figure:: ../../_assets/tutorials/data-engineering/data-wrangling/input.png
    :alt: data-wrangling
-   :width: 65%   
-   
-   
-Data Wrangling
-------------
+   :width: 80%
 
-``DataWrangling`` Processor creates new DataFrame after applying the provided rules.
+
+Data Wrangling
+--------------
+
+In the ``Data Wrangling`` processor, write one rule per line and end each rule with a semicolon. The list on the right shows examples that you can use. Here, there are four rules:
+
+.. list-table::
+   :header-rows: 1
+   :widths: 50 50
+
+   * - Rule
+     - What it does
+   * - ``substring col:driveway 1 2;``
+     - Puts the first two letters of ``driveway`` in a new column, ``substring_column``.
+   * - ``drop col:id;``
+     - Drops the ``id`` column.
+   * - ``rename col:recroom to recreationroom;``
+     - Renames ``recroom``.
+   * - ``rename col:airco to airconditioning;``
+     - Renames ``airco``.
 
 Processor Configuration
-^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^
 
 .. figure:: ../../_assets/tutorials/data-engineering/data-wrangling/wrangle-config.png
    :alt: data-wrangling
-   :width: 65%
+   :width: 80%
 
 Processor Output
-^^^^^^
+^^^^^^^^^^^^^^^^
 
 .. figure:: ../../_assets/tutorials/data-engineering/data-wrangling/output.png
    :alt: data-wrangling
-   :width: 65%
-  
-  
+   :width: 80%
+
+
 Prints the Results
 ------------------
 
-It prints the first few records onto the screen.
-
-
-
-
+It prints the first few rows.

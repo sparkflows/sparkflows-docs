@@ -1,7 +1,7 @@
 Handling Null Values
 ====================
 
-This sample workflow removes null values from the input dataset.
+This sample workflow fills the empty cells (null values) of a dataset with fixed values. It then turns text values such as ``F`` and ``M`` into numbers.
 
 
 Workflow
@@ -10,113 +10,111 @@ Workflow
 The below workflow:
 
 * Reads data from a CSV file.
-* Replaces null values in certain columns with constant values.
-* Converts certain columns to 0/1 based on their value. It does it in 3 different ways.
+* Fills the empty cells in each column with a fixed value.
+* Turns text values into numbers in three different ways:
 
-  * Using StringIndexer Processor.
-  * Using CaseWhen Processor.
-  * Using FindAndReplace using Regex Processor.
+  * With the ``String Indexer`` processor.
+  * With the ``Case When`` processor.
+  * With the ``Find And Replace Using Regex Advanced`` processor.
 
 .. figure:: ../../_assets/tutorials/data-cleaning/handling-null-values/Impute_wf.PNG
    :alt: Handling Null Values
-   :width: 60%
-   
+   :width: 100%
+
 Reading from CSV File
 ---------------------
 
-It reads in the CSV file data with-nulls.csv.
+It reads the CSV file ``data-with-nulls.csv``.
 
 Processor Configuration
-^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^
 
 .. figure:: ../../_assets/tutorials/data-cleaning/handling-null-values/impute_csv_config.PNG
    :alt: Handling Null Values
-   :width: 60%
-   
+   :width: 80%
+
 Processor Output
-^^^^^^
+^^^^^^^^^^^^^^^^
 
 .. figure:: ../../_assets/tutorials/data-cleaning/handling-null-values/impute_csv_output.PNG
    :alt: Handling Null Values
-   :width: 60%   
-   
+   :width: 80%
+
 Replacing null values
 ---------------------
 
-It replaces null values in certain columns with user defined constant values.
+The ``Replace Missing Value With Constant`` processor fills the empty cells with the value you set for each column. For example, an empty ``name`` becomes ``TEMP_NAME``.
 
 Processor Configuration
-^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^
 
 .. figure:: ../../_assets/tutorials/data-cleaning/handling-null-values/impute_null_config.PNG
    :alt: Handling Null Values
-   :width: 60%
+   :width: 80%
 
 Processor Output
-^^^^^^
+^^^^^^^^^^^^^^^^
 
 .. figure:: ../../_assets/tutorials/data-cleaning/handling-null-values/impute_null_output.PNG
    :alt: Handling Null Values
-   :width: 60%   
-   
-Converting to 0/1 using StringIndexer
----------------------
+   :width: 80%
 
-It converts strings like Y/N to 0/1 for the specified columns using the StringIndexer Processor.
+Converting to Numbers Using String Indexer
+------------------------------------------
+
+The ``String Indexer`` processor adds a new index column for each selected column. The most common value gets 0, the next one gets 1, and so on.
 
 Processor Configuration
-^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^
 
 .. figure:: ../../_assets/tutorials/data-cleaning/handling-null-values/impute_string_config.PNG
    :alt: Handling Null Values
-   :width: 60%
+   :width: 80%
 
 Processor Output
-^^^^^^
+^^^^^^^^^^^^^^^^
 
 .. figure:: ../../_assets/tutorials/data-cleaning/handling-null-values/impute_string_output.PNG
    :alt: Handling Null Values
-   :width: 60%
-   
+   :width: 80%
 
-Converting to 0/1 using CaseWhen
----------------------
 
-It converts strings like Y/N to 0/1 for the specified columns using the CaseWhen Processor.
+Converting to 0/1 Using Case When
+---------------------------------
+
+The ``Case When`` processor sets a value based on a condition. Here, it adds the column ``gender_new``, with 1 for ``F`` and 0 for ``M``.
 
 Processor Configuration
-^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^
 
 .. figure:: ../../_assets/tutorials/data-cleaning/handling-null-values/impute_convert_config.PNG
    :alt: Handling Null Values
-   :width: 60%
+   :width: 80%
 
 Processor Output
-^^^^^^
+^^^^^^^^^^^^^^^^
 
 .. figure:: ../../_assets/tutorials/data-cleaning/handling-null-values/impute_convert_output.PNG
    :alt: Handling Null Values
-   :width: 60%
-   
+   :width: 80%
 
-Converting to 0/1 using FindAndReplaceUsingRegex
----------------------
 
-It converts strings like Y/N to 0/1 for the specified columns using the FindAndReplaceUsingRegex Processor.
+Converting to 0/1 Using Find and Replace
+----------------------------------------
+
+The ``Find And Replace Using Regex Advanced`` processor finds a value in a column and replaces it with another one. Here, it changes ``M`` to 0 and ``F`` to 1 in ``gender``, and ``N`` to 0 and ``Y`` to 1 in ``Family``.
 
 
 Processor Configuration
-^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^
 
 .. figure:: ../../_assets/tutorials/data-cleaning/handling-null-values/impute_regex_config.PNG
    :alt: Handling Null Values
-   :width: 60%
+   :width: 80%
 
 Processor Output
-^^^^^^
+^^^^^^^^^^^^^^^^
 
 .. figure:: ../../_assets/tutorials/data-cleaning/handling-null-values/impute_regex_output.PNG
    :alt: Handling Null Values
-   :width: 60%
-   
-
+   :width: 80%

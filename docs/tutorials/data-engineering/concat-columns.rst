@@ -1,8 +1,8 @@
 
 Concatenate Columns
-==============
+===================
 
-This sample workflow concats columns in the input dataset with the specified separator.
+This sample workflow joins the values of several columns into one new column.
 
 
 Workflow
@@ -10,50 +10,50 @@ Workflow
 
 The below workflow:
 
-* Reads data from a file present on HDFS.
-* Concats the selected columns with specified separator.
+* Reads data from a file.
+* Joins the selected columns, with a separator between the values.
+* Prints the result.
 
 .. figure:: ../../_assets/tutorials/data-cleaning/concat-columns/6.PNG
    :alt: Concat Columns
-   :width: 60%
-   
-Reading from HDFS File
----------------------
+   :width: 80%
 
-It reads data from a file present on HDFS. 
+Reading from Dataset
+--------------------
+
+It reads the Titanic dataset.
 
 Processor Configuration
-^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^
 
 .. figure:: ../../_assets/tutorials/data-cleaning/concat-columns/7.PNG
    :alt: Concat Columns
-   :width: 60%
-   
+   :width: 80%
+
 Processor Output
-^^^^^^
+^^^^^^^^^^^^^^^^
 
 .. figure:: ../../_assets/tutorials/data-cleaning/concat-columns/8.PNG
    :alt: Concat Columns
-   :width: 60%
-   
-Concating columns
------------------
+   :width: 80%
 
-It concatenates the specified columns using the specified separator.
+Concatenating Columns
+---------------------
+
+It joins the selected columns into one new column.
 
 Processor Configuration
-^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^
 
-We need to provide all the desired columns to be concatenated without any separator or space, like Name,Sex, Age, etc.
-Columns would get concatenated in same order defined in configuration like Name then Sex then Age.
+Select the columns in the order you want them joined. Here, the order is ``Name``, ``Sex`` and ``Age``. Then type a name for the new column and the separator to put between the values.
 
 .. figure:: ../../_assets/tutorials/data-cleaning/concat-columns/9.PNG
    :alt: Concat Columns
-   :width: 60%
+   :width: 80%
 
 Processor Output
-^^^^^^
+^^^^^^^^^^^^^^^^
 
 .. figure:: ../../_assets/tutorials/data-cleaning/concat-columns/10.PNG
    :alt: Concat Columns
-   :width: 60%
+   :width: 80%

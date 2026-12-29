@@ -1,91 +1,91 @@
 REST API Read and Parse CSV
-=============
+===========================
 
-This workflow reads in a dataset from URL. It then parses the dataset and prints the result.
+This workflow reads a CSV file from a URL, splits each line into columns and prints the result.
 
 Workflow
--------
+--------
 
 The below workflow:
 
-* Reads data from the URL and creates a DataFrame.
-* Prints few records.
-* Splits the string of the input column using the delimiter.
-* Creates a new DataFrame containing rows satisfying the provided condition.
+* Reads the file from the URL.
+* Prints the first few lines.
+* Splits each line into columns.
+* Keeps the first six rows of data.
 * Prints the result.
 
 .. figure:: ../../_assets/tutorials/data-engineering/rest-csv-reader-and-parse/1.PNG
    :alt: ReadandParse
-   :width: 60%
-   
+   :width: 100%
+
 Reading from URL
 ---------------------
 
-``DatasetURLTextFileReader`` Processor uses the passed URL to download the data and create the DataFrame.
+The ``Read URL Text File`` processor downloads the file from the URL you give. Each line of the file becomes one row.
 
 
 Processor Configuration
-^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^
 
 .. figure:: ../../_assets/tutorials/data-engineering/rest-csv-reader-and-parse/2.PNG
    :alt: ReadandParse
-   :width: 60%
+   :width: 80%
 
-  
+
 Processor Output
-^^^^^^
+^^^^^^^^^^^^^^^^
 
 .. figure:: ../../_assets/tutorials/data-engineering/rest-csv-reader-and-parse/3.PNG
    :alt: ReadandParse
-   :width: 60%   
-   
+   :width: 80%
+
 Prints the Records
 ------------------
 
-It prints the first few records onto the screen.
-   
-   
-Parsing the DataFrame
-------------
+It prints the first few lines, just as they are in the file.
 
-``FieldSplitter`` Processor parses and creates new DataFrame by splitting the string of the input column using the delimiter as shown below:
+
+Splitting the Lines Into Columns
+--------------------------------
+
+The ``Field Splitter`` processor splits each line at the comma. The pieces go into five new columns: ``sepal_length``, ``sepal_width``, ``petal_length``, ``petal_width`` and ``species``.
 
 Processor Configuration
-^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^
 
 .. figure:: ../../_assets/tutorials/data-engineering/rest-csv-reader-and-parse/4.PNG
    :alt: ReadandParse
-   :width: 60%
+   :width: 80%
 
 Processor Output
-^^^^^^
+^^^^^^^^^^^^^^^^
 
 .. figure:: ../../_assets/tutorials/data-engineering/rest-csv-reader-and-parse/5.PNG
    :alt: ReadandParse
-   :width: 60%
-   
-Row Filter by Index
--------------
+   :width: 80%
 
-``RowFilterByIndex`` Processor creates a new DataFrame containing required rows as shown below:
+Row Filter by Index
+-------------------
+
+The ``Row Filter By Index`` processor keeps only the row numbers you list in **Indexes**. Row 0 is the line with the column names. Here, the list is 1 to 6, so the column names are dropped and the first six rows of data stay.
 
 
 Processor Configuration
-^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^
 
 .. figure:: ../../_assets/tutorials/data-engineering/rest-csv-reader-and-parse/6.PNG
    :alt: ReadandParse
-   :width: 60%
+   :width: 80%
 
 Processor Output
-^^^^^^
+^^^^^^^^^^^^^^^^
 
 .. figure:: ../../_assets/tutorials/data-engineering/rest-csv-reader-and-parse/7.PNG
    :alt: ReadandParse
-   :width: 60%
-     
-  
+   :width: 80%
+
+
 Prints the Result
 ------------------
 
-It prints the result onto the screen.
+It prints the rows that are left.

@@ -103,6 +103,12 @@ Run in production
 
       Check agent quality with run traces, execution analytics and a test set.
 
+   .. grid-item-card:: :octicon:`browser` Build an App for Your Agent
+      :link: /agentic-ai-guide/agent-app
+      :link-type: doc
+
+      Give people a form and a button to run your agent, with no code.
+
    .. grid-item-card:: :octicon:`upload` Agent Deployment
       :link: /agentic-ai-guide/deploy-monitor/index
       :link-type: doc
@@ -121,7 +127,7 @@ Related
 .. grid:: 1 2 2 2
    :gutter: 3
 
-   .. grid-item-card:: :octicon:`browser` AI Applications
+   .. grid-item-card:: :octicon:`browser` Applications
       :link: /ai-applications/index
       :link-type: doc
 
@@ -148,6 +154,7 @@ Related
    Human-in-the-Loop </agentic-ai-guide/safety-guardrails/human-in-the-loop>
    Guardrails </agentic-ai-guide/safety-guardrails/index>
    Agent Evaluation </agentic-ai-guide/deploy-monitor/evaluate-agents>
+   Build an App for Your Agent </agentic-ai-guide/agent-app>
    Agent Deployment </agentic-ai-guide/deploy-monitor/index>
    Monitoring </agentic-ai-guide/deploy-monitor/monitor-govern>
    AI Agent Tutorials </agentic-ai-guide/end-to-end-examples/index>

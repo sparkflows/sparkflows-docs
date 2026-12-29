@@ -1,94 +1,91 @@
 Dedup Customers
-=============
+===============
 
-Data Deduplication refers to a technique for eliminating redundant data in a dataset. 
-In the process of Deduplication, extra copies of the same data are deleted, leaving only one copy to be stored.
+The same customer can appear more than once in your data, often with a small spelling mistake in the name. This tutorial shows how to find such records in two datasets.
 
 
 Workflow
--------
+--------
 
 The below workflow:
 
 
-* Finds matching records between 2 given datasets. It first joins them with the column **State**.
-* Then, it applies distance algorithms on a few fields to find the distance between the records.
+* Reads two datasets and joins them on the ``state`` column.
+* Compares the first and last names and gives each pair a score.
+* Keeps only the pairs with a high score.
 
 
 .. figure:: ../../_assets/tutorials/data-engineering/dedup-customers/dedup-wf.png
    :alt: DedupCustomers
-   :width: 60%
-   
+   :width: 100%
+
 Input Datasets
 ---------------------
 
-There are 2 input datasets in this case **Dedup Master Dataset** & **Dedup Error Dataset** as shown below.
+There are two input datasets, **Dedup Master Dataset** and **Dedup Error Dataset**. Some names in the second one have spelling mistakes.
 
-Dataset 1:
-^^^^^^
+Dedup Master Dataset
+^^^^^^^^^^^^^^^^^^^^
 
 .. figure:: ../../_assets/tutorials/data-engineering/dedup-customers/dataset01.png
    :alt: DedupCustomers
-   :width: 60%
-   
-   
-Dataset 2:
-^^^^^^
+   :width: 80%
+
+
+Dedup Error Dataset
+^^^^^^^^^^^^^^^^^^^
 
 .. figure:: ../../_assets/tutorials/data-engineering/dedup-customers/dataset02.png
    :alt: DedupCustomers
-   :width: 60%
-   
-   
-Join input DataFrames
-------------
+   :width: 80%
 
-JoinUsingColum Processor joins the incoming DataFrames on a join column **State**. ColumnFilter Processor filters the columns to get the required DataFrame as shown below:
+
+Join the Datasets
+-----------------
+
+Both datasets have the same column names. So, the ``Columns Rename`` processor first renames ``first_name`` and ``last_name`` in the second dataset to ``error_first_name`` and ``error_last_name``. The ``Join Using Column`` processor then joins the two datasets on the ``state`` column, and the ``Column Filter`` processor keeps only the four name columns:
 
 
 .. figure:: ../../_assets/tutorials/data-engineering/dedup-customers/join-output.png
    :alt: DedupCustomers
-   :width: 60%
-   
-Data Deduplication
-------------
+   :width: 80%
 
-**Dedup** is used for the problems like entity resolution or data matching.
-Entity Resolution or Data Matching is the problem of finding and linking different mentions of the same entity in a single data source or across multiple data sources. Here, Levenshtein Algorithm is used for Data Deduplication. There are more options for Algorithms that can be used:
+Compare the Names
+-----------------
 
-* **Full matching:** Full matching makes use of all individuals in the data by forming a series of matched sets in which each set has either 1 treated individual and multiple comparison individuals or 1 comparison individual and multiple treated individuals.
+The ``Dedup`` processor compares the columns you pair up and gives each pair a score. A score of 1 means the two values are the same. Here, ``first_name`` is compared with ``error_first_name`` and ``last_name`` with ``error_last_name``. Both use the **levenshtein** algorithm and a weight of 0.5, so each name counts for half of the final ``confidenceScore``.
 
-* **Levenshtein:** It counts the number of edits (insertions, deletions, or substitutions) needed to convert one string to the other.
+You can choose from these algorithms:
 
-* **Jaro-Winkler:** The Jaro–Winkler distance is a string metric measuring an edit distance between two sequences. Jaro-Winkler are suited for comparing smaller strings like words and names.
+* **fullmatch:** Gives 1 if the two values are exactly the same, and 0 if they are not.
+* **levenshtein:** Counts how many letters must be added, removed or changed to turn one value into the other.
+* **jarowinkler:** Works well for short text such as names, and handles typing mistakes and nicknames.
+* **jaccard (3 gram):** Cuts both values into small pieces of three and checks how many pieces they share.
+* **longestCommonSubsequence:** Finds the longest set of letters that appear in the same order in both values.
+* **notionalDistance:** Checks how far apart two numbers are, compared to their size.
+* **dateDifference:** Counts the days between two dates.
 
-* **Jaccard (3 gram):** This takes consecutive words and groups them as a single object. A 3-gram is a consecutive set of 3 words. It's used for emails or small documents.
-
-* **Longest Common Subsequence:** If a set of sequences are given, the longest common subsequence problem is to find a common subsequence of all the sequences that is of maximal length used in revision control systems, such as SVN and Git, for reconciling multiple changes made to a revision-controlled collection of files.
-
-* **Date Difference:** Calculates the number of days between two dates.
-
-* **Notional Distance:** Notional distance refers to the conceptual or abstract distance between two entities.
-
-
-
-Dedup Processor Configuration 
-^^^^^^^^^^^^^^^^^^
+Dedup Processor Configuration
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 .. figure:: ../../_assets/tutorials/data-engineering/dedup-customers/dedup-config.png
    :alt: DedupCustomers
-   :width: 60%
-   
-   
+   :width: 100%
+
+
 Dedup Processor Output
-^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^
 
 .. figure:: ../../_assets/tutorials/data-engineering/dedup-customers/dedup-output.png
    :alt: DedupCustomers
-   :width: 60%
-   
+   :width: 80%
 
-Prints the Result
-------------------
 
-It prints the first few records onto the screen.
+Keep the Close Matches
+----------------------
+
+The ``Row Filter`` processor keeps only the pairs with a ``confidenceScore`` above 0.85. Pairs such as *Tyreque Esquivel* and *Tyreque Esqivel* are found, even though one name has a spelling mistake.
+
+.. figure:: ../../_assets/tutorials/data-engineering/dedup-customers/dedup-matches.png
+   :alt: DedupCustomers
+   :width: 80%

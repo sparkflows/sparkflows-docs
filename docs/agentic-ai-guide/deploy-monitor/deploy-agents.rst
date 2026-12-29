@@ -23,6 +23,9 @@ The ways to run an agent
    * - **Chat assistant**
      - People use it directly
      - :doc:`/agentic-ai-guide/quick-start/agent-chatbot`
+   * - **App**
+     - People fill in a form and click a button to run it
+     - :doc:`/agentic-ai-guide/agent-app`
    * - **Schedule**
      - It should run on a timetable
      - below

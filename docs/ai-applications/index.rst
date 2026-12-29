@@ -80,12 +80,6 @@ Use your notebooks
 
       Deploy apps powered by notebooks that run on a Kubernetes cluster.
 
-   .. grid-item-card:: :octicon:`mortar-board` App Tutorials
-      :link: /jupyter-guide/analytics-app-end-to-end/index
-      :link-type: doc
-
-      Example apps with Jupyter notebooks, built from end to end.
-
 Related
 -------
 
@@ -129,4 +123,3 @@ Related
    Apps with Jupyter Notebooks </jupyter-guide/analytical-apps/index>
    Apps with Databricks Notebooks </databricks/user-guide/integrating-with-databricks-notebook>
    Notebook Apps on Kubernetes </how-to/analytical-apps>
-   App Tutorials </jupyter-guide/analytics-app-end-to-end/index>

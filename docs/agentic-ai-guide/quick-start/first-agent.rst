@@ -360,6 +360,8 @@ That matters because a saved agent is not a dead end. You can now:
      - See
    * - A chatbot people can talk to
      - :doc:`/agentic-ai-guide/quick-start/agent-chatbot`
+   * - An app with a form and a button
+     - :doc:`/agentic-ai-guide/agent-app`
    * - One node inside a bigger process
      - :doc:`/agentic-ai-guide/agent-orchestration/orchestration-overview`
    * - An API other systems call

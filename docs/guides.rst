@@ -20,7 +20,7 @@ Everything you need to build, run and govern AI agents, AI applications, workflo
 
       Build, orchestrate, evaluate, deploy and monitor AI agents.
 
-   .. grid-item-card:: :octicon:`browser` AI Applications
+   .. grid-item-card:: :octicon:`browser` Applications
       :link: /ai-applications/index
       :link-type: doc
 

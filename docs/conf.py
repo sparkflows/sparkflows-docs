@@ -275,8 +275,9 @@ html_theme_options = {
     'github_url': 'https://github.com/sparkflows/sparkflows-docs',
     'header_tabs': [
         {'title': 'Home', 'doc': 'index', 'icon': 'home'},
-        {'title': 'Guides', 'doc': 'guides', 'icon': 'book', 'default': True, 'sections': ['agentic-ai-guide/index']},
-        {'title': 'Agents', 'doc': 'agentic-ai-guide/index', 'icon': 'dependabot', 'sections': ['ai-applications/index']},
+        {'title': 'Guides', 'doc': 'guides', 'icon': 'book', 'default': True, 'sections': ['agentic-ai-guide/index', 'ai-applications/index']},
+        {'title': 'Agents', 'doc': 'agentic-ai-guide/index', 'icon': 'dependabot'},
+        {'title': 'Applications', 'doc': 'ai-applications/index', 'icon': 'browser'},
         {'title': 'Tutorials', 'doc': 'tutorials/index', 'icon': 'mortar-board'},
         {'title': 'Integrations', 'doc': 'tools-integrations/index', 'icon': 'plug', 'sections': ['installation/index']},
         {'title': 'API Reference', 'doc': 'developer-reference/index', 'icon': 'code'},

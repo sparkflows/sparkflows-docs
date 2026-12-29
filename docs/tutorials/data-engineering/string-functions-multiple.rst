@@ -1,58 +1,52 @@
 String Functions
 ================
 
-String functions are useful to tranform strings in your dataframe. The ``StringFunction`` processors allows you to apply common string operations such as ``trim``, ``upper``, ``lower``, ``lefttrim``, ``righttrim``, etc. to strings.
-
-In the example  given below different string functions are applied to input dataset.
+String functions change the text in your columns. With the ``String Functions`` processor you can change text to upper or lower case, remove extra spaces and more.
 
 Workflow
 --------
 
-The  below sample workflow reads data from HDFS/Hive and applies different string functions on different columns of the dataset.
+The sample workflow below applies a different function to each of two columns.
 
 
 .. figure:: ../../_assets/tutorials/etl/string-functions-multiple/6.PNG
    :alt: String Functions Multiple
-   :width: 60%
-   
-Read data from HDFS
--------------------
+   :width: 80%
 
-The above ``Housing`` processor reads an existing dataset on HDFS.
+Reading from Dataset
+--------------------
+
+It reads the file ``housing.csv``.
 
 Processor Configuration
 ^^^^^^^^^^^^^^^^^^^^^^^
 
 .. figure:: ../../_assets/tutorials/etl/string-functions-multiple/7.PNG
    :alt: String Functions Multiple
-   :width: 60%
+   :width: 80%
 
 Processor Output
 ^^^^^^^^^^^^^^^^
 
 .. figure:: ../../_assets/tutorials/etl/string-functions-multiple/8.PNG
    :alt: String Functions Multiple
-   :width: 60%
+   :width: 80%
 
-Apply string Functions
+Apply String Functions
 ----------------------
 
-The ``StringFunctionMultiple`` processor below converts contents of **Driveway column** to upper case and trims contents of **Gashw column**.
+The ``String Functions`` processor changes the ``driveway`` column to upper case and removes extra spaces from the ``gashw`` column. **Replace Existing Cols** is set to ``false``, so the results go into two new columns, ``driveway_upper`` and ``gashw_trim``.
 
 Processor Configuration
 ^^^^^^^^^^^^^^^^^^^^^^^
 
 .. figure:: ../../_assets/tutorials/etl/string-functions-multiple/9.PNG
    :alt: String Functions Multiple
-   :width: 60%
-   
+   :width: 80%
+
 Processor Output
 ^^^^^^^^^^^^^^^^
 
 .. figure:: ../../_assets/tutorials/etl/string-functions-multiple/10.PNG
    :alt: String Functions Multiple
-   :width: 60%
-   
-   
-   
-   
+   :width: 80%

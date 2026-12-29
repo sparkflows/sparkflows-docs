@@ -90,6 +90,8 @@ What to do next
      - :doc:`/agentic-ai-guide/building-agents/rag-knowledge`
    * - Ask a person before it does something important
      - :doc:`/agentic-ai-guide/safety-guardrails/human-in-the-loop`
+   * - Run from a form that your colleagues fill in
+     - :doc:`/agentic-ai-guide/agent-app`
    * - Run on a schedule or when something happens
      - :doc:`/agentic-ai-guide/triggers-automation/index`
    * - Be called by your own systems

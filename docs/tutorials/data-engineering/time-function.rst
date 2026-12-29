@@ -1,78 +1,88 @@
 Time Functions
-=============
+==============
 
-There are many instances when you want to do time-series analysis. Sparkflows provides Date-Time features with TimeFunctions operator.
+When you work with dates, it often helps to have the year, month or hour in its own column. You can then group your data by month, or use these columns to train a model. The ``Time Functions`` processor adds these columns for you.
 
-Creating additional features from the Timestamp Column helps you to know more about the data and run modeling algorithms on them. Sparkflows has NodeTimeFunctions for creating these time series features.
 
-  
-Workflow for applying TimeFunctions
------------------------------------
+Workflow for Applying Time Functions
+------------------------------------
 
-In the sample workflow below, additional Date Time features are being created from the date column.
+The sample workflow below adds new date and time columns to a dataset.
 
 .. figure:: ../../_assets/tutorials/data-cleaning/convert-to-timestamps/timefun-wf.png
    :alt: Convert To Timestamps
-   :width: 60%
-   
-In the above workflow: 
+   :width: 100%
 
-- The **CSV** processor reads in the CSV data from HDFS.
-- The **StringToDate** processor converts the column Date, which is in string format to **Timestamp**. 
-- The **TimeFunctions** processor takes in the **Timestamp Column** and then applies various TimeFunctions to it to generate additional output columns.
+In the above workflow:
+
+- The ``Read CSV`` processor reads the data.
+- The ``String To Date`` processor changes the ``trans_dt`` column from text to a timestamp.
+- The ``Time Functions`` processor takes the timestamp and adds a new column for each part you choose.
 
 Reading from Dataset
 ---------------------
 
-It reads sample Dataset file.
+It reads the sample file. The dates in ``trans_dt`` are stored as text.
 
 Processor Configuration
 ^^^^^^^^^^^^^^^^^^^^^^^
 
 .. figure:: ../../_assets/tutorials/data-cleaning/convert-to-timestamps/read-config.png
    :alt: Convert To Timestamps
-   :width: 60%
-   
+   :width: 80%
+
 Processor Output
 ^^^^^^^^^^^^^^^^
 
 .. figure:: ../../_assets/tutorials/data-cleaning/convert-to-timestamps/read-output.png
    :alt: Convert To Timestamps
-   :width: 60%
-   
-Prints the sample Dataset Result
----------------------------------
+   :width: 80%
 
-It prints the result of the sample dataset available.
+Prints the Dataset
+------------------
 
-   
+It prints the data before any changes are made.
+
+
 Convert To Timestamps
 ---------------------
 
-It converts to Timestamps using **StringToDate** Node.
+The ``String To Date`` processor reads the text in ``trans_dt`` with the format ``yyyy-MM-dd HH:mm:ss`` and adds a new timestamp column called ``trans_timestamp``.
 
 Processor Configuration
-^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^
+
+.. figure:: ../../_assets/tutorials/data-cleaning/convert-to-timestamps/string-to-date-config.png
+   :alt: Convert To Timestamps
+   :width: 80%
+
+Processor Output
+^^^^^^^^^^^^^^^^
+
+.. figure:: ../../_assets/tutorials/data-cleaning/convert-to-timestamps/string-to-date-output.png
+   :alt: Convert To Timestamps
+   :width: 80%
+
+Apply Time Functions
+--------------------
+
+Select the timestamp column and tick the parts you want. Here, year, month, day of month, quarter, hour and minute are added.
+
+Processor Configuration
+^^^^^^^^^^^^^^^^^^^^^^^
 
 .. figure:: ../../_assets/tutorials/data-cleaning/convert-to-timestamps/timefun-config.png
    :alt: Convert To Timestamps
-   :width: 60% 
+   :width: 80%
 
 Processor Output
-^^^^^^
+^^^^^^^^^^^^^^^^
 
 .. figure:: ../../_assets/tutorials/data-cleaning/convert-to-timestamps/timefun-output.png
    :alt: Convert To Timestamps
-   :width: 60%
-   
+   :width: 80%
+
 Prints the Result
 ------------------
 
-It prints the result after converting to Timestamps.
-
-
-
-
-
-
-
+It prints the data with the new columns.

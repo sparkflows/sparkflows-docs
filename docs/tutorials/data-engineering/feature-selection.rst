@@ -1,81 +1,90 @@
 Feature Selection
 ====================
 
-This tutorial will cover how to perform feature selection using both feature importance and correlation. The data has been taken from Kaggle courtesy of the World Health Organization. 
+Feature selection helps you find the columns (features) that matter most for what you want to predict. This tutorial shows two ways to do it: by importance and by correlation. It uses the WHO Life Expectancy dataset from Kaggle.
 
 .. contents::
    :depth: 2
 
 
-
 Workflow Overview
 -------------------------
 
-The below workflow: 
+The below workflow:
 
-* Performs feature selection using feature importance
-* Performs feature selection using correlation
+* Reads the dataset and drops the rows that have empty cells.
+* Ranks the features by importance.
+* Ranks the features by correlation.
+
+Run the whole workflow with **Execute** to see the ranked lists.
 
 
 .. figure:: ../../_assets/tutorials/data-engineering/feature-selection/Overview.PNG
-   :alt: books-recommendations
-   :width: 90%
-   
+   :alt: Feature Selection
+   :width: 100%
+
 
 Feature Selection With Importance
 -----------------------------------
 
-We use the ``Feature Selection With Importance`` processor to select features based on their importance in a linear regression model. This node builds a regression model containing all of the features, and ranks the features based on their predictive power. This processor has 2 outputs, it prints a list with the features ranked, and it passes on a dataset containing only the top 5 features. The number of features passed on can be changed in the configuration pane. The label column is always passed on along with the selected features. If the dataset is going to be used for classification models instead of regression, the user can select Classification in the MLTYPE option. 
+The ``Feature Selection With Importance`` processor trains a model with all the features and shows how much each one helps with the prediction. Select the column you want to predict in **TargetCol** and the columns to compare in **Feature Columns**. Set **MLType** to ``Regression`` if you predict a number, or to ``Classification`` if you predict a group.
 
 Processor Configuration
 ^^^^^^^^^^^^^^^^^^^^^^^^^
 
 .. figure:: ../../_assets/tutorials/data-engineering/feature-selection/Importance_Config.PNG
-   :alt: titanic-data-cleaning
-   :width: 90%
+   :alt: Feature Selection
+   :width: 80%
 
-   
-Processor Output
+
+Ranked Features
 ^^^^^^^^^^^^^^^^^
+
+In this dataset, ``Adult_Mortality``, ``HIV_AIDS`` and ``Schooling`` matter most for life expectancy.
 
 .. figure:: ../../_assets/tutorials/data-engineering/feature-selection/Importance_Output1.PNG
-   :alt: titanic-data-cleaning
-   :width: 90%
-   
-   
-Processor Output
-^^^^^^^^^^^^^^^^^
+   :alt: Feature Selection
+   :width: 80%
+
+
+Data Passed to the Next Step
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+The dataset itself goes to the next step unchanged. To keep only the best features, add a ``Column Filter`` processor.
 
 .. figure:: ../../_assets/tutorials/data-engineering/feature-selection/Importance_Output2.PNG
-   :alt: titanic-data-cleaning
-   :width: 90%
+   :alt: Feature Selection
+   :width: 80%
 
-   
-   
+
 Feature Selection With Correlation
------------------------
+-----------------------------------
 
-We use the ``Feature Selection With Correlation`` processor to select features based on their correlation with the label column. This node builds a correlation matrix containing all of the features, and ranks the features based on their correlation. This processor has 2 outputs, it prints a list with the features ranked by correlation, and it passes on a dataset containing only the top 5 features. The number of features passed on can be changed in the configuration pane. The label column is always passed on along with the selected features.
+The ``Feature Selection With Correlation`` processor shows how closely each feature follows the column you want to predict. The value is between -1 and 1. A value close to 1 means that both go up together, a value close to -1 means that one goes up when the other goes down, and a value close to 0 means there is no clear link.
 
 Processor Configuration
 ^^^^^^^^^^^^^^^^^^^^^^^^^
 
 .. figure:: ../../_assets/tutorials/data-engineering/feature-selection/Correlation_Config.PNG
-   :alt: titanic-data-cleaning
-   :width: 90%
+   :alt: Feature Selection
+   :width: 80%
 
-   
-Processor Output
+
+Ranked Features
 ^^^^^^^^^^^^^^^^^
+
+Here, life expectancy goes up with ``Schooling`` (0.73) and goes down as ``Adult_Mortality`` goes up (-0.70).
 
 .. figure:: ../../_assets/tutorials/data-engineering/feature-selection/Correlation_Output1.PNG
-   :alt: titanic-data-cleaning
-   :width: 90%
+   :alt: Feature Selection
+   :width: 80%
 
 
-Processor Output
-^^^^^^^^^^^^^^^^^
+Data Passed to the Next Step
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Again, the dataset goes to the next step unchanged.
 
 .. figure:: ../../_assets/tutorials/data-engineering/feature-selection/Correlation_Output2.PNG
-   :alt: titanic-data-cleaning
-   :width: 90%
+   :alt: Feature Selection
+   :width: 80%

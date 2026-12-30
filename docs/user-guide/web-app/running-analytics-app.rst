@@ -48,6 +48,10 @@ Step 4: Run and see the results
 
 #. Click **Run**. The results show up below the buttons.
 
+   .. figure:: ../../_assets/web-app/run-app/execute.png
+      :alt: The Results stage with the title Profit by product and the buttons Back and Run
+      :width: 100%
+
 #. To try other values, click **Back**, change them, and run again.
 
 See earlier runs
@@ -59,7 +63,7 @@ See earlier runs
 #. Click the name of a run to see its results.
 
    .. figure:: ../../_assets/web-app/run-app/execute-name.png
-      :alt: The details page of an app with its earlier runs on the left and its stages on the right
+      :alt: The details page of Sales-Analysis-App with its earlier run on the left and its three stages on the right
       :width: 100%
 
 If you use Databricks
@@ -91,3 +95,7 @@ With a Databricks connection, some things are different when you upload a file:
 
 * To check that the file is there, open **Data** in the top menu, click **DBFS**
   and search for the file name.
+
+  .. figure:: ../../_assets/web-app/run-app/search-file.png
+     :alt: The Databricks file system page with churn typed in the search box and the file churn.csv in the list
+     :width: 100%

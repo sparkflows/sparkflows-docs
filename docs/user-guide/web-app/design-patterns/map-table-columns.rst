@@ -1,132 +1,138 @@
 Mapping Table Columns
-=======================
+=====================
 
-Sparkflows allows you to map the columns of a table to updated names. This mapping is then sent as parameters to the Notebook or Workflow during execution.
+Tables often name the same thing in different ways. One table calls the price of
+a house ``price``, another calls it ``cost``. On this page you build an app page
+where people choose a table and say which column is which. The app then sends
+their choices to the notebook or workflow.
 
-This document explains in detail the steps required to map table columns in Analytical Apps.
+The page has these parts:
 
-Step 1 : Add Database Dropdown
-------------------
+* A dropdown for the database and one for the table.
+* A **Map Fields** button that opens the table, so people can match its columns.
+* A hidden list with the names that people can choose from.
+* A **Next** button that works only after the columns are matched.
 
-To load data based on the added query and selected Databricks connection, follow these steps:
+Before you start
+----------------
 
-#. Add a **select** component.
-#. Specify the **SQL query** in **Custom Properties** under **API** tab.
-  
-   Set the **Key** as **query** and the **Value** can be a **SQL query**. 
-   
-   For example, to load databases, the query can be **show databases;**.
+* **You have a Databricks connection.** The lists and the table come from it.
+* **Your app has a stage for the fields.** If not, :doc:`add one
+  </user-guide/web-app/adding-stages/add-stages>`.
 
-   .. figure:: ../../../_assets/web-app/map-table-columns/SelectDB.png
-      :alt: web-app
-      :width: 70%
+Step 1: Add the database dropdown
+---------------------------------
 
-Step 2 : Add Tables Dropdown
----------------------
+#. On the stage, click **Edit** to open the page builder.
 
-To load a list of tables in the select component, use the following steps:
+#. Drag **Select** onto the page. On the **Display** tab, type ``Database`` in
+   **Label**. The property name becomes ``database``.
 
-#. Add a **select** component.
-#. Add a **SQL query** in **Custom Properties** under **API** tab. 
+#. On the **API** tab, click **Add Another** under **Custom Properties**. Set
+   **Key** to ``query`` and **Value** to ``show databases;``.
 
-   Set the **Key** as **query** and the **Value** as **show tables in $database;**. 
+#. Click **Save**.
 
-   Here, *database* in *$database* refers to the property name of another component. 
+The list is filled when the page opens.
 
-   When the user selects a database, this select option will be populated.
+Step 2: Add the table dropdown
+------------------------------
+
+#. Drag another **Select** below the first one and type ``Table`` in **Label**.
+
+#. On the **API** tab, add a custom property with the **Key** ``query`` and the
+   **Value** ``show tables in $database;``.
 
    .. figure:: ../../../_assets/web-app/map-table-columns/SelectTB1.png
-      :alt: web-app
-      :width: 70%
+      :alt: The API tab of the Table dropdown with the custom property query and the value show tables in $database
+      :width: 100%
 
-Step 3 : Add Dropdown with Values
--------------------------
-To load values in the dropdown, follow these steps:
+#. Click **Save**.
 
-#. Add a **select** component.
-#. Specify the **SQL query** in **Custom Properties** under **API** tab, where the **Key** will be **query** and the VALUE can be **select * from $database.$table limit 10;**. 
+``$database`` stands for the choice in the field with the property name
+``database``. The list is filled when people choose a database.
 
-   Here, *database* and *table* in *$database.$table* refer to the property names of other components. 
+Step 3: Add a dropdown with values from the table (optional)
+------------------------------------------------------------
 
-   When the database and table are selected, this select component will be populated. 
-   
-   The first column is considered as the value to be returned, and the second column is used as the display name if present. 
+You can also fill a dropdown with values from the chosen table. Add a **Select**
+and give it a ``query`` like this one:
 
-   By default, it fetches 50 rows of data unless a limit is specified in the select query.
-   
-   **Note:** Query Examples can be :
-   
-   * select * from development.housing_csv limit 10;
-   * select distinct(price) as price1 from development.housing_csv limit 10;
+.. code-block:: text
 
-   .. figure:: ../../../_assets/web-app/map-table-columns/Select.png
-      :alt: web-app
-      :width: 70%
+   select distinct(price) from $database.$table limit 10;
 
-Step 4 : Add Map Fields Button
------------------------
+* The first column is the value that the app sends. If there is a second column,
+  people see that one in the list.
+* Without a limit, the app gets 50 rows. Write ``select`` in small letters for
+  this.
 
-The Map Fields Button allows users to map the fields of the table to new names. Follow these steps:
+Step 4: Add the Map Fields button
+---------------------------------
 
-#. Add a **Map Fields button** and set its **action** to **event**.
-#. Set the **button event name** as **mapFields**.
-#. Set its **property name** as **mapFields**.
+#. Drag a **Button** onto the page and type ``Map Fields`` in **Label**.
 
-   .. figure:: ../../../_assets/web-app/map-table-columns/MapFields1.png
-      :alt: web-app
-      :width: 70%
+#. Set **Action** to **Event** and type ``mapFields`` in **Button Event**.
 
-#. Add a **SQL query** in **Custom Properties** under **API** tab.
-   
-   Set the **Key** as **query** and the **Value** can be a SQL query such as **select * from $database.$table limit 10;**. 
+#. On the **API** tab, check that **Property Name** is ``mapFields``.
 
-   By default, it fetches 50 rows of data unless a limit is specified in the select query.
+#. Add a custom property with the **Key** ``query`` and the **Value**
+   ``select * from $database.$table limit 10;``. The button does not work without
+   a query.
 
-   .. figure:: ../../../_assets/web-app/map-table-columns/MapFields2.png
-      :alt: web-app
-      :width: 70%
-           
-#. Add **select box** components to display the available column names.
-   
-   Set the **label** as **Columns** and hide this component by selecting the **hidden checkbox**.
+#. Click **Save**.
 
-   .. figure:: ../../../_assets/web-app/map-table-columns/SelectBox1.png
-      :alt: web-app
-      :width: 70%
+Step 5: Add the names to choose from
+------------------------------------
 
-#. Add default values where the **label** is the **display name**, **value** is the **actual column name**, and select the field that should be considered as a required field. 
+#. Drag **Select Boxes** onto the page.
 
-   **Note:** Do not select the **Clear Value When Hidden** checkbox, as we want the default value when the component is hidden.
+#. On the **Display** tab, type ``Columns`` in **Label**. Use exactly this word.
+   Tick **Hidden**, because people do not need to see this field.
+
+#. On the **Data** tab, add one row under **Values** for each name:
+
+   * **Label** is the name that people see.
+   * **Value** is the column name that your notebook or workflow uses.
+
+#. Under **Default Value**, tick the names that people must match.
 
    .. figure:: ../../../_assets/web-app/map-table-columns/SelectBox2.png
-      :alt: web-app
-      :width: 70%
+      :alt: The Data tab of the Select Boxes with the names House price and Bedrooms, and House price ticked
+      :width: 100%
 
+#. Further down on the same tab, clear **Omit Value From Submission Data When
+   Conditionally Hidden**. This keeps the values while the field is hidden.
 
-Step 5 : Add Next Button
-------------------
+#. Click **Save**.
 
-#. Add the **next** button component and make it **disabled** by selecting the **disabled checkbox**.
+Step 6: Add the Next button
+---------------------------
 
+#. Drag a **Button** onto the page and type ``Next`` in **Label**.
 
-   .. figure:: ../../../_assets/web-app/map-table-columns/ButtonDisable.png
-      :alt: web-app
-      :width: 70%
-        
+#. Set **Action** to **Event** and type ``next`` in **Button Event**.
 
-Step 6 : Run the App
-------------------
+#. Tick **Disabled**.
 
-#. If any stage has the databricks database component added then it will load the database list present in the selected connection.
+#. On the **API** tab, check that **Property Name** is ``next``.
 
-   On selecting the database, tables list will get loaded for selected database and connection.
+#. Click **Save**, then **Done** at the top right.
 
-   .. figure:: ../../../_assets/web-app/map-table-columns/RunApp1.png
-      :alt: web-app
-      :width: 70%
+Step 7: Run the app
+-------------------
 
-#. On clicking **Map Fields** button the dialog shows up with data after running the query associated with the button.
+#. Choose a database and a table.
+
+#. Click **Map Fields**. The first rows of the table open. Choose the matching name
+   above each column. Skip the columns you do not need.
 
    .. figure:: ../../../_assets/web-app/map-table-columns/RunApp2.png
-      :alt: web-app
-      :width: 70%
+      :alt: The table with a list above each column to choose the matching name
+      :width: 80%
+
+#. Click **OK**. The **Next** button now works.
+
+The app sends the choices as one text, in the order of the table columns, with
+commas between them. Skipped columns are empty. The parameter has the property
+name of the **Select Boxes**, here ``columns``.

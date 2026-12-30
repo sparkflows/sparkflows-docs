@@ -161,6 +161,7 @@ Run Sparkflows on your platform
    Machine Learning & MLOps </machine-learning/index>
    Reports & Dashboards </reports-dashboards/index>
    Tools & Integrations </tools-integrations/index>
+   Administration </administration/index>
    Deployment & Administration </installation/index>
    Security & Governance </security-governance/index>
    Developer & API Reference </developer-reference/index>

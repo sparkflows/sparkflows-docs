@@ -32,6 +32,10 @@ Step 1: Open the page builder
 #. Drag **Columns** onto the page and click **Save** in its settings. Now the
    page has two columns.
 
+   .. figure:: ../../../_assets/web-app/stage-upload/columns.png
+      :alt: The settings of Columns with two rows, each with the size md and the width 6
+      :width: 100%
+
 Step 2: Add check boxes
 -----------------------
 
@@ -45,6 +49,10 @@ With check boxes, people can choose more than one value.
 
 #. On the **Display** tab, type a **Label**, for example ``Select Regions``.
    People see it above the check boxes.
+
+   .. figure:: ../../../_assets/web-app/stage-parameters/regions-label.png
+      :alt: The Display tab of Select Boxes with the label Select Regions
+      :width: 100%
 
 #. On the **Data** tab, add one row for each choice under **Values**. **Label**
    is what people see. **Value** is what the workflow gets. For more space, click
@@ -78,6 +86,10 @@ From a list, people choose one value.
 
 #. On the **Display** tab, type a **Label**, for example ``Sales Channel``.
 
+   .. figure:: ../../../_assets/web-app/stage-parameters/channel-label.png
+      :alt: The Display tab of Select with the label Sales Channel
+      :width: 100%
+
 #. On the **Data** tab, add one row for each choice under **Data Source
    Values**.
 
@@ -92,6 +104,19 @@ Step 4: Add the buttons
 
 #. Drag **Navigation Buttons** below the columns. It is under **Templates**. The
    buttons **Back** and **Next** are in it already. Click **Save**.
+
+#. To check a button, point at it and click the gear icon. The **Button Event** of
+   **Back** is ``back``.
+
+   .. figure:: ../../../_assets/web-app/stage-parameters/back-button.png
+      :alt: The settings of the Back button with the action Event and the button event back
+      :width: 100%
+
+   The **Button Event** of **Next** is ``next``.
+
+   .. figure:: ../../../_assets/web-app/stage-upload/next-button.png
+      :alt: The settings of the Next button with the action Event and the button event next
+      :width: 100%
 
 Step 5: Save the stage
 ----------------------

@@ -282,6 +282,7 @@ html_theme_options = {
         {'title': 'Tutorials', 'doc': 'tutorials/index', 'icon': 'mortar-board'},
         {'title': 'Integrations', 'doc': 'tools-integrations/index', 'icon': 'plug', 'sections': ['installation/index']},
         {'title': 'Administration', 'doc': 'administration/index', 'icon': 'gear', 'sections': ['security-governance/index']},
+        {'title': 'Deployment', 'doc': 'installation/index', 'icon': 'cloud'},
         {'title': 'API Reference', 'doc': 'developer-reference/index', 'icon': 'code'},
         {'title': "What's New", 'doc': 'release-notes/index', 'icon': 'megaphone'},
     ],

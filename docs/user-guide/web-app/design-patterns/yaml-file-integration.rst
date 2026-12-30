@@ -59,6 +59,10 @@ Step 3: Set up the app
 #. In **Use Cases**, type the use case from the file, for example ``marketing``.
    An app without a use case is shown to administrators only.
 
+   .. figure:: ../../../_assets/web-app/yaml-file-integration/use-cases.png
+      :alt: The edit page of an app with marketing in Use Cases
+      :width: 100%
+
 #. If only some of the rows should count, type a **Condition**.
 
    .. figure:: ../../../_assets/web-app/yaml-file-integration/edit-app.png

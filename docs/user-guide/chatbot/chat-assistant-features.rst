@@ -1,220 +1,128 @@
 Chat Assistant
-======
-This guide outlines the features and steps for effectively using the AI-powered Chat Assistant to enhance customer interactions and improve support efficiency.
+==============
 
-**Sparkflows AI-Powered Chat Assistant - Enhancing Interactions**
+This page shows how to turn on the chat, create a chat assistant and ask it questions. For what an assistant can do, see :doc:`/user-guide/chatbot/introduction`.
 
-Our AI-powered Chat Assistant is designed to revolutionize customer interactions by delivering seamless, efficient, and accurate responses. This intelligent assistant enhances user engagement through the following capabilities:
+**Before you start**
 
-* **Instant Query Resolution :** The chatbot effectively handles frequently asked questions, providing prompt and relevant answers.
+- You need a Gen AI connection to OpenAI, Azure OpenAI or Amazon Bedrock.
+- For answers from documents, you need a connection to a Pinecone vector database.
+- For answers from a database, you need a MySQL, PostgreSQL or JDBC connection.
 
-* **Document-Based Assistance :** It efficiently processes document-related inquiries, ensuring users receive accurate information quickly.
+Step 1: Turn On the Chat
+------------------------
 
-* **Streamlined Customer Support :** The assistant enhances support operations by automating repetitive tasks and guiding users through solutions, reducing response time and improving satisfaction.
+An administrator does this once.
 
-**Highlighted Features**
- 
-1. Easy Chat Assistant Creation
-2. Topic-Based Query Handling
-3. Smart File Indexing for Enhanced Responses
-4. Seamless Query Resolution
+#. Go to **Administration**, open **Configurations** and then **Module**.
+#. Set **Enable ChatBot** to **true** and save. The name of this setting is ``module.enableChatbot``.
+#. Go to **Administration**, open **User Management** and then the **Role** tab.
+#. Open the role of the people who will use the chat and turn on the permissions:
 
-Steps for Using Our Chat Assistant Feature 
--------------
-**Step 1 : Configuring Chatbot in Sparkflows**
-+++++++++++++++++++++++++++++++++++++++++++++++++++++
-* Login to **Sparkflows**.
-* Navigate to **Administration -> Configurations -> Module**.
-* To view the **chat tab** inside the project, the following configuration need to be enabled by setting its value to **true**, as shown below.
+   - ``chatbot.view`` to see and use chat assistants
+   - ``chatbot.modify`` to create and change them
 
-  ::
-     
-     module.enableChatbot = true
+See :doc:`/installation/security/user-groups/user-group-roles-permissions` for more about roles.
 
+Step 2: Create a Chat Assistant
+-------------------------------
 
-  .. figure:: ../../_assets/user-guide/machine-learning/generative-ai/chatbot/chat-tab-configuration.png
-     :alt: create-new-chat-session
-     :width: 65%
+#. Open your project and click **Chat** in the menu on the left.
+#. Click **Create Chat** and choose **Create Chat Assistant**. In a project without any chats, click **Create from Scratch**.
+#. Under **Chatbot core**, type a **Name** and choose a **Gen AI connection**. The **Description** is optional.
+#. Under **Data source**, choose **Unstructured** for documents or **Structured** for a database, and fill in the fields described below.
+#. Under **Prompts**, add instructions and ready-made questions if you want them.
+#. Click **Create assistant**.
 
-* Now, navigate to **Administration -> User Management -> Role Tab** and click on **ADMIN** from the roles list, as shown below:
+.. figure:: ../../_assets/user-guide/machine-learning/generative-ai/chatbot/create-assistant-form.png
+   :alt: Form for a new chat assistant with the name, the Gen AI connection, the data source and the privileges
+   :width: 100%
 
-  .. figure:: ../../_assets/user-guide/machine-learning/generative-ai/chatbot/role-list.png
-     :alt: create-new-chat-session
-     :width: 65%
+**Fields for unstructured data**
 
+.. list-table::
+   :header-rows: 1
+   :widths: 25 75
 
+   * - Field
+     - What to enter
+   * - Vector DB
+     - The connection to the vector database that stores your documents.
+   * - Index, Namespace
+     - The place in the vector database where the documents are kept.
+   * - Chunk size, Overlap
+     - How the documents are split. Smaller chunks give more precise answers. The overlap keeps the text between two chunks connected.
+   * - Save to database
+     - Lets users add files to a topic. The files are stored in the vector database.
+   * - Start chat with file
+     - Shows a **+** button in the question box, so users can add a file and ask about it.
 
-* In Admin roles, you need to **enable** these two permissions: **chatbot.view** and **chatbot.modify**, as shown below.
+Without a vector database or a file, the assistant answers only from the model and your system prompt.
 
-  .. figure:: ../../_assets/user-guide/machine-learning/generative-ai/chatbot/config2.png
-     :alt: create-new-chat-session
-     :width: 65%
+**Fields for structured data**
 
+.. list-table::
+   :header-rows: 1
+   :widths: 25 75
 
+   * - Field
+     - What to enter
+   * - Database connection
+     - The connection to your database. A connection that can only read is the safest choice.
+   * - Database name
+     - The database to use.
+   * - Table names
+     - The tables the assistant may use, separated by commas.
+   * - Output SQL
+     - Shows the SQL query with each answer.
 
-**Step 2 :  Creating Chat Assistant** 
-++++++++++++++++++++++++++++++++++++++++++
-* Go to **Projects -> PROJECT-Chatbot -> Chat Tab**.
-* Click on **Create Chat Assistant** button located in the right corner, as shown below.
+**Prompts**
 
-  .. figure:: ../../_assets/user-guide/machine-learning/generative-ai/chatbot/create-chat-assistant1.png
-     :alt: create-new-chat-session
-     :width: 65%
+- **System prompt:** instructions for the assistant, for example the tone, the limits and the length of its answers.
+- **Predefined prompts:** up to five questions that users can click instead of typing. Click **+ Add prompt** to add one.
 
-* Now, you can quickly create a chatbot assistant depending on your data type (unstructured or structured). Select the appropriate configuration details in the required fields as follows and click on **Create** button.
+Step 3: Add Documents
+---------------------
 
-  .. figure:: ../../_assets/user-guide/machine-learning/generative-ai/chatbot/create-chat-assistant.png
-     :alt: create-new-chat-session
-     :width: 65%
+This step is only for assistants with a vector database.
 
-  
+#. In the chat list, click the **Edit Chat** icon (pencil) on the card of the assistant.
+#. Under **Source documents**, click **Browse File System** and choose the folder with your documents.
+#. Click **Add Files**. The documents are stored in the vector database, and the assistant can use them for its answers.
 
-**For Unstructured Data**
+The other icons on the card let you view, export or delete the assistant. **Import** above the list adds an assistant from an exported file.
 
-Unstructured data includes content that lacks a predefined format, such as text files, PDFs, or images. If you want the chatbot to process documents, analyze text-based data, or provide insights from unorganized content, this is the ideal configuration.
+.. figure:: ../../_assets/user-guide/machine-learning/generative-ai/chatbot/chat-list.png
+   :alt: Chat list with one assistant and the icons to view, edit, export and delete it
+   :width: 100%
 
-As an example, the details are filled like below:
+Step 4: Ask a Question
+----------------------
 
- .. figure:: ../../_assets/user-guide/machine-learning/generative-ai/chatbot/unstructured-chatbot-details.png
-     :alt: create-new-chat-session
-     :width: 65%
+#. Click the card of the assistant to open the chat.
+#. To group your chats, click **+** next to **Topics**, type a **Topic Name** and click **Create**. If you skip this, your chats go into a topic named **Default**.
+#. Click one of the ready-made questions or type your own.
 
-  
+   .. figure:: ../../_assets/user-guide/machine-learning/generative-ai/chatbot/chat-start.png
+      :alt: Chat page with the topic Paid leave, two ready-made questions and the question box
+      :width: 100%
 
- **Chatbot Core**
+#. Press **Enter** or click the send button. Use **Shift** and **Enter** for a new line.
 
- * **NAME:** Enter the name of the chatbot.
- * **DESCRIPTION:** Provide a description of the chatbot.
- * **GEN AI CONNECTION:** Select the required connection from the list, which includes Open AI, Gemini, Bedrock, etc.
+The answer appears below the question. Click **Copy** to copy it. An answer from documents ends with the files and pages it came from.
 
- **Data Source Configuration**
+.. figure:: ../../_assets/user-guide/machine-learning/generative-ai/chatbot/chat-answer.png
+   :alt: Answer to a question about paid leave, with the question listed under its topic on the left
+   :width: 100%
 
- * **VECTOR DB:** Select the VectorDB connection from the list like pinecone, milvus etc.
- * **VECTOR DB INDEX:** Enter the VectorDB index name where the embedding should be done.
- * **VECTOR DB INDEX NAMESPACE:** Enter the VectorDB index namespace where the embedding should be done.
+Step 5: Manage Topics and Chats
+-------------------------------
 
- 
- **Privileges**
+Each question that starts a new chat is listed under its topic. Click it to read the questions and answers again. You only see the topics you created yourself.
 
- * **SAVE TO DATABASE:** Enabling this option will allow the chatbot to upload files to the VectorDB in the selected chatbot topic.
- * **START CHAT WITH FILE:** Enabling this option will allow the chatbot to chat with selected files in the chatbot thread.
+- To rename or delete a topic, point at it, click **...** and choose **Rename** or **Delete**.
+- To delete one chat, click **...** next to it and choose **Delete**.
 
- **Predefined Custom Prompt(s)**
+.. warning::
 
- Leave this area blank or add prompt templates that you can pick while interacting for ready-made question types or commands.
-
- **Add System Prompt (Optional)**
-
- You can define the assistant's behavior, tone, boundaries, and response style to constrain it to factual, keyword-based replies from defined data.
-
- 
- .. note:: Here **selected file** refers to a file that you choose to upload or attach in the chat. For example, if you upload a PDF, spreadsheet, or text file, that becomes the "selected file". Enabling the "START CHAT WITH FILE" option allows the chatbot to read, analyze, and respond based on the contents of the selected file. A **thread** is a conversation session within the chat. So, if you start a new chat, it creates a new thread and if you continue chatting without starting fresh, you’re staying in the same thread.
-
-
-  
-
-
-  
-  
- 
-
-
-**For Structured Data**
-
-Structured data is organized and stored in relational databases, making it ideal for querying specific records, performing analytics, or extracting information from well-defined tables. If you want the chatbot to interact with data stored in structured formats like SQL databases, choose this option.
-
-As an example, the details are filled like below:
-
-  .. figure:: ../../_assets/user-guide/machine-learning/generative-ai/chatbot/structured-chatbot-details.png
-      :alt: create-new-chat-session
-      :width: 65%
-
-
- * **NAME:** Enter the name of the chatbot.
- * **DESCRIPTION:** Provide a description of the chatbot.
- * **GEN AI CONNECTION:** Select the required connection from the list, which includes Open AI, Gemini, Bedrock, etc.
- * **DATABASE CONNECTION:** Select the required connection from the dropdown list.
- * **Predefined Custom Prompt(s):** Add prompt templates that you can pick while interacting for ready-made question types or commands. It is optional.
- * **Add System Prompt:** Define the assistant's behavior, tone, boundaries, and response style to constrain it to factual, keyword-based replies from defined data by adding specified system prompts. It is optional.
-
-
-
-
-* Once chatbots (chat assistants) are created, they will be **visible inside each project within the chat tab** in the format shown below. From here, you can view, edit, import or delete chat of the created chatbots.
- 
-  .. figure:: ../../_assets/user-guide/machine-learning/generative-ai/chatbot/chatbot-lists.png
-     :alt: create-new-chat-session
-     :width: 65%
-
-* Once the chatbot is created, click on **Edit Chat** icon on the specific chatbot from the chatbot list page, as shown below. You will get an **option to add files and their embeddings** to the VectorDB. These embeddings will be used to retrieve query responses from the VectorDB.
-
-  .. figure:: ../../_assets/user-guide/machine-learning/generative-ai/chatbot/editchat-icon.png
-     :alt: create-new-chat-session
-     :width: 65%
- 
-  .. figure:: ../../_assets/user-guide/machine-learning/generative-ai/chatbot/edit-chat.png
-     :alt: create-new-chat-session
-     :width: 65%
-
-
-
-
-
-
-**Step 3 : Managing Chatbot Assistant Page**
-+++++++++++++++++++++++++++++++++++++++++++++
-
-* Click on a **specific chatbot** from the chat list, as shown below:
-
-  .. figure:: ../../_assets/user-guide/machine-learning/generative-ai/chatbot/chatbot-lists.png
-     :alt: create-new-chat-session
-     :width: 65%
-
-
-
-  You will be directed to the **Chat Assistant page** as shown below, where you can submit **queries** and receive **responses**.
-
-  Without Predefined prompts:
-
-  .. figure:: ../../_assets/user-guide/machine-learning/generative-ai/chatbot/chat-assistant-page.png
-     :alt: create-new-chat-session
-     :width: 65%
-
-  With Predefined prompts:
-
-  .. figure:: ../../_assets/user-guide/machine-learning/generative-ai/chatbot/chat-assistant-page-with-prompts.png
-     :alt: create-new-chat-session
-     :width: 65%
-
-
-**Step 4 : Creating and Managing Topics**
-+++++++++++++++++++++++++++++++++++++++++++
-
-* Enter a **topic name** to create a topic for the selected chatbot, as shown below. This topic will only be visible to logged-in users.
- 
-  .. figure:: ../../_assets/user-guide/machine-learning/generative-ai/chatbot/create-topic.png
-     :alt: create-new-chat-session
-     :width: 65%
-
-  
-  .. note:: If no topic is selected or created, and the user attempts to submit a query, a **default topic** will automatically be created. All related threads will be visible under this default topic.
-
-
-
-* All the **threads for a particular topic** will be displayed, as shown below. By clicking on a **thread**, you can view all related queries and their responses. 
-
-  .. figure:: ../../_assets/user-guide/machine-learning/generative-ai/chatbot/chatbot-query.png
-     :alt: create-new-chat-session
-     :width: 65%
-
-* You can **rename** or **delete** a specific topic by clicking on the **horizontal ellipsis (...)** icon, as shown below. 
-
-  .. figure:: ../../_assets/user-guide/machine-learning/generative-ai/chatbot/rename-delete.png
-     :alt: create-new-chat-session
-     :width: 65%
-
-* You can **delete** a specific thread within a selected topic as shown below, which will also remove all its associated threads and thread items.
-
-  .. figure:: ../../_assets/user-guide/machine-learning/generative-ai/chatbot/delete-thread.png
-     :alt: create-new-chat-session
-     :width: 65%
+   Deleting a topic also deletes all chats in it.

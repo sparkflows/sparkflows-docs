@@ -38,22 +38,34 @@ You can skip this step if you don't need a title.
 
 #. On the **Display** tab, type ``h3`` in **HTML Tag**.
 
-#. Click the icon on the right of **Content**. Open the **HTML Source** tab, type
-   the title, for example ``Profit by product``, and click **Save**.
-
-#. Click **Save** again to close the settings.
-
    .. figure:: ../../../_assets/web-app/run-stage/html-fields.png
       :alt: The settings of the HTML Element with the tag h3 and the icon on the right of Content
       :width: 100%
+
+#. Click the icon on the right of **Content**. Open the **HTML Source** tab, type
+   the title, for example ``Profit by product``, and click **Save**.
+
+   .. figure:: ../../../_assets/web-app/run-stage/title-editor.png
+      :alt: The Edit Content window on the HTML Source tab with the title Profit by product
+      :width: 100%
+
+#. Click **Save** again to close the settings.
 
 Step 3: Add the buttons
 -----------------------
 
 #. Drag **Columns** below the title and click **Save**.
 
+   .. figure:: ../../../_assets/web-app/stage-upload/columns.png
+      :alt: The settings of Columns with two rows, each with the size md and the width 6
+      :width: 100%
+
 #. Drag **Back Button** into the left column. It is under **Templates**. Click
    **Save**.
+
+   .. figure:: ../../../_assets/web-app/stage-parameters/back-button.png
+      :alt: The settings of the Back button with the action Event and the button event back
+      :width: 100%
 
 #. Drag **Button** into the right column. On the **Display** tab, fill in:
 

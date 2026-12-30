@@ -1,175 +1,93 @@
 Running Analytical App
-==========
+======================
 
-Once the Analytical App has been created, they can be executed.
+When you run an app, you go through its stages one by one. This page uses an app
+with three stages: upload a file, choose filters, and see the results.
 
-This document explains in detail the steps required to execute Analytical App.
+Step 1: Open the app
+--------------------
 
-Step 1 : Open Applications Page
-----------
+#. Open the project and click **Applications** in the left menu.
 
-#. Open the Project where the Analytical App is located.
-#. Click the **Applications** to open the Applications Page.
+#. On the app's card, click **Run**, the green play icon.
 
-    .. figure:: ../../_assets/web-app/run-app/app-page.png
-       :alt: web-app
-       :width: 65%
+   .. figure:: ../../_assets/web-app/run-app/play-run-option.png
+      :alt: The card of Sales-Analysis-App. The green play icon is the second icon at the bottom left
+      :width: 60%
 
-Step 2 : Start the Application Execution
-----------
+Step 2: Upload your file
+------------------------
 
-#. Click the **Run App** button located on the application card.
+#. Drop your file on the **Upload** field, or click **browse** and choose it.
 
-     .. figure:: ../../_assets/web-app/run-app/play-run-option.png
-        :alt: web-app
-        :width: 65%
-   
-Step 3 : Go Through Various Stages
--------------
+#. In **Destination Path**, type the folder on the server where the file should
+   go, for example ``/data/sales``.
 
-Clicking on the Run App button would take you to the various stages of the Application. Below are the examples of various stages.
+   .. figure:: ../../_assets/web-app/run-app/upload-file.png
+      :alt: The Upload Data stage with the file sales.csv and the destination path /data/sales
+      :width: 100%
 
-**Upload Stage**
-+++++
+#. Click **Upload** and wait for the message that the file was uploaded.
 
-In this Stage, you need to upload files. To upload :
+#. Click **Next**.
 
-#. Click **browse** and choose the file you want to upload to Databricks.
+Step 3: Choose the values
+-------------------------
 
-   Alternatively, you can simply drag and drop the file here.
+#. Choose the values you want, for example two regions and a sales channel.
 
-   **Note :** Maximum file size allowed to upload is 1GB. 
+   .. figure:: ../../_assets/web-app/run-app/parameter-stage.png
+      :alt: The Choose Filters stage with the regions Asia and Europe ticked and the sales channel Online
+      :width: 100%
 
-      .. figure:: ../../_assets/web-app/run-app/run-stages.png
-         :alt: web-app
-         :width: 65%
+#. Click **Next**. Your values are kept when you go to another stage. To change
+   them, click **Back**.
 
-#. Enter the **destination path** in the Destination Path Column.
+Step 4: Run and see the results
+-------------------------------
 
-   This is the location where your file will be uploaded.
+#. Click **Run**. The results show up below the buttons.
 
-      .. figure:: ../../_assets/web-app/run-app/upload-file.png
-         :alt: web-app
-         :width: 65%
+#. To try other values, click **Back**, change them, and run again.
 
-   **Note :** 
-   
-   * If the path is missing in DBFS, it creates the folder and uploads the file. 
+See earlier runs
+----------------
 
-   * If no path is specified, it stores the file in the default **FileStore** folder.
+#. On the app's card, click **View App**, the eye icon. You see a list of the
+   app's runs.
 
+#. Click the name of a run to see its results.
 
-#. Click the **Upload** button to upload the file to DBFS and see the CSV file data in tabular format. 
+   .. figure:: ../../_assets/web-app/run-app/execute-name.png
+      :alt: The details page of an app with its earlier runs on the left and its stages on the right
+      :width: 100%
 
-   **Note :** This dialog box will display the first 30 records.
+If you use Databricks
+---------------------
 
-       .. figure:: ../../_assets/web-app/run-app/file-info.png
-          :alt: web-app
-          :width: 65%
+With a Databricks connection, some things are different when you upload a file:
 
-   **Note :** If match API columns were added during the upload, this dialog box will allow users to select and map fields to the columns using the dropdown list.
+* The file goes to DBFS. If the folder does not exist, it is created. If you leave
+  **Destination Path** empty, the file goes to the **FileStore** folder.
+* The file can be up to 1 GB.
+* After the upload, a window shows the first 30 rows of the file.
 
-       .. figure:: ../../_assets/web-app/run-app/select-field.png
-          :alt: web-app
-          :width: 65%
+  .. figure:: ../../_assets/web-app/run-app/file-info.png
+     :alt: The window with the first rows of the uploaded file
+     :width: 80%
 
-   **Note :** When user selects fields but missed to map required columns then it will throw error as shown below :
+* If the app asks you to match columns, choose the matching column from each list.
 
+  .. figure:: ../../_assets/web-app/run-app/select-field.png
+     :alt: The window with a list above each column to match it
+     :width: 80%
 
-       .. figure:: ../../_assets/web-app/run-app/error-notification.png
-          :alt: web-app
-          :width: 65%
+  If you miss a column that is needed, you see an error. Choose the missing column
+  and try again.
 
-   After successful mapping of fields, it will send the selected fields in comma separated format to the notebook.
+  .. figure:: ../../_assets/web-app/run-app/error-notification.png
+     :alt: The error for a needed column that was not matched
+     :width: 80%
 
-   If field is not selected then, it will send blank data in comma separated format to the notebook.
-
-#. You can browse DBFS and check if the file got uploaded successfully. To Check :
-    
-   Place the cursor on the **DATA** tab located in the top bar menu and click **DBFS**.
-
-        .. figure:: ../../_assets/web-app/run-app/dbfs.png
-           :alt: web-app
-           :width: 65%
-
-   On the DBFS Home page, simply search for the uploaded file name, and it will appear if the upload was successful.
-
-        .. figure:: ../../_assets/web-app/run-app/search-file.png
-           :alt: web-app
-           :width: 65%
-   
-#. Click the **Next** button to move to the next stage.
-
-
-**Parameter Stage**
-+++++++
-
-#. On this stage, Select the parameters of your interest.
-
-   **Note :** Regardless of whether you click the **Back** or **Next** button, the selected value will persist, but you can modify it if necessary.
-
-        .. figure:: ../../_assets/web-app/run-app/parameter-stage.png
-           :alt: web-app
-           :width: 65%
-  
-
-#. Click the **Next** button to move to the next stage.
-
-
-**Run Stage**
-+++++
-
-#. Click the **Run** button to execute the app and view the results.
-
-        .. figure:: ../../_assets/web-app/run-app/execute.png
-           :alt: web-app
-           :width: 65%
-
-   **Note :**
-
-     * In the Run stage you will execute the Analytics App with the added parameters in the previous stages.
-
-     * You can click the **Back** button and change the value and run Analytics App again.
-
-    
-Step 4 : View Execution Results History
----------
-
-Fire enables you to view execution history of each analytical app. To view, follow the steps given below :
-
-#. Go to the **applications** page.
-#. Click on the **View App** icon located in the action column to reach the **execution history** page.
-
-        .. figure:: ../../_assets/web-app/run-app/view-execute-history.png
-           :alt: web-app
-           :width: 65%
-
-   
-#. Click on any of the **item or name** listed under **Activities History** column to view the execution result.
-
-        .. figure:: ../../_assets/web-app/run-app/execute-name.png
-           :alt: web-app
-           :width: 65%
-
-
-
-
-
-  
-
-   
-
-
-   
-
-
-
-
-
-
-
-
-
-
-
-
+* To check that the file is there, open **Data** in the top menu, click **DBFS**
+  and search for the file name.

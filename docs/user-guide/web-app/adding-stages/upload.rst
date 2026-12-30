@@ -44,6 +44,10 @@ Step 2: Make two columns
 
 #. The settings show two columns of the same width. Click **Save**.
 
+   .. figure:: ../../../_assets/web-app/stage-upload/columns.png
+      :alt: The settings of Columns with two rows, each with the size md and the width 6
+      :width: 100%
+
 Step 3: Add the field for the file
 ----------------------------------
 
@@ -61,6 +65,10 @@ Step 3: Add the field for the file
 
 #. Open the **API** tab. **Property Name** must be ``file``. The Upload button
    looks for this name.
+
+   .. figure:: ../../../_assets/web-app/stage-upload/file-property-name.png
+      :alt: The API tab of the File settings with the property name file
+      :width: 100%
 
 #. Click **Save**.
 
@@ -107,6 +115,10 @@ Step 5: Add the buttons
 
 #. Drag **Next Button** into the right column. It is under **Templates**, and
    everything is filled in already. Click **Save**.
+
+   .. figure:: ../../../_assets/web-app/stage-upload/next-button.png
+      :alt: The settings of the Next button with the action Event and the button event next
+      :width: 100%
 
 .. tip::
 

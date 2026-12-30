@@ -1,111 +1,115 @@
 Configs Support in Analytical Apps
 ==================================
 
-Step 1 : Setting-up the Application
--------------------------------
+One app can serve several groups of people. An app configuration changes the
+labels, choices and starting values of its fields. You don't have to copy the
+app or edit its pages.
 
-#. Create an analytical application and add stages to it.
-   
-   .. figure:: ../../_assets/web-app/configs-support/create-app.png
-      :alt: web-app
-      :width: 65%
+The app in this example takes the orders of stores in the US. The configuration
+**Europe stores** changes the same page for stores in Europe.
 
-   `Click here <https://docs.sparkflows.io/en/latest/user-guide/web-app/index.html>`_ to get more details on how to create Analytical Apps.
+Before you start
+----------------
 
-#. Create a stage with different components like textfield, select, button and so on.
+* **Your app has a stage with fields.** If not, :doc:`create an app
+  </user-guide/web-app/creating-anlaytics-app>` and :doc:`add a stage
+  </user-guide/web-app/adding-stages/add-stages>`.
 
-   .. figure:: ../../_assets/web-app/configs-support/create-stage.png
-      :alt: web-app
-      :width: 65%
+Step 1: Look up the property names
+----------------------------------
 
-#. Now, click on the **Add/Select configuration** icon.
+A configuration finds a field by its property name.
 
-   .. figure:: ../../_assets/web-app/configs-support/select-config-btn.png
-      :alt: web-app
-      :width: 65%
+#. In the page builder, open the settings of the field and go to the **API**
+   tab.
 
-#. After clicking on the Add/Select configuration icon, click on the **Add Config** button to add the App configuration with their properties.
-
-   .. figure:: ../../_assets/web-app/configs-support/add-config.png
-      :alt: web-app
-      :width: 65%
-
-   .. figure:: ../../_assets/web-app/configs-support/add-config1.png
-      :alt: web-app
-      :width: 65%
-   
-   **NAME:** Add a name for configuration.
-   
-   **SELECT TYPE:** Choose type (textfield, select, select boxes, button, checkbox, radio) from the dropdown.
-   
-   **PROPERTY NAME:** Add the same property name which is given to a specific component while creating a stage in an application whose configuration needs to be overridden.
+#. Write down the **Property Name**. Do this for every field you want to change.
 
    .. figure:: ../../_assets/web-app/configs-support/property-name.png
-      :alt: web-app
-      :width: 65%
-   
-   **VALUES:** Add Values which need to be overridden for a given property name of a specified component. 
-   
-   .. NOTE:: Add pipe(|) separated values for select or select boxes or radio type. Add colon(:) separated values if label and value has to be different. Ex. Red | blue | green **or** Red:1 | blue:2 | green:3 
-   
-   **LABEL:**  Add a Label which needs to be overridden for a given property name of a specified component.
-   
-   **DEFAULT VALUE:**  Add default value which needs to be overridden for a given property name of a specified component.
-   
-   .. NOTE:: Add pipe(|) separated default values for select (if Multiple Value property is checked in that specific component) or select boxes type.
+      :alt: The API tab of the Store field with the Property Name store
+      :width: 100%
 
-#. After adding the above properties, the configuration window would look like the image given below. Next, click on the **Save** button.
+Step 2: Add a configuration
+---------------------------
 
-   .. figure:: ../../_assets/web-app/configs-support/edit-config.png
-      :alt: web-app
-      :width: 65%
+#. On the app's edit page, find **Stages**. Click the gear icon on the right,
+   **Add/Select configuration**.
 
+#. Click **Add Config**.
 
-#. After saving the app configuration, it would be seen as a list in the App Config popup as shown below.
+#. Type a **Name**, for example ``Europe stores``.
 
-   .. figure:: ../../_assets/web-app/configs-support/config-list.png
-      :alt: web-app
-      :width: 65%
+#. Fill in one row for each field. The blue **+** adds a row, and the red
+   button removes one.
 
+   .. figure:: ../../_assets/web-app/configs-support/add-config1.png
+      :alt: The Add App Configuration window with six rows, one for each type of field, and the Save button
+      :width: 100%
 
-Step 2 : Actions on the App Configurations
-----------------------------------------
+#. Click **Save**.
 
-#. To select or deselect the app configuration, click on the **Star** icon.
+What to enter in a row:
+
+.. list-table::
+   :header-rows: 1
+   :widths: 25 75
+
+   * - Column
+     - What to enter
+   * - **Select Type**
+     - The type of the field: ``textfield``, ``select``, ``selectboxes``,
+       ``button``, ``checkbox`` or ``radio``.
+   * - **Property Name**
+     - The property name from step 1.
+   * - **Values**
+     - For a text field, the text it shows. For ``select``, ``selectboxes`` and
+       ``radio``, the choices with ``|`` between them, for example
+       ``Laptops | Phones``.
+   * - **Label**
+     - The new label. Leave it empty to keep the old one.
+   * - **Default Value**
+     - What is chosen when the page opens. It must be one of the choices.
+   * - **Select Stage**
+     - The stage where the field is. If you don't choose one, the row applies to
+       every stage that has a field with this property name.
+
+People can see one text while the workflow gets another. Type both with a colon,
+such as ``Spain:ES | Italy:IT``. People see Spain, and the workflow gets ``ES``.
+In **Default Value**, type the part after the colon: ``ES``.
+
+.. note::
+
+   * **select**: **Default Value** works only if **Multiple Values** is ticked on
+     the **Data** tab of the field.
+   * **selectboxes**: to tick several boxes, type them without spaces, such as
+     ``Laptops|Phones``.
+   * **checkbox**: choose **True** to tick the box. If you don't want it ticked,
+     leave **Select default value**.
+
+Step 3: Turn the configuration on
+---------------------------------
+
+#. In **App Configurations**, click the star of the configuration. A filled star
+   means that it is on.
 
    .. figure:: ../../_assets/web-app/configs-support/star-icon.png
-      :alt: web-app
-      :width: 65%
+      :alt: The App Configurations window, where the star of Europe stores is filled
+      :width: 80%
 
-#. Click on the **Edit** icon to edit the selected app configuration.
+Only one configuration can be on at a time. It applies to everyone who opens the
+app.
 
-   .. figure:: ../../_assets/web-app/configs-support/edit.png
-      :alt: web-app
-      :width: 65%
+The pencil next to the star changes the configuration. The bin deletes it.
 
-#. Click on the **Delete** icon to delete the selected app configuration.
+Step 4: Open the app
+--------------------
 
-   .. figure:: ../../_assets/web-app/configs-support/delete.png
-      :alt: web-app
-      :width: 65%
-
-Step 3 : Running the Application
---------------------------------
-
-#. If no app configuration is selected, default form will be loaded. 
-
-   .. figure:: ../../_assets/web-app/configs-support/run-1.png
-      :alt: web-app
-      :width: 65%
-
-#. If a specific app configuration is selected, form will be loaded based on the properties added in configuration.
+#. On the app's edit page, click **Run**. The page shows the values of the
+   configuration.
 
    .. figure:: ../../_assets/web-app/configs-support/run-2.png
-      :alt: web-app
-      :width: 65%
+      :alt: The Order Details page with the store Madrid, the country Spain and the button Order now
+      :width: 100%
 
-
-
-
-
-
+To go back to the values from the page builder, click the star again. In this
+example, the store is then New York and the button says **Continue**.

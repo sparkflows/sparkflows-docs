@@ -108,6 +108,10 @@ Do the same as in step 2, with two changes:
        instance.updateItems(null, true);
      }
 
+  .. figure:: ../../../_assets/web-app/cascading-dropdowns/javascript-logic-2.png
+     :alt: The JavaScript box of the third dropdown with the code that fills the list of cities
+     :width: 100%
+
 Step 4: Save and try it
 -----------------------
 

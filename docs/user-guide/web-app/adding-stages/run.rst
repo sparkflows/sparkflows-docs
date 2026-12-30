@@ -1,176 +1,101 @@
 Run Stage
-=======
+=========
 
-The run stage is a critical component of Analytical App, allowing you to execute your workflows or notebook with all the necessary parameters seamlessly. 
+On a Run stage, people start the workflow and read the result. The result shows
+up below the buttons.
 
-This document provides a step-by-step guide on how to add a title to a page, create a column component for the back and run buttons, customize their events and appearance, and save the components for the run stage.
+On this page you build the stage below. It has a title and the buttons **Back**
+and **Run**.
 
+.. figure:: ../../../_assets/web-app/run-stage/run-stage.png
+   :alt: The finished stage in the page builder: the title Profit by product, and the buttons Back and Run
+   :width: 100%
 
-Below are the steps required to add a Run Stage.
+Before you start
+----------------
 
-Step 1 : Add Run Stage
--------
+* **Your app has a Run stage.** If not, :doc:`add one
+  </user-guide/web-app/adding-stages/add-stages>`.
 
-#. Go to Edit Analytics App Page.
-#. Click the **Plus Icon** to add the stage.
+Step 1: Open the page builder
+-----------------------------
 
-   .. figure:: ../../../_assets/web-app/run-stage/add-stage.png
-      :alt: web-app
-      :width: 65%
-    
-#. In the **Add Stage dialog box**:
-    
-   Select the **stage type** as **Run** from the drop-down list.
-   
-   Enter the desired **name**.
-   
-   .. figure:: ../../../_assets/web-app/run-stage/stage-type.png
-      :alt: web-app
-      :width: 50% 
+#. Open the project and click **Applications** in the left menu. On the app's
+   card, click the three dots, then **Edit**.
 
-   Click **Add** to add the stage.
-
-   .. figure:: ../../../_assets/web-app/run-stage/save-stage.png
-      :alt: web-app
-      :width: 65% 
-
-
-Step 2 : Go to Edit Stage Page
----------
-
-#. Click the **pencil icon** located next to stage name.
+#. On the Run stage, click **Edit**. On this stage it is the fourth icon.
 
    .. figure:: ../../../_assets/web-app/run-stage/edit-stage.png
-      :alt: web-app
-      :width: 65% 
+      :alt: The card of the Results stage with its row of icons, where the fourth one is Edit
+      :width: 45%
 
-Step 3 : Add HTML Element
-------------
+Step 2: Add a title
+-------------------
 
-HTML Element is needed to add **title** on the page. 
+You can skip this step if you don't need a title.
 
-**Note:** You can choose to skip adding title as it is not mandatory.
+#. Drag **HTML Element** onto the page.
 
-To add the element :
+#. On the **Display** tab, type ``h3`` in **HTML Tag**.
 
-#. Expand **General** tab on the Edit Stage Page.
-#. Drag and drop the **HTML Element** on the RHS.
+#. Click the icon on the right of **Content**. Open the **HTML Source** tab, type
+   the title, for example ``Profit by product``, and click **Save**.
 
-   .. figure:: ../../../_assets/web-app/run-stage/drag-html.png
-      :alt: web-app
-      :width: 65% 
+#. Click **Save** again to close the settings.
 
-#. Enter the required fields on the HTML component window as below :
-
-   Set the **HTML TAG** to **h3**. 
-   
-   Set the **CSS CLASS** to **page-ltitle mb3**.
-
-   Enter the **title text** in **CONTENT** field e.g. Execute & Result.
-
-   
    .. figure:: ../../../_assets/web-app/run-stage/html-fields.png
-      :alt: web-app
-      :width: 65% 
+      :alt: The settings of the HTML Element with the tag h3 and the icon on the right of Content
+      :width: 100%
 
-#. Click **Save** to save the HTML component settings.
+Step 3: Add the buttons
+-----------------------
 
-   .. figure:: ../../../_assets/web-app/run-stage/save-html.png
-      :alt: web-app
-      :width: 65% 
+#. Drag **Columns** below the title and click **Save**.
 
+#. Drag **Back Button** into the left column. It is under **Templates**. Click
+   **Save**.
 
+#. Drag **Button** into the right column. On the **Display** tab, fill in:
 
-Step 4 : Add Column Component
-------------
-
-#. Expand **Layout** tab on the Edit Stage page.
-#. Drag and Drop the **Columns** component at the bottom.
-
-   .. figure:: ../../../_assets/web-app/run-stage/drag-column.png
-      :alt: web-app
-      :width: 65% 
-
-#. Click **Save** on the Columns Component window to save the settings.
-  
-   .. figure:: ../../../_assets/web-app/run-stage/save-column.png
-      :alt: web-app
-      :width: 65% 
-
-
-Step 5 : Add Back Button Component
-----------
-
-The Back button component is essential for navigating to the previous stage and executing actions based on the event.
-
-To add the component :
-
-#. Expand the **General** tab on the Edit Stage Page.
-#. Drag and drop the **Button** component in the left column created in step 4.
-
-   .. figure:: ../../../_assets/web-app/run-stage/drag-back-button.png
-      :alt: web-app
-      :width: 65% 
-
-#. On the Button Component window, set the required fields as below :
-
-   Enter the **label** name as **Back**. 
-   
-   Set the **action** to **Event**.
-  
-   Enter the **button event** as **back**.
-
-   .. figure:: ../../../_assets/web-app/run-stage/back-component.png
-      :alt: web-app
-      :width: 65% 
-
-#. Click **Save** to save the component settings.
-
-   .. figure:: ../../../_assets/web-app/run-stage/save-back.png
-      :alt: web-app
-      :width: 65% 
-
-Step 6 : Add Run Button Component
-----------
-
-The Run button is necessary for advancing to the next stage and performing actions based on the event.
-
-To add the component :
-
-#. Expand the **General** tab on the Edit Stage Page.
-#. Drag and drop the **Button** component in the right column created in step 4.
-
-   .. figure:: ../../../_assets/web-app/run-stage/drag-run-button.png
-      :alt: web-app
-      :width: 65% 
-
-#. On the Button Component window, set the required fields as below :
-
-   Enter the **label** name as **Run**. 
-   
-   Set the **action** to **Event**.
-  
-   Enter the **button event** as **execute**.
-   
-   Enter the **Custom CSS Class** as **float-right** to display it on the RHS.
+   * **Label**: ``Run``
+   * **Action**: choose **Event**. The box **Button Event** appears.
+   * **Button Event**: ``execute``. This starts the workflow.
 
    .. figure:: ../../../_assets/web-app/run-stage/run-component.png
-      :alt: web-app
-      :width: 65% 
+      :alt: The settings of the button with the label Run, the action Event and the button event execute
+      :width: 100%
 
-   .. figure:: ../../../_assets/web-app/run-stage/run-css.png
-      :alt: web-app
-      :width: 65% 
+#. Click **Save**.
 
-#. Click **Save** to save the component settings.
+Step 4: Save the stage
+----------------------
 
-   .. figure:: ../../../_assets/web-app/run-stage/save-run.png
-      :alt: web-app
-      :width: 65% 
+#. Click **Done** at the top right. This saves the page and takes you back to the
+   app.
 
-Step 7 : Save the Stage 
-----------
+#. To try the app, click **Run**. See
+   :doc:`/user-guide/web-app/running-analytics-app`.
 
-#. Click **Save** on the Edit Stage Page to save the stage settings.
+Run something else on this stage
+--------------------------------
 
-   
+The Run button starts the workflow that you chose for the app. There are two ways
+to run another one:
+
+* **For the whole stage:** on the stage's card, click **Change Workflow**, the
+  first icon, and choose the workflow.
+* **For one button:** open the button's settings and go to the **API** tab. Under
+  **Custom Properties**, add one of these keys:
+
+  .. list-table::
+     :header-rows: 1
+     :widths: 30 70
+
+     * - Key
+       - Value
+     * - ``wfId``
+       - The ID of a workflow
+     * - ``pipelineId``
+       - The ID of a pipeline
+     * - ``agentId``
+       - The ID of an agent

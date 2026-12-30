@@ -28,6 +28,10 @@ Step 1: Add the field for the file
 
 #. On the **File** tab, set **Storage** to **Base64**.
 
+   .. figure:: ../../../_assets/web-app/MultipleFileUpload/file-storage.png
+      :alt: The File tab of the Sales file field with Storage set to Base64
+      :width: 100%
+
 #. On the **API** tab, type ``file1`` in **Property Name**. Start all these names
    with ``file``.
 
@@ -44,6 +48,10 @@ Step 2: Add the field for the folder
 
 #. On the **Display** tab, type ``Destination Path`` in **Label**. Don't use
    another label. The Upload button finds the field by it.
+
+   .. figure:: ../../../_assets/web-app/MultipleFileUpload/text-label.png
+      :alt: The Display tab of the text field with Destination Path in Label
+      :width: 100%
 
 #. On the **API** tab, type ``destinationPath1`` in **Property Name**.
 
@@ -71,6 +79,10 @@ Step 3: Add the Upload button
 
 #. On the **API** tab, add the same custom property as in step 2: ``for`` with
    the value ``file1``.
+
+   .. figure:: ../../../_assets/web-app/MultipleFileUpload/button-custom.png
+      :alt: The API tab of the Upload button with the custom property for and the value file1
+      :width: 100%
 
 #. Click **Save**.
 
@@ -114,7 +126,29 @@ name as the folder field. Type it in **Path** of the node that reads the file:
 Let people match the columns
 ----------------------------
 
-With Databricks, people can also match the columns of each file. Add a hidden
-**Select Boxes** field with the label ``Columns``, as described in
-:doc:`/user-guide/web-app/adding-stages/upload`. Give it the custom property
-``for`` too, with the name of its file field, for example ``file1``.
+With Databricks, people can also match the columns of each file. After the
+upload, they choose which column is which. :doc:`/user-guide/web-app/adding-stages/upload`
+tells you more about it. Add one field for each file:
+
+#. Drag **Select Boxes** below the Upload button. On the **Display** tab, type
+   ``Columns`` in **Label** and tick **Hidden**.
+
+   .. figure:: ../../../_assets/web-app/MultipleFileUpload/selectbox-hidden.png
+      :alt: The lower part of the Display tab, where Hidden is ticked
+      :width: 60%
+
+#. On the **Data** tab, add one row for each column that you need. Under
+   **Default Value**, tick the columns that people must match.
+
+   .. figure:: ../../../_assets/web-app/MultipleFileUpload/selectbox-data.png
+      :alt: The Data tab with the values Region, Product and Profit, where Product and Profit are ticked under Default Value
+      :width: 100%
+
+#. On the **API** tab, add the custom property ``for`` with the name of the file
+   field, for example ``file1``.
+
+   .. figure:: ../../../_assets/web-app/MultipleFileUpload/selectbox-custom.png
+      :alt: The API tab of the Columns field with the custom property for and the value file1
+      :width: 100%
+
+#. Click **Save**.

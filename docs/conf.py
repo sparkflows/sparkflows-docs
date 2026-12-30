@@ -284,7 +284,7 @@ html_theme_options = {
         {'title': 'Administration', 'doc': 'administration/index', 'icon': 'gear', 'sections': ['security-governance/index']},
         {'title': 'Deployment', 'doc': 'installation/index', 'icon': 'cloud'},
         {'title': 'API Reference', 'doc': 'developer-reference/index', 'icon': 'code'},
-        {'title': "What's New", 'doc': 'release-notes/index', 'icon': 'megaphone'},
+        {'title': 'Releases', 'doc': 'release-notes/index', 'icon': 'megaphone'},
     ],
     'section_icons': {
         'getting-started/index': 'rocket',

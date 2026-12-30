@@ -278,6 +278,7 @@ html_theme_options = {
         {'title': 'Home', 'doc': 'index', 'icon': 'home', 'default': True},
         {'title': 'Agents', 'doc': 'agentic-ai-guide/index', 'icon': 'dependabot'},
         {'title': 'Applications', 'doc': 'ai-applications/index', 'icon': 'browser'},
+        {'title': 'ML & MLOps', 'doc': 'machine-learning/index', 'icon': 'cpu'},
         {'title': 'Tutorials', 'doc': 'tutorials/index', 'icon': 'mortar-board'},
         {'title': 'Integrations', 'doc': 'tools-integrations/index', 'icon': 'plug', 'sections': ['installation/index']},
         {'title': 'API Reference', 'doc': 'developer-reference/index', 'icon': 'code'},

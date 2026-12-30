@@ -161,9 +161,7 @@ def _views(tabs: list[dict], sections: list[dict], pagename: str, homes: list[st
         # Eyebrow above the page title: the section, or the header tab for a section's own page.
         eyebrow = titles.get(home, "")
         if home == pagename:
-            eyebrow = tabs[tab]["title"] if tab is not None else ""
-            if eyebrow in titles[home]:
-                eyebrow = ""
+            eyebrow = tabs[tab]["title"] if tab is not None and tabs[tab]["doc"] != home else ""
         views.append(
             {
                 "tab": tab,

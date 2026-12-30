@@ -1,113 +1,70 @@
 Overview
-=========
+========
 
-Sparkflows Chat Assistant offers a powerful platform that enables organizations or business users to create, customize, and manage chatbots with ease. By combining structured and unstructured data handling, smart file indexing, and AI-driven responses, Sparkflows Chat Assistant delivers precise and insightful conversations for a variety of use cases.
+A Sparkflows chat assistant answers questions in everyday language. You build it in a project, choose the AI model it runs on, and tell it where to look for answers: in your documents or in your database. No code is needed.
+
+To build one, see :doc:`/user-guide/chatbot/chat-assistant-features`.
+
+What You Can Build
+------------------
+
+.. list-table::
+   :header-rows: 1
+   :widths: 25 75
+
+   * - Type
+     - What it does
+   * - Unstructured
+     - Answers questions about documents, such as policies, manuals and reports. The documents are stored in a vector database, which finds the parts that fit the question.
+   * - Structured
+     - Answers questions about the tables of a database. It turns the question into SQL, runs it and shows the result as text, a table or a graph. It works with MySQL, PostgreSQL and other databases that you reach through JDBC.
+   * - Agentic
+     - Sends the questions to an agent you built in Sparkflows, which can also use tools to carry out tasks. See :doc:`/agentic-ai-guide/quick-start/agent-chatbot`.
+
+Sample Answers
+--------------
+
+**From a database**
+
+The user asks for the total sales by category and quarter. The assistant answers with a table, a graph and a short summary.
+
+.. figure:: ../../_assets/user-guide/machine-learning/generative-ai/chatbot/structured-chat2.png
+   :alt: Answer from a database with a sales table, a bar chart and three findings
+   :width: 100%
+
+**From documents**
+
+The user asks about the vacation policy. The answer ends with the file and the pages it came from.
+
+.. figure:: ../../_assets/user-guide/machine-learning/generative-ai/chatbot/unstructured-chat.png
+   :alt: Answer about a vacation policy with the file name and page numbers below it
+   :width: 100%
 
 Key Features
--------------
+------------
 
-**1. Effortless Chat Assistant Creation**
+* **Your choice of model:** use a Gen AI connection to OpenAI, Azure OpenAI or Amazon Bedrock.
+* **Topics:** users group their chats by topic. Each user sees only their own topics.
+* **Files in the chat:** you can let users add files and ask about them.
+* **Ready-made prompts:** you can offer up to five questions that users pick with one click.
+* **System prompt:** you set the tone, the limits and the style of the answers.
 
- 
- With Sparkflows Chat Assistant, users can quickly build powerful chatbots by providing essential details such as:
+Where It Helps
+--------------
 
+* **Financial services:** questions about credit analysis, loan rules and compliance documents.
+* **Healthcare:** questions about medical documents, hospital procedures and patient guides.
+* **IT support:** troubleshooting steps and answers from technical documents.
+* **Legal:** finding the right passage in long legal documents.
 
-  * Chatbot Name : Customize the assistant’s identity to align with your brand.
-  * Description : Define the chatbot’s purpose and functionality to enhance user engagement.
-  * Gen AI Integration : Seamlessly connect with leading AI models like OpenAI, Gemini, Bedrock, etc for intelligent responses.
-  * Vector Database Integration : Enable efficient storage and retrieval of indexed documents to ensure accurate and contextual replies.
-  * File Upload Enablement : Allow users to upload relevant documents for seamless information indexing and retrieval.
-  * Data Sources : Enhance responses by opting structured data for fast precise answers or unstructured data for flexible conversations. 
+Why Use Your Own Assistant
+--------------------------
 
+* **Better answers:** the assistant works from your own documents and data, so it guesses less than a general chatbot.
+* **Current information:** a structured assistant reads the database each time someone asks a question.
+* **Control over your data:** Sparkflows can run on your own servers, which helps you meet rules such as GDPR and HIPAA. The questions and the data needed for an answer go to the AI model you connect, so choose one your company allows.
+* **Control over cost:** you choose the model for each assistant.
 
-**2. Topic-Based Enhanced Query Handling with Smart Indexing**
+.. note::
 
- Sparkflows Chat Assistant enhances query handling by allowing users to define **distinct topics**, keeping conversations organized and relevant. It also leverages **smart file indexing** using vector databases (e.g., Pinecone) to enable efficient information retrieval, ensuring precise responses ideal for industries managing extensive documentation like finance, healthcare, IT support, etc.
-
-**3. Industry-Specific Use Cases**
-
- Empower business users with tailored insights and automation across various industries including below and many more.
-
-  * Financial Services : Deliver insights on credit analysis, loan eligibility, and compliance documentation.
-  * Healthcare : Provide immediate responses for medical document queries, hospital procedures, and patient guides.
-  * IT Support : Assist users with troubleshooting steps and technical documentation retrieval.
-  * Legal Assistance : Simplify navigation through complex legal documents by extracting relevant information on demand.
-
-.. note:: **Structured data chatbots** can excel at  generating **visual insights like tables, graphs and charts** for data-driven responses & interpreting trends, summarizing data, and providing actionable insights by adopting a data analyst mindset. A Structured data chatbot enables interaction with databases like Oracle, MySQL, PostgreSQL, Snowflake, Salesforce, etc. using natural language to simplify complex queries. 
-
-
-
-Why Use Our Chat Assistant?
----------
-
-  * AI-Powered Precision : Generate intelligent responses backed by real-time document retrieval.
-  * User-Friendly Interface : Easily create, customize, and manage chat assistants with minimal effort.
-  * Scalability : Effortlessly support multiple topics and large datasets without performance issues.
-  * Security & Privacy : Ensure all uploaded files remain secure and accessible only within designated topics.
-
- With our Chat Assistant, organizations can transform information retrieval, improve response accuracy, and elevate customer experiences through AI-driven conversational solutions.
-
-Sample Interactions with Our Chat Assistant
-----------
-
- **Chat on Structured Data**
-
- .. figure:: ../../_assets/user-guide/machine-learning/generative-ai/chatbot/Structured-chatbot.jpeg
-     :alt: create-new-chat-session
-     :width: 65%
-
- .. figure:: ../../_assets/user-guide/machine-learning/generative-ai/chatbot/structured-chat2.png
-     :alt: create-new-chat-session
-     :width: 65%
-
- **Chat on Unstructured Data**
-
-
- .. figure:: ../../_assets/user-guide/machine-learning/generative-ai/chatbot/chatbot-query1.PNG
-     :alt: create-new-chat-session
-     :width: 65%
-
-
- .. figure:: ../../_assets/user-guide/machine-learning/generative-ai/chatbot/unstructured-chat.png
-     :alt: create-new-chat-session
-     :width: 65%
-
-
-
-Need for Customized Chatbots
-----------
-
-Customized chatbots provide smarter, more accurate, and secure solutions tailored to business needs. Here’s why they are essential:
-
-* **Privacy and Security Compliance**
-  
-  Designed for secure deployment, these chatbots protect sensitive information and meet regulatory requirements like GDPR and HIPAA.
-
-
-* **Enhanced Accuracy and Reduced Hallucinations**
-  
-  By grounding responses in verified data, customized chatbots minimize errors and prevent the generation of false or misleading information.
-  
-* **Dynamic Knowledge Access**
-  
-  These chatbots retrieve information from evolving knowledge bases, ensuring responses are always relevant and up-to-date.
-
-* **Real-Time Data Integration**
-  
-  They leverage live or frequently updated data sources, providing responses that reflect the most current information.
-  
-* **Specialized Content and Context**
-  
-  Custom training enables chatbots to handle industry-specific queries and provide insights tailored to unique business needs.
-  
-* **Task Automation Capabilities**
-  
-  Beyond answering questions, they can perform tasks such as processing transactions, troubleshooting, and guiding workflows.
-  
-* **Optimized Performance and Cost**
-
-  Businesses can tailor chatbots for efficiency, ensuring fast performance while keeping costs under control.
-  
-* **Secure Deployment on Private Infrastructure**
-  
-  Hosting chatbots on private infrastructure ensures full control over data and operations, making them ideal for sensitive industries.
+   AI answers can be wrong. Check important answers against the source.

@@ -1,155 +1,154 @@
 Multiple File Upload in Analytical App
-====================================
+======================================
 
-Sparkflows enables you to upload multiple files in Analytical App. 
+Sometimes people have to upload more than one file on the same page, for example
+a file with sales and a file with customers. Give each file its own group of
+three parts: a field for the file, a field for the folder and an **Upload**
+button.
 
-This document explains in detail the steps required to enable multiple file upload in Analytical Apps.
+The property name of the file field ties the three parts together. In this
+example the names are ``file1`` and ``file2``.
 
-Step 1 : Add File Component
------------
+.. figure:: ../../../_assets/web-app/MultipleFileUpload/upload-files.png
+   :alt: The finished stage in the page builder with two groups, Sales file and Customers file, each with a Destination Path and an Upload button
+   :width: 100%
 
-To add a file component to choose files to upload to databricks : 
+Before you start
+----------------
 
-#. Go to **Edit Stage** Page.
-#. Expand the **General** tab.
-#. Drag and drop the **File** component on the RHS.
-#. In the File Component Dialog Box :
+* **Your app has an Upload stage.** :doc:`/user-guide/web-app/adding-stages/upload`
+  shows how to build a stage for one file.
 
-   Under the  File tab, set the **Storage** as **Base64** from the dropdown list.
-   
-     .. figure:: ../../../_assets/web-app/MultipleFileUpload/file-storage.png
-        :alt: web-app
-        :width: 65%
+Step 1: Add the field for the file
+----------------------------------
 
-   Under the API tab, set the **property name** as **file1**.
+#. Open the stage in the page builder and drag **File** onto the page.
 
-   **Note :** It is always recommended to use property names like file1, file2, and so forth when enabling users to upload multiple files.
+#. On the **Display** tab, type a **Label**, for example ``Sales file``.
 
-     .. figure:: ../../../_assets/web-app/MultipleFileUpload/file-property-name.png
-        :alt: web-app
-        :width: 65%
+#. On the **File** tab, set **Storage** to **Base64**.
 
-   Click on the **Save** button to save the component settings.
+   .. figure:: ../../../_assets/web-app/MultipleFileUpload/file-storage.png
+      :alt: The File tab of the Sales file field with Storage set to Base64
+      :width: 100%
 
-     .. figure:: ../../../_assets/web-app/MultipleFileUpload/save-file.png
-        :alt: web-app
-        :width: 65%
+#. On the **API** tab, type ``file1`` in **Property Name**. Start all these names
+   with ``file``.
 
+   .. figure:: ../../../_assets/web-app/MultipleFileUpload/file-property-name.png
+      :alt: The API tab of the Sales file field with the Property Name file1
+      :width: 100%
 
-Step 2 : Add Text Field Component
----------------
-The Text Field component is essential for users to specify the destination path where the uploaded file will be located. To add :
+#. Click **Save**.
 
-#. Expand the **General** tab.
-#. Drag and drop the **Text Field** component right below the File Component.
-#. In the Text Field Component Dialog Box :
+Step 2: Add the field for the folder
+------------------------------------
 
-   Under the Display tab, set the **label** as **Destination Path**.
+#. Drag **Text Field** below the file field.
 
-     .. figure:: ../../../_assets/web-app/MultipleFileUpload/text-label.png
-        :alt: web-app
-        :width: 65%
+#. On the **Display** tab, type ``Destination Path`` in **Label**. Don't use
+   another label. The Upload button finds the field by it.
 
-   Under the API tab, in the **Custom Properties** field, set the key as **for** and value as **file1**.
+   .. figure:: ../../../_assets/web-app/MultipleFileUpload/text-label.png
+      :alt: The Display tab of the text field with Destination Path in Label
+      :width: 100%
 
-     .. figure:: ../../../_assets/web-app/MultipleFileUpload/text-custom.png
-        :alt: web-app
-        :width: 65%
+#. On the **API** tab, type ``destinationPath1`` in **Property Name**.
 
-   **Note :** Value will be similar to the file component property name e.g. file1, file2, etc.
+#. Under **Custom Properties**, click **Add Another**. Type ``for`` in **Key** and
+   ``file1`` in **Value**.
 
-   Click on the **Save** button to save the component settings.
-   
-     .. figure:: ../../../_assets/web-app/MultipleFileUpload/save-text.png
-        :alt: web-app
-        :width: 65%
+   .. figure:: ../../../_assets/web-app/MultipleFileUpload/text-custom.png
+      :alt: The API tab of the Destination Path field with the property name destinationPath1 and the custom property for with the value file1
+      :width: 100%
 
+#. Click **Save**.
 
-Step 3 : Add Upload Button Component
-------------
+Step 3: Add the Upload button
+-----------------------------
 
-Upload button is essential to trigger the file upload. To add :
+#. Drag **Button** below the folder field. On the **Display** tab, fill in:
 
-#. Expand the **General** tab.
-#. Drag and Drop the **Button** Component right below the Text Field Component.
-#. In the Button Component Dialog Box :
+   * **Label**: ``Upload``
+   * **Action**: choose **Event**. The box **Button Event** appears.
+   * **Button Event**: ``upload``
 
-   Under the **Display** tab, set the following :
+   .. figure:: ../../../_assets/web-app/MultipleFileUpload/button-label.png
+      :alt: The settings of the button with the label Upload, the action Event and the button event upload
+      :width: 100%
 
-   * **Label** as **Upload**.
-   * **Action** as **Event**.
-   * **Button Event** as **upload**.
-    
-     .. figure:: ../../../_assets/web-app/MultipleFileUpload/button-label.png
-        :alt: web-app
-        :width: 65%
+#. On the **API** tab, add the same custom property as in step 2: ``for`` with
+   the value ``file1``.
 
-   Under the **API** tab, in the **Custom Properties** field, set the following :
+   .. figure:: ../../../_assets/web-app/MultipleFileUpload/button-custom.png
+      :alt: The API tab of the Upload button with the custom property for and the value file1
+      :width: 100%
 
-   * **Key** as **for**.
-   * **Value** as **file1**.
-     
-     .. figure:: ../../../_assets/web-app/MultipleFileUpload/button-custom.png
-        :alt: web-app
-        :width: 65% 
+#. Click **Save**.
 
-   Click on the **Save** button to save the component settings.
+Step 4: Add the next file
+-------------------------
 
-     .. figure:: ../../../_assets/web-app/MultipleFileUpload/save-button.png
-        :alt: web-app
-        :width: 65% 
+#. Repeat steps 1 to 3 for each file. Use new names every time:
 
-Step 4 : Add Select Boxes Component (Optional)
----------------
+   .. list-table::
+      :header-rows: 1
+      :widths: 50 25 25
 
-To allow users to map the columns of the uploaded file, you can incorporate the Select Boxes component. To add :
+      * - Setting
+        - First file
+        - Second file
+      * - **Property Name** of the file field
+        - ``file1``
+        - ``file2``
+      * - **Property Name** of the folder field
+        - ``destinationPath1``
+        - ``destinationPath2``
+      * - Value of ``for`` on the folder field and on the button
+        - ``file1``
+        - ``file2``
 
-#. Expand the **General** tab.
-#. Drag and drop the **Select Boxes** component right below the upload button.
-#. In the Select Boxes Dialog Box :
+   The label of each folder field stays ``Destination Path``.
 
-   Under the **Display** tab, set the following :
+#. Click **Done** at the top right. This saves the page and takes you back to the
+   app.
 
-   * **Label** as **Columns**.
-   * Select the **Hidden** checkbox to make the component hidden.
+Read the files in your workflow
+-------------------------------
 
-     .. figure:: ../../../_assets/web-app/MultipleFileUpload/selectbox-label.png
-        :alt: web-app
-        :width: 65% 
+The workflow gets the path of each uploaded file in a parameter. It has the same
+name as the folder field. Type it in **Path** of the node that reads the file:
 
-   Under the **Data** tab, add **values** where :
+.. code-block:: text
 
-   * Label is the display name of the column.
-   * Value is the actual column name of the column.
-   
-   Also, check the fields (columns) that should be considered as a required field.
+   ${destinationPath1}
 
-     .. figure:: ../../../_assets/web-app/MultipleFileUpload/selectbox-data.png
-        :alt: web-app
-        :width: 65% 
- 
-   Under the **API** tab, in **Custom Properties** field set the following :
+Let people match the columns
+----------------------------
 
-   * **Key** as **for**.
-   * **Value** as **file1**.
-    
-     .. figure:: ../../../_assets/web-app/MultipleFileUpload/selectbox-custom.png
-        :alt: web-app
-        :width: 65% 
- 
-   Click on the **Save** button to save the component settings.
+With Databricks, people can also match the columns of each file. After the
+upload, they choose which column is which. :doc:`/user-guide/web-app/adding-stages/upload`
+tells you more about it. Add one field for each file:
 
-     .. figure:: ../../../_assets/web-app/MultipleFileUpload/save-selectbox.png
-        :alt: web-app
-        :width: 65% 
+#. Drag **Select Boxes** below the Upload button. On the **Display** tab, type
+   ``Columns`` in **Label** and tick **Hidden**.
 
-Step 5 : Save the Application Settings
------------
-#. Click on **Done** or **Save** to save the application settings.
+   .. figure:: ../../../_assets/web-app/MultipleFileUpload/selectbox-hidden.png
+      :alt: The lower part of the Display tab, where Hidden is ticked
+      :width: 60%
 
-.. note:: You can repeat the above steps to add as many file components as needed to enable multiple file uploads. Remember to modify the file component label to "file2", "files3", etc. and update the value as "file2", "file3" etc. under custom properties for each additional component added.
+#. On the **Data** tab, add one row for each column that you need. Under
+   **Default Value**, tick the columns that people must match.
 
+   .. figure:: ../../../_assets/web-app/MultipleFileUpload/selectbox-data.png
+      :alt: The Data tab with the values Region, Product and Profit, where Product and Profit are ticked under Default Value
+      :width: 100%
 
+#. On the **API** tab, add the custom property ``for`` with the name of the file
+   field, for example ``file1``.
 
+   .. figure:: ../../../_assets/web-app/MultipleFileUpload/selectbox-custom.png
+      :alt: The API tab of the Columns field with the custom property for and the value file1
+      :width: 100%
 
-
+#. Click **Save**.

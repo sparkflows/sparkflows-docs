@@ -1,302 +1,224 @@
 Advanced Parameters Design
-=======
+==========================
 
-In the Parameters stage, components can be added by selecting text fields, select boxes, buttons, and more. 
+The fields of an app can react to what people choose. A field can stay hidden
+until it is needed, or fill itself in. You set this up in the settings of the
+field, on two tabs:
 
-These elements also provide options for adding conditions and logic.
+.. list-table::
+   :header-rows: 1
+   :widths: 20 35 45
 
-This document outlines the essential steps for adding conditions and logic effectively.
+   * - Tab
+     - What it does
+     - In the example on this page
+   * - **Conditional**
+     - Shows or hides the field.
+     - **State** shows only when the country is the USA.
+   * - **Logic**
+     - Changes the field, for example its value.
+     - **Delivery Time** becomes ``2 days`` for Texas.
 
-Conditions 
--------
+The example is an order form. This is what people see when they choose the USA
+and type Texas:
 
-Conditions are primarily used to show or hide components based on specific rules. There are two ways to apply conditions: 
+.. figure:: ../../../_assets/web-app/adv-parameters/logic-in-app.png
+   :alt: The app with the country USA, the state Texas and the delivery time 2 days, which the app filled in
+   :width: 100%
 
-* For **simple conditions**, users can choose from predefined options.
-* For **advanced conditions**, users can enter custom JavaScript code. 
-  
-  They must assign boolean values to variable names i.e. **show** to control component visibility.
+Before you start
+----------------
 
-Logic
-------
+* **Your app has a Parameters stage.** If not, :doc:`add one
+  </user-guide/web-app/adding-stages/add-stages>`.
 
-Logic involves combining triggers and actions. Users can add multiple logic for the same component. For example:
+Step 1: Add the fields
+----------------------
 
-* **Simple** triggers require selecting from available options.
+#. On the stage, click **Edit**, the third icon. The page builder opens.
 
-* **Advanced or JavaScript** triggers involve entering custom JavaScript code that will return a result variable.
+#. Drag these fields onto the page, one below the other:
 
-**Note :** Every logic must have at least one **action**, which will return a value variable.
+   .. list-table::
+      :header-rows: 1
+      :widths: 25 25 50
 
+      * - Label
+        - Field
+        - What to set
+      * - ``Country``
+        - **Select**
+        - On the **Data** tab, add ``USA``, ``India`` and ``Germany``.
+      * - ``State``
+        - **Text Field**
+        - Only the label
+      * - ``Delivery Time``
+        - **Text Field**
+        - Only the label
 
-Add Simple and Advanced Condition
------------
+   When you add a country, the **Value** next to it fills itself in: ``usa`` for
+   USA. The rules on this page use this value, not the label.
 
-Follow the below steps to add conditions :
+   .. figure:: ../../../_assets/web-app/adv-parameters/country-values.png
+      :alt: Data tab of the Country field with the labels USA, India and Germany and their values
+      :width: 100%
 
-**Step 1 : Add Text Field Components**
-++++++
-
-#. Expand the **General** tab.
-#. Add as many text fields as are needed to apply conditions by the use of drag and drop **Text Fields**.  
-  
-   .. figure:: ../../../_assets/web-app/adv-parameters/add-text-field.png
-      :alt: web-app
-      :width: 60%
-
-#. Set the **Labels** of each of them in the **Display** tabs. 
-   
-   .. figure:: ../../../_assets/web-app/adv-parameters/text-field-label.png
-      :alt: web-app
-      :width: 60%
-
-#. Click **Save** to Save the components.
-
-   **Note :** We have added 3 components with the labels set as Country, Capital and Business City.
+#. To open the settings of a field again, point at the field and click the first
+   icon, the gear.
 
    .. figure:: ../../../_assets/web-app/adv-parameters/save-text-fields.png
-      :alt: web-app
-      :width: 60%
- 
-   
-**Step 2 : Set the Conditions**
-+++++++
+      :alt: The fields Country, State and Delivery Time in the page builder, with the row of icons at the State field
+      :width: 100%
 
+Step 2: Show a field only when it is needed
+-------------------------------------------
 
-**To add the simple condition :**
-.......
+**State** is only needed for the USA.
 
-#. Click on the **edit** button of text field component on which you want to apply condition.
+#. Open the settings of **State** and go to the **Conditional** tab.
 
-   **Note :** We have selected text field component labeled as CAPITAL.
+#. Under **Simple**, fill in the three boxes:
 
-   .. figure:: ../../../_assets/web-app/adv-parameters/edit-text-field1.png
-      :alt: web-app
-      :width: 60%
-
-#. On the Text Field component window, click on the **Conditional** tab.
-#. Set the required fields as :
-
-   Select **True or False** based on whether you want the component to be visible or not.
-
-   Select the component on which you want to apply the condition e.g. Country(country)
-   
-   Enter the value to be checked e.g. USA.
+   * **This component should Display**: **True**
+   * **When the form component**: **Country (country)**
+   * **Has the value**: ``usa``
 
    .. figure:: ../../../_assets/web-app/adv-parameters/add-simple-condition.png
-      :alt: web-app
-      :width: 60%
+      :alt: The Conditional tab of the State field, which says to display it when Country has the value usa
+      :width: 100%
 
-#. Click **Save** to save the component settings.
+#. Click **Save**.
 
-#. Click **Save** on the edit stage page to save the stage settings.
+Step 3: Show a field for more than one value
+--------------------------------------------
 
-**To add the Advanced Condition :**
-.............
+**Delivery Time** should show for the USA and for India. The simple rule takes
+only one value, so this needs a line of JavaScript.
 
-#. Click on the **edit** button of text field component on which you want to apply condition.
+#. Open the settings of **Delivery Time** and go to the **Conditional** tab.
 
-   **Note :** We have selected text field component labeled as BUSINESS CITY.
+#. Open **Advanced Conditions**. In the box under **JavaScript**, type:
 
-   .. figure:: ../../../_assets/web-app/adv-parameters/edit-text-field2.png
-      :alt: web-app
-      :width: 60%
+   .. code-block:: javascript
 
-#. On the Text Field component window, click on the **Conditional** tab.
-#. Click on the **Advanced Conditions** option.
-#. Enter the **custom condition** in the **JavaScript** field.
-   
-   For e.g. show = data.country == 'USA' || data.country == 'India'
-  
+      show = data.country == 'usa' || data.country == 'india';
+
    .. figure:: ../../../_assets/web-app/adv-parameters/add-java-condition.png
-      :alt: web-app
-      :width: 60%
+      :alt: The JavaScript box under Advanced Conditions with the rule for the USA and India
+      :width: 100%
 
-#. Click **Save** to save the condition.
-#. Click **Save** or **Done** to save the stage settings.
+#. Click **Save**.
 
-   
+``data.country`` is what people chose in **Country**. The word after the dot is
+the **Property Name** of the field. You find it on the **API** tab. Between the
+parts you can use:
 
-Add Logic and Actions
--------
+.. list-table::
+   :header-rows: 1
+   :widths: 20 80
 
-Follow the below steps to add the logics :
+   * - Sign
+     - Meaning
+   * - ``==``
+     - is
+   * - ``!=``
+     - is not
+   * - ``&&``
+     - and
+   * - ``||``
+     - or
 
-**Step 1 : Add Text Field Components**
-+++++++++
+If you fill in both **Simple** and **JavaScript**, only the JavaScript counts.
 
-#. Expand the **General** tab.
-#. Add as many text fields as are needed to apply conditions by the use of drag and drop the **Text Fields**.  
-   
-   .. figure:: ../../../_assets/web-app/adv-parameters/add-text-field.png
-      :alt: web-app
-      :width: 60%
-#. Set the **Labels** of each of them in the **Display** tabs. 
+Step 4: Let a field fill itself in
+----------------------------------
 
-   .. figure:: ../../../_assets/web-app/adv-parameters/text-field-label.png
-      :alt: web-app
-      :width: 60%
+A delivery to India takes 5 days. The field can say so by itself.
 
-#. Click **Save** to Save the the components.
+#. Open the settings of **Delivery Time** again and go to the **Logic** tab.
 
-   **Note :** We have added 3 components with the labels set as Country, Capital and Business City.
-   
-   .. figure:: ../../../_assets/web-app/adv-parameters/save-text-fields.png
-      :alt: web-app
-      :width: 60%
-   
+#. Click **Add Logic**. In **Logic Name**, type ``Delivery to India``.
 
+#. Under **Trigger**, set **Type** to **Simple**. Choose **Country (country)** and
+   type ``india`` in **Has the value**.
 
-**Step 2 : Set the Simple Logic and Action**
-+++++++++
+#. Click **Add Action** and fill in:
 
-**To add the Simple Logic :**
-..........
+   * **Action Name**: ``Set 5 days``
+   * **Type**: **Value**
+   * **Value (Javascript)**: ``value = '5 days';``
 
-#. Click on the **edit** button of text field component on which you want to apply condition.
-
-   **Note :** We have selected text field component labeled as CAPITAL.
-
-   .. figure:: ../../../_assets/web-app/adv-parameters/edit-text-field1.png
-      :alt: web-app
-      :width: 60%
-   
-
-#. On the Text Field component window, click on the **Logic** tab and then click on the **Add Logic** button.
-
-   .. figure:: ../../../_assets/web-app/adv-parameters/add-logic.png
-      :alt: web-app
-      :width: 60%
-
-
-#. Enter the required fields as below :
-
-   Enter the desired **Logic Name** e.g. Upload Field.
-   
-   Set the **trigger type** as **Simple** from the drop-down list.
-   
-   Select the field, from the drop-down list, on which logic is to be applied e.g. Country(country).
-
-   Enter the **Value** of the logic e.g. USA.
+#. Click **Save Action**. The action is now in the list.
 
    .. figure:: ../../../_assets/web-app/adv-parameters/add-simple-logic.png
-      :alt: web-app
-      :width: 60%
+      :alt: The Logic tab with the rule Delivery to India, which starts when Country has the value india and has the action Set 5 days
+      :width: 100%
 
+#. Click **Save Logic**, then **Save**.
 
-**To add action, follow the below steps :**
-............
+Step 5: Use two fields in one rule
+----------------------------------
 
-#. Click on **Add Action** button on the Logic tab.
+A delivery to Texas takes only 2 days. This rule has to look at the country and
+at the state.
 
-   **Note :** It is mandatory to add atleast one action for each logic.
+#. On the **Logic** tab of **Delivery Time**, click **Add Logic** again. Name it
+   ``Delivery to Texas``.
 
-#. Enter the required fields :
+#. Under **Trigger**, set **Type** to **Javascript** and type:
 
-   Enter the desired **action name** e.g. Field Action
+   .. code-block:: javascript
 
-   Select the **Type** as **value** from the drop-down list.
-   
-   Enter the **Javascript custom code** in the **value** Column e.g. value = 'Washington'.
+      result = data.country == 'usa' && data.state == 'Texas';
 
-   .. figure:: ../../../_assets/web-app/adv-parameters/add-simple-action.png
-      :alt: web-app
-      :width: 60%
-
-#. Save the logic and action :
-
-   Click on the **Save Logic** and **Save Action** buttons
-
-   .. figure:: ../../../_assets/web-app/adv-parameters/save-logic-action.png
-      :alt: web-app
-      :width: 60%
-
-#. Save the Component settings :
-   
-   Click on the **Save** button to save the text field component settings.
-
-    
-
-**Step 3 : Set Advanced Logic and Action**
-+++++++
-
-**To add advanced logic, follow the below steps :**
-..............
-
-#. Click on the **edit** button of text field component on which you want to apply condition.
-
-   **Note :** We have selected text field component labelled as BUSINESS CITY.
-
-#. On the Text Field component window, click on the **Logic** tab and then click on the **Add Logic** button.
-   
-   .. figure:: ../../../_assets/web-app/adv-parameters/add-logic.png
-      :alt: web-app
-      :width: 60%
-
-#. Enter the required fields as below :
-
-   Enter the desired **Logic Name** e.g. Field Update.
-   
-   Set the trigger type as **JAVASCRIPT** from the drop-down list.
-   
-   Enter the result value custom condition in the **TEXT AREA** field.
-   
-   For e.g. result = (data.country == 'USA' && data.capital == 'Washington').
-   
    .. figure:: ../../../_assets/web-app/adv-parameters/add-java-logic.png
-      :alt: web-app
-      :width: 60%
+      :alt: The rule Delivery to Texas with the trigger type Javascript and the action Set 2 days
+      :width: 100%
 
-#. Add the action by following the steps mentioned above in step 2.
-#. Click on **Save Logic** and **Save Action** buttons.
+#. Add an action of the type **Value** with this line:
 
-   .. figure:: ../../../_assets/web-app/adv-parameters/save-java-logic.png
-      :alt: web-app
-      :width: 60%
+   .. code-block:: javascript
 
-#. Click on **Save** to save the component settings.
+      value = '2 days';
 
-#. On the edit stage page, click on **Save** or **Done** to save the new stage settings.
+   .. figure:: ../../../_assets/web-app/adv-parameters/java-logic-action.png
+      :alt: The action Set 2 days with the type Value and its line of JavaScript
+      :width: 100%
 
+#. Click **Save Action**, **Save Logic** and **Save**.
 
+#. Click **Done** at the top right. This saves the page and takes you back to the app.
 
- 
-   
+Step 6: Try it out
+------------------
 
+Click **Run** and choose a country:
 
+.. list-table::
+   :header-rows: 1
+   :widths: 40 60
 
+   * - What you choose
+     - What happens
+   * - USA
+     - **State** and **Delivery Time** appear.
+   * - USA, and ``Texas`` as the state
+     - **Delivery Time** becomes ``2 days``.
+   * - India
+     - **State** disappears. **Delivery Time** becomes ``5 days``.
+   * - Germany
+     - Both fields disappear.
 
+Good to know
+------------
 
-
-
-
-
-   
-
-
-    
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-      
+* Capital letters count. ``texas`` is not the same as ``Texas``.
+* As long as a rule fits, people can't change the value. The app puts it back.
+* The value stays when the rule no longer fits. If people choose India and then
+  the USA, the field still says ``5 days``. So add a rule for every case, for
+  example one for all other states.
+* A field that is hidden loses its value.
+* If there is no box to type the JavaScript in, save your work and press **F5** to
+  load the page again. If this doesn't help, your network may block the address
+  ``cdn.form.io``. The box is loaded from there. Ask your administrator to allow
+  it.

@@ -1,44 +1,50 @@
 Browse and Download File
-=============
+========================
 
-Fire allows you to include an option for browsing the HDFS file system and downloading files within your analytical app. 
+You can add a button to your app that shows the files on the server. People can
+look through the folders and download a file.
 
-This document provides a detailed explanation of the steps needed to add the browse and download file feature.
+Step 1: Add the button
+----------------------
 
-Step 1 : Add Button Component
---------
-To enable browsing and downloading files, you must add a browse and download button to your analytical app. 
+#. Open the stage in the page builder and drag **Button** onto the page.
 
-Follow these steps to add the button:
+#. On the **Display** tab, fill in:
 
-#. Expand the **General** Tab.
-#. Drag the **Buttons** option and drop it on the right-hand side (RHS).
-#. In the **Button Component window** :
+   * **Label**: ``Browse and Download``
+   * **Action**: choose **Event**. The box **Button Event** appears.
+   * **Button Event**: ``browse``
 
-      * Enter the label as **Browse and Download**.
-      * Set the action as **Event** from the dropdown list.
-      * Set the button event name as **browse**.
-      * Click on **Save** to save the component settings.
+   .. figure:: ../../../_assets/web-app/browse-download-file/button-settings.png
+      :alt: The settings of the button with the label Browse and Download, the action Event and the button event browse
+      :width: 100%
 
-      .. figure:: ../../../_assets/web-app/browse-download-file/button-settings.png
-         :alt: browse and download file
-         :width: 65%
+#. Click **Save**.
 
-#. Click **Save** or **Done** to save the App settings. 
+#. Click **Done** at the top right. This saves the page and takes you back to the
+   app.
 
-Step 2 : Run App to Browse and Download Files
--------------
-To browse and download files :
+.. tip::
 
-#. Run the App.
-#. Click the **Browse and Download Button** to see the list of available files for download.
-#. Click the **Download Action Button** located next to the file you wish to download.
-     
-      .. figure:: ../../../_assets/web-app/browse-download-file/browse-download.png
-         :alt: browse and download file
-         :width: 65%
+   To open a certain folder first, go to the **API** tab of the button. Under
+   **Custom Properties**, add the key ``pathFolder`` and type the folder as the
+   value.
 
+Step 2: Download a file
+-----------------------
 
+#. Run the app and click **Browse and Download**. A window shows the files and
+   folders.
 
-    
+#. Click a folder to open it, or type a name in **Search**.
 
+#. In the **Action** column, click the download icon next to the file.
+
+   .. figure:: ../../../_assets/web-app/browse-download-file/browse-download.png
+      :alt: The window with the list of files and folders and a green download icon in each row
+      :width: 100%
+
+#. Click **Cancel** to close the window.
+
+If there is no download icon, you don't have the permission to download. Ask your
+administrator.

@@ -1,87 +1,114 @@
 Create Jupyter Notebook Connection
-================================
+==================================
 
-This document outlines the steps to create a Jupyter Notebook Connection in Sparkflows and to configure a Kubernetes cluster.
+A **Jupyter Notebook** connection tells Sparkflows how to run your notebooks on a
+Kubernetes cluster. You need one before you can create an app that runs a Jupyter
+notebook.
 
+You can make a connection for:
 
-Creating Jupyter Notebook connection
-++++++++++++++
+* **Everyone**: All users can use it.
+* **A group**: The users of the group can use it.
+* **A project**: Everyone with access to the project can use it.
 
-Fire enables you to create a **Jupyter Notebook Connection** and use it to submit **applications**. Connections can be established at various levels:
+Before you start
+----------------
 
-* **Global**  : Everyone has access to these connections.
-* **Group**   : Users belonging to the group have access to these connections.
-* **Project** : Users having access to the project have access to these connections.
- 
-Below are the steps to create a Jupyter Notebook Connection:
+* **You are an administrator.**
+* **You have a Kubernetes cluster** that can reach your Sparkflows server.
 
-Step 1 : Enable Jupyter Notebook in Sparkflows
---------------------
+Step 1: Turn on Jupyter Notebook
+--------------------------------
 
-#. **Login** to Sparkflows.
-#. Navigate to **Administration -> Configurations -> Connection**. 
-#. **Enable** the Jupyter Notebook connection by setting the below parameter:
+#. Open **Administration**. On the left, under **Configurations and Connections**,
+   click **Configurations**.
 
-   ::
+#. Click **Connection**.
 
-       connection.jupyterNotebook.enabled	 : true
+#. Find **Enable Jupyter Notebook connection** and turn it on. Its full name is
+   ``connection.jupyterNotebook.enabled``.
 
    .. figure:: ../../_assets/jupyter/jupyter_enable.PNG
-      :alt: jupyter
-      :width: 60%
+      :alt: The setting connection.jupyterNotebook.enabled with the value true
+      :width: 70%
 
-Step 2 : Add and Save the Connection
--------------------
+#. Click **Save changes**.
 
-Once Jupyter Connection is Enabled.
+Step 2: Add the connection
+--------------------------
 
-#. Navigate to **Administration -> Global Connections -> Add Connections** as shown below:
+#. In **Administration**, open **Global/Group Connections**.
 
    .. figure:: ../../_assets/aws/livy/administration.png
-     :alt: jupyter
-     :width: 60%
+      :alt: The Administration page
+      :width: 70%
 
-#. Click on **Add Connection For Group**.
+#. Click **Add Connection**, then **Add Connection For All** or **Add Connection
+   For Group**.
 
    .. figure:: ../../_assets/azure/synapse_addconnection.png
-      :alt: jupyter
-      :width: 60%
+      :alt: The Add Connection menu with the choices For All and For Group
+      :width: 70%
 
-#. On the pop-up window, select connection as **Compute Connection** and enter other parameters as shown below:
+#. Choose **Jupyter Notebook**. For a group connection, also choose the group.
 
    .. figure:: ../../_assets/jupyter/jupyter_notebook_connection.PNG
-      :alt: jupyter
+      :alt: Jupyter Notebook in the list of compute connections
       :width: 60%
 
-#. Once you have selected  the connection type & groups, add the **additional connection parameters** needed as per your environment.
+#. Fill in the **General** tab:
 
-   Input the following details in **GENERAL tab**:
+   .. list-table::
+      :header-rows: 1
+      :widths: 30 70
 
-    
-   * **Connection Name** - Any string to identify your connection.
-   * **Postback URL** - <fireinsight server host>:<port>/messageFromSparkJob
-     
-   For example - http://192.168.49.1:8080/messageFromSparkJob
-   
-   * **Title** - Any string name to identify your connection.
-   * **Description** (Optonal) - About connection.
+      * - Field
+        - What to enter
+      * - Connection Name
+        - A name that helps you find the connection.
+      * - Description
+        - Optional. A few words about the connection.
+      * - Postback URL
+        - The address where the notebook sends its results, for example
+          ``http://sparkflows.example.com:8080/messageFromSparkJob``. If you leave
+          it empty, Sparkflows uses its own address.
 
    .. figure:: ../../_assets/jupyter/add_jupyter_connection_1.png
-      :alt: jupyter-notebook
+      :alt: The General tab of the Jupyter Notebook connection
       :width: 60%
 
-   .. Note:: Make Sure that the **Postback URL** is accessible from Kubernetes Cluster to get response back to Sparkflows UI.
+   .. note::
 
-   Input the following details in **KUBERNETES tab**:
+      The Kubernetes cluster must be able to reach the **Postback URL**. If not,
+      no results appear in Sparkflows.
 
-   * **Path** - (Optional) Path of kubernetes configuration. For example - **/home/user1/.kube/kubeconfig**, if running inside kubernetes ignore this field.
-   * **Namespace** - Namespace of kubernetes where the notebook will get executed. Default value - **default** 
-   * **Docker image** - Notebook docker image - value - **sparkflows/fire:jupyternotebook_3.2.81**
-  
+#. Fill in the **Kubernetes** tab:
+
+   .. list-table::
+      :header-rows: 1
+      :widths: 30 70
+
+      * - Field
+        - What to enter
+      * - Path
+        - The path of the Kubernetes configuration file on the Sparkflows server,
+          for example ``/home/user1/.kube/kubeconfig``. Leave it empty if
+          Sparkflows itself runs inside Kubernetes.
+      * - Namespace
+        - The Kubernetes namespace where the notebook runs. If you leave it empty,
+          it is ``default``.
+      * - Notebook Docker image
+        - The Docker image for the notebook. If you leave it empty, it is
+          ``sparkflows/fire:jupyternotebook.4``.
+
    .. figure:: ../../_assets/jupyter/add_connection_kubernetes.png
-       :alt: jupyter-notebook
-       :width: 60%
+      :alt: The Kubernetes tab of the Jupyter Notebook connection
+      :width: 60%
 
-   .. Note:: Make sure that the **Path** updated should be accessible from Sparkflows VM.
+#. Click **Save**.
 
-#. Once you have updated the above parameters, click on **Save** to save the connection.
+Next step
+---------
+
+:doc:`Create an application that runs a Jupyter notebook
+</jupyter-guide/analytical-apps/creating-analytical-app>`.

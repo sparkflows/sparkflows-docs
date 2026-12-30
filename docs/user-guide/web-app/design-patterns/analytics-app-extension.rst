@@ -1,121 +1,152 @@
 Nested Notebooks Execution
-=======================
+==========================
 
-Overview
---------
+An application can have more than one **Run** stage. Each Run stage can start its
+own workflow or notebook. A notebook can also hand its results to the next page,
+where people check or change them before the next run.
 
-In the Analytical App there are various stages. There can be multiple Run stages. Each Run stage can be utilized to execute a different or the same Notebook. Also, the output of the execution of one Notebook, can go as input to the next Notebook execution.
+The example on this page has four stages:
 
-This document explains in detail the steps required to execute nested notebooks or workflows.
+.. list-table::
+   :header-rows: 1
+   :widths: 30 20 50
 
-Steps
------
+   * - Stage
+     - Type
+     - What happens
+   * - Choose Product
+     - Parameters
+     - People fill in the first values.
+   * - Find Markets
+     - Run
+     - The first notebook runs and returns new values.
+   * - Choose Market
+     - Parameters
+     - People check or change the returned values.
+   * - Show Report
+     - Run
+     - The second notebook runs with these values.
 
-Users can set Notebook or workflow at the stage label. The run stage has the option to set workflow or notebook. 
+Before you start
+----------------
 
-Users can choose a specific workflow or notebook here for execution. To choose follow the below steps :
+* **Your app has its stages.** See :doc:`how to add stages
+  </user-guide/web-app/adding-stages/add-stages>`.
+* **You have a workflow or notebook for each Run stage.**
 
-**Step 1 : Go to Change Workflow/Notebook Dialog**
-++++++++
+Step 1: Choose what each Run stage starts
+-----------------------------------------
 
-#. Go to **edit analytics app page**.
-#. Click on the **Change workflow/Notebook** option on the Run Stage Label.
+A Run stage starts the workflow or notebook that you chose for the whole app. To
+use another one for a stage:
+
+#. Open your app for editing.
+
+#. On the Run stage, click the first icon, **Change Workflow**. For a notebook app
+   it is **Change Notebook**.
 
    .. figure:: ../../../_assets/web-app/nested-notebook/change-wf.png
-      :alt: web-app
-      :width: 70%
+      :alt: The four stages of the app. The Run stages have the Change Workflow icon first
+      :width: 100%
 
-**Step 2 : Select the Workflow/Notebook**
-++++++
-
-#. On the Dialog, select the notebook or workflow from the dropdown list.
+#. Choose the workflow or notebook from the list.
 
    .. figure:: ../../../_assets/web-app/nested-notebook/change-wf-dialog.png
-      :alt: web-app
+      :alt: The Change Workflow window with the workflow Market-Report chosen
       :width: 70%
 
-**Step 3 : Execute the App**
-++++++++
+#. Click **Update**. The app is saved.
 
-#. On the **edit analytics app page**, click on the **Run** button.
-   
-   This will take you to the first stage. Fill in all the details here.
+Step 2: Lock the Next button until the run ends
+-----------------------------------------------
 
-   .. figure:: ../../../_assets/web-app/nested-notebook/first-stage.png
-      :alt: web-app
-      :width: 70%
+On the first Run stage, people should go on only after the run has ended.
 
-#. Now, click on the **Next** button. The next stage is the first run stage.
+#. Open the page builder of the first Run stage and add a **Button**.
 
-   .. figure:: ../../../_assets/web-app/nested-notebook/run-1.png
-      :alt: web-app
-      :width: 70%
+#. On the **Display** tab, type ``Next`` in **Label**. Set **Action** to **Event**
+   and type ``next`` in **Button Event**.
 
-    
-   **Note 1 :** 
-    
-   The next button is disabled in the Run stage. To keep it diasbled we have set the fields as below :
-    
-   API property name is set as **afterRun**. 
-     
-   Also in the Display tab, it is set to be **disabled**.
+#. On the same tab, tick **Disabled**.
+
+#. On the **API** tab, set **Property Name** to ``afterRun``.
 
    .. figure:: ../../../_assets/web-app/nested-notebook/run-button.png
-      :alt: web-app
-      :width: 70%
+      :alt: The API tab of the button with the property name afterRun, and a grey Next button in the preview
+      :width: 100%
 
-   **Note 2 :** 
+#. Click **Save**.
 
-   When the workflow or the notebook is executed as part of first stage, it may output some parameters.
-   
-   These parameters get displayed on the Execution page. But on this page they are disabled and the users can only view them.
+The button is grey at first. It turns on when the notebook has returned its
+values. If your notebook or workflow returns no values, use ``next`` as the
+**Property Name**. The button then turns on when the run ends.
 
-   .. figure:: ../../../_assets/web-app/nested-notebook/execute-parameter.png
-      :alt: web-app
-      :width: 70%
+Step 3: Return values from the notebook
+---------------------------------------
 
+In the first notebook, make a list of the values and send it to the app:
 
-#. Click on the **Run** button to reach the second parameters stage.
-   
-   The result parameters would get displayed here. Users can update the values for the parameters.
+.. code-block:: python
 
-   .. figure:: ../../../_assets/web-app/nested-notebook/execute-parameter-2.png
-      :alt: web-app
-      :width: 70%
+   parameters = [("select", "Select country", "INDIA, USA")]
+   restworkflowcontext.outParameters(9, "Parameters", parameters)
 
-   **Note :** 
-   
-   In order to capture the result parameters there is a **fieldset** in the page or stage.
+Each entry has the kind of field, its label and its choices. Only notebooks can
+return values like this.
 
-   .. figure:: ../../../_assets/web-app/nested-notebook/parameter-component.png
-      :alt: web-app
-      :width: 70%
+Step 4: Show the returned values on the next page
+-------------------------------------------------
 
-   The name of the **Fieldset property** in the **API tab** should be set as **parameters**.
+#. Open the page builder of the stage right after the first Run stage.
+
+#. Add a **Field Set**.
+
+#. On the **API** tab, set **Property Name** to ``parameters``.
 
    .. figure:: ../../../_assets/web-app/nested-notebook/api-setting.png
-      :alt: web-app
-      :width: 70%
+      :alt: The API tab of the Field Set with the property name parameters
+      :width: 100%
 
-#. On the second parameters page, click on the **Run** button to execute this stage.
+#. Click **Save**. Leave the Field Set empty. The app fills it with the returned
+   values.
 
-   The result parameters would also be passed as inputs to notebook or workflow execution in this stage.
+.. note::
+
+   * The Field Set can be on a Parameters stage or on the next Run stage. It must
+     be on the page right after the first run.
+   * An app can have any number of Run stages.
+
+Step 5: Run the app
+-------------------
+
+#. Click **Run** on the app. Fill in the first page and click **Next**.
+
+   .. figure:: ../../../_assets/web-app/nested-notebook/first-stage.png
+      :alt: The first page of the app with the fields Product and Industry and a Next button
+      :width: 100%
+
+#. On the first Run stage, click **Run**. The **Next** button is still grey.
+
+   .. figure:: ../../../_assets/web-app/nested-notebook/run-1.png
+      :alt: The first Run stage with a Run button and a grey Next button
+      :width: 100%
+
+#. When the notebook is done, the returned values appear under **Parameters**. Which
+   values you see depends on your notebook. You can only read them here.
+
+   .. figure:: ../../../_assets/web-app/nested-notebook/execute-parameter.png
+      :alt: The returned values in the results of the first run, shown in grey
+      :width: 80%
+
+#. Click **Next**. The same values are on the next page. Here you can change them.
+
+   .. figure:: ../../../_assets/web-app/nested-notebook/execute-parameter-2.png
+      :alt: The second parameters page with the returned values, ready to change
+      :width: 80%
+
+#. Click **Next** again, then **Run**. The second notebook gets the values from
+   the page.
 
    .. figure:: ../../../_assets/web-app/nested-notebook/final-execution.png
-      :alt: web-app
-      :width: 70%
-      
-      
-.. note::  
-
-   1. The Fieldset for displaying the parameters to the user can be in a separate Parameters Stage, or it can also be in the next Run Stage.
-   2. The Fieldset has to be in the page immediately after the first Run Stage.
-   3. There can be any number of Run Stages.
-   
-   
-   
-   
-   
-   
-
-      
+      :alt: The second Run stage with the results below it
+      :width: 80%

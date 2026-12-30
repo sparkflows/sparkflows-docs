@@ -277,7 +277,7 @@ html_theme_options = {
     'header_tabs': [
         {'title': 'Home', 'doc': 'index', 'icon': 'home', 'default': True},
         {'title': 'AI Agents', 'doc': 'agentic-ai-guide/index', 'icon': 'dependabot'},
-        {'title': 'AI Apps', 'doc': 'ai-applications/index', 'icon': 'browser'},
+        {'title': 'Applications', 'doc': 'ai-applications/index', 'icon': 'browser'},
         {'title': 'ML & MLOps', 'doc': 'machine-learning/index', 'icon': 'cpu'},
         {'title': 'Tutorials', 'doc': 'tutorials/index', 'icon': 'mortar-board'},
         {'title': 'Integrations', 'doc': 'tools-integrations/index', 'icon': 'plug'},

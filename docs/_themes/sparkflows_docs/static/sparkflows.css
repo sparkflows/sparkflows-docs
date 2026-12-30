@@ -1042,7 +1042,7 @@ body.sf-modal-open { overflow: hidden; }
   .sf-toc { display: none; }
 }
 
-@media (max-width: 1179px) {
+@media (max-width: 1209px) {
   .sf-tab svg { display: none; }
 }
 

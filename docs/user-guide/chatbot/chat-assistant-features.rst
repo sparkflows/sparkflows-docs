@@ -15,12 +15,28 @@ Step 1: Turn On the Chat
 An administrator does this once.
 
 #. Go to **Administration**, open **Configurations** and then **Module**.
-#. Set **Enable ChatBot** to **true** and save. The name of this setting is ``module.enableChatbot``.
+#. Search for ``chatbot``, switch **Enable ChatBot** on and click **Save changes**. The name of this setting is ``module.enableChatbot``.
+
+   .. figure:: ../../_assets/user-guide/machine-learning/generative-ai/chatbot/chat-tab-configuration.png
+      :alt: Module settings with Enable ChatBot switched on
+      :width: 80%
+
 #. Go to **Administration**, open **User Management** and then the **Role** tab.
-#. Open the role of the people who will use the chat and turn on the permissions:
+
+   .. figure:: ../../_assets/user-guide/machine-learning/generative-ai/chatbot/role-list.png
+      :alt: Role tab of User Management with the list of roles
+      :width: 100%
+
+#. Click the role of the people who will use the chat, search for ``chatbot`` and switch on the permissions:
 
    - ``chatbot.view`` to see and use chat assistants
    - ``chatbot.modify`` to create and change them
+
+   .. figure:: ../../_assets/user-guide/machine-learning/generative-ai/chatbot/config2.png
+      :alt: A role with the permissions View chatbot and Configure chatbot switched on
+      :width: 100%
+
+#. Click **Update role**.
 
 See :doc:`/installation/security/user-groups/user-group-roles-permissions` for more about roles.
 
@@ -29,6 +45,11 @@ Step 2: Create a Chat Assistant
 
 #. Open your project and click **Chat** in the menu on the left.
 #. Click **Create Chat** and choose **Create Chat Assistant**. In a project without any chats, click **Create from Scratch**.
+
+   .. figure:: ../../_assets/user-guide/machine-learning/generative-ai/chatbot/create-chat-assistant1.png
+      :alt: The open Create Chat menu with Create Chat Assistant and Create Agentic Chat Assistant
+      :width: 100%
+
 #. Under **Chatbot core**, type a **Name** and choose a **Gen AI connection**. The **Description** is optional.
 #. Under **Data source**, choose **Unstructured** for documents or **Structured** for a database, and fill in the fields described below.
 #. Under **Prompts**, add instructions and ready-made questions if you want them.
@@ -76,6 +97,10 @@ Without a vector database or a file, the assistant answers only from the model a
    * - Output SQL
      - Shows the SQL query with each answer.
 
+.. figure:: ../../_assets/user-guide/machine-learning/generative-ai/chatbot/structured-chatbot-details.png
+   :alt: Form for a structured assistant with the database connection, the database sales and the tables orders and customers
+   :width: 100%
+
 **Prompts**
 
 - **System prompt:** instructions for the assistant, for example the tone, the limits and the length of its answers.
@@ -87,8 +112,14 @@ Step 3: Add Documents
 This step is only for assistants with a vector database.
 
 #. In the chat list, click the **Edit Chat** icon (pencil) on the card of the assistant.
-#. Under **Source documents**, click **Browse File System** and choose the folder with your documents.
-#. Click **Add Files**. The documents are stored in the vector database, and the assistant can use them for its answers.
+#. Under **Source documents**, click **Browse File System** and choose the folder with your documents, or add single files under **Add Files**. The documents are stored in the vector database, and the assistant can use them for its answers.
+
+   .. figure:: ../../_assets/user-guide/machine-learning/generative-ai/chatbot/edit-chat.png
+      :alt: Data source part of the edit page with Source documents, Browse File System and Add Files
+      :width: 85%
+
+#. If your users may add files in the chat, check that **Start chat with file** is still on. The edit page can show it as off.
+#. Click **Update assistant**.
 
 The other icons on the card let you view, export or delete the assistant. **Import** above the list adds an assistant from an exported file.
 
@@ -101,6 +132,11 @@ Step 4: Ask a Question
 
 #. Click the card of the assistant to open the chat.
 #. To group your chats, click **+** next to **Topics**, type a **Topic Name** and click **Create**. If you skip this, your chats go into a topic named **Default**.
+
+   .. figure:: ../../_assets/user-guide/machine-learning/generative-ai/chatbot/create-topic.png
+      :alt: Create New Topic window with the topic name Working hours
+      :width: 80%
+
 #. Click one of the ready-made questions or type your own.
 
    .. figure:: ../../_assets/user-guide/machine-learning/generative-ai/chatbot/chat-start.png
@@ -121,7 +157,16 @@ Step 5: Manage Topics and Chats
 Each question that starts a new chat is listed under its topic. Click it to read the questions and answers again. You only see the topics you created yourself.
 
 - To rename or delete a topic, point at it, click **...** and choose **Rename** or **Delete**.
-- To delete one chat, click **...** next to it and choose **Delete**.
+
+  .. figure:: ../../_assets/user-guide/machine-learning/generative-ai/chatbot/rename-delete.png
+     :alt: Menu of the topic Paid leave with Rename and Delete
+     :width: 50%
+
+- To delete one chat, point at it, click **...** and choose **Delete**.
+
+  .. figure:: ../../_assets/user-guide/machine-learning/generative-ai/chatbot/delete-thread.png
+     :alt: Menu of a chat with Delete
+     :width: 50%
 
 .. warning::
 

@@ -517,6 +517,7 @@ a.sf-group-title {
   background: var(--sf-chip-bg);
   color: var(--sf-chip-text);
   font-family: var(--sf-mono);
+  font-variant-ligatures: none;
   font-size: 0.85em;
   font-weight: 500;
   word-break: break-word;
@@ -584,6 +585,7 @@ html:not([data-theme="dark"]) .sf-article div[class*="highlight-"] { border-colo
   background: transparent;
   color: var(--sf-code-text);
   font-family: var(--sf-mono);
+  font-variant-ligatures: none;
   font-size: 13.5px;
   line-height: 1.7;
   border: 0;
@@ -598,6 +600,7 @@ html:not([data-theme="dark"]) .sf-article div[class*="highlight-"] { border-colo
   background: var(--sf-code-bg);
   color: var(--sf-code-text);
   font-family: var(--sf-mono);
+  font-variant-ligatures: none;
   font-size: 13.5px;
 }
 .sf-article .highlight .hll { background: rgba(255, 255, 255, 0.06); }

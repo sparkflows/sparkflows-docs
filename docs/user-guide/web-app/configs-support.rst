@@ -35,7 +35,15 @@ Step 2: Add a configuration
 #. On the app's edit page, find **Stages**. Click the gear icon on the right,
    **Add/Select configuration**.
 
+   .. figure:: ../../_assets/web-app/configs-support/gear-icon.png
+      :alt: The Stages part of the edit page, with the gear icon Add/Select configuration on the right
+      :width: 100%
+
 #. Click **Add Config**.
+
+   .. figure:: ../../_assets/web-app/configs-support/config-list.png
+      :alt: The App Configurations window with the Add Config button, and the configuration Europe stores with a pencil, a star and a bin
+      :width: 80%
 
 #. Type a **Name**, for example ``Europe stores``.
 
@@ -113,3 +121,7 @@ Step 4: Open the app
 
 To go back to the values from the page builder, click the star again. In this
 example, the store is then New York and the button says **Continue**.
+
+.. figure:: ../../_assets/web-app/configs-support/run-1.png
+   :alt: The Order Details page without the configuration, with the store New York, the region East and the button Continue
+   :width: 100%

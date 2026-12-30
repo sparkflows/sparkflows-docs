@@ -26,10 +26,20 @@ Import an app
 
 #. Click **Import** at the top right, then **From Application JSON**.
 
+   .. figure:: ../../_assets/web-app/export-import/import-button.png
+      :alt: The Import button with the menu item From Application JSON
+      :width: 60%
+
 #. Drop the JSON file on the window, or click **browse** and choose it.
 
    .. figure:: ../../_assets/web-app/export-import/upload-json-file.png
       :alt: The Upload JSON File window with a place for the file and three import options
+      :width: 80%
+
+   The window then shows the name of the file.
+
+   .. figure:: ../../_assets/web-app/export-import/browse-file.png
+      :alt: The Upload JSON File window with the file Sales-Analysis-App.json and the Import button
       :width: 80%
 
 #. Every app has a key. Choose what happens with it:
@@ -49,6 +59,10 @@ Import an app
         - The app is added as a new app.
 
 #. Click **Import**. The app shows up on the Applications page.
+
+   .. figure:: ../../_assets/web-app/export-import/app-import.png
+      :alt: The card of Sales-Analysis-App on the Applications page
+      :width: 60%
 
 Update an app from a file
 -------------------------

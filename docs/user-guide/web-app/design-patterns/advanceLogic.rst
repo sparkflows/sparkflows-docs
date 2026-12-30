@@ -59,6 +59,10 @@ Step 1: Add the fields
    When you add a country, the **Value** next to it fills itself in: ``usa`` for
    USA. The rules on this page use this value, not the label.
 
+   .. figure:: ../../../_assets/web-app/adv-parameters/country-values.png
+      :alt: Data tab of the Country field with the labels USA, India and Germany and their values
+      :width: 100%
+
 #. To open the settings of a field again, point at the field and click the first
    icon, the gear.
 
@@ -98,6 +102,10 @@ only one value, so this needs a line of JavaScript.
    .. code-block:: javascript
 
       show = data.country == 'usa' || data.country == 'india';
+
+   .. figure:: ../../../_assets/web-app/adv-parameters/add-java-condition.png
+      :alt: The JavaScript box under Advanced Conditions with the rule for the USA and India
+      :width: 100%
 
 #. Click **Save**.
 
@@ -163,11 +171,19 @@ at the state.
 
       result = data.country == 'usa' && data.state == 'Texas';
 
+   .. figure:: ../../../_assets/web-app/adv-parameters/add-java-logic.png
+      :alt: The rule Delivery to Texas with the trigger type Javascript and the action Set 2 days
+      :width: 100%
+
 #. Add an action of the type **Value** with this line:
 
    .. code-block:: javascript
 
       value = '2 days';
+
+   .. figure:: ../../../_assets/web-app/adv-parameters/java-logic-action.png
+      :alt: The action Set 2 days with the type Value and its line of JavaScript
+      :width: 100%
 
 #. Click **Save Action**, **Save Logic** and **Save**.
 
@@ -202,6 +218,7 @@ Good to know
   the USA, the field still says ``5 days``. So add a rule for every case, for
   example one for all other states.
 * A field that is hidden loses its value.
-* If there is no box to type the JavaScript in, your network may block the
-  address ``cdn.form.io``. The box is loaded from there. Ask your administrator
-  to allow it.
+* If there is no box to type the JavaScript in, save your work and press **F5** to
+  load the page again. If this doesn't help, your network may block the address
+  ``cdn.form.io``. The box is loaded from there. Ask your administrator to allow
+  it.

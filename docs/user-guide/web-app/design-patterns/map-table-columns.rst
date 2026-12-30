@@ -31,6 +31,10 @@ Step 1: Add the database dropdown
 #. On the **API** tab, click **Add Another** under **Custom Properties**. Set
    **Key** to ``query`` and **Value** to ``show databases;``.
 
+   .. figure:: ../../../_assets/web-app/map-table-columns/SelectDB.png
+      :alt: The API tab of the Database dropdown with the custom property query and the value show databases
+      :width: 100%
+
 #. Click **Save**.
 
 The list is filled when the page opens.
@@ -62,6 +66,10 @@ and give it a ``query`` like this one:
 
    select distinct(price) from $database.$table limit 10;
 
+.. figure:: ../../../_assets/web-app/map-table-columns/Select.png
+   :alt: The API tab of the Price dropdown with its query
+   :width: 100%
+
 * The first column is the value that the app sends. If there is a second column,
   people see that one in the list.
 * Without a limit, the app gets 50 rows. Write ``select`` in small letters for
@@ -74,11 +82,19 @@ Step 4: Add the Map Fields button
 
 #. Set **Action** to **Event** and type ``mapFields`` in **Button Event**.
 
+   .. figure:: ../../../_assets/web-app/map-table-columns/MapFields1.png
+      :alt: The Display tab of the Map Fields button with the action Event and the button event mapFields
+      :width: 100%
+
 #. On the **API** tab, check that **Property Name** is ``mapFields``.
 
 #. Add a custom property with the **Key** ``query`` and the **Value**
    ``select * from $database.$table limit 10;``. The button does not work without
    a query.
+
+   .. figure:: ../../../_assets/web-app/map-table-columns/MapFields2.png
+      :alt: The API tab of the Map Fields button with the property name mapFields and its query
+      :width: 100%
 
 #. Click **Save**.
 
@@ -89,6 +105,10 @@ Step 5: Add the names to choose from
 
 #. On the **Display** tab, type ``Columns`` in **Label**. Use exactly this word.
    Tick **Hidden**, because people do not need to see this field.
+
+   .. figure:: ../../../_assets/web-app/map-table-columns/SelectBox1.png
+      :alt: The check boxes at the end of the Display tab with Hidden ticked
+      :width: 50%
 
 #. On the **Data** tab, add one row under **Values** for each name:
 
@@ -113,7 +133,11 @@ Step 6: Add the Next button
 
 #. Set **Action** to **Event** and type ``next`` in **Button Event**.
 
-#. Tick **Disabled**.
+#. Further down on the same tab, tick **Disabled**.
+
+   .. figure:: ../../../_assets/web-app/map-table-columns/ButtonDisable.png
+      :alt: The check boxes at the end of the Display tab with Disabled ticked
+      :width: 50%
 
 #. On the **API** tab, check that **Property Name** is ``next``.
 
@@ -123,6 +147,10 @@ Step 7: Run the app
 -------------------
 
 #. Choose a database and a table.
+
+   .. figure:: ../../../_assets/web-app/map-table-columns/RunApp1.png
+      :alt: The app page with a database and a table chosen and the Map Fields button
+      :width: 80%
 
 #. Click **Map Fields**. The first rows of the table open. Choose the matching name
    above each column. Skip the columns you do not need.

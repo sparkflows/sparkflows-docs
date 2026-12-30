@@ -1,155 +1,132 @@
 Cascading Dropdowns
-===========
-Fire enables you to create cascading dropdowns in analytical app using javascript code in select component. It involves a hierarchical relationship between two or more dropdown (or select) fields, where the options in a second dropdown are determined by the selection made in the first dropdown, and so on.
+===================
 
-Follow the steps given below to enable cascading dropdowns in your analytical apps.
+Cascading dropdowns depend on each other. People choose a country, and the next
+list shows only the states of that country. They choose a state, and the last
+list shows only its cities.
 
-Step 1 : Add and Configure Select Component
--------------
+On this page you build these three dropdowns:
 
-#. Open **Edit analytics app** page.
-#. Expand the **General** tab and add **Select** component using drag-and-drop method.
+.. figure:: ../../../_assets/web-app/cascading-dropdowns/dropdowns-filled.png
+   :alt: Three dropdowns below each other with India, Maharashtra and Mumbai chosen
+   :width: 80%
 
-   **Note :** In our example, this component is used to select the country.
-#. In the Select component window, open **Data** tab to :
-   
-   * Select **DATA SOURCE TYPE** as **Raw JSON**.
-   * Add the below JSON in the **DATA SOURCE RAW JSON** box : 
+You need a little JavaScript for it. You can copy it from this page.
 
-      ::
+Before you start
+----------------
 
-        [
-            {
-              "id": "'India'",
-              "label": "'India'",
-              "state": [
-                {
-                  "id": "'Maharashtra'",
-                  "label": "'Maharashtra'",
-                  "city": [
-                    "'Mumbai'",
-                    "'Nagpur'"
-                  ]
-                },
-                {
-                  "id": "'Karnataka'",
-                  "label": "'Karnataka'",
-                  "city": [
-                    "'Bengaluru'"
-                  ]
-                }
-              ]
-            },
-            {
-              "id": "'USA'",
-              "label": "'USA'",
-              "state": [
-                {
-                  "id": "'California'",
-                  "label": "'California'",
-                  "city": [
-                    "'California City'",
-                    "'Los Angeles'"
-                  ]
-                },
-                {
-                  "id": "'New York'",
-                  "label": "'New York'",
-                  "city": [
-                    "'New York City'"
-                  ]
-                }
-              ]
-            }
-          ]                                                                                                                                                                              
+* **Your app has a stage for the dropdowns.** If not, :doc:`add one
+  </user-guide/web-app/adding-stages/add-stages>`.
 
-   * Click on **Save** to save the settings.
+Step 1: Add the first dropdown
+------------------------------
 
-      .. figure:: ../../../_assets/web-app/cascading-dropdowns/select-settings.png
-         :alt: cascading dropdowns
-         :width: 65%
+#. On the stage, click **Edit** to open the page builder.
 
-Step 2 : Add and Configure 2nd Select Component
---------------
+#. Drag **Select** onto the page. Its settings open.
 
-#. Add second select component using drag-and-drop method.
-   
-   **Note :** In this component state data will come depending upon selected country in the first select component.
-#. In the Select component window, open **Data** tab to :
+#. On the **Display** tab, type ``Select Country`` in **Label**. The app makes
+   the property name ``selectCountry`` from it. The code in the next step uses
+   this name.
 
-   * Select **DATA SOURCE TYPE** as **Raw JSON**. 
-   * Click on the **Calculated Value** option and add the below javascript logic in **JavaScript** box : 
+#. On the **Data** tab, set **Data Source Type** to **Raw JSON**.
 
-      ::
+#. Paste this list into **Data Source Raw JSON**. It holds the countries, their
+   states and their cities:
 
-        component.clearOnRefresh = true
-        component.redrawOn = 'selectCountry'
-        if(data.selectCountry && data.selectCountry.length > 0 && data.selectCountry[0].state){
-        var stateList = [];
-        var labels = "";
-        for(var i =0 ;i < data.selectCountry.length;i++) {
-        let state = data.selectCountry[i].state
-        stateList = i==0 ? state:stateList.concat(state);
-        labels = i==0 ? data.selectCountry[i].label : labels+ ","+ data.selectCountry[i].label;
-        }
-        component.data.json = stateList;
-        data.selectCountry = labels;
-        }else if(data.selectCountry && data.selectCountry.state){
-        component.data.json = data.selectCountry.state.sort((a, b) => a.label.toLowerCase() < b.label.toLowerCase() ? -1 : 1)
-        data.selectCountry = data.selectCountry.label
-        }
+   .. code-block:: json
 
-      
-     **Note :** selectState is API property name of the above component.
+      [
+        {"label": "India", "state": [
+          {"label": "Maharashtra", "city": ["Mumbai", "Nagpur"]},
+          {"label": "Karnataka", "city": ["Bengaluru"]}
+        ]},
+        {"label": "USA", "state": [
+          {"label": "California", "city": ["California City", "Los Angeles"]},
+          {"label": "New York", "city": ["New York City"]}
+        ]}
+      ]
 
-   * Click on **Save** to save the settings.
+   .. figure:: ../../../_assets/web-app/cascading-dropdowns/select-settings.png
+      :alt: The Data tab of the dropdown with the data source type Raw JSON and the list of countries, states and cities
+      :width: 100%
 
-      .. figure:: ../../../_assets/web-app/cascading-dropdowns/javascript-logic-1.png
-         :alt: cascading dropdowns
-         :width: 65%
+#. Click **Save**.
 
-Step 3 : Add and Configure Another Select Component
-------------
+Step 2: Add the second dropdown
+-------------------------------
 
-#. Add second select component using drag-and-drop method.
-   
-   **Note :** In this component city data will come depending upon selected state in the second select component.
-#. In the Select component window, open **Data** tab to :
+#. Drag another **Select** below the first one.
 
-   * Select **DATA SOURCE TYPE** as **Raw JSON**. 
-   * Click on the **Calculated Value** option and add the below javascript logic in **JavaScript** box : 
+#. On the **Display** tab, type ``Select State`` in **Label**.
 
-      ::
+#. On the **Data** tab, set **Data Source Type** to **Raw JSON**. Leave the box
+   for the list as it is. The code fills it.
 
-              component.clearOnRefresh = true
-              component.redrawOn = 'selectState'
-              if(data.selectState && data.selectState.length > 0 && data.selectState[0].city){
-              var cityList = [];
-              var labels = "";
-              for(var i =0 ;i < data.selectState.length;i++) {
-              let city = data.selectState[i].city
-              cityList = i==0 ? city:cityList.concat(city);
-              labels = i==0 ? data.selectState[i].label :labels+ ","+ data.selectState[i].label;
-              }
-              component.data.json = cityList;
-              data.selectState = labels;
-              }else if(data.selectState && data.selectState.city){
-              component.data.json = data.selectState.city
-              data.selectState = data.selectState.label
-              }
+#. Further down on the same tab, open **Calculated Value**. Paste this code into
+   the **JavaScript** box:
 
-            
+   .. code-block:: javascript
 
-     **Note :** selectState is API property name of the above component.
+      component.redrawOn = 'selectCountry';
+      component.clearOnRefresh = true;
 
-   * Click on **Save** to save the settings.
-     
-      .. figure:: ../../../_assets/web-app/cascading-dropdowns/javascript-logic-2.png
-         :alt: cascading dropdowns
-         :width: 65%
+      var chosen = [].concat(data.selectCountry || []);
+      if (chosen.length && chosen[0].state) {
+        component.data.json = chosen.flatMap(item => item.state);
+        data.selectCountry = chosen.map(item => item.label).join(',');
+        instance.updateItems(null, true);
+      }
 
+   .. figure:: ../../../_assets/web-app/cascading-dropdowns/javascript-logic-1.png
+      :alt: The JavaScript box under Calculated Value with the code that fills the list of states
+      :width: 100%
 
+#. Click **Save**.
 
+When people choose a country, the code puts its states into this list. If they
+choose another country, the state they chose before is cleared.
 
+Step 3: Add the third dropdown
+------------------------------
 
+Do the same as in step 2, with two changes:
 
+* The **Label** is ``Select City``.
+* The code looks at the state and takes its cities:
+
+  .. code-block:: javascript
+
+     component.redrawOn = 'selectState';
+     component.clearOnRefresh = true;
+
+     var chosen = [].concat(data.selectState || []);
+     if (chosen.length && chosen[0].city) {
+       component.data.json = chosen.flatMap(item => item.city);
+       data.selectState = chosen.map(item => item.label).join(',');
+       instance.updateItems(null, true);
+     }
+
+Step 4: Save and try it
+-----------------------
+
+#. Click **Done** at the top right. This saves the page and takes you back to the
+   app.
+
+#. On the stage, click **Preview**, the icon with the eye. Choose a country and
+   check that the right states appear. The lists of states and cities stay empty
+   in the page builder. They work only in the preview and in the running app.
+
+Use the choices in your workflow
+--------------------------------
+
+The workflow gets each choice as text, in a parameter with the property name of
+the dropdown. For the city, for example, type ``${selectCity}`` in a node.
+
+Use your own lists
+------------------
+
+You can use other names than country, state and city. Change them in the list and
+in the code. If you change the label of a dropdown, check its **Property Name** on
+the **API** tab. The code must use the same name.

@@ -1,29 +1,54 @@
 Creating Analytical App
-==================
+=======================
 
-Below are the steps to create an Analytical App that integrates with Jupyter Notebooks.
+This page shows how to create an application that runs a Jupyter notebook.
 
-Step 1: Login to Sparkflows
--------------------------------
+Before you start
+----------------
 
-#. Open the Sparkflows Home Page.
-#. Enter your credentials and click **Sign In**.
+* **You have a Jupyter Notebook connection.** See :doc:`how to create one
+  </jupyter-guide/analytical-apps/creating-jupyter-notebook-connection>`.
+* **You know the path of your notebook.**
 
-Step 2: Create the Application
----------------------------
+Step 1: Create the application
+------------------------------
 
-#. Go to **Applications** and click on the **Create button**.
-#. Input the **name** of application (Alphanumeric).
-#. Select **Execution type** as Jupyter Notebook.
-#. Input the **Path** of the notebook. For example - **jupyter_lab_3.ipynb** or **jupyter_with_additonal_parameters.ipynb**.
-#. Select the **Jupyter Notebook connection** from the drop down.
-#. Next, add one stage which must have an **Execute button** with the action set to **execute**. Click on **Run**.
+#. Open your project and click **Applications** on the left. Click **Create**.
 
+#. Type a name in **Name**. Use letters and numbers.
+
+#. Set **Execution type** to **Jupyter Notebook**. It is in the list only when
+   Jupyter Notebook is turned on for your server.
+
+#. In **Path**, type the path of the notebook, for example ``sales_report.ipynb``.
+
+#. In **Select Jupyter Connection**, choose your connection.
+
+#. Click **Save**.
 
    .. figure:: ../../_assets/jupyter/analytics-app-jupyter-run.png
-      :alt: jupyter-notebook
-      :width: 70%
+      :alt: An application with the execution type Jupyter Notebook, the path of a notebook and one Run stage
+      :width: 100%
 
-   `Click here <https://docs.sparkflows.io/en/latest/user-guide/web-app/index.html>`_ to get more details on how to create Analytical Apps.
+Step 2: Add a Run stage
+-----------------------
 
-#. Now, you can run the application. It will submit the job, and you will see the response back in the Sparkflows UI.
+#. Add a stage of the type **Run**.
+
+#. Open the page builder of the stage and drag a **Button** onto the page.
+
+#. Type ``Run`` in **Label**. Set **Action** to **Event** and type ``execute`` in
+   **Button Event**.
+
+#. Click **Save**, then **Done** at the top right.
+
+To add pages where people fill in values, see :doc:`Applications
+</user-guide/web-app/index>`.
+
+Step 3: Run the application
+---------------------------
+
+#. Click **Run** on the application.
+
+#. Click your **Run** button. The notebook starts, and its results appear on the
+   page.

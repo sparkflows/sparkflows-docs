@@ -1,8 +1,8 @@
-Deployment & Administration
-===========================
+Deployment
+==========
 
-Deploy Sparkflows on a laptop, virtual machine, cloud environment, On-Premises, Docker, or Kubernetes. Use this guide to
-plan your deployment, install Sparkflows, configure the platform, and operate it in production.
+Choose where to run Sparkflows, install it and get it ready for production: on a laptop, a virtual machine, in the cloud,
+on-premises, with Docker or on Kubernetes.
 
 Plan and install
 ----------------
@@ -34,8 +34,8 @@ Plan and install
 
       Storage, scheduling and scaling recommendations for Kubernetes.
 
-Configure
----------
+Set up and go to production
+---------------------------
 
 .. grid:: 1 2 2 2
    :gutter: 3
@@ -58,47 +58,17 @@ Configure
 
       Load balancers and routing for production.
 
-Operate
--------
-
-.. grid:: 1 2 2 2
-   :gutter: 3
-
-   .. grid-item-card:: :octicon:`pulse` Services and Monitoring
-      :link: /installation/operations/index
-      :link-type: doc
-
-      Run Sparkflows as a service, and follow its health, metrics and alerts.
-
-   .. grid-item-card:: :octicon:`tools` Operations
-      :link: /operations/index
-      :link-type: doc
-
-      Logs, backups, maintenance, scaling and database care.
-
-   .. grid-item-card:: :octicon:`meter` Performance Tuning
-      :link: /performance/index
-      :link-type: doc
-
-      Make workflows run faster on Apache Spark.
-
-   .. grid-item-card:: :octicon:`arrow-switch` Export and Import
-      :link: /user-guide/export-import/index
-      :link-type: doc
-
-      Move projects, workflows, pipelines and apps between environments.
-
 Related
 -------
 
 .. grid:: 1 2 2 2
    :gutter: 3
 
-   .. grid-item-card:: :octicon:`shield-lock` Security & Governance
-      :link: /security-governance/index
+   .. grid-item-card:: :octicon:`gear` Administration
+      :link: /administration/index
       :link-type: doc
 
-      Sign-in, users, roles, credentials and audit.
+      Users, monitoring, backups and maintenance.
 
    .. grid-item-card:: :octicon:`cloud` Cloud Deployment
       :link: /tools-integrations/cloud-data-platforms
@@ -134,7 +104,3 @@ Related
    Configuration </installation/configuration/index>
    Compute and Airflow Integration </installation/integrations/index>
    Production and Load Balancing </installation/production/index>
-   Services and Monitoring </installation/operations/index>
-   Operations </operations/index>
-   Performance Tuning </performance/index>
-   Export and Import </user-guide/export-import/index>

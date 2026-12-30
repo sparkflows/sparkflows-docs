@@ -10,11 +10,11 @@ sections of its header tab, with the one being read open.
 Header tabs: the ``header_tabs`` theme option in ``conf.py``, a list of
 ``{"title": ..., "doc": ..., "icon": ...}``. A tab whose ``doc`` is a sidebar
 section lists that section, and the ones in its ``sections`` list. The tab marked
-``"default": True`` also lists the sections without a tab of their own.
+``"default": True`` lists every section.
 
 A page listed in several tabs or sections opens in the one the reader came from,
-or else in the tab of its section, or in the first. The others are added to the
-page as alternative views.
+or else in the tab of its section, in another tab that lists it, or in the default
+tab. The others are added to the page as alternative views.
 
 Icons: ``icon`` in ``header_tabs`` and the ``section_icons`` theme option, a
 ``{section doc: name}`` mapping, take the octicon names of sphinx-design.
@@ -144,15 +144,11 @@ def _render_items(app: Sphinx, pagename: str, current: str, section: dict, maxde
 
 def _views(tabs: list[dict], sections: list[dict], pagename: str, homes: list[str]) -> list[dict]:
     titles = {s["doc"]: s["title"] for s in sections}
-    own = {t["doc"] for t in tabs}
-    listed = [
-        [d for d in titles if d in (t["doc"], *t.get("sections", ())) or (t.get("default") and d not in own)]
-        for t in tabs
-    ]
+    listed = [[d for d in titles if t.get("default") or d in (t["doc"], *t.get("sections", ()))] for t in tabs]
     places = [
         (i, home)
         for home in homes
-        for i in sorted(range(len(tabs)), key=lambda i: tabs[i]["doc"] != home)
+        for i in sorted(range(len(tabs)), key=lambda i: (tabs[i]["doc"] != home, bool(tabs[i].get("default"))))
         if home in listed[i]
     ]
     if not places:
@@ -165,9 +161,7 @@ def _views(tabs: list[dict], sections: list[dict], pagename: str, homes: list[st
         # Eyebrow above the page title: the section, or the header tab for a section's own page.
         eyebrow = titles.get(home, "")
         if home == pagename:
-            eyebrow = tabs[tab]["title"] if tab is not None else ""
-            if eyebrow in titles[home]:
-                eyebrow = ""
+            eyebrow = tabs[tab]["title"] if tab is not None and tabs[tab]["doc"] != home else ""
         views.append(
             {
                 "tab": tab,

@@ -72,8 +72,14 @@ Related
 
       Check what machine you need before you install.
 
-   .. grid-item-card:: :octicon:`gear` Deployment & Administration
+   .. grid-item-card:: :octicon:`cloud` Deployment
       :link: /installation/index
       :link-type: doc
 
-      Set up, upgrade and look after Sparkflows once it is installed.
+      Set up and upgrade Sparkflows on a server, in the cloud or on Kubernetes.
+
+   .. grid-item-card:: :octicon:`gear` Administration
+      :link: /administration/index
+      :link-type: doc
+
+      Look after Sparkflows once it is installed.

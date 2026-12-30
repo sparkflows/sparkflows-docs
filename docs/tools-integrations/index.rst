@@ -66,11 +66,11 @@ Related
 .. grid:: 1 2 2 2
    :gutter: 3
 
-   .. grid-item-card:: :octicon:`cloud` Deployment & Administration
+   .. grid-item-card:: :octicon:`cloud` Deployment
       :link: /installation/index
       :link-type: doc
 
-      Install Sparkflows on a laptop, a server, the cloud or Kubernetes, and keep it running.
+      Install Sparkflows on a laptop, a server, the cloud or Kubernetes.
 
 .. toctree::
    :hidden:

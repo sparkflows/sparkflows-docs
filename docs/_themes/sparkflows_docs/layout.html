@@ -143,7 +143,7 @@
           var nav = document.querySelector(".sf-nav");
           var best = nav;
           function score(view) {
-            return (view.dataset.section === from[1] ? 2 : 0) + (view.dataset.tab === from[0] ? 1 : 0);
+            return (view.dataset.section === from[1] ? 2 : 0) + (from[1] && view.dataset.tab === from[0] ? 1 : 0);
           }
           document.querySelectorAll("template.sf-view").forEach(function (view) {
             if (score(view) > score(best)) best = view;

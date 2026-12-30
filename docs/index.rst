@@ -84,7 +84,7 @@ Explore more
 ------------
 
 * **Data and models:** :doc:`Data Engineering & Quality </data-engineering/index>`, :doc:`Machine Learning & MLOps </machine-learning/index>` and :doc:`Reports & Dashboards </reports-dashboards/index>`
-* **Run it for your team:** :doc:`Deployment & Administration </installation/index>` and :doc:`Security & Governance </security-governance/index>`
+* **Run it for your team:** :doc:`Administration </administration/index>`, :doc:`Deployment </installation/index>` and :doc:`Security & Governance </security-governance/index>`
 * **Extend and automate:** :doc:`Developer & API Reference </developer-reference/index>`
 * **Learn by example:** :doc:`Tutorials & Examples </tutorials/index>`
 * **Get help:** :doc:`Troubleshooting & FAQs </troubleshooting/index>` and :doc:`Migration Guides </migration/index>`
@@ -161,7 +161,8 @@ Run Sparkflows on your platform
    Machine Learning & MLOps </machine-learning/index>
    Reports & Dashboards </reports-dashboards/index>
    Tools & Integrations </tools-integrations/index>
-   Deployment & Administration </installation/index>
+   Administration </administration/index>
+   Deployment </installation/index>
    Security & Governance </security-governance/index>
    Developer & API Reference </developer-reference/index>
    Tutorials & Examples </tutorials/index>

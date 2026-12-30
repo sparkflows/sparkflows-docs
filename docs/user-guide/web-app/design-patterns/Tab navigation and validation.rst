@@ -15,6 +15,11 @@ Step 1: Add the Tabs
 
 #. Search for ``tabs`` in the list on the left and drag **Tabs** onto the page.
 #. On the **Display** tab of the settings window, type a **Label** for each tab, for example ``Applicant`` and ``Loan``. Click **Add Another** to add a tab.
+
+   .. figure:: ../../../_assets/web-app/tab-navigation/tabs-settings.png
+      :alt: Display tab of the Tabs settings with the labels Applicant and Loan
+      :width: 80%
+
 #. Open the **API** tab and check that **Property Name** is ``tabs``. The buttons only work with this name.
 #. Click **Save**.
 #. Drag the fields you need into each tab. For each field that must be filled in, tick **Required** on the **Validation** tab of its settings.
@@ -33,6 +38,10 @@ Step 2: Add the Next and Back Buttons
 
 #. Open the second tab and add a button with the label ``Back`` in the same way. Type ``backTab`` in **Button Event**.
 
+   .. figure:: ../../../_assets/web-app/tab-navigation/back-tab-button.png
+      :alt: Settings of the Back button with the action Event and the button event backTab
+      :width: 80%
+
 If the form has more than two tabs, add both buttons to every tab in the middle.
 
 Step 3: Add a Button to the Next Stage
@@ -44,6 +53,11 @@ The last tab needs a button that leaves the form and opens the next stage of the
 #. Set **Action** to **Event**.
 #. Tick **Show Validations** to check the whole form when the user clicks the button.
 #. Type ``next`` in **Button Event** and click **Save**.
+
+   .. figure:: ../../../_assets/web-app/tab-navigation/continue-button.png
+      :alt: Settings of the Continue button with Show Validations ticked and the button event next
+      :width: 80%
+
 #. Click **Done** at the top right. This saves the page and takes you back to the app.
 
 .. figure:: ../../../_assets/web-app/tab-navigation/tabs-with-buttons.png

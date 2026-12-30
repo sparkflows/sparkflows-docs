@@ -3,7 +3,7 @@ Analytical Apps
 
 Analytical Apps Designer enable Data Scientists and Data Analysts to build Analytical Apps which are then used by the Business users.
 
-With Analytical Apps, the Business users get a powerful interface to interact with for specific problems. Examples of Analytical Apps can be AI Apps like Customer Segmentation, Price Elasticity, Demand Forcasting etc. They can also be Gen AI Apps like Language Translation, Content Summarization, Keyword Extraction etc.
+With Analytical Apps, the Business users get a powerful interface to interact with for specific problems. Examples of Analytical Apps can be AI Apps like Customer Segmentation, Price Elasticity, Demand Forecasting etc. They can also be Gen AI Apps like Language Translation, Content Summarization, Keyword Extraction etc.
 
 In the Sparkflows Analytical Apps Designer, the front end is built with drag and drop. The front end can also have Javascript code for advanced interactions. The backend can be the workflows or code written in Notebooks.
 
@@ -16,7 +16,7 @@ In the Sparkflows Analytical Apps Designer, the front end is built with drag and
 
    .. grid-item-card:: :doc:`/user-guide/web-app/adding-stages/index`
 
-      Add Stages to each analytical app. There are three stage type Upload, Parameters and Run.
+      Add Stages to each analytical app. There are three stage types: Upload, Parameters and Run.
 
    .. grid-item-card:: :doc:`/user-guide/web-app/export-import-analytics-app`
 

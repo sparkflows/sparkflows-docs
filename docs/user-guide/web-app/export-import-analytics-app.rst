@@ -1,149 +1,87 @@
 Export and Import Analytical Apps
-=======================
+=================================
 
-Fire enables you to export your Analytical App and download them to your computer. It then also enables you to import your Analytical App back into any instance of Fire. This is useful when you need to move or copy your Analytical App from one environment to another. 
+You can save an app as a file and load it into another project or another
+Sparkflows server. Use this to copy an app or to move it, for example from a test
+server to the live one.
 
-This document explains in detail the steps required to export and import Analytical Apps.
+Export an app
+-------------
 
-Exporting Analytical App
---------
+#. Open the project and click **Applications** in the left menu.
 
-Fire allows you to export Analytical App and download them to your computer. To export, follow the below steps :
-
-**Step 1 : Go to the Analytical Apps Page**
-..................
-
-#. Open the **project** where your Analytical App is located.
-#. Click on the **Applications** tab.
-
-**Step 2 : Export the App**
-..............
-
-#. Click on the **Export App** button located next to the app that is to be exported.
+#. On the app's card, click the three dots, then **Export**.
 
    .. figure:: ../../_assets/web-app/export-import/export-button.png
-      :alt: web-app
-      :width: 65%
-     
-   Fire will now export Analytical App and download them to your computer as JSON file.
+      :alt: The three dots menu of Sales-Analysis-App with Edit, Export, Update by Import and Delete
+      :width: 75%
 
-   .. figure:: ../../_assets/web-app/export-import/app-download.png
-      :alt: web-app
-      :width: 65%
-     
-Importing Analytical App
---------
+Your browser downloads the app as a JSON file.
 
-Fire allows you to import Analytical App. To import, follow the below steps :
+Import an app
+-------------
 
-**Step 1 : Go to the Analytical Apps Page**
-.............
+#. Open the project where you want the app and click **Applications** in the left
+   menu.
 
-#. Open the **project** where you want to import Analytical App.
-#. Click on the **Applications** tab.
+#. Click **Import** at the top right, then **From Application JSON**.
 
-**Step 2 : Import the App** 
-...............
-
-Import the App Using Import From Application JSON Option :
-++++++++
-
-#. Click on the **Import** button. From the dropdown list, choose **From Application JSON** from the dropdown list.
-    
-   .. figure:: ../../_assets/web-app/export-import/import-button.png
-      :alt: web-app
-      :width: 65%
-    
-#. In the Upload JSON File window, browse and choose or drop the JSON file from your computer to Import from. 
-   
-   You must have downloaded this JSON file from Fire during the export process.
-  
-   .. figure:: ../../_assets/web-app/export-import/browse-file.png
-      :alt: web-app
-      :width: 65%
-
-#. Choose Import options from three options available :
-
-   * Overwite application if same key exists in the application.
-   * Create a new key if one already exists.
-   * Create a new key.
+#. Drop the JSON file on the window, or click **browse** and choose it.
 
    .. figure:: ../../_assets/web-app/export-import/upload-json-file.png
-      :alt: web-app
-      :width: 65%
+      :alt: The Upload JSON File window with a place for the file and three import options
+      :width: 80%
 
-   **Note:** We have chosen the second option. 
-    
-#. Click on the **Import** button. You can see the imported app in Analytical App page.
+#. Every app has a key. Choose what happens with it:
 
-   .. figure:: ../../_assets/web-app/export-import/app-import.png
-      :alt: web-app
-      :width: 65%
+   .. list-table::
+      :header-rows: 1
+      :widths: 45 55
 
-Import the App Using Import into Databricks Option :
-+++++++++
+      * - Option
+        - What happens
+      * - **Overwrite application if same key exists in the project**
+        - If the project already has an app with this key, the file replaces it.
+      * - **Create a new key if one already exists**
+        - If the key is already used, you get a second app with a new key. The old
+          app stays.
+      * - **Create a new key**
+        - The app is added as a new app.
 
-#. Click on the **Import** button. From the dropdown list, choose **Import into databricks** from the dropdown list.
-   
-   .. figure:: ../../_assets/web-app/export-import/import-button.png
-      :alt: web-app
-      :width: 65%
+#. Click **Import**. The app shows up on the Applications page.
 
-#. In the Upload JSON File window, browse and choose or drop the JSON file from your computer to Import from. 
-   
-   You must have downloaded this JSON file from Fire during the export process.
-  
-   .. figure:: ../../_assets/web-app/export-import/databricks-browse-file.png
-      :alt: web-app
-      :width: 65%
+Update an app from a file
+-------------------------
 
-#. Choose either of the **Import by Key** options from three options available :
+To replace one app with the version from a file, click the three dots on its card,
+then **Update by Import**. Choose the JSON file and click **Import**.
 
-   * Overwite application if same key exists in the application.
-   * Create a new key if one already exists.
-   * Create a new key.
+Import into Databricks
+----------------------
 
-   **Note:** We have chosen the first option.  
+With a Databricks connection, you can also choose **Import Into Databricks** under
+**Import**. The window then has three more options for the Databricks job:
 
-#. Choose either of the **Import by Job ID** options from the three options available :
+* **Existing Job ID in Analytical Apps:** the app keeps the job ID from the JSON
+  file.
 
-   **Existing Job ID in Analytical Apps :**
+  .. figure:: ../../_assets/web-app/export-import/job-id1.png
+     :alt: The import window with Existing Job ID in Analytical Apps chosen
+     :width: 65%
 
-   .. figure:: ../../_assets/web-app/export-import/job-id1.png
-      :alt: web-app
-      :width: 65%
-  
-   **Note :** Analytical App is imported with existing Job ID present in exported JSON file.
-   
-   **Use Existing Job with Matching Notebook Path If Exists or Create a New Job :**
+* **Use existing Job with matching Notebook path if exists Or else create New Job:**
+  the app uses the job that runs this notebook. If there is none, a new job is
+  created.
 
-   In this condition user can enter notebook path in the input box or else it will check from exported json file whether databricks job is present or not. 
+  .. figure:: ../../_assets/web-app/export-import/job-id2.png
+     :alt: The import window with the option to use an existing job or create a new one
+     :width: 65%
 
-   If matching job is present that Job is used else new job is created with that notebook path using current connection.
+* **Create New Job with Notebook path:** a new job is always created.
 
-   .. figure:: ../../_assets/web-app/export-import/job-id2.png
-      :alt: web-app
-      :width: 65%
+  .. figure:: ../../_assets/web-app/export-import/job-id3.png
+     :alt: The import window with Create New Job with Notebook path chosen
+     :width: 65%
 
-   **Create New Job with Notebook Path :**
-
-   In this condition, the user can enter the notebook path in the input box.
-     
-   Otherwise, it will take the notebook path from the exported file to create a new Databricks job using the current connection.
-
-   .. figure:: ../../_assets/web-app/export-import/job-id3.png
-      :alt: web-app
-      :width: 65%
-
-#. Click on the **Import** button. Fire will now import the Analytical App to the specified location.
-
- 
-
-
-
-
-  
-
-
-
-
+For the last two options, you can type the path in **Notebook Path**. If you leave
+it empty, the path from the JSON file is used.

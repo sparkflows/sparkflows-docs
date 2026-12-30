@@ -14,16 +14,16 @@ The example on this page has four stages:
    * - Stage
      - Type
      - What happens
-   * - First Parameters
+   * - Choose Product
      - Parameters
      - People fill in the first values.
-   * - First Execution
+   * - Find Markets
      - Run
      - The first notebook runs and returns new values.
-   * - Second Parameters
+   * - Choose Market
      - Parameters
      - People check or change the returned values.
-   * - Second Execution
+   * - Show Report
      - Run
      - The second notebook runs with these values.
 
@@ -44,6 +44,10 @@ use another one for a stage:
 
 #. On the Run stage, click the first icon, **Change Workflow**. For a notebook app
    it is **Change Notebook**.
+
+   .. figure:: ../../../_assets/web-app/nested-notebook/change-wf.png
+      :alt: The four stages of the app. The Run stages have the Change Workflow icon first
+      :width: 100%
 
 #. Choose the workflow or notebook from the list.
 
@@ -99,6 +103,10 @@ Step 4: Show the returned values on the next page
 
 #. On the **API** tab, set **Property Name** to ``parameters``.
 
+   .. figure:: ../../../_assets/web-app/nested-notebook/api-setting.png
+      :alt: The API tab of the Field Set with the property name parameters
+      :width: 100%
+
 #. Click **Save**. Leave the Field Set empty. The app fills it with the returned
    values.
 
@@ -113,8 +121,18 @@ Step 5: Run the app
 
 #. Click **Run** on the app. Fill in the first page and click **Next**.
 
-#. On the first Run stage, click **Run**. When the notebook is done, the returned
-   values appear under **Parameters**. You can only read them here.
+   .. figure:: ../../../_assets/web-app/nested-notebook/first-stage.png
+      :alt: The first page of the app with the fields Product and Industry and a Next button
+      :width: 100%
+
+#. On the first Run stage, click **Run**. The **Next** button is still grey.
+
+   .. figure:: ../../../_assets/web-app/nested-notebook/run-1.png
+      :alt: The first Run stage with a Run button and a grey Next button
+      :width: 100%
+
+#. When the notebook is done, the returned values appear under **Parameters**. Which
+   values you see depends on your notebook. You can only read them here.
 
    .. figure:: ../../../_assets/web-app/nested-notebook/execute-parameter.png
       :alt: The returned values in the results of the first run, shown in grey

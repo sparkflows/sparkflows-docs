@@ -20,16 +20,26 @@ Below are the details required for configuring H2O PCA processor:
    :widths: 20 80
    :header-rows: 1
 
-   * - Title
+   * - Parameters
      - Description
+   * - Transform
+     - The change to make to the data before PCA, such as **STANDARDIZE**.
+   * - PCA Method
+     - The method used to work out the components. **GramSVD** is the usual choice.
+   * - Split Ratio
+     - The part of the data used for training. For example, 0.8 uses 80% of the rows.
    * - K
-     - Specify the number of clusters (group of data) in a dataset that are similar to each other.
-   * - IGNORED COLUMNS
-     - Specify the column or columns to be excluded from the model. 
-   * - IGNORE CONST COLUMNS
-     - Specify whether to ignore constant training columns.
+     - The number of principal components to create.
+   * - Max Iterations
+     - The highest number of rounds to run.
+   * - Impute Missing
+     - Choose **true** to fill missing values with the average of the column.
+   * - Ignore Const Columns
+     - Choose **true** to leave out columns that have only one value.
+   * - Ignored Columns
+     - The columns to leave out of the model.
      
-.. figure:: ../../../_assets/model/h2o/2.PNG
+.. figure:: ../../../_assets/model/h2o/pca.png
    :alt: H2O PCA
    :width: 90%
    

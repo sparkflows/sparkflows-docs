@@ -2,15 +2,15 @@ Feature Engineering
 ====
 Sparkflows provides a set of nodes under the Feature Engineering category to compute various engineered features from transactional or user data. These nodes are designed to enhance datasets for machine learning models by generating insightful features such as grouping, time-series attributes, and moving averages.
 
-Group By Node
+RFM Features Node
 ----
-The Group By node computes feature engineering tasks such as *group by, frequency, recency, average days between purchases, total value of purchases, and customer age*. These are computed per user using the selected operations.
+RFM stands for recency, frequency and monetary value. The RFM Features node computes feature engineering tasks such as *group by, frequency, recency, average days between purchases, total value of purchases, and customer age*. These are computed per user using the selected operations.
 
 Node Configuration
 ++++
 
  .. figure:: ../../_assets/user-guide/machine-learning/feature-engg-nodes/groupby-configuration.png
-    :alt: FE Node
+    :alt: RFM Features settings
     :width: 70%
   
 - **Group By Columns:** Select the columns from the dropdown to group by.
@@ -26,7 +26,7 @@ Workflow
 ++++
 
    .. figure:: ../../_assets/user-guide/machine-learning/feature-engg-nodes/groupby-workflow.png
-    :alt: FE Node
+    :alt: RFM Features workflow
     :width: 70%
   
 - **Input:** Takes DataFrame(s) as input for processing.
@@ -40,7 +40,7 @@ Node Output
 **Data Summaries:** Engineered features including frequency, recency days, average days between, summed purchase values, and customer age, as shown below.
 
  .. figure:: ../../_assets/user-guide/machine-learning/feature-engg-nodes/groupby-output.png
-    :alt: FE Node
+    :alt: RFM Features output
     :width: 70%
   
 Time Series Node
@@ -52,7 +52,7 @@ Node Configuration
 ++++
 
  .. figure:: ../../_assets/user-guide/machine-learning/feature-engg-nodes/time-seires-configuration.png
-    :alt: FE Node
+    :alt: Time series features settings
     :width: 70%
   
 - **User ID Column (mandatory):** Select the column representing the user or entity ID.
@@ -83,7 +83,7 @@ Workflow
 ++++
 
  .. figure:: ../../_assets/user-guide/machine-learning/feature-engg-nodes/time-series-workflow.png
-    :alt: FE Node
+    :alt: Time series features workflow
     :width: 70%
 
 - **Input:** Takes a DataFrame with user, date, and optionally amount, item, and category columns.
@@ -97,15 +97,15 @@ Node Output
 **Data Summaries:** Time-series features like days since last transaction, transaction hour, season, etc, as shown below.
 
  .. figure:: ../../_assets/user-guide/machine-learning/feature-engg-nodes/time-series-output-1.png
-    :alt: FE Node
+    :alt: Time series features output
     :width: 70%
 
  .. figure:: ../../_assets/user-guide/machine-learning/feature-engg-nodes/time-series-output-2.png
-    :alt: FE Node
+    :alt: Time series features output
     :width: 70%
 
  .. figure:: ../../_assets/user-guide/machine-learning/feature-engg-nodes/time-series-output-3.PNG
-    :alt: FE Node
+    :alt: Time series features output
     :width: 70%
 
 Moving Average Node
@@ -117,7 +117,7 @@ Node Configuration
 ++++
 
  .. figure:: ../../_assets/user-guide/machine-learning/feature-engg-nodes/moving-avg-configuration.png
-    :alt: FE Node
+    :alt: Moving average settings
     :width: 70%
 
 - **Date/Timestamp Column (mandatory):** Select the column representing the transaction date or timestamp from the dropdown.
@@ -138,7 +138,7 @@ Workflow
 ++++
 
  .. figure:: ../../_assets/user-guide/machine-learning/feature-engg-nodes/moving-average-workflow.png
-    :alt: FE Node
+    :alt: Moving average workflow
     :width: 70%
 
 - **Input:** Takes a DataFrame with date, and optionally user, amount, quantity columns.
@@ -151,11 +151,11 @@ Node Output
 **Data Summaries:** Global moving average features like moving average amount, transaction count per day, etc, as shown below.
 
  .. figure:: ../../_assets/user-guide/machine-learning/feature-engg-nodes/moving-avg-output-1.png
-    :alt: FE Node
+    :alt: Moving average output
     :width: 70%
 
  .. figure:: ../../_assets/user-guide/machine-learning/feature-engg-nodes/moving-avg-output-2.png
-    :alt: FE Node
+    :alt: Moving average output
     :width: 70%
 
 

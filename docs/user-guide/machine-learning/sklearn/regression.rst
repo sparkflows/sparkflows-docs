@@ -20,6 +20,12 @@ Regression
    * - Random forest regression
      - A random forest is a meta estimator that fits a number of classifying decision trees on various sub-samples of the dataset and uses averaging to improve the predictive accuracy and control over-fitting. The sub-sample size is always the same as the original input sample size but the samples are drawn with replacement if bootstrap=True (default). 
 
+Below is a workflow that trains a Scikit-learn regression model on house data and predicts the prices of the test set.
+
+.. figure:: ../../../_assets/machinelearning/sklearn/sklearn-regression-workflow.png
+   :alt: Scikit-learn regression workflow
+   :width: 90%
+
 Ridge regression
 ----------------
 
@@ -46,11 +52,11 @@ Ridge regression is an extension of linear regression where the loss function is
  
 
 .. figure:: ../../../_assets/machinelearning/sklearn/ridge-regression/ridge-1.png
-   :alt: lasso regression
+   :alt: ridge regression
    :width: 70%
 
 .. figure:: ../../../_assets/machinelearning/sklearn/ridge-regression/ridge-2.png
-   :alt: lasso regression
+   :alt: ridge regression
    :width: 70%
 
 More details are at the Scikit-learn page:
@@ -94,12 +100,12 @@ Lasso regression or the Least Absolute Shrinkage and Selection Operator, is also
    * - Selection
      - If set to ‘random’, a random coefficient is updated every iteration rather than looping over features sequentially by default. This often leads to significantly faster convergence, especially when tol is higher than 1e-4.
 
-.. figure:: ../../../_assets/machinelearning/sklearn/lasso-regression/LR-1.png
-   :alt: ridge regression
+.. figure:: ../../../_assets/machinelearning/sklearn/lasso-regression/lasso-1.png
+   :alt: lasso regression
    :width: 70%
 
-.. figure:: ../../../_assets/machinelearning/sklearn/lasso-regression/LR-2.png
-   :alt: ridge regression
+.. figure:: ../../../_assets/machinelearning/sklearn/lasso-regression/lasso-2.png
+   :alt: lasso regression
    :width: 70%
 
 More details are at the Scikit-learn page:

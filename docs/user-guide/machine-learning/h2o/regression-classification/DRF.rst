@@ -13,14 +13,26 @@ Below are the required parameters which can be specified in the H2O DRF processo
 
    * - Parameters
      - Description
-   * - RESPONSE COLUMN
-     - Select Response Column.
-   * - IS RESPONSE COL CATEGORICAL
-     - Choose the type of response column. It can be either numeric corresponding to Regression or categorical corresponding to Classification.
-   * - IGNORE CONST COLUMNS
-     - Specify whether to ignore constant training columns.
-   * - IGNORED COLUMNS
-     - Specify the column or columns to be excluded from the model.
+   * - Is Response Column Categorical
+     - Choose **true** when the label column holds classes (classification) and **false** when it holds numbers (regression).
+   * - With Contributions
+     - Choose **true** to get the Shapley values, which show how much each column adds to a prediction.
+   * - Label Column
+     - The column that the model learns to predict.
+   * - Feature Columns
+     - The columns that the model learns from.
+   * - Columns to Categorical
+     - Number or text columns that should be treated as categories.
+   * - Split Ratio
+     - The part of the data used for training. For example, 0.8 uses 80% of the rows.
+   * - Balance Classes
+     - Choose **true** to add more rows of the small classes, so that all classes have a similar size.
+   * - Number of Folds
+     - The number of folds for cross-validation. Use 0 to turn it off.
+   * - Number of Trees
+     - The number of trees to build.
+   * - Ignore Const Columns
+     - Choose **true** to leave out columns that have only one value.
      
 .. figure:: ../../../../_assets/model/h2o/1.PNG
    :alt: H2O DRF

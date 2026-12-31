@@ -5,7 +5,7 @@ Generalized Low Rank Models (GLRM) is an algorithm for dimensionality reduction 
 
 For more details, visit the H2O website at: https://docs.h2o.ai/h2o/latest-stable/h2o-docs/data-science/glrm.html
 
-Below are the required parameters which can be specified in the H2O DRF processor:
+Below are the required parameters which can be specified in the H2O GLRM processor:
 
 .. list-table:: H2O GLRM
    :widths: 20 80
@@ -13,16 +13,24 @@ Below are the required parameters which can be specified in the H2O DRF processo
 
    * - Parameters
      - Description
-   * - RESPONSE COLUMN
-     - Select Response Column.
-   * - IS RESPONSE COL CATEGORICAL
-     - Choose the type of response column. It can be either numeric corresponding to Regression or categorical corresponding to Classification.
-   * - IGNORE CONST COLUMNS
-     - Specify whether to ignore constant training columns.
-   * - IGNORED COLUMNS
-     - Specify the column or columns to be excluded from the model.
+   * - Transform
+     - The change to make to the data before training, such as **STANDARDIZE**.
+   * - K
+     - The number of new columns (the rank) to reduce the data to.
+   * - Ignored Columns
+     - The columns to leave out of the model.
+   * - Columns to Categorical
+     - Number or text columns that should be treated as categories.
+   * - Loss
+     - The loss function for number columns.
+   * - Multi Loss
+     - The loss function for category columns.
+   * - Period
+     - The length of the period. It is used only with the **Periodic** loss.
+   * - Max Iterations
+     - The highest number of rounds to run.
      
-.. figure:: ../../../../_assets/model/h2o/1.PNG
+.. figure:: ../../../../_assets/model/h2o/glrm.png
    :alt: H2O GLRM
    :width: 80%
 

@@ -155,7 +155,7 @@ Run Sparkflows on your platform
 
    Getting Started </getting-started/index>
    AI Agents </agentic-ai-guide/index>
-   Applications </ai-applications/index>
+   AI Applications </ai-applications/index>
    Workflows & Automation </workflows-automation/index>
    Data Engineering & Quality </data-engineering/index>
    Machine Learning & MLOps </machine-learning/index>

@@ -13,18 +13,26 @@ Below are the required parameters which can be specified in the H2O Neural-Netwo
 
    * - Parameters
      - Description
-   * - RESPONSE COLUMN
-     - Select Response Column.
-   * - IS RESPONSE COL CATEGORICAL
-     - Choose the type of response column. It can be either numeric corresponding to Regression or categorical corresponding to Classification.
-   * - FEATURE COLUMNS
-     - Specify the column or columns to be included for feature.
-   * - FOLD COLUMN
-     - Specify a column to use as the fold.
-   * - WEIGHTS COLUMN
-     - Specify a column to use for the observation weights, which are used for bias correction.
+   * - isResponseColIsCategorical
+     - Choose **true** when the label column holds classes (classification) and **false** when it holds numbers (regression).
+   * - Split Ratio
+     - The part of the data used for training. For example, 0.8 uses 80% of the rows.
+   * - Label Column
+     - The column that the model learns to predict.
+   * - Ignored Columns
+     - The columns to leave out of the model.
+   * - Columns to Categorical
+     - Number or text columns that should be treated as categories.
+   * - Balance Classes
+     - Choose **true** to add more rows of the small classes, so that all classes have a similar size.
+   * - Activation
+     - The activation function of the neurons.
+   * - Hidden
+     - The size of each hidden layer. For example, ``100, 100`` makes two layers of 100 neurons.
+   * - Epochs
+     - The number of times to go through the data.
      
-.. figure:: ../../../../_assets/model/h2o/6.PNG
+.. figure:: ../../../../_assets/model/h2o/neural-network.png
    :alt: H2O Neural-Networks
    :width: 75%   
    

@@ -13,21 +13,25 @@ Below are the required parameters which can be specified in H2O GLM processor:
 
    * - Parameters
      - Description
-   * - RESPONSE COLUMN
-     - select Response Column.
-   * - IS RESPONSE COL CATEGORICAL
-     - Choose the type of response column. It can be either numeric corresponding to Regression or categorical corresponding to Classification.
-   *  - OFFSET COLUMN
-      - Specify a column to use as an offset, this value cannot be similar to the value of weights column.
-   *  - WEIGHTS COLUMN
-      - Specify a column to use for the observation weights, which are used for bias correction. The specified weights column must be included in the specified training frame.
-   * - IGNORE CONST COLUMNS
-     - Specify whether to ignore constant training columns.
-   * - IGNORED COLUMNS
-     - Specify the column or columns to be excluded from the model. 
+   * - Is Response Column Categorical
+     - Choose **true** when the label column holds classes (classification) and **false** when it holds numbers (regression).
+   * - Label Column
+     - The column that the model learns to predict.
+   * - Feature Columns
+     - The columns that the model learns from.
+   * - Columns to Categorical
+     - Number or text columns that should be treated as categories.
+   * - Split Ratio
+     - The part of the data used for training. For example, 0.8 uses 80% of the rows.
+   * - Balance Classes
+     - Choose **true** to add more rows of the small classes, so that all classes have a similar size.
+   * - Number of Folds
+     - The number of folds for cross-validation. Use 0 to turn it off.
+   * - Ignore Const Columns
+     - Choose **true** to leave out columns that have only one value.
      
 .. figure:: ../../../../_assets/model/h2o/5.PNG
-   :alt: H2O DRF
+   :alt: H2O GLM
    :width: 75%
    
 For more details on other parameters, visit: https://docs.h2o.ai/h2o/latest-stable/h2o-docs/data-science/glm.html#defining-a-glm-model

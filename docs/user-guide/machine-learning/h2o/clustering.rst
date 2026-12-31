@@ -16,14 +16,24 @@ Below are the details needed on H2O K-means processor:
    :widths: 20 80
    :header-rows: 1
 
-   * - Title
+   * - Parameters
      - Description
+   * - Feature Columns
+     - The columns used to group the rows.
+   * - Columns to Categorical
+     - Number or text columns that should be treated as categories.
+   * - Max Iterations
+     - The highest number of rounds to run.
+   * - Standardize
+     - Choose **true** to bring all number columns to the same scale. This is recommended.
+   * - Initialization mode
+     - How the first cluster centers are picked.
+   * - Estimate k
+     - Choose **true** to let the model find the number of clusters, up to the value of **K**.
    * - K
-     - Specify the number of clusters (group of data) in a dataset that are similar to each other.
-   * - IGNORED COLUMNS
-     - Specify the column or columns to be excluded from the model. 
-   * - IGNORE CONST COLUMNS
-     - Specify whether to ignore constant training columns.
+     - The number of clusters to create.
+   * - Ignore Const Columns
+     - Choose **true** to leave out columns that have only one value.
      
 .. figure:: ../../../_assets/model/h2o/2.PNG
    :alt: H2O Cluster

@@ -13,16 +13,24 @@ Below are the required parameters which can be specified in the H2O XGBoost proc
 
    * - Parameters
      - Description
-   * - RESPONSE COLUMN
-     - select Response Column.
-   * - IS RESPONSE COL CATEGORICAL
-     - Choose the type of response column. It can be either numeric corresponding to Regression or categorical corresponding to Classification.
-   * - FEATURE COLUMNS
-     - Specify the column or columns to be included for feature.
-   * - FOLD COLUMN
-     - Specify a column to use as the fold.
-   * - WEIGHTS COLUMN
-     - Specify a column to use for the observation weights, which are used for bias correction.
+   * - Is Response Column Categorical
+     - Choose **true** when the label column holds classes (classification) and **false** when it holds numbers (regression).
+   * - With Contributions
+     - Choose **true** to get the Shapley values, which show how much each column adds to a prediction.
+   * - Label Column
+     - The column that the model learns to predict.
+   * - Feature Columns
+     - The columns that the model learns from.
+   * - Columns to Categorical
+     - Number or text columns that should be treated as categories.
+   * - Split Ratio
+     - The part of the data used for training. For example, 0.8 uses 80% of the rows.
+   * - Number of Folds
+     - The number of folds for cross-validation. Use 0 to turn it off.
+   * - Number of Trees
+     - The number of trees to build.
+   * - Ignore Const Columns
+     - Choose **true** to leave out columns that have only one value.
      
 .. figure:: ../../../../_assets/model/h2o/6.PNG
    :alt: H2O XGBOOST
